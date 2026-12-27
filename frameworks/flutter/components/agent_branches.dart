@@ -163,7 +163,7 @@ class _AgentBranchesState extends _AgComponentState<AgentBranches> {
             cls: _str('relative h-6 w-full'),
             layout: 'col',
             children: _buildChildren(<dynamic>[
-              _AgSvgView(viewBox: _str('0 0 400 24'), width: null, height: null, cls: _str('h-full w-full'), nodes: <dynamic>[_AgSvgNode('path', <String, dynamic>{'animate': <String, dynamic>{'d': (_bool(mergedId) ? 'M 200 0 L 200 10 Q 200 14 200 14 L 200 14 Q 200 14 200 18 L 200 24' : 'M 200 0 L 200 10 Q 200 14 190 14 L 110 14 Q 100 14 100 18 L 100 24')}, 'fill': 'none', 'stroke': 'var(--ui-agtc-link)', 'strokeWidth': '1.5', 'vectorEffect': 'non-scaling-stroke'}, <dynamic>[]), _AgSvgNode('path', <String, dynamic>{'d': 'M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24', 'fill': 'none', 'stroke': 'var(--ui-agtc-link)', 'strokeWidth': '1.5', 'vectorEffect': 'non-scaling-stroke', 'animate': <String, dynamic>{'opacity': (_bool(mergedId) ? 0 : 1)}}, <dynamic>[])]),
+              _AgSvgView(viewBox: _str('0 0 400 24'), width: null, height: null, cls: _str('h-full w-full'), nodes: <dynamic>[_AgSvgNode('path', <String, dynamic>{'fill': 'none', 'stroke': 'var(--ui-agtc-link)', 'strokeWidth': '1.5', 'vectorEffect': 'non-scaling-stroke', 'animate': <String, dynamic>{'d': (_bool(mergedId) ? 'M 200 0 L 200 10 Q 200 14 200 14 L 200 14 Q 200 14 200 18 L 200 24' : 'M 200 0 L 200 10 Q 200 14 190 14 L 110 14 Q 100 14 100 18 L 100 24')}}, <dynamic>[]), _AgSvgNode('path', <String, dynamic>{'d': 'M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24', 'fill': 'none', 'stroke': 'var(--ui-agtc-link)', 'strokeWidth': '1.5', 'vectorEffect': 'non-scaling-stroke', 'animate': <String, dynamic>{'opacity': (_bool(mergedId) ? 0 : 1)}}, <dynamic>[])]),
             ]),
           ),
           _AgBox(
@@ -505,6 +505,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

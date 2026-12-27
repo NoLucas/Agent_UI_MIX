@@ -12,6 +12,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_ZERO_BOUNCE } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { StatusPill, formatDuration } from '../../foundations/components/ToolIcons';
 import {
   AnimatedCount,
@@ -67,6 +68,8 @@ function formatLogTs(totalSec: number, msJitter: number): string {
 }
 
 export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [state, setState] = useState<SandboxState>('running');
   const [isRestarting, setIsRestarting] = useState(false);
   const [policy, setPolicy] = useState<NetworkPolicy>('locked');
@@ -106,17 +109,17 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
 
   // Uptime ticker
   useEffect(() => {
-    if (state !== 'running' || isRestarting) return;
+    if (state !== 'running' || isRestarting || !viewportActive) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setUptimeSec((s) => s + 1);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [state, isRestarting]);
+  }, [state, isRestarting, viewportActive]);
 
   // Calm telemetry + live stdout stream
   useEffect(() => {
-    if (state !== 'running' || isRestarting) return;
+    if (state !== 'running' || isRestarting || !viewportActive) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       const idx = poolIndex.current % STREAM_POOL.length;
@@ -138,7 +141,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
     }, 2200);
 
     return () => window.clearInterval(id);
-  }, [state, isRestarting]);
+  }, [state, isRestarting, viewportActive]);
 
   const handleStopOrStart = () => {
     if (isRestarting) return;
@@ -214,7 +217,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
 
   return (
     <LayoutGroup id="agent-sandbox">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

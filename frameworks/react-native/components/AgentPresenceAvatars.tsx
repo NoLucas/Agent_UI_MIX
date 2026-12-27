@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1240,6 +1242,29 @@ const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 const TRANSITION_ENTER = { duration: 0.22 };
 const TRANSITION_EXIT = { duration: 0.14 };
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1590,11 +1615,14 @@ const INITIAL_MEMBERS: PresenceMember[] = [
 ];
 
 export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [members, setMembers] = useState<PresenceMember[]>(INITIAL_MEMBERS);
   const [openId, setOpenId] = useState<string | null>(null);
   const [followingId, setFollowingId] = useState<string | null>('codex');
 
   useEffect(() => {
+    if (!viewportActive) return;
     const interval = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setMembers((prev) =>
@@ -1607,7 +1635,7 @@ export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ classNa
       );
     }, 3400);
     return () => clearInterval(interval);
-  }, []);
+  }, [viewportActive]);
 
   const followingMember = members.find((m) => m.id === followingId) ?? null;
   const humanCount = members.filter((m) => m.kind === 'human').length;
@@ -1618,7 +1646,7 @@ export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ classNa
   };
 
   return (
-    <LayoutGroup id="agent-presence-avatars"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Users className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="agent-presence-avatars"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Users className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Live Presence
             </Text>
@@ -1722,7 +1750,7 @@ export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ classNa
                     </Text></View>
 <Button size="xs" variant="ghost" onClick={() => setOpenId(followingMember.id)} className="shrink-0"><Text style={__twText("text-[12px] font-medium")}>Inspect</Text></Button></View> : <View key={"preview-idle"} style={__tw("flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--fg-subtle)]", undefined, { opacity: 1, y: 0, transition: SPRING_CRISP }).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--fg-subtle)]"])}>Not following anyone. Pick an avatar above to sync viewport.</Text>
 <Button size="xs" variant="secondary" onClick={() => setFollowingId('codex')}><Navigation className="h-2.5 w-2.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--fg-subtle)]"]} />
-<Text style={__twText("text-[12px] font-medium")}>Follow Codex</Text></Button></View>)}</AnimatePresence></View></SurfaceInset></SurfaceFrame></LayoutGroup>
+<Text style={__twText("text-[12px] font-medium")}>Follow Codex</Text></Button></View>)}</AnimatePresence></View></SurfaceInset></View></LayoutGroup>
   );
 };
 

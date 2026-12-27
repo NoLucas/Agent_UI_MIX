@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { Gauge, Pause, Play } from 'lucide-react';
 import {
@@ -7,6 +7,7 @@ import {
   SPRING_CRISP,
   useOlaValue,
 } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, RaySpinner } from '../../foundations/components/ui/primitives';
 
 type ThroughputMode = 'steady' | 'burst';
@@ -180,6 +181,8 @@ const GaugeZoneArc: React.FC<GaugeZoneArcProps> = ({
 };
 
 export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [mode, setMode] = useState<ThroughputMode>('steady');
   const [sampleIdx, setSampleIdx] = useState<number>(0);
   const [live, setLive] = useState<boolean>(true);
@@ -191,13 +194,13 @@ export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ classNa
   }, []);
 
   useEffect(() => {
-    if (!live) return;
+    if (!live || !viewportActive) return;
     const timer = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setSampleIdx((prev) => (prev + 1) % MODE_SAMPLES[mode].length);
     }, 2200);
     return () => window.clearInterval(timer);
-  }, [live, mode]);
+  }, [live, mode, viewportActive]);
 
   const sample = MODE_SAMPLES[mode][sampleIdx % MODE_SAMPLES[mode].length];
   const ratio = Math.max(0.02, Math.min(1, sample.tokPerSec / MAX_CAPACITY));
@@ -261,7 +264,7 @@ export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ classNa
     : liveAccentColor;
 
   return (
-    <div className={cn('surface-frame flex flex-col p-5', className)}>
+    <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
       {/* Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

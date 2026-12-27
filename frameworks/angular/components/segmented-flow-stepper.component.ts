@@ -297,11 +297,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -312,6 +343,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -320,6 +353,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -343,12 +380,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function createAgMotionValue<T = any>(init: T) {
   const sig = signal<T>(init);
@@ -447,7 +654,7 @@ const SLIDE_VARIANTS = {
   selector: 'ag-segmented-flow-stepper',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: "<div data-self-autoplay=\"true\" (pointerdown)=\"__ngev_0($event)\" [attr.class]=\"__ng_1()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex min-w-0 items-center gap-2\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_2())\" [innerHTML]=\"__lucideSvg(\"Rocket\")\"></span><span class=\"text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]\">Deploy Flow\n            </span><span class=\"text-[var(--fg-subtle)]\">·</span><span [attr.class]=\"__ngbsw_3()\"><span [attr.class]=\"__ngbsi_4()\">{{ __ngbsc_5() }}</span>@if (__ngbsp_6() !== null) { <span aria-hidden=\"true\" class=\"ui-blur-roll-out pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]\">{{ __ngbsp_6() }}</span> }</span></div><div class=\"flex items-center gap-2\"><span class=\"font-mono-num text-[11px] text-[var(--fg-subtle)]\">Step {{ __ng_7() }}/ {{ __ng_8() }}</span>@if (__ng_9()) { <button type=\"button\" [attr.class]=\"__ngb_10()\" (click)=\"__ngev_11($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_12())\" [innerHTML]=\"__lucideSvg(\"RotateCcw\")\"></span>Reset\n              </button> }</div></div><div class=\"mb-3.5 grid grid-cols-4 gap-1 rounded-[10px] bg-[var(--surface-subtle)] p-1 shadow-[var(--shadow-hairline)]\">@for (__r_14 of __nglist_13(); track $index; let __i_14 = $index) { <button type=\"button\" [attr.disabled]=\"__ng_14(__r_14, __i_14)\" (click)=\"__ngev_15($event, __r_14, __i_14)\" [attr.class]=\"__ng_16(__r_14, __i_14)\">@if (__ng_17(__r_14, __i_14)) { <span class=\"absolute inset-0 -z-10 rounded-[7px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }@if (__ng_18(__r_14, __i_14)) { <span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span> } @else { <span [attr.class]=\"__ng_19(__r_14, __i_14)\">{{ __ng_20(__r_14, __i_14) }}</span> }<span class=\"hidden truncate sm:inline\">{{ __ng_21(__r_14, __i_14) }}</span></button> }</div><div class=\"relative min-h-[212px] overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] p-4 shadow-[var(--shadow-hairline)]\">@if (__ng_22()) { <div [attr.custom]=\"__ng_23()\" [attr.variants]=\"__ng_24()\" animate=\"center\" class=\"space-y-3.5\"><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_25())\" [innerHTML]=\"__lucideSvg(\"Server\")\"></span>Deployment Environment\n                  </label><div class=\"grid grid-cols-3 gap-1.5\">@for (env of (__ng_26() || []); track $index; let __i_26 = $index) { <button type=\"button\" (click)=\"__ngev_27($event, env, __i_26)\" [attr.class]=\"__ng_28(env, __i_26)\">{{ __ng_29(env, __i_26) }}</button> }</div></div><div class=\"grid grid-cols-1 gap-3 border-t border-[var(--hairline)] pt-3 sm:grid-cols-2\"><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_30())\" [innerHTML]=\"__lucideSvg(\"Globe\")\"></span>Region\n                    </label><div class=\"flex flex-wrap gap-1.5\">@for (region of (__ng_31() || []); track $index; let __i_31 = $index) { <button type=\"button\" (click)=\"__ngev_32($event, region, __i_31)\" [attr.class]=\"__ng_33(region, __i_31)\">{{ __ng_34(region, __i_31) }}</button> }</div></div><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_35())\" [innerHTML]=\"__lucideSvg(\"Cpu\")\"></span>Agent Model\n                    </label><div class=\"flex flex-wrap gap-1.5\">@for (model of (__ng_36() || []); track $index; let __i_36 = $index) { <button type=\"button\" (click)=\"__ngev_37($event, model, __i_36)\" [attr.class]=\"__ng_38(model, __i_36)\">{{ __ng_39(model, __i_36) }}</button> }</div></div></div></div> }@if (__ng_40()) { <div [attr.custom]=\"__ng_41()\" [attr.variants]=\"__ng_42()\" animate=\"center\" class=\"divide-y divide-[var(--hairline)]\"><div class=\"flex items-center justify-between gap-3 pb-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Require human approval for writes\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Pause before PR merges or schema changes\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_43())\" (click)=\"__ngswt_44()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between gap-3 py-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Sandbox outbound egress\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Allowlisted API hosts &amp;amp; read-only replicas\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_45())\" (click)=\"__ngswt_46()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between gap-3 py-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Auto-rollback on error spike\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Revert deployment if failure rate exceeds 1%\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_47())\" (click)=\"__ngswt_48()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between pt-2.5\"><div class=\"flex items-center gap-2 text-[11.5px] text-[var(--fg-muted)]\"><span>Hourly spend cap</span><span [attr.class]=\"__ngnumc_50()\">{{ __ngnum_49() }}</span></div><div class=\"flex items-center gap-1\">@for (cap of (__ng_51() || []); track $index; let __i_51 = $index) { <button type=\"button\" (click)=\"__ngev_52($event, cap, __i_51)\" [attr.class]=\"__ng_53(cap, __i_51)\">${{ __ng_54(cap, __i_51) }}</button> }</div></div></div> }@if (__ng_55()) { <div [attr.custom]=\"__ng_56()\" [attr.variants]=\"__ng_57()\" animate=\"center\" class=\"space-y-3\"><div class=\"flex items-center justify-between border-b border-[var(--hairline)] pb-2\"><span class=\"text-[12px] font-medium text-[var(--fg)]\">Deployment Manifest\n                  </span><span class=\"font-mono-code text-[11px] text-[var(--fg-subtle)]\">rev · 4a9c2e\n                  </span></div><dl class=\"grid grid-cols-2 gap-x-4 gap-y-2.5 text-[11.5px]\"><div><dt class=\"text-[var(--fg-subtle)]\">Environment</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_58() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Region</dt><dd class=\"font-mono-code mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_59() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Model</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_60() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Budget Cap</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\"><span [attr.class]=\"__ngnumc_62()\">{{ __ngnum_61() }}</span>/ hr\n                    </dd></div></dl><div class=\"flex flex-wrap items-center gap-1.5 border-t border-[var(--hairline)] pt-2.5\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_63())\" [innerHTML]=\"__lucideSvg(\"ShieldCheck\")\"></span>@if (__ng_64()) { @for (g of (__ng_65() || []); track $index; let __i_65 = $index) { <span class=\"rounded-[5px] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]\">{{ __ng_66(g, __i_65) }}</span> } } @else { <span class=\"text-[11px] text-amber-600 dark:text-amber-400\">No guardrails enabled\n                    </span> }</div></div> }@if (__ng_67()) { <div [attr.custom]=\"__ng_68()\" [attr.variants]=\"__ng_69()\" animate=\"center\" class=\"flex min-h-[180px] flex-col items-center justify-center text-center\"><span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span><h4 class=\"mt-2.5 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)]\">Agent live in {{ __ng_70() }}</h4><p class=\"mt-1 max-w-[320px] text-[11.5px] text-[var(--fg-subtle)]\">Serving <span class=\"text-[var(--fg-muted)]\">{{ __ng_71() }}</span>in{{ __ng_72() }}<span class=\"font-mono-code text-[var(--fg-muted)]\">{{ __ng_73() }}</span>{{ __ng_74() }}with {{ __ng_75() }}active guardrails.\n                </p><div class=\"mt-4 flex items-center gap-4 border-t border-[var(--hairline)] pt-3 text-[11.5px]\"><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Workers</span><span [attr.class]=\"__ngnumc_77()\">{{ __ngnum_76() }}</span></div><span class=\"h-5 w-px bg-[var(--hairline)]\"></span><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Latency</span><span [attr.class]=\"__ngnumc_79()\">{{ __ngnum_78() }}</span></div><span class=\"h-5 w-px bg-[var(--hairline)]\"></span><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Spend Cap</span><span [attr.class]=\"__ngnumc_81()\">{{ __ngnum_80() }}</span></div></div></div> }</div><div class=\"mt-3.5 flex items-center justify-between\">@if (__ng_82()) { <button type=\"button\" [attr.class]=\"__ngb_83()\" [disabled]=\"__ng_84()\" (click)=\"__ngev_85($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_86())\" [innerHTML]=\"__lucideSvg(\"ArrowLeft\")\"></span>Back\n              </button><button type=\"button\" [attr.class]=\"__ngb_87()\" (click)=\"__ngev_88($event)\">@if (__ng_89()) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_90())\" [innerHTML]=\"__lucideSvg(\"Check\")\"></span>Deploy Agent\n                   } @else { Next\n                    <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_91())\" [innerHTML]=\"__lucideSvg(\"ArrowRight\")\"></span> }</button> } @else { <span class=\"font-mono-code text-[11px] text-[var(--fg-subtle)]\">dep_9f4a2c · healthy\n              </span><button type=\"button\" [attr.class]=\"__ngb_92()\" (click)=\"__ngev_93($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_94())\" [innerHTML]=\"__lucideSvg(\"RotateCcw\")\"></span>New Deployment\n              </button> }</div></div>",
+  template: "<div data-self-autoplay=\"true\" (pointerdown)=\"__ngev_0($event)\" [attr.class]=\"__ng_1()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex min-w-0 items-center gap-2\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_2())\" [innerHTML]=\"__lucideSvg(\"Rocket\")\"></span><span class=\"text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]\">Deploy Flow\n            </span><span class=\"text-[var(--fg-subtle)]\">·</span><span [attr.class]=\"__ngbsw_3()\"><span [attr.class]=\"__ngbsi_4()\">{{ __ngbsc_5() }}</span>@if (__ngbsp_6() !== null) { <span aria-hidden=\"true\" class=\"ui-blur-roll-out pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]\">{{ __ngbsp_6() }}</span> }</span></div><div class=\"flex items-center gap-2\"><span class=\"font-mono-num text-[11px] text-[var(--fg-subtle)]\">Step {{ __ng_7() }}/ {{ __ng_8() }}</span>@if (__ng_9()) { <button type=\"button\" [attr.class]=\"__ngb_10()\" (click)=\"__ngev_11($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_12())\" [innerHTML]=\"__lucideSvg(\"RotateCcw\")\"></span>Reset\n              </button> }</div></div><div class=\"mb-3.5 grid grid-cols-4 gap-1 rounded-[10px] bg-[var(--surface-subtle)] p-1 shadow-[var(--shadow-hairline)]\">@for (__r_14 of __nglist_13(); track $index; let __i_14 = $index) { <button type=\"button\" [attr.disabled]=\"__ng_14(__r_14, __i_14)\" (click)=\"__ngev_15($event, __r_14, __i_14)\" [attr.class]=\"__ng_16(__r_14, __i_14)\">@if (__ng_17(__r_14, __i_14)) { <span class=\"absolute inset-0 -z-10 rounded-[7px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }@if (__ng_18(__r_14, __i_14)) { <span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span> } @else { <span [attr.class]=\"__ng_19(__r_14, __i_14)\">{{ __ng_20(__r_14, __i_14) }}</span> }<span class=\"hidden truncate sm:inline\">{{ __ng_21(__r_14, __i_14) }}</span></button> }</div><div class=\"relative min-h-[212px] overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] p-4 shadow-[var(--shadow-hairline)]\">@if (__ng_22()) { <div class=\"space-y-3.5\" [attr.style]=\"__ngst_23()\"><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_24())\" [innerHTML]=\"__lucideSvg(\"Server\")\"></span>Deployment Environment\n                  </label><div class=\"grid grid-cols-3 gap-1.5\">@for (env of (__ng_25() || []); track $index; let __i_25 = $index) { <button type=\"button\" (click)=\"__ngev_26($event, env, __i_25)\" [attr.class]=\"__ng_27(env, __i_25)\">{{ __ng_28(env, __i_25) }}</button> }</div></div><div class=\"grid grid-cols-1 gap-3 border-t border-[var(--hairline)] pt-3 sm:grid-cols-2\"><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_29())\" [innerHTML]=\"__lucideSvg(\"Globe\")\"></span>Region\n                    </label><div class=\"flex flex-wrap gap-1.5\">@for (region of (__ng_30() || []); track $index; let __i_30 = $index) { <button type=\"button\" (click)=\"__ngev_31($event, region, __i_30)\" [attr.class]=\"__ng_32(region, __i_30)\">{{ __ng_33(region, __i_30) }}</button> }</div></div><div><label class=\"mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_34())\" [innerHTML]=\"__lucideSvg(\"Cpu\")\"></span>Agent Model\n                    </label><div class=\"flex flex-wrap gap-1.5\">@for (model of (__ng_35() || []); track $index; let __i_35 = $index) { <button type=\"button\" (click)=\"__ngev_36($event, model, __i_35)\" [attr.class]=\"__ng_37(model, __i_35)\">{{ __ng_38(model, __i_35) }}</button> }</div></div></div></div> }@if (__ng_39()) { <div class=\"divide-y divide-[var(--hairline)]\" [attr.style]=\"__ngst_40()\"><div class=\"flex items-center justify-between gap-3 pb-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Require human approval for writes\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Pause before PR merges or schema changes\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_41())\" (click)=\"__ngswt_42()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between gap-3 py-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Sandbox outbound egress\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Allowlisted API hosts &amp;amp; read-only replicas\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_43())\" (click)=\"__ngswt_44()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between gap-3 py-2.5\"><div><p class=\"text-[12px] font-medium text-[var(--fg)]\">Auto-rollback on error spike\n                    </p><p class=\"text-[11px] text-[var(--fg-subtle)]\">Revert deployment if failure rate exceeds 1%\n                    </p></div><button type=\"button\" role=\"switch\" [attr.class]=\"__ngswCls(__ngsw_45())\" (click)=\"__ngswt_46()\"><span class=\"block h-4 w-4 rounded-full bg-white shadow\"></span></button></div><div class=\"flex items-center justify-between pt-2.5\"><div class=\"flex items-center gap-2 text-[11.5px] text-[var(--fg-muted)]\"><span>Hourly spend cap</span><span [attr.class]=\"__ngnumc_48()\">{{ __ngnum_47() }}</span></div><div class=\"flex items-center gap-1\">@for (cap of (__ng_49() || []); track $index; let __i_49 = $index) { <button type=\"button\" (click)=\"__ngev_50($event, cap, __i_49)\" [attr.class]=\"__ng_51(cap, __i_49)\">${{ __ng_52(cap, __i_49) }}</button> }</div></div></div> }@if (__ng_53()) { <div class=\"space-y-3\" [attr.style]=\"__ngst_54()\"><div class=\"flex items-center justify-between border-b border-[var(--hairline)] pb-2\"><span class=\"text-[12px] font-medium text-[var(--fg)]\">Deployment Manifest\n                  </span><span class=\"font-mono-code text-[11px] text-[var(--fg-subtle)]\">rev · 4a9c2e\n                  </span></div><dl class=\"grid grid-cols-2 gap-x-4 gap-y-2.5 text-[11.5px]\"><div><dt class=\"text-[var(--fg-subtle)]\">Environment</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_55() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Region</dt><dd class=\"font-mono-code mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_56() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Model</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\">{{ __ng_57() }}</dd></div><div><dt class=\"text-[var(--fg-subtle)]\">Budget Cap</dt><dd class=\"mt-0.5 font-medium text-[var(--fg)]\"><span [attr.class]=\"__ngnumc_59()\">{{ __ngnum_58() }}</span>/ hr\n                    </dd></div></dl><div class=\"flex flex-wrap items-center gap-1.5 border-t border-[var(--hairline)] pt-2.5\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_60())\" [innerHTML]=\"__lucideSvg(\"ShieldCheck\")\"></span>@if (__ng_61()) { @for (g of (__ng_62() || []); track $index; let __i_62 = $index) { <span class=\"rounded-[5px] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]\">{{ __ng_63(g, __i_62) }}</span> } } @else { <span class=\"text-[11px] text-amber-600 dark:text-amber-400\">No guardrails enabled\n                    </span> }</div></div> }@if (__ng_64()) { <div class=\"flex min-h-[180px] flex-col items-center justify-center text-center\" [attr.style]=\"__ngst_65()\"><span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span><h4 class=\"mt-2.5 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)]\">Agent live in {{ __ng_66() }}</h4><p class=\"mt-1 max-w-[320px] text-[11.5px] text-[var(--fg-subtle)]\">Serving <span class=\"text-[var(--fg-muted)]\">{{ __ng_67() }}</span>in{{ __ng_68() }}<span class=\"font-mono-code text-[var(--fg-muted)]\">{{ __ng_69() }}</span>{{ __ng_70() }}with {{ __ng_71() }}active guardrails.\n                </p><div class=\"mt-4 flex items-center gap-4 border-t border-[var(--hairline)] pt-3 text-[11.5px]\"><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Workers</span><span [attr.class]=\"__ngnumc_73()\">{{ __ngnum_72() }}</span></div><span class=\"h-5 w-px bg-[var(--hairline)]\"></span><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Latency</span><span [attr.class]=\"__ngnumc_75()\">{{ __ngnum_74() }}</span></div><span class=\"h-5 w-px bg-[var(--hairline)]\"></span><div class=\"text-left\"><span class=\"block text-[10.5px] text-[var(--fg-subtle)]\">Spend Cap</span><span [attr.class]=\"__ngnumc_77()\">{{ __ngnum_76() }}</span></div></div></div> }</div><div class=\"mt-3.5 flex items-center justify-between\">@if (__ng_78()) { <button type=\"button\" [attr.class]=\"__ngb_79()\" [disabled]=\"__ng_80()\" (click)=\"__ngev_81($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_82())\" [innerHTML]=\"__lucideSvg(\"ArrowLeft\")\"></span>Back\n              </button><button type=\"button\" [attr.class]=\"__ngb_83()\" (click)=\"__ngev_84($event)\">@if (__ng_85()) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_86())\" [innerHTML]=\"__lucideSvg(\"Check\")\"></span>Deploy Agent\n                   } @else { Next\n                    <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_87())\" [innerHTML]=\"__lucideSvg(\"ArrowRight\")\"></span> }</button> } @else { <span class=\"font-mono-code text-[11px] text-[var(--fg-subtle)]\">dep_9f4a2c · healthy\n              </span><button type=\"button\" [attr.class]=\"__ngb_88()\" (click)=\"__ngev_89($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_90())\" [innerHTML]=\"__lucideSvg(\"RotateCcw\")\"></span>New Deployment\n              </button> }</div></div>",
   styles: ["\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n.space-y-3 > * + * { margin-top:12px }\n.flex { display:flex }\n.items-center { align-items:center }\n.justify-between { justify-content:space-between }\n.border-b { border-bottom:1px solid var(--hairline) }\n.border-\\[var\\(--hairline\\)\\] { border-color:var(--hairline) }\n.pb-2 { padding-bottom:8px }\n.text-\\[12px\\] { font-size:12px }\n.font-medium { font-weight:500 }\n.text-\\[var\\(--fg\\)\\] { color:var(--fg) }\n.text-\\[11px\\] { font-size:11px }\n.text-\\[var\\(--fg-subtle\\)\\] { color:var(--fg-subtle) }\n.grid { display:grid }\n.grid-cols-2 { grid-template-columns:repeat(2, minmax(0, 1fr)) }\n.gap-x-4 { column-gap:16px }\n.gap-y-2\\.5 { row-gap:10px }\n.text-\\[11\\.5px\\] { font-size:11.5px }\n.mt-0\\.5 { margin-top:2px }\n.flex-wrap { flex-wrap:wrap }\n.gap-1\\.5 { gap:6px }\n.border-t { border-top:1px solid var(--hairline) }\n.pt-2\\.5 { padding-top:10px }\n.h-3\\.5 { height:14px }\n.w-3\\.5 { width:14px }\n.text-emerald-600 { color:#059669 }\n.rounded-\\[5px\\] { border-radius:5px }\n.bg-\\[var\\(--surface\\)\\] { background-color:var(--surface) }\n.px-2 { padding-left:8px;padding-right:8px }\n.py-0\\.5 { padding-top:2px;padding-bottom:2px }\n.text-\\[var\\(--fg-muted\\)\\] { color:var(--fg-muted) }\n.shadow-\\[var\\(--shadow-hairline\\)\\] { box-shadow:var(--shadow-hairline) }\n.text-amber-600 { color:#d97706 }\n.min-h-\\[180px\\] { min-height:180px }\n.flex-col { flex-direction:column }\n.justify-center { justify-content:center }\n.text-center { text-align:center }\n.mt-2\\.5 { margin-top:10px }\n.text-\\[13\\.5px\\] { font-size:13.5px }\n.tracking-\\[-0\\.01em\\] { letter-spacing:-0.01em }\n.mt-1 { margin-top:4px }\n.max-w-\\[320px\\] { max-width:320px }\n.mt-4 { margin-top:16px }\n.gap-4 { gap:16px }\n.pt-3 { padding-top:12px }\n.text-left { text-align:left }\n.block { display:block }\n.text-\\[10\\.5px\\] { font-size:10.5px }\n.h-5 { height:20px }\n.w-px { width:1px }\n.bg-\\[var\\(--hairline\\)\\] { background-color:var(--hairline) }\n.mt-3\\.5 { margin-top:14px }\n.h-3 { height:12px }\n.w-3 { width:12px }\n\n@keyframes uiBlurRollIn {\n  from { opacity: 0; filter: blur(2px); transform: translateY(55%); }\n  to { opacity: 1; filter: blur(0); transform: translateY(0); }\n}\n@keyframes uiBlurRollOut {\n  from { opacity: 1; filter: blur(0); transform: translateY(0); }\n  to { opacity: 0; filter: blur(2px); transform: translateY(-55%); }\n}\n.ui-blur-roll-in { animation: uiBlurRollIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n.ui-blur-roll-out { animation: uiBlurRollOut 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n@keyframes uiShimmerText {\n  0% { background-position: 120% 0; }\n  100% { background-position: -120% 0; }\n}\n.ui-shimmer-text {\n  background: linear-gradient(110deg, rgba(15,23,42,0.46) 32%, rgba(15,23,42,0.92) 50%, rgba(15,23,42,0.46) 68%);\n  background-size: 240% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  animation: uiShimmerText 2.1s linear infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-blur-roll-in, .ui-blur-roll-out, .ui-shimmer-text { animation: none !important; }\n  .ui-shimmer-text { color: var(--fg-muted); background: none; -webkit-background-clip: border-box; background-clip: border-box; }\n}\n"],
 })
 export class SegmentedFlowStepperComponent implements OnChanges {
@@ -728,96 +935,92 @@ export class SegmentedFlowStepperComponent implements OnChanges {
   __ng_20(__r_14: any, __i_14: any) { return (__r_14.s.index + 1); }
   __ng_21(__r_14: any, __i_14: any) { return (__r_14.s.label); }
   __ng_22() { return (this.step() === 0); }
-  __ng_23() { return (this.direction()); }
-  __ng_24() { return (SLIDE_VARIANTS); }
-  __ngic_25() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
-  __ng_26() { return ((['Staging', 'Canary 10%', 'Production'] as EnvOption[])); }
-  __ngev_27($event: any, env: any, __i_26: any) { return (() => this.setConfig((c) => ({ ...c, env })))($event); }
-  __ng_28(env: any, __i_26: any) { return (cn(
+  __ngst_23() { return __agStyle(null, __agResolveVariant("center", SLIDE_VARIANTS, this.direction())); }
+  __ngic_24() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
+  __ng_25() { return ((['Staging', 'Canary 10%', 'Production'] as EnvOption[])); }
+  __ngev_26($event: any, env: any, __i_25: any) { return (() => this.setConfig((c) => ({ ...c, env })))($event); }
+  __ng_27(env: any, __i_25: any) { return (cn(
                           'cursor-pointer rounded-[8px] px-2.5 py-2 text-[12px] font-medium transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                           this.config().env === env
                             ? 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]'
                             : 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]'
                         )); }
-  __ng_29(env: any, __i_26: any) { return (env); }
-  __ngic_30() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
-  __ng_31() { return ((['us-east-1', 'eu-west-1', 'ap-northeast-1'] as RegionOption[])); }
-  __ngev_32($event: any, region: any, __i_31: any) { return (() => this.setConfig((c) => ({ ...c, region })))($event); }
-  __ng_33(region: any, __i_31: any) { return (cn(
+  __ng_28(env: any, __i_25: any) { return (env); }
+  __ngic_29() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
+  __ng_30() { return ((['us-east-1', 'eu-west-1', 'ap-northeast-1'] as RegionOption[])); }
+  __ngev_31($event: any, region: any, __i_30: any) { return (() => this.setConfig((c) => ({ ...c, region })))($event); }
+  __ng_32(region: any, __i_30: any) { return (cn(
                               'font-mono-code cursor-pointer rounded-[6px] px-2 py-1 text-[11px] transition-[background-color,color] duration-150',
                               this.config().region === region
                                 ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
                                 : 'bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]'
                             )); }
-  __ng_34(region: any, __i_31: any) { return (region); }
-  __ngic_35() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
-  __ng_36() { return ((['Claude Sonnet 4.5', 'GPT-4.1', 'o3-mini'] as ModelOption[])); }
-  __ngev_37($event: any, model: any, __i_36: any) { return (() => this.setConfig((c) => ({ ...c, model })))($event); }
-  __ng_38(model: any, __i_36: any) { return (cn(
+  __ng_33(region: any, __i_30: any) { return (region); }
+  __ngic_34() { return "h-3 w-3 text-[var(--fg-subtle)]"; }
+  __ng_35() { return ((['Claude Sonnet 4.5', 'GPT-4.1', 'o3-mini'] as ModelOption[])); }
+  __ngev_36($event: any, model: any, __i_35: any) { return (() => this.setConfig((c) => ({ ...c, model })))($event); }
+  __ng_37(model: any, __i_35: any) { return (cn(
                               'cursor-pointer rounded-[6px] px-2 py-1 text-[11px] font-medium transition-[background-color,color] duration-150',
                               this.config().model === model
                                 ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
                                 : 'bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]'
                             )); }
-  __ng_39(model: any, __i_36: any) { return (model); }
-  __ng_40() { return (this.step() === 1); }
-  __ng_41() { return (this.direction()); }
-  __ng_42() { return (SLIDE_VARIANTS); }
-  __ngsw_43() { return Boolean(this.config().requireApproval); }
-  __ngswt_44() { ((v) => this.setConfig((c) => ({ ...c, requireApproval: v })))(!(this.config().requireApproval)); }
-  __ngsw_45() { return Boolean(this.config().sandboxNetwork); }
-  __ngswt_46() { ((v) => this.setConfig((c) => ({ ...c, sandboxNetwork: v })))(!(this.config().sandboxNetwork)); }
-  __ngsw_47() { return Boolean(this.config().autoRollback); }
-  __ngswt_48() { ((v) => this.setConfig((c) => ({ ...c, autoRollback: v })))(!(this.config().autoRollback)); }
-  __ngnum_49() { return this.__ngRollCost("49", this.config().spendCap, 2); }
-  __ngnumc_50() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
-  __ng_51() { return ([5, 15, 50]); }
-  __ngev_52($event: any, cap: any, __i_51: any) { return (() => this.setConfig((c) => ({ ...c, spendCap: cap })))($event); }
-  __ng_53(cap: any, __i_51: any) { return (cn(
+  __ng_38(model: any, __i_35: any) { return (model); }
+  __ng_39() { return (this.step() === 1); }
+  __ngst_40() { return __agStyle(null, __agResolveVariant("center", SLIDE_VARIANTS, this.direction())); }
+  __ngsw_41() { return Boolean(this.config().requireApproval); }
+  __ngswt_42() { ((v) => this.setConfig((c) => ({ ...c, requireApproval: v })))(!(this.config().requireApproval)); }
+  __ngsw_43() { return Boolean(this.config().sandboxNetwork); }
+  __ngswt_44() { ((v) => this.setConfig((c) => ({ ...c, sandboxNetwork: v })))(!(this.config().sandboxNetwork)); }
+  __ngsw_45() { return Boolean(this.config().autoRollback); }
+  __ngswt_46() { ((v) => this.setConfig((c) => ({ ...c, autoRollback: v })))(!(this.config().autoRollback)); }
+  __ngnum_47() { return this.__ngRollCost("47", this.config().spendCap, 2); }
+  __ngnumc_48() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
+  __ng_49() { return ([5, 15, 50]); }
+  __ngev_50($event: any, cap: any, __i_49: any) { return (() => this.setConfig((c) => ({ ...c, spendCap: cap })))($event); }
+  __ng_51(cap: any, __i_49: any) { return (cn(
                           'font-mono-num cursor-pointer rounded-[5px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150',
                           this.config().spendCap === cap
                             ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
                             : 'bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]'
                         )); }
-  __ng_54(cap: any, __i_51: any) { return (cap); }
-  __ng_55() { return (this.step() === 2); }
-  __ng_56() { return (this.direction()); }
-  __ng_57() { return (SLIDE_VARIANTS); }
-  __ng_58() { return (this.config().env); }
-  __ng_59() { return (this.config().region); }
-  __ng_60() { return (this.config().model); }
-  __ngnum_61() { return this.__ngRollCost("61", this.config().spendCap, 2); }
-  __ngnumc_62() { return __cn('font-mono-num tabular-nums', ""); }
-  __ngic_63() { return "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"; }
-  __ng_64() { return (this.enabledGuardrails().length > 0); }
-  __ng_65() { return (this.enabledGuardrails()); }
-  __ng_66(g: any, __i_65: any) { return (g); }
-  __ng_67() { return (this.step() === 3); }
-  __ng_68() { return (this.direction()); }
-  __ng_69() { return (SLIDE_VARIANTS); }
-  __ng_70() { return (this.config().env); }
-  __ng_71() { return (this.config().model); }
-  __ng_72() { return (' '); }
-  __ng_73() { return (this.config().region); }
-  __ng_74() { return (' '); }
-  __ng_75() { return (this.enabledGuardrails().length); }
-  __ngnum_76() { return this.__ngRollCount("76", 4, "", ""); }
+  __ng_52(cap: any, __i_49: any) { return (cap); }
+  __ng_53() { return (this.step() === 2); }
+  __ngst_54() { return __agStyle(null, __agResolveVariant("center", SLIDE_VARIANTS, this.direction())); }
+  __ng_55() { return (this.config().env); }
+  __ng_56() { return (this.config().region); }
+  __ng_57() { return (this.config().model); }
+  __ngnum_58() { return this.__ngRollCost("58", this.config().spendCap, 2); }
+  __ngnumc_59() { return __cn('font-mono-num tabular-nums', ""); }
+  __ngic_60() { return "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"; }
+  __ng_61() { return (this.enabledGuardrails().length > 0); }
+  __ng_62() { return (this.enabledGuardrails()); }
+  __ng_63(g: any, __i_62: any) { return (g); }
+  __ng_64() { return (this.step() === 3); }
+  __ngst_65() { return __agStyle(null, __agResolveVariant("center", SLIDE_VARIANTS, this.direction())); }
+  __ng_66() { return (this.config().env); }
+  __ng_67() { return (this.config().model); }
+  __ng_68() { return (' '); }
+  __ng_69() { return (this.config().region); }
+  __ng_70() { return (' '); }
+  __ng_71() { return (this.enabledGuardrails().length); }
+  __ngnum_72() { return this.__ngRollCount("72", 4, "", ""); }
+  __ngnumc_73() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
+  __ngnum_74() { return this.__ngRollCount("74", 38, "", "ms"); }
+  __ngnumc_75() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
+  __ngnum_76() { return this.__ngRollCost("76", this.config().spendCap, 2); }
   __ngnumc_77() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
-  __ngnum_78() { return this.__ngRollCount("78", 38, "", "ms"); }
-  __ngnumc_79() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
-  __ngnum_80() { return this.__ngRollCost("80", this.config().spendCap, 2); }
-  __ngnumc_81() { return __cn('font-mono-num tabular-nums', "font-medium text-[var(--fg)]"); }
-  __ng_82() { return (this.step() < 3); }
-  __ngb_83() { return this.__btnCls("ghost", "sm", ""); }
-  __ng_84() { return (this.step() === 0); }
-  __ngev_85($event: any) { return (() => this.goTo(this.step() - 1))($event); }
+  __ng_78() { return (this.step() < 3); }
+  __ngb_79() { return this.__btnCls("ghost", "sm", ""); }
+  __ng_80() { return (this.step() === 0); }
+  __ngev_81($event: any) { return (() => this.goTo(this.step() - 1))($event); }
+  __ngic_82() { return "h-3.5 w-3.5"; }
+  __ngb_83() { return this.__btnCls("primary", "sm", ""); }
+  __ngev_84($event: any) { return (() => this.goTo(this.step() + 1))($event); }
+  __ng_85() { return (this.step() === 2); }
   __ngic_86() { return "h-3.5 w-3.5"; }
-  __ngb_87() { return this.__btnCls("primary", "sm", ""); }
-  __ngev_88($event: any) { return (() => this.goTo(this.step() + 1))($event); }
-  __ng_89() { return (this.step() === 2); }
-  __ngic_90() { return "h-3.5 w-3.5"; }
-  __ngic_91() { return "h-3.5 w-3.5"; }
-  __ngb_92() { return this.__btnCls("secondary", "sm", ""); }
-  __ngev_93($event: any) { return (this.handleReset)($event); }
-  __ngic_94() { return "h-3 w-3"; }
+  __ngic_87() { return "h-3.5 w-3.5"; }
+  __ngb_88() { return this.__btnCls("secondary", "sm", ""); }
+  __ngev_89($event: any) { return (this.handleReset)($event); }
+  __ngic_90() { return "h-3 w-3"; }
 }

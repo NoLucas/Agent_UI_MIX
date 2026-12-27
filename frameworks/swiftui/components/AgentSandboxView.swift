@@ -7,6 +7,10 @@ public struct AgentSandboxView: View {
     private let p_props: AgVal
     @State private var autoPlayActive: Bool = true
     @State private var refSizes: [String: CGSize] = [:]
+    @State private var _dragOffsets: [String: CGSize] = [:]
+    @State private var _dragBases: [String: CGPoint] = [:]
+    @State private var _dragPrevTrans: [String: CGSize] = [:]
+    @State private var _pointerDownActive: Set<String> = []
     @State private var _timers = AgTimerBag()
     @State private var s_state: AgVal
     @State private var s_isRestarting: AgVal
@@ -16,6 +20,7 @@ public struct AgentSandboxView: View {
     @State private var s_ramMb: AgVal
     @State private var s_uptimeSec: AgVal
     @State private var s_logs: AgVal
+    @State private var r_rootRef: AgRefBox
     @State private var r_nextLogId: AgRefBox
     @State private var r_poolIndex: AgRefBox
     @State private var r_uptimeRef: AgRefBox
@@ -24,7 +29,11 @@ public struct AgentSandboxView: View {
 
     public init() {
         let _initProps: AgVal = .dict([:])
+        let v_viewportActive: AgVal = AgVal.bool(true)
         let v_clsName: AgVal = _initProps["class\u{004E}ame"]
+        let _rb_rootRef = AgRefBox(AgentSandboxView._agTargetElement(nil))
+        self._r_rootRef = State(initialValue: _rb_rootRef)
+        let v_rootRef: AgVal = .dict(["current": _rb_rootRef.current])
         let v_state: AgVal = AgentSandboxView._agUnwrapInit(AgVal.str("running"))
         self._s_state = State(initialValue: v_state)
         let v_setState: AgVal = AgVal.noopFn
@@ -65,7 +74,9 @@ public struct AgentSandboxView: View {
         self._r_restartTimerRef = State(initialValue: _rb_restartTimerRef)
         let v_restartTimerRef: AgVal = .dict(["current": _rb_restartTimerRef.current])
         self.p_props = _initProps
+        _ = v_viewportActive
         _ = v_clsName
+        _ = v_rootRef
         _ = v_state
         _ = v_setState
         _ = v_isRestarting
@@ -615,6 +626,7 @@ public struct AgentSandboxView: View {
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentSandboxView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
         }
         )
     }
@@ -689,7 +701,7 @@ public struct AgentSandboxView: View {
         let v_selectPolicy: AgVal = _env["selectPolicy"] ?? .null
         let v_stdoutText: AgVal = _env["stdoutText"] ?? .null
         let v_ramPct: AgVal = _env["ramPct"] ?? .null
-        return AgVal.arr([s_state, s_isRestarting])
+        return AgVal.arr([s_state, s_isRestarting, AgVal.bool(autoPlayActive)])
     }
 
     @MainActor
@@ -702,7 +714,7 @@ public struct AgentSandboxView: View {
         let v_selectPolicy: AgVal = _env["selectPolicy"] ?? .null
         let v_stdoutText: AgVal = _env["stdoutText"] ?? .null
         let v_ramPct: AgVal = _env["ramPct"] ?? .null
-        if ((AgVal.bool(!(s_state).agEq(AgVal.str("running")))).agOr(s_isRestarting)).isTruthy {
+        if (((AgVal.bool(!(s_state).agEq(AgVal.str("running")))).agOr(s_isRestarting)).agOr((AgVal.bool(autoPlayActive)).agNot)).isTruthy {
             return AgVal.null
         }
         let v_id: AgVal = _timers.setInterval((AgVal.num(1000)).doubleVal) { _ = (AgVal.makeFn { _args in
@@ -730,7 +742,7 @@ public struct AgentSandboxView: View {
         let v_selectPolicy: AgVal = _env["selectPolicy"] ?? .null
         let v_stdoutText: AgVal = _env["stdoutText"] ?? .null
         let v_ramPct: AgVal = _env["ramPct"] ?? .null
-        return AgVal.arr([s_state, s_isRestarting])
+        return AgVal.arr([s_state, s_isRestarting, AgVal.bool(autoPlayActive)])
     }
 
     @MainActor
@@ -743,7 +755,7 @@ public struct AgentSandboxView: View {
         let v_selectPolicy: AgVal = _env["selectPolicy"] ?? .null
         let v_stdoutText: AgVal = _env["stdoutText"] ?? .null
         let v_ramPct: AgVal = _env["ramPct"] ?? .null
-        if ((AgVal.bool(!(s_state).agEq(AgVal.str("running")))).agOr(s_isRestarting)).isTruthy {
+        if (((AgVal.bool(!(s_state).agEq(AgVal.str("running")))).agOr(s_isRestarting)).agOr((AgVal.bool(autoPlayActive)).agNot)).isTruthy {
             return AgVal.null
         }
         let v_id: AgVal = _timers.setInterval((AgVal.num(2200)).doubleVal) { _ = (AgVal.makeFn { _args in
@@ -776,6 +788,45 @@ public struct AgentSandboxView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agResolveMotionAnim(_ anim: AgVal, variants: AgVal, custom: AgVal) -> AgVal {
+        if case .dict = anim { return anim }
+        if case .str(let key) = anim, !key.isEmpty, case .dict(let vd) = variants, let entry = vd[key] {
+            if case .fn(_, let f) = entry { return f([custom]) }
+            if case .dict = entry { return entry }
+        }
+        return .dict([:])
+    }
+
+    private static func _agMakePanInfo(_ v: DragGesture.Value, prev: CGSize, allowX: Bool, allowY: Bool, isStart: Bool = false) -> AgVal {
+        let pt = isStart ? v.startLocation : v.location
+        let ox = allowX && !isStart ? Double(v.translation.width) : 0.0
+        let oy = allowY && !isStart ? Double(v.translation.height) : 0.0
+        let dx = allowX && !isStart ? Double(v.translation.width - prev.width) : 0.0
+        let dy = allowY && !isStart ? Double(v.translation.height - prev.height) : 0.0
+        let vx = allowX && !isStart ? Double(v.predictedEndTranslation.width - v.translation.width) * 4.0 : 0.0
+        let vy = allowY && !isStart ? Double(v.predictedEndTranslation.height - v.translation.height) * 4.0 : 0.0
+        return .dict([
+        "point": .dict(["x": .num(Double(pt.x)), "y": .num(Double(pt.y))]),
+        "offset": .dict(["x": .num(ox), "y": .num(oy)]),
+        "delta": .dict(["x": .num(dx), "y": .num(dy)]),
+        "velocity": .dict(["x": .num(vx), "y": .num(vy)])
+        ])
+    }
+
+    private static func _agClampDragVal(_ val: Double, constraints: AgVal, minKey: String, maxKey: String, stageSpan: CGFloat?, selfSpan: CGFloat, animBase: Double) -> Double {
+        if !constraints[minKey].isNull || !constraints[maxKey].isNull {
+            let lo = constraints[minKey].isNull ? -1e9 : constraints[minKey].doubleVal
+            let hi = constraints[maxKey].isNull ? 1e9 : constraints[maxKey].doubleVal
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        if let sp = stageSpan, sp > 0 {
+            let lo = -animBase
+            let hi = Swift.max(0.0, Double(sp - selfSpan)) - animBase
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        return val
     }
 
     private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
@@ -3057,6 +3108,37 @@ private struct _AgSelectOptionButton<Label: View>: View {
         } label: {
             label()
         }
+    }
+}
+
+private struct _AgDynamicMotionModifier: ViewModifier {
+    var anim: AgVal
+
+    private static func scalar(_ v: AgVal, fallback: CGFloat) -> CGFloat {
+        if v.isNull { return fallback }
+        if case .arr(let a) = v { return a.last?.cgFloat ?? fallback }
+        return v.cgFloat
+    }
+
+    func body(content: Content) -> some View {
+        let sc = Self.scalar(anim["scale"], fallback: 1.0)
+        let scX = anim["scaleX"].isNull ? sc : Self.scalar(anim["scaleX"], fallback: 1.0)
+        let scY = anim["scaleY"].isNull ? sc : Self.scalar(anim["scaleY"], fallback: 1.0)
+        let rotZ = anim["rotate"].isNull ? Self.scalar(anim["rotateZ"], fallback: 0.0) : Self.scalar(anim["rotate"], fallback: 0.0)
+        let rotX = Self.scalar(anim["rotateX"], fallback: 0.0)
+        let rotY = Self.scalar(anim["rotateY"], fallback: 0.0)
+        let dx = Self.scalar(anim["x"], fallback: 0.0)
+        let dy = Self.scalar(anim["y"], fallback: 0.0)
+        let op = Self.scalar(anim["opacity"], fallback: 1.0)
+
+        content
+        .scaleEffect(x: scX, y: scY)
+        .rotationEffect(.degrees(Double(rotZ)))
+        .rotation3DEffect(.degrees(Double(rotX)), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
+        .rotation3DEffect(.degrees(Double(rotY)), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
+        .offset(x: dx, y: dy)
+        .opacity(Double(op))
+        .animation(AgentUI.Motion.snappy, value: anim)
     }
 }
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import {
   Cpu,
@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ToolKind } from '../../foundations/types/agent';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import {
   cn,
   EASE_OUT_FAST,
@@ -124,11 +125,14 @@ const INITIAL_MEMBERS: PresenceMember[] = [
 ];
 
 export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [members, setMembers] = useState<PresenceMember[]>(INITIAL_MEMBERS);
   const [openId, setOpenId] = useState<string | null>(null);
   const [followingId, setFollowingId] = useState<string | null>('codex');
 
   useEffect(() => {
+    if (!viewportActive) return;
     const interval = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setMembers((prev) =>
@@ -141,7 +145,7 @@ export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ classNa
       );
     }, 3400);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [viewportActive]);
 
   const followingMember = members.find((m) => m.id === followingId) ?? null;
   const humanCount = members.filter((m) => m.kind === 'human').length;
@@ -153,7 +157,7 @@ export const AgentPresenceAvatars: React.FC<{ className?: string }> = ({ classNa
 
   return (
     <LayoutGroup id="agent-presence-avatars">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

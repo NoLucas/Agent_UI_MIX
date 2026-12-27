@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { Cpu, Minus, Pause, Play, Plus, X } from 'lucide-react';
 import { cn, EASE_OUT_FAST, staggerFrom } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, Button, CopyMorphButton, DrawCheckCircle, FoldPanel, RaySpinner, } from '../../foundations/components/ui/primitives';
 import { StatusPill, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 const WORKER_BLUEPRINTS = [
@@ -28,20 +29,22 @@ function mapToNodeStatus(state) {
     return 'queued';
 }
 export const AgentSwarmGrid = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [tick, setTick] = useState(2);
     const [paused, setPaused] = useState(false);
     const [capacity, setCapacity] = useState(12);
     const [selectedId, setSelectedId] = useState(null);
     useEffect(() => {
-        if (paused)
+        if (paused || !viewportActive)
             return;
         const interval = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
                 return;
             setTick((t) => (t + 1) % 16);
-        }, 1250);
+        }, 1950);
         return () => window.clearInterval(interval);
-    }, [paused]);
+    }, [paused, viewportActive]);
     const workers = useMemo(() => {
         return WORKER_BLUEPRINTS.map((bp, idx) => {
             if (idx >= capacity) {
@@ -115,7 +118,7 @@ export const AgentSwarmGrid = ({ className }) => {
     }, [workers]);
     const selectedWorker = useMemo(() => workers.find((w) => w.id === selectedId) ?? null, [workers, selectedId]);
     return (<LayoutGroup id="agent-swarm-grid">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

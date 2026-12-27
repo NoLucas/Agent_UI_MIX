@@ -37,6 +37,8 @@ class _ContextCacheInspectorState extends _AgComponentState<ContextCacheInspecto
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic cachedPrefixCount = _useStateVal(0, () => CACHEABLE_COUNT);
     final dynamic setCachedPrefixCount = _useStateSetter(0);
     final dynamic isWarming = _useStateVal(1, () => false);
@@ -45,7 +47,7 @@ class _ContextCacheInspectorState extends _AgComponentState<ContextCacheInspecto
     final dynamic setTtlSec = _useStateSetter(2);
     final dynamic hoveredId = _useStateVal(3, () => null);
     final dynamic setHoveredId = _useStateSetter(3);
-    final _AgRef warmTimersRef = _useRefSlot(0, () => <dynamic>[], 'warmTimersRef');
+    final _AgRef warmTimersRef = _useRefSlot(1, () => <dynamic>[], 'warmTimersRef');
     dynamic clearWarmTimers;
     clearWarmTimers = () {
       _arrForEach(_refCurrent(warmTimersRef), ([dynamic id]) => _clearTimer(id));
@@ -55,7 +57,7 @@ class _ContextCacheInspectorState extends _AgComponentState<ContextCacheInspecto
       return () => _callFn(clearWarmTimers, <dynamic>[]);
     }, <dynamic>[]);
     _useEffectSlot(1, () {
-      if (((cachedPrefixCount == 0) || _bool(isWarming))) {
+      if ((((cachedPrefixCount == 0) || _bool(isWarming)) || !_bool(viewportActive))) {
         return null;
       }
       dynamic id = _setInterval(() {
@@ -65,7 +67,7 @@ class _ContextCacheInspectorState extends _AgComponentState<ContextCacheInspecto
         _callFn(setTtlSec, <dynamic>[([dynamic s]) => ((_gt(s, 1) ? (_num(s) - _num(1)) : 300))]);
       }, 1000);
       return () => _clearTimer(id);
-    }, <dynamic>[cachedPrefixCount, isWarming]);
+    }, <dynamic>[cachedPrefixCount, isWarming, viewportActive]);
     dynamic handleInvalidate;
     handleInvalidate = () {
       _callFn(clearWarmTimers, <dynamic>[]);
@@ -121,6 +123,7 @@ class _ContextCacheInspectorState extends _AgComponentState<ContextCacheInspecto
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-4 flex flex-wrap items-center justify-between gap-2'),
@@ -570,6 +573,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

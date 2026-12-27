@@ -41,6 +41,8 @@ class _AgentActivityLogState extends _AgComponentState<AgentActivityLog> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic filter = _useStateVal(0, () => 'all');
     final dynamic setFilter = _useStateSetter(0);
     final dynamic paused = _useStateVal(1, () => false);
@@ -49,10 +51,13 @@ class _AgentActivityLogState extends _AgComponentState<AgentActivityLog> {
     final dynamic setExpandedId = _useStateSetter(2);
     final dynamic buffered = _useStateVal(3, () => <dynamic>[]);
     final dynamic setBuffered = _useStateSetter(3);
-    final _AgRef cursorRef = _useRefSlot(0, () => 4, 'cursorRef');
+    final _AgRef cursorRef = _useRefSlot(1, () => 4, 'cursorRef');
     final dynamic entries = _useStateVal(4, () => () => _arrMap(_slice(STREAM_POOL, 0, 4), ([dynamic item, dynamic i]) => (<String, dynamic>{..._asMap(item), 'id': 'init-${_str(i)}', 'ts': '16:04:0${_str(_add(i, 2))}'})));
     final dynamic setEntries = _useStateSetter(4);
     _useEffectSlot(0, () {
+      if (!_bool(viewportActive)) {
+        return null;
+      }
       dynamic id = _setInterval(() {
         if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
           return null;
@@ -67,7 +72,7 @@ class _AgentActivityLogState extends _AgComponentState<AgentActivityLog> {
         }
       }, 3200);
       return () => _clearTimer(id);
-    }, <dynamic>[paused]);
+    }, <dynamic>[paused, viewportActive]);
     dynamic flushBuffer;
     flushBuffer = () {
       if ((_len(buffered) == 0)) {
@@ -82,6 +87,7 @@ class _AgentActivityLogState extends _AgComponentState<AgentActivityLog> {
         cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
         layout: 'col',
         useSurfaceFrame: true,
+        agRef: rootRef,
         onPointerEnter: () => _callFn(setPaused, <dynamic>[true]),
         onPointerLeave: () {
           _callFn(setPaused, <dynamic>[false]);
@@ -433,6 +439,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

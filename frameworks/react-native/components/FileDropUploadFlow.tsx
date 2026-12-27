@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1281,6 +1283,12 @@ const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 const TRANSITION_EXIT = { duration: 0.14 };
 
+function prefersReducedMotion(): boolean { return false; }
+
+function useInViewport(_ref: any, _threshold = 0.25) {
+  return { inView: true, hasEntered: true };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1542,6 +1550,10 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
   const [files, setFiles] = useState<IngestedFile[]>(INITIAL_FILES);
   const [isDragging, setIsDragging] = useState(false);
 
+  const rootRef = __createRnRefHook(null);
+  const { inView } = useInViewport(rootRef);
+  const inViewRef = useRef(true);
+  inViewRef.current = inView;
   const dragDepthRef = useRef(0);
   const inputRef = __createRnRefHook(null);
   const timersRef = useRef<Map<string, number>>(new Map());
@@ -1562,17 +1574,19 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
     kind: IngestedFile['kind']
   ) => {
     const id = `${name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const reduced = prefersReducedMotion();
     const nextFile: IngestedFile = {
       id,
       name,
       sizeKb,
       estimatedTokens,
-      progress: 4,
-      status: 'uploading',
+      progress: reduced ? 100 : 4,
+      status: reduced ? 'indexed' : 'uploading',
       kind,
     };
 
     setFiles((prev) => [nextFile, ...prev]);
+    if (reduced) return;
 
     const stepTickMs = 90;
     const stepIncrement = Math.max(
@@ -1581,7 +1595,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
     );
 
     const timerId = setInterval(() => {
-      if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
+      if (!inViewRef.current || (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden)) return;
       setFiles((prev) =>
         prev.map((item) => {
           if (item.id !== id) return item;
@@ -1657,7 +1671,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
   );
 
   return (
-    <SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Upload className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Upload className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
             Context File Ingestion
           </Text>
@@ -1717,7 +1731,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
 <FoldPanel open={uploadingCount > 0}><View style={__tw("mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]").viewStyle}><ShimmerText active={uploadingCount > 0} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]"]}>
             Indexing {uploadingCount} {uploadingCount === 1 ? 'file' : 'files'} into vector cache…
           </ShimmerText>
-<Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]", "font-mono-num"])}>~24ms / chunk</Text></View></FoldPanel></SurfaceFrame>
+<Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]", "font-mono-num"])}>~24ms / chunk</Text></View></FoldPanel></View>
   );
 };
 

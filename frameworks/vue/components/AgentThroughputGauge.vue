@@ -298,11 +298,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -313,6 +344,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -321,6 +354,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -344,12 +381,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function createAgMotionValue<T = any>(init: T) {
   const sig = ref<any>(init);
@@ -653,6 +860,12 @@ function describeSemiArc(cx: number, cy: number, r: number, f0: number, f1: numb
   const end = polarOnArch(cx, cy, r, f1);
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
+const rootRef: { current: any } = { current: null };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const viewportActive = __apActive;
 const mode = ref<ThroughputMode>('steady') as Ref<ThroughputMode>;
 const setMode = (__next: any) => { mode.value = typeof __next === 'function' ? __next(mode.value) : __next; };
 const sampleIdx = ref<number>(0) as Ref<number>;
@@ -717,8 +930,8 @@ watchEffect((onCleanup) => {
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
 watchEffect((onCleanup) => {
-  void ([live.value, mode.value]); const __cleanup = (() => {
-    if (!live.value) return;
+  void ([live.value, mode.value, viewportActive.value]); const __cleanup = (() => {
+    if (!live.value || !viewportActive.value) return;
     const timer = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setSampleIdx((prev) => (prev + 1) % MODE_SAMPLES[mode.value].length);
@@ -727,12 +940,13 @@ watchEffect((onCleanup) => {
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vf_0() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vf_1() { return (__agStyle({ color: 'var(--chart-blue)' }, null)); }
-function __vh_2($event: any) { return (() => setLive((v) => !v))($event); }
-function __vf_3() { return (live.value ? 'Pause live sampling' : 'Resume live sampling'); }
-function __vf_4() { return (10); }
-function __vlist_5() {
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vf_1() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vf_2() { return (__agStyle({ color: 'var(--chart-blue)' }, null)); }
+function __vh_3($event: any) { return (() => setLive((v) => !v))($event); }
+function __vf_4() { return (live.value ? 'Pause live sampling' : 'Resume live sampling'); }
+function __vf_5() { return (10); }
+function __vlist_6() {
   return ((
               [
                 { id: 'steady', label: 'Steady' },
@@ -743,21 +957,21 @@ function __vlist_5() {
               return { __br: 0, opt, active, __idx };
             });
 }
-function __vh_6($event: any, __r_6: any, __idx_6: any) { return (() => {
-                    setMode(__r_6.opt.id);
+function __vh_7($event: any, __r_7: any, __idx_7: any) { return (() => {
+                    setMode(__r_7.opt.id);
                     setSampleIdx(0);
                   })($event); }
-function __vf_7(__r_6: any, __idx_6: any) { return (cn(
+function __vf_8(__r_7: any, __idx_7: any) { return (cn(
                     'relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150',
-                    __r_6.active
+                    __r_7.active
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )); }
-function __vh_8($event: any) { return (() => setHoveredZone(null))($event); }
-function __vf_9() { return (`Live throughput ${sample.value.tokPerSec} tokens per second at ${utilizationPct.value}% capacity`); }
-function __vf_10(t: any, idx: any) { return (t.isMajor ? 'var(--chart-baseline)' : 'var(--chart-grid)'); }
-function __vf_11(t: any, idx: any) { return (t.isMajor ? 1.2 : 0.9); }
-function __vlist_12() {
+function __vh_9($event: any) { return (() => setHoveredZone(null))($event); }
+function __vf_10() { return (`Live throughput ${sample.value.tokPerSec} tokens per second at ${utilizationPct.value}% capacity`); }
+function __vf_11(t: any, idx: any) { return (t.isMajor ? 'var(--chart-baseline)' : 'var(--chart-grid)'); }
+function __vf_12(t: any, idx: any) { return (t.isMajor ? 1.2 : 0.9); }
+function __vlist_13() {
   return (GAUGE_ZONES || []).map((zone: any, __idx: number) => {
               const isActive = hoveredZone.value === zone.id;
               const isDimmed = hoveredZone.value !== null && !isActive;
@@ -765,8 +979,8 @@ function __vlist_12() {
               return { __br: 0, zone, isActive, isDimmed, __idx };
             });
 }
-function __vsub_13(__r_13: any, __idx_13: any) {
-  const __p: any = { "zone": __r_13.zone, "smoothRatio": smoothRatio.value, "isActive": __r_13.isActive, "isDimmed": __r_13.isDimmed, "isPeakLoad": isPeakLoad.value, "onHover": setHoveredZone };
+function __vsub_14(__r_14: any, __idx_14: any) {
+  const __p: any = { "zone": __r_14.zone, "smoothRatio": smoothRatio.value, "isActive": __r_14.isActive, "isDimmed": __r_14.isDimmed, "isPeakLoad": isPeakLoad.value, "onHover": setHoveredZone };
   const zone = __p["zone"];
   const smoothRatio = __p["smoothRatio"];
   const isActive = __p["isActive"];
@@ -781,41 +995,41 @@ function __vsub_13(__r_13: any, __idx_13: any) {
   const fillColor = isPeakLoad && zone.peakColor ? zone.peakColor : zone.color;
   return { zone, smoothRatio, isActive, isDimmed, isPeakLoad, onHover, arcPath, zoneLen, local, dashOffset, fillOpacity, fillColor };
 }
-function __vf_14(__sc_14: any) { return (__agStyle(null, {
-          strokeWidth: __sc_14.isActive ? STROKE_ACTIVE : STROKE_BASE,
-          opacity: __sc_14.isDimmed ? 0.35 : 1,
+function __vf_15(__sc_15: any) { return (__agStyle(null, {
+          strokeWidth: __sc_15.isActive ? STROKE_ACTIVE : STROKE_BASE,
+          opacity: __sc_15.isDimmed ? 0.35 : 1,
         })); }
-function __vf_15(__sc_14: any) { return (`${__sc_14.zoneLen} ${__sc_14.zoneLen + 4}`); }
-function __vf_16(__sc_14: any) { return (__agStyle({
+function __vf_16(__sc_15: any) { return (`${__sc_15.zoneLen} ${__sc_15.zoneLen + 4}`); }
+function __vf_17(__sc_15: any) { return (__agStyle({
           transition: 'stroke 280ms cubic-bezier(0.22, 1, 0.36, 1)',
         }, {
-          strokeWidth: __sc_14.isActive ? STROKE_ACTIVE : STROKE_BASE,
-          opacity: __sc_14.isDimmed ? 0.35 : 1,
+          strokeWidth: __sc_15.isActive ? STROKE_ACTIVE : STROKE_BASE,
+          opacity: __sc_15.isDimmed ? 0.35 : 1,
         })); }
-function __vf_17(__sc_14: any) { return (24); }
-function __vh_18($event: any, __sc_14: any) { return (() => __sc_14.onHover(__sc_14.zone.id))($event); }
-function __vh_19($event: any, __sc_14: any) { return (() => __sc_14.onHover(null))($event); }
-function __vf_20() { return (isHighLoad.value ? 0.85 : 0.45); }
-function __vf_21() { return (1.15); }
-function __vf_22() { return (__agStyle({
+function __vf_18(__sc_15: any) { return (24); }
+function __vh_19($event: any, __sc_15: any) { return (() => __sc_15.onHover(__sc_15.zone.id))($event); }
+function __vh_20($event: any, __sc_15: any) { return (() => __sc_15.onHover(null))($event); }
+function __vf_21() { return (isHighLoad.value ? 0.85 : 0.45); }
+function __vf_22() { return (1.15); }
+function __vf_23() { return (__agStyle({
                 opacity: hoveredZone.value !== null && hoveredZone.value !== liveZoneId.value ? 0.35 : 1,
                 transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
               }, null)); }
-function __vf_23() { return (1.6); }
-function __vf_24() { return (0.75); }
-function __vf_25() { return (8); }
-function __vf_26() { return (4.5); }
-function __vf_27() { return (__agStyle({ transition: 'fill 280ms cubic-bezier(0.22, 1, 0.36, 1)' }, null)); }
-function __vf_28() { return (1.6); }
-function __vf_29() { return (CX - R); }
-function __vf_30() { return (CY + 16); }
-function __vf_31() { return (CX + R); }
-function __vf_32() { return (CY + 16); }
-function __vf_33() { return (activeZoneDef.value ? activeZoneDef.value.capTokPerSec : sample.value.tokPerSec); }
-function __vf_34() { return (activeZoneDef.value ? `${activeZoneDef.value.label} ceiling` : 'tok / sec'); }
-function __vf_35() { return (__agStyle({ backgroundColor: pillDotColor.value }, null)); }
-function __vf_36() { return (activeZoneDef.value ? activeZoneDef.value.bandRangePct : `${utilizationPct.value}% capacity`); }
-function __vlist_37() {
+function __vf_24() { return (1.6); }
+function __vf_25() { return (0.75); }
+function __vf_26() { return (8); }
+function __vf_27() { return (4.5); }
+function __vf_28() { return (__agStyle({ transition: 'fill 280ms cubic-bezier(0.22, 1, 0.36, 1)' }, null)); }
+function __vf_29() { return (1.6); }
+function __vf_30() { return (CX - R); }
+function __vf_31() { return (CY + 16); }
+function __vf_32() { return (CX + R); }
+function __vf_33() { return (CY + 16); }
+function __vf_34() { return (activeZoneDef.value ? activeZoneDef.value.capTokPerSec : sample.value.tokPerSec); }
+function __vf_35() { return (activeZoneDef.value ? `${activeZoneDef.value.label} ceiling` : 'tok / sec'); }
+function __vf_36() { return (__agStyle({ backgroundColor: pillDotColor.value }, null)); }
+function __vf_37() { return (activeZoneDef.value ? activeZoneDef.value.bandRangePct : `${utilizationPct.value}% capacity`); }
+function __vlist_38() {
   return (GAUGE_ZONES || []).map((zone: any, __idx: number) => {
             const isActive = hoveredZone.value === zone.id;
             const isDimmed = hoveredZone.value !== null && !isActive;
@@ -827,31 +1041,31 @@ function __vlist_37() {
             return { __br: 0, zone, isActive, isDimmed, swatch, __idx };
           });
 }
-function __vh_38($event: any, __r_38: any, __idx_38: any) { return (() => setHoveredZone(__r_38.zone.id))($event); }
-function __vh_39($event: any, __r_38: any, __idx_38: any) { return (() => setHoveredZone(__r_38.zone.id))($event); }
-function __vh_40($event: any, __r_38: any, __idx_38: any) { return (() => setHoveredZone(null))($event); }
-function __vf_41(__r_38: any, __idx_38: any) { return (cn(
+function __vh_39($event: any, __r_39: any, __idx_39: any) { return (() => setHoveredZone(__r_39.zone.id))($event); }
+function __vh_40($event: any, __r_39: any, __idx_39: any) { return (() => setHoveredZone(__r_39.zone.id))($event); }
+function __vh_41($event: any, __r_39: any, __idx_39: any) { return (() => setHoveredZone(null))($event); }
+function __vf_42(__r_39: any, __idx_39: any) { return (cn(
                   'inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
-                  __r_38.isActive
+                  __r_39.isActive
                     ? 'bg-[var(--surface-hover)] text-[var(--fg)]'
                     : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                 )); }
-function __vf_42(__r_38: any, __idx_38: any) { return (__agStyle(null, { opacity: __r_38.isDimmed ? 0.35 : 1 })); }
-function __vf_43(__r_38: any, __idx_38: any) { return (__agStyle({ backgroundColor: __r_38.swatch }, null)); }
-function __vf_44() { return (__agStyle({ backgroundColor: 'var(--chart-blue)' }, null)); }
-function __vf_45() { return (__agStyle({ backgroundColor: 'var(--chart-violet)' }, null)); }
-function __vf_46() { return (__agStyle({
+function __vf_43(__r_39: any, __idx_39: any) { return (__agStyle(null, { opacity: __r_39.isDimmed ? 0.35 : 1 })); }
+function __vf_44(__r_39: any, __idx_39: any) { return (__agStyle({ backgroundColor: __r_39.swatch }, null)); }
+function __vf_45() { return (__agStyle({ backgroundColor: 'var(--chart-blue)' }, null)); }
+function __vf_46() { return (__agStyle({ backgroundColor: 'var(--chart-violet)' }, null)); }
+function __vf_47() { return (__agStyle({
                 backgroundColor: isHighLoad.value ? 'var(--chart-amber)' : 'var(--chart-green)',
               }, null)); }
 </script>
 
 <template>
-<div :class="__vf_0()"><div class="mb-3 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Gauge class="h-3.5 w-3.5" :style="__vf_1()"></Gauge><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Throughput Gauge
-          </span><button type="button" @click="__vh_2($event)" :aria-label="__vf_3()" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><template v-if="live"><RaySpinner :size="__vf_4()" class="text-emerald-500"></RaySpinner><span>Live</span><Pause class="ml-0.5 h-2.5 w-2.5 opacity-60"></Pause></template><template v-else><span class="h-1.5 w-1.5 rounded-full bg-[var(--fg-subtle)]"></span><span>Paused</span><Play class="ml-0.5 h-2.5 w-2.5 opacity-60"></Play></template></button></div><div class="inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-subtle)] p-0.5"><template v-for="(__r_6, __idx_6) in __vlist_5()" :key="__idx_6"><button type="button" @click="__vh_6($event, __r_6, __idx_6)" :class="__vf_7(__r_6, __idx_6)"><template v-if="__r_6.active"><span class="absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template><span class="relative z-10">{{ __r_6.opt.label }}</span></button></template></div></div><div class="relative flex flex-col items-center pt-1 pb-2" @mouseleave="__vh_8($event)"><div class="relative w-full max-w-[274px]"><svg viewBox="0 0 260 146" class="h-auto w-full overflow-visible" role="img" :aria-label="__vf_9()"><g aria-hidden="true" pointerEvents="none"><template v-for="(t, idx) in ticks" :key="idx"><line :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" :stroke="__vf_10(t, idx)" :strokeWidth="__vf_11(t, idx)" strokeLinecap="round" /></template></g><template v-for="(__r_13, __idx_13) in __vlist_12()" :key="__idx_13"><template v-for="__sc_14 in [__vsub_13(__r_13, __idx_13)]" :key="0"><g><path :d="__sc_14.arcPath" fill="none" stroke="var(--chart-grid)" strokeLinecap="butt" :style="__vf_14(__sc_14)" /><path :d="__sc_14.arcPath" fill="none" :stroke="__sc_14.fillColor" strokeLinecap="butt" :strokeDasharray="__vf_15(__sc_14)" :strokeDashoffset="__sc_14.dashOffset" :strokeOpacity="__sc_14.fillOpacity" :style="__vf_16(__sc_14)" /><path :d="__sc_14.arcPath" fill="none" stroke="transparent" :strokeWidth="__vf_17(__sc_14)" class="cursor-pointer" @mouseenter="__vh_18($event, __sc_14)" @mouseleave="__vh_19($event, __sc_14)" /></g></template></template><line :x1="ceilingNotch.x1" :y1="ceilingNotch.y1" :x2="ceilingNotch.x2" :y2="ceilingNotch.y2" stroke="var(--chart-amber)" :strokeOpacity="__vf_20()" :strokeWidth="__vf_21()" strokeLinecap="round" pointerEvents="none" /><g pointerEvents="none" :style="__vf_22()"><line :x1="needleTail.x" :y1="needleTail.y" :x2="needleTip.x" :y2="needleTip.y" :stroke="liveAccentColor" :strokeWidth="__vf_23()" strokeLinecap="round" :strokeOpacity="__vf_24()" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_25()" fill="var(--surface)" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_26()" :fill="liveAccentColor" :style="__vf_27()" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_28()" fill="var(--surface)" /></g><text :x="__vf_29()" :y="__vf_30()" textAnchor="middle" class="font-mono-num fill-[var(--fg-subtle)] text-[9.5px]">0
-            </text><text :x="__vf_31()" :y="__vf_32()" textAnchor="middle" class="font-mono-num fill-[var(--fg-subtle)] text-[9.5px]">5k
-            </text></svg><div class="pointer-events-none absolute inset-x-0 bottom-[16px] flex flex-col items-center text-center"><AnimatedCount :value="__vf_33()" class="text-[28px] font-semibold leading-none tracking-[-0.04em] text-[var(--fg)]"></AnimatedCount><span class="mt-1 text-[11px] font-medium text-[var(--fg-subtle)]">{{ __vf_34() }}</span><span class="font-mono-num mt-1.5 inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-subtle)] px-2 py-[2px] text-[10px] font-medium text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full transition-colors duration-200" :style="__vf_35()"></span>{{ __vf_36() }}</span></div></div><div class="mt-1 flex flex-wrap items-center justify-center gap-1.5"><template v-for="(__r_38, __idx_38) in __vlist_37()" :key="__idx_38"><button type="button" @mouseenter="__vh_38($event, __r_38, __idx_38)" @focus="__vh_39($event, __r_38, __idx_38)" @blur="__vh_40($event, __r_38, __idx_38)" :class="__vf_41(__r_38, __idx_38)" :style="__vf_42(__r_38, __idx_38)"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_43(__r_38, __idx_38)"></span><span>{{ __r_38.zone.label }}</span><span class="font-mono-num text-[9.5px] opacity-75">{{ __r_38.zone.rangeLabel }}</span></button></template></div></div><div class="mt-2.5 grid grid-cols-3 divide-x divide-[var(--hairline)] border-t border-[var(--hairline)] pt-3"><div class="pr-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_44()"></span>Streams
-          </div><div class="font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"><AnimatedCount :value="sample.streams" suffix=" active"></AnimatedCount></div></div><div class="px-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_45()"></span>Median TTFT
-          </div><div class="font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"><AnimatedCount :value="sample.ttftMs" suffix=" ms"></AnimatedCount></div></div><div class="pl-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_46()"></span>Queue
+<div :ref="__vref_0" :class="__vf_1()"><div class="mb-3 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Gauge class="h-3.5 w-3.5" :style="__vf_2()"></Gauge><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Throughput Gauge
+          </span><button type="button" @click="__vh_3($event)" :aria-label="__vf_4()" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><template v-if="live"><RaySpinner :size="__vf_5()" class="text-emerald-500"></RaySpinner><span>Live</span><Pause class="ml-0.5 h-2.5 w-2.5 opacity-60"></Pause></template><template v-else><span class="h-1.5 w-1.5 rounded-full bg-[var(--fg-subtle)]"></span><span>Paused</span><Play class="ml-0.5 h-2.5 w-2.5 opacity-60"></Play></template></button></div><div class="inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-subtle)] p-0.5"><template v-for="(__r_7, __idx_7) in __vlist_6()" :key="__idx_7"><button type="button" @click="__vh_7($event, __r_7, __idx_7)" :class="__vf_8(__r_7, __idx_7)"><template v-if="__r_7.active"><span class="absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template><span class="relative z-10">{{ __r_7.opt.label }}</span></button></template></div></div><div class="relative flex flex-col items-center pt-1 pb-2" @mouseleave="__vh_9($event)"><div class="relative w-full max-w-[274px]"><svg viewBox="0 0 260 146" class="h-auto w-full overflow-visible" role="img" :aria-label="__vf_10()"><g aria-hidden="true" pointerEvents="none"><template v-for="(t, idx) in ticks" :key="idx"><line :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" :stroke="__vf_11(t, idx)" :strokeWidth="__vf_12(t, idx)" strokeLinecap="round" /></template></g><template v-for="(__r_14, __idx_14) in __vlist_13()" :key="__idx_14"><template v-for="__sc_15 in [__vsub_14(__r_14, __idx_14)]" :key="0"><g><path :d="__sc_15.arcPath" fill="none" stroke="var(--chart-grid)" strokeLinecap="butt" :style="__vf_15(__sc_15)" /><path :d="__sc_15.arcPath" fill="none" :stroke="__sc_15.fillColor" strokeLinecap="butt" :strokeDasharray="__vf_16(__sc_15)" :strokeDashoffset="__sc_15.dashOffset" :strokeOpacity="__sc_15.fillOpacity" :style="__vf_17(__sc_15)" /><path :d="__sc_15.arcPath" fill="none" stroke="transparent" :strokeWidth="__vf_18(__sc_15)" class="cursor-pointer" @mouseenter="__vh_19($event, __sc_15)" @mouseleave="__vh_20($event, __sc_15)" /></g></template></template><line :x1="ceilingNotch.x1" :y1="ceilingNotch.y1" :x2="ceilingNotch.x2" :y2="ceilingNotch.y2" stroke="var(--chart-amber)" :strokeOpacity="__vf_21()" :strokeWidth="__vf_22()" strokeLinecap="round" pointerEvents="none" /><g pointerEvents="none" :style="__vf_23()"><line :x1="needleTail.x" :y1="needleTail.y" :x2="needleTip.x" :y2="needleTip.y" :stroke="liveAccentColor" :strokeWidth="__vf_24()" strokeLinecap="round" :strokeOpacity="__vf_25()" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_26()" fill="var(--surface)" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_27()" :fill="liveAccentColor" :style="__vf_28()" /><circle :cx="tipPos.x" :cy="tipPos.y" :r="__vf_29()" fill="var(--surface)" /></g><text :x="__vf_30()" :y="__vf_31()" textAnchor="middle" class="font-mono-num fill-[var(--fg-subtle)] text-[9.5px]">0
+            </text><text :x="__vf_32()" :y="__vf_33()" textAnchor="middle" class="font-mono-num fill-[var(--fg-subtle)] text-[9.5px]">5k
+            </text></svg><div class="pointer-events-none absolute inset-x-0 bottom-[16px] flex flex-col items-center text-center"><AnimatedCount :value="__vf_34()" class="text-[28px] font-semibold leading-none tracking-[-0.04em] text-[var(--fg)]"></AnimatedCount><span class="mt-1 text-[11px] font-medium text-[var(--fg-subtle)]">{{ __vf_35() }}</span><span class="font-mono-num mt-1.5 inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-subtle)] px-2 py-[2px] text-[10px] font-medium text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full transition-colors duration-200" :style="__vf_36()"></span>{{ __vf_37() }}</span></div></div><div class="mt-1 flex flex-wrap items-center justify-center gap-1.5"><template v-for="(__r_39, __idx_39) in __vlist_38()" :key="__idx_39"><button type="button" @mouseenter="__vh_39($event, __r_39, __idx_39)" @focus="__vh_40($event, __r_39, __idx_39)" @blur="__vh_41($event, __r_39, __idx_39)" :class="__vf_42(__r_39, __idx_39)" :style="__vf_43(__r_39, __idx_39)"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_44(__r_39, __idx_39)"></span><span>{{ __r_39.zone.label }}</span><span class="font-mono-num text-[9.5px] opacity-75">{{ __r_39.zone.rangeLabel }}</span></button></template></div></div><div class="mt-2.5 grid grid-cols-3 divide-x divide-[var(--hairline)] border-t border-[var(--hairline)] pt-3"><div class="pr-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_45()"></span>Streams
+          </div><div class="font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"><AnimatedCount :value="sample.streams" suffix=" active"></AnimatedCount></div></div><div class="px-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_46()"></span>Median TTFT
+          </div><div class="font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"><AnimatedCount :value="sample.ttftMs" suffix=" ms"></AnimatedCount></div></div><div class="pl-3"><div class="flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full" :style="__vf_47()"></span>Queue
           </div><div class="font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"><AnimatedCount :value="sample.queueDepth" suffix=" req"></AnimatedCount></div></div></div></div>
 </template>
 

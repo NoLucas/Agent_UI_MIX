@@ -65,6 +65,8 @@ class _AgentEscalationState extends _AgComponentState<AgentEscalation> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic slaSeconds = _useStateVal(0, () => INITIAL_SLA_SECONDS);
     final dynamic setSlaSeconds = _useStateSetter(0);
     final dynamic customReply = _useStateVal(1, () => '');
@@ -72,7 +74,7 @@ class _AgentEscalationState extends _AgComponentState<AgentEscalation> {
     final dynamic resolution = _useStateVal(2, () => null);
     final dynamic setResolution = _useStateSetter(2);
     _useEffectSlot(0, () {
-      if ((resolution != null)) {
+      if (((resolution != null) || !_bool(viewportActive))) {
         return null;
       }
       dynamic timer = _setInterval(() {
@@ -82,7 +84,7 @@ class _AgentEscalationState extends _AgComponentState<AgentEscalation> {
         _callFn(setSlaSeconds, <dynamic>[([dynamic prev]) => ((_gt(prev, 0) ? (_num(prev) - _num(1)) : 0))]);
       }, 1000);
       return () => _clearTimer(timer);
-    }, <dynamic>[resolution]);
+    }, <dynamic>[resolution, viewportActive]);
     dynamic isUrgent = _lte(slaSeconds, 90);
     dynamic handleResolve;
     handleResolve = ([dynamic instruction, dynamic via]) {
@@ -107,6 +109,7 @@ class _AgentEscalationState extends _AgComponentState<AgentEscalation> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-3.5 flex flex-wrap items-center justify-between gap-2'),
@@ -530,6 +533,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

@@ -534,6 +534,8 @@ class _AgDomEl {
 
 
 
+
+
 /// Base StatefulWidget State providing Hook-equivalent state, effect, ref, and spring slots.
 abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _stateSlots = <int, dynamic>{};

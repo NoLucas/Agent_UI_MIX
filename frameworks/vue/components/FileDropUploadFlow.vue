@@ -298,11 +298,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -313,6 +344,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -321,6 +354,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -344,12 +381,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function formatDuration(sec?: number): string { if (sec === undefined || sec === null) return '0s'; const s = Math.max(0, Math.floor(sec)); if (s < 60) return `${s}s`; const m = Math.floor(s / 60), rem = s % 60; return `${m}m ${rem.toString().padStart(2, '0')}s`; }
 function defaultFormatCost(usd?: number): string { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
@@ -619,13 +826,21 @@ function formatSize(kb: number): string {
   if (kb >= 1024) return `${(kb / 1024).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(kb))} KB`;
 }
+const rootRef: { current: any } = { current: null };
+const inViewRef: { current: any } = { current: true };
 const dragDepthRef: { current: any } = { current: 0 };
 const inputRef: { current: any } = { current: null };
 const timersRef: { current: any } = { current: new Map() };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const inView = __apActive;
 const files = ref<IngestedFile[]>(INITIAL_FILES) as Ref<IngestedFile[]>;
 const setFiles = (__next: any) => { files.value = typeof __next === 'function' ? __next(files.value) : __next; };
 const isDragging = ref(false) as Ref<any>;
 const setIsDragging = (__next: any) => { isDragging.value = typeof __next === 'function' ? __next(isDragging.value) : __next; };
+watchEffect(() => { inViewRef.current = inView.value; });
 const enqueueFile = (
     name: string,
     sizeKb: number,
@@ -633,17 +848,19 @@ const enqueueFile = (
     kind: IngestedFile['kind']
   ) => {
     const id = `${name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const reduced = prefersReducedMotion();
     const nextFile: IngestedFile = {
       id,
       name,
       sizeKb,
       estimatedTokens,
-      progress: 4,
-      status: 'uploading',
+      progress: reduced ? 100 : 4,
+      status: reduced ? 'indexed' : 'uploading',
       kind,
     };
 
     setFiles((prev) => [nextFile, ...prev]);
+    if (reduced) return;
 
     const stepTickMs = 90;
     const stepIncrement = Math.max(
@@ -652,7 +869,7 @@ const enqueueFile = (
     );
 
     const timerId = window.setInterval(() => {
-      if (typeof document !== 'undefined' && document.hidden) return;
+      if (!inViewRef.current || (typeof document !== 'undefined' && document.hidden)) return;
       setFiles((prev) =>
         prev.map((item) => {
           if (item.id !== id) return item;
@@ -731,94 +948,95 @@ watchEffect((onCleanup) => {
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vf_0() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vf_1() { return (files.value.length > 0); }
-function __vf_2() { return (0); }
-function __vh_3($event: any) { return (() => inputRef.current?.click())($event); }
-function __vh_4($event: any) { return ((e) => {
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vf_1() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vf_2() { return (files.value.length > 0); }
+function __vf_3() { return (0); }
+function __vh_4($event: any) { return (() => inputRef.current?.click())($event); }
+function __vh_5($event: any) { return ((e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             inputRef.current?.click();
           }
         })($event); }
-function __vh_5($event: any) { return ((e) => {
+function __vh_6($event: any) { return ((e) => {
           e.preventDefault();
           dragDepthRef.current += 1;
           setIsDragging(true);
         })($event); }
-function __vh_6($event: any) { return ((e) => {
+function __vh_7($event: any) { return ((e) => {
           e.preventDefault();
           e.dataTransfer.dropEffect = 'copy';
         })($event); }
-function __vh_7($event: any) { return ((e) => {
+function __vh_8($event: any) { return ((e) => {
           e.preventDefault();
           dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
           if (dragDepthRef.current === 0) setIsDragging(false);
         })($event); }
-function __vh_8($event: any) { return ((e) => {
+function __vh_9($event: any) { return ((e) => {
           e.preventDefault();
           dragDepthRef.current = 0;
           setIsDragging(false);
           handleFileList(e.dataTransfer.files);
         })($event); }
-function __vf_9() { return (cn(
+function __vf_10() { return (cn(
           'group relative flex cursor-pointer flex-col items-center justify-center rounded-[10px] border border-dashed px-4 py-5 text-center transition-[background-color,border-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
           isDragging.value
             ? 'border-sky-500/60 bg-sky-500/[0.05] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.16)]'
             : 'border-[var(--hairline-strong)] bg-[var(--surface-subtle)] hover:border-zinc-400/50 hover:bg-[var(--surface-hover)] dark:hover:border-zinc-500/50'
         )); }
-function __vref_10(el: any) { const __r: any = (inputRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
-function __vh_11($event: any) { return ((e) => {
+function __vref_11(el: any) { const __r: any = (inputRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vh_12($event: any) { return ((e) => {
             handleFileList(e.target.files);
             e.target.value = '';
           })($event); }
-function __vf_12() { return (cn(
+function __vf_13() { return (cn(
             'mb-2 flex h-7 w-7 items-center justify-center rounded-[8px] shadow-[var(--shadow-hairline)] transition-colors duration-150',
             isDragging.value
               ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
               : 'bg-[var(--surface)] text-[var(--fg-muted)] group-hover:text-[var(--fg)]'
           )); }
-function __vf_13() { return (__agStyle(null, { y: isDragging.value ? -2 : 0, scale: isDragging.value ? 1.04 : 1 })); }
-function __vf_14() { return (isDragging.value ? 'Release to ingest into agent context' : 'Drop files here or click to browse'); }
-function __vh_15($event: any, sample: any, __idx_15: any) { return (() => handleAddSample(sample))($event); }
-function __vf_16() { return (files.value.length > 0); }
-function __vlist_17() {
+function __vf_14() { return (__agStyle(null, { y: isDragging.value ? -2 : 0, scale: isDragging.value ? 1.04 : 1 })); }
+function __vf_15() { return (isDragging.value ? 'Release to ingest into agent context' : 'Drop files here or click to browse'); }
+function __vh_16($event: any, sample: any, __idx_16: any) { return (() => handleAddSample(sample))($event); }
+function __vf_17() { return (files.value.length > 0); }
+function __vlist_18() {
   return (files.value || []).map((file: any, __idx: number) => {
                   const isUploading = file.status === 'uploading';
                   return { __br: 0, file, isUploading, __idx };
                 });
 }
-function __vf_18(__r_18: any, __idx_18: any) { return (__agStyle(null, { opacity: 1, y: 0 })); }
-function __vsub_19(__r_18: any, __idx_18: any) {
-  const __p: any = { "kind": __r_18.file.kind };
+function __vf_19(__r_19: any, __idx_19: any) { return (__agStyle(null, { opacity: 1, y: 0 })); }
+function __vsub_20(__r_19: any, __idx_19: any) {
+  const __p: any = { "kind": __r_19.file.kind };
   const kind = __p["kind"];
   const cls = 'h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]';
   return { kind, cls };
 }
-function __vf_20(__sc_20: any) { return (__sc_20.kind === 'sql'); }
-function __vf_21(__sc_20: any) { return (__sc_20.kind === 'json'); }
-function __vf_22(__sc_20: any) { return (__sc_20.kind === 'pdf'); }
-function __vf_23(__r_18: any, __idx_18: any) { return (formatSize(__r_18.file.sizeKb)); }
-function __vf_24(__r_18: any, __idx_18: any) { return (11); }
-function __vf_25(__r_18: any, __idx_18: any) { return (Math.round(__r_18.file.progress)); }
-function __vf_26(__r_18: any, __idx_18: any) { return (__r_18.isUploading ? 'Cancel upload' : 'Remove file'); }
-function __vh_27($event: any, __r_18: any, __idx_18: any) { return (() => handleRemoveFile(__r_18.file.id))($event); }
-function __vf_28(__r_18: any, __idx_18: any) { return (__r_18.isUploading ? `Cancel ${__r_18.file.name}` : `Remove ${__r_18.file.name}`); }
-function __vf_29(__r_18: any, __idx_18: any) { return (__agStyle(null, { width: `${__r_18.file.progress}%` })); }
-function __vf_30() { return (uploadingCount.value > 0); }
+function __vf_21(__sc_21: any) { return (__sc_21.kind === 'sql'); }
+function __vf_22(__sc_21: any) { return (__sc_21.kind === 'json'); }
+function __vf_23(__sc_21: any) { return (__sc_21.kind === 'pdf'); }
+function __vf_24(__r_19: any, __idx_19: any) { return (formatSize(__r_19.file.sizeKb)); }
+function __vf_25(__r_19: any, __idx_19: any) { return (11); }
+function __vf_26(__r_19: any, __idx_19: any) { return (Math.round(__r_19.file.progress)); }
+function __vf_27(__r_19: any, __idx_19: any) { return (__r_19.isUploading ? 'Cancel upload' : 'Remove file'); }
+function __vh_28($event: any, __r_19: any, __idx_19: any) { return (() => handleRemoveFile(__r_19.file.id))($event); }
+function __vf_29(__r_19: any, __idx_19: any) { return (__r_19.isUploading ? `Cancel ${__r_19.file.name}` : `Remove ${__r_19.file.name}`); }
+function __vf_30(__r_19: any, __idx_19: any) { return (__agStyle(null, { width: `${__r_19.file.progress}%` })); }
 function __vf_31() { return (uploadingCount.value > 0); }
-function __vf_32() { return (uploadingCount.value === 1 ? 'file' : 'files'); }
+function __vf_32() { return (uploadingCount.value > 0); }
+function __vf_33() { return (uploadingCount.value === 1 ? 'file' : 'files'); }
 </script>
 
 <template>
-<div :class="__vf_0()"><div class="mb-3.5 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Upload class="h-3.5 w-3.5 text-[var(--fg-muted)]"></Upload><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Context File Ingestion
+<div :ref="__vref_0" :class="__vf_1()"><div class="mb-3.5 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Upload class="h-3.5 w-3.5 text-[var(--fg-muted)]"></Upload><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Context File Ingestion
           </span><span class="font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)]"><AnimatedCount :value="indexedCount"></AnimatedCount>indexed
-          </span></div><div class="flex items-center gap-2.5"><div class="text-right"><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="totalIndexedTokens" suffix=" tok"></AnimatedCount></span></div><template v-if="__vf_1()"><Button size="xs" variant="ghost" @click="handleClearAll($event)" class="text-[var(--fg-subtle)]">Clear
-            </Button></template></div></div><div role="button" :tabIndex="__vf_2()" aria-label="Drop files to index into context or press Enter to browse" @click="__vh_3($event)" @keydown="__vh_4($event)" @dragenter="__vh_5($event)" @dragover="__vh_6($event)" @dragleave="__vh_7($event)" @drop="__vh_8($event)" :class="__vf_9()"><input :ref="__vref_10" type="file" multiple class="hidden" @input="__vh_11($event)" /><div :class="__vf_12()" :style="__vf_13()"><Upload class="h-3.5 w-3.5"></Upload></div><p class="text-[12.5px] font-medium text-[var(--fg)]">{{ __vf_14() }}</p><p class="mt-0.5 text-[11px] text-[var(--fg-subtle)]">PDF, SQL, JSON, or Markdown · chunked and tokenized locally
-        </p></div><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="mr-0.5 text-[11px] text-[var(--fg-subtle)]">Add sample:</span><template v-for="(sample, __idx_15) in SAMPLE_FILES" :key="__idx_15"><Button size="xs" variant="secondary" @click="__vh_15($event, sample, __idx_15)" class="font-mono-code text-[11px]"><Plus class="h-2.5 w-2.5 text-[var(--fg-subtle)]"></Plus>{{ sample.name }}</Button></template></div><div class="mt-3.5 overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]"><template v-if="__vf_16()"><div class="divide-y divide-[var(--hairline)]"><template v-for="(__r_18, __idx_18) in __vlist_17()" :key="__idx_18"><div class="flex flex-col px-3.5 py-2.5 transition-colors duration-150 hover:bg-[var(--surface-hover)]" :style="__vf_18(__r_18, __idx_18)"><div class="flex items-center justify-between gap-2.5"><div class="flex min-w-0 items-center gap-2.5"><template v-for="__sc_20 in [__vsub_19(__r_18, __idx_18)]" :key="0"><template v-if="__vf_20(__sc_20)"><Database :class="__sc_20.cls"></Database></template><template v-else><template v-if="__vf_21(__sc_20)"><FileJson2 :class="__sc_20.cls"></FileJson2></template><template v-else><template v-if="__vf_22(__sc_20)"><FileText :class="__sc_20.cls"></FileText></template><template v-else><FileCode2 :class="__sc_20.cls"></FileCode2></template></template></template></template><div class="min-w-0"><div class="truncate text-[12.5px] font-medium text-[var(--fg)]">{{ __r_18.file.name }}</div><div class="font-mono-num flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"><span>{{ __vf_23(__r_18, __idx_18) }}</span><span>·</span><span>~<AnimatedCount :value="__r_18.file.estimatedTokens"></AnimatedCount>tokens
-                              </span></div></div></div><div class="flex shrink-0 items-center gap-2"><template v-if="__r_18.isUploading"><span class="inline-flex items-center gap-1.5 rounded-[5px] bg-sky-500/[0.08] px-2 py-[2px] text-[11px] font-medium text-sky-600 dark:bg-sky-400/12 dark:text-sky-400"><RaySpinner :size="__vf_24(__r_18, __idx_18)"></RaySpinner><span class="font-mono-num">{{ __vf_25(__r_18, __idx_18) }}%</span></span></template><template v-else><span class="inline-flex items-center gap-1 rounded-[5px] bg-emerald-500/[0.09] px-2 py-[2px] text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400"><AnimatedCheck class="h-2.5 w-2.5"></AnimatedCheck>Indexed
-                            </span></template><Tooltip :content="__vf_26(__r_18, __idx_18)"><button type="button" @click="__vh_27($event, __r_18, __idx_18)" :aria-label="__vf_28(__r_18, __idx_18)" class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><template v-if="__r_18.isUploading"><X class="h-3 w-3"></X></template><template v-else><Trash2 class="h-3 w-3"></Trash2></template></button></Tooltip></div></div><FoldPanel :open="__r_18.isUploading"><div class="mt-2 h-[3.5px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"><div class="h-full rounded-full bg-sky-500/85" :style="__vf_29(__r_18, __idx_18)"></div></div></FoldPanel></div></template></div></template><template v-else><div class="px-3 py-4 text-center text-[11.5px] text-[var(--fg-subtle)]">No files attached yet. Drop a file or click a sample above.
-            </div></template></div><FoldPanel :open="__vf_30()"><div class="mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]"><ShimmerText :active="__vf_31()">Indexing {{ uploadingCount }}{{ __vf_32() }}into vector cache…
+          </span></div><div class="flex items-center gap-2.5"><div class="text-right"><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="totalIndexedTokens" suffix=" tok"></AnimatedCount></span></div><template v-if="__vf_2()"><Button size="xs" variant="ghost" @click="handleClearAll($event)" class="text-[var(--fg-subtle)]">Clear
+            </Button></template></div></div><div role="button" :tabIndex="__vf_3()" aria-label="Drop files to index into context or press Enter to browse" @click="__vh_4($event)" @keydown="__vh_5($event)" @dragenter="__vh_6($event)" @dragover="__vh_7($event)" @dragleave="__vh_8($event)" @drop="__vh_9($event)" :class="__vf_10()"><input :ref="__vref_11" type="file" multiple class="hidden" @input="__vh_12($event)" /><div :class="__vf_13()" :style="__vf_14()"><Upload class="h-3.5 w-3.5"></Upload></div><p class="text-[12.5px] font-medium text-[var(--fg)]">{{ __vf_15() }}</p><p class="mt-0.5 text-[11px] text-[var(--fg-subtle)]">PDF, SQL, JSON, or Markdown · chunked and tokenized locally
+        </p></div><div class="mt-3 flex flex-wrap items-center gap-1.5"><span class="mr-0.5 text-[11px] text-[var(--fg-subtle)]">Add sample:</span><template v-for="(sample, __idx_16) in SAMPLE_FILES" :key="__idx_16"><Button size="xs" variant="secondary" @click="__vh_16($event, sample, __idx_16)" class="font-mono-code text-[11px]"><Plus class="h-2.5 w-2.5 text-[var(--fg-subtle)]"></Plus>{{ sample.name }}</Button></template></div><div class="mt-3.5 overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]"><template v-if="__vf_17()"><div class="divide-y divide-[var(--hairline)]"><template v-for="(__r_19, __idx_19) in __vlist_18()" :key="__idx_19"><div class="flex flex-col px-3.5 py-2.5 transition-colors duration-150 hover:bg-[var(--surface-hover)]" :style="__vf_19(__r_19, __idx_19)"><div class="flex items-center justify-between gap-2.5"><div class="flex min-w-0 items-center gap-2.5"><template v-for="__sc_21 in [__vsub_20(__r_19, __idx_19)]" :key="0"><template v-if="__vf_21(__sc_21)"><Database :class="__sc_21.cls"></Database></template><template v-else><template v-if="__vf_22(__sc_21)"><FileJson2 :class="__sc_21.cls"></FileJson2></template><template v-else><template v-if="__vf_23(__sc_21)"><FileText :class="__sc_21.cls"></FileText></template><template v-else><FileCode2 :class="__sc_21.cls"></FileCode2></template></template></template></template><div class="min-w-0"><div class="truncate text-[12.5px] font-medium text-[var(--fg)]">{{ __r_19.file.name }}</div><div class="font-mono-num flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"><span>{{ __vf_24(__r_19, __idx_19) }}</span><span>·</span><span>~<AnimatedCount :value="__r_19.file.estimatedTokens"></AnimatedCount>tokens
+                              </span></div></div></div><div class="flex shrink-0 items-center gap-2"><template v-if="__r_19.isUploading"><span class="inline-flex items-center gap-1.5 rounded-[5px] bg-sky-500/[0.08] px-2 py-[2px] text-[11px] font-medium text-sky-600 dark:bg-sky-400/12 dark:text-sky-400"><RaySpinner :size="__vf_25(__r_19, __idx_19)"></RaySpinner><span class="font-mono-num">{{ __vf_26(__r_19, __idx_19) }}%</span></span></template><template v-else><span class="inline-flex items-center gap-1 rounded-[5px] bg-emerald-500/[0.09] px-2 py-[2px] text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400"><AnimatedCheck class="h-2.5 w-2.5"></AnimatedCheck>Indexed
+                            </span></template><Tooltip :content="__vf_27(__r_19, __idx_19)"><button type="button" @click="__vh_28($event, __r_19, __idx_19)" :aria-label="__vf_29(__r_19, __idx_19)" class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><template v-if="__r_19.isUploading"><X class="h-3 w-3"></X></template><template v-else><Trash2 class="h-3 w-3"></Trash2></template></button></Tooltip></div></div><FoldPanel :open="__r_19.isUploading"><div class="mt-2 h-[3.5px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"><div class="h-full rounded-full bg-sky-500/85" :style="__vf_30(__r_19, __idx_19)"></div></div></FoldPanel></div></template></div></template><template v-else><div class="px-3 py-4 text-center text-[11.5px] text-[var(--fg-subtle)]">No files attached yet. Drop a file or click a sample above.
+            </div></template></div><FoldPanel :open="__vf_31()"><div class="mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]"><ShimmerText :active="__vf_32()">Indexing {{ uploadingCount }}{{ __vf_33() }}into vector cache…
           </ShimmerText><span class="font-mono-num">~24ms / chunk</span></div></FoldPanel></div>
 </template>
 

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Flame, Layers, Zap } from 'lucide-react';
 import { cn, EASE_OUT_FAST } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { formatDuration } from '../../foundations/components/ToolIcons';
 import {
   AnimatedCost,
@@ -35,6 +36,8 @@ const COST_PER_TOKEN = 15 / 1_000_000;
 const CACHE_DISCOUNT = 0.9;
 
 export const ContextCacheInspector: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [cachedPrefixCount, setCachedPrefixCount] = useState<number>(CACHEABLE_COUNT);
   const [isWarming, setIsWarming] = useState(false);
   const [ttlSec, setTtlSec] = useState(284);
@@ -51,13 +54,13 @@ export const ContextCacheInspector: React.FC<{ className?: string }> = ({ classN
   }, []);
 
   useEffect(() => {
-    if (cachedPrefixCount === 0 || isWarming) return;
+    if (cachedPrefixCount === 0 || isWarming || !viewportActive) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setTtlSec((s) => (s > 1 ? s - 1 : 300));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [cachedPrefixCount, isWarming]);
+  }, [cachedPrefixCount, isWarming, viewportActive]);
 
   const handleInvalidate = () => {
     clearWarmTimers();
@@ -114,7 +117,7 @@ export const ContextCacheInspector: React.FC<{ className?: string }> = ({ classN
 
   return (
     <LayoutGroup id="context-cache-inspector">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

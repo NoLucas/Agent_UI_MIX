@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Database, FileCode2, FileJson2, FileText, Plus, Trash2, Upload, X, } from 'lucide-react';
-import { cn, EASE_OUT_FAST, SPRING_CRISP, TRANSITION_EXIT } from '../../foundations/lib/utils';
+import { cn, EASE_OUT_FAST, prefersReducedMotion, SPRING_CRISP, TRANSITION_EXIT } from '../../foundations/lib/utils';
+import { useInViewport } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, Button, FoldPanel, RaySpinner, ShimmerText, Tooltip, } from '../../foundations/components/ui/primitives';
 import { AnimatedCheck } from '../../foundations/components/ToolIcons';
 const SAMPLE_FILES = [
@@ -48,6 +49,10 @@ const FileKindGlyph = ({ kind }) => {
 export const FileDropUploadFlow = ({ className }) => {
     const [files, setFiles] = useState(INITIAL_FILES);
     const [isDragging, setIsDragging] = useState(false);
+    const rootRef = useRef(null);
+    const { inView } = useInViewport(rootRef);
+    const inViewRef = useRef(true);
+    inViewRef.current = inView;
     const dragDepthRef = useRef(0);
     const inputRef = useRef(null);
     const timersRef = useRef(new Map());
@@ -61,20 +66,23 @@ export const FileDropUploadFlow = ({ className }) => {
     }, []);
     const enqueueFile = (name, sizeKb, estimatedTokens, kind) => {
         const id = `${name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const reduced = prefersReducedMotion();
         const nextFile = {
             id,
             name,
             sizeKb,
             estimatedTokens,
-            progress: 4,
-            status: 'uploading',
+            progress: reduced ? 100 : 4,
+            status: reduced ? 'indexed' : 'uploading',
             kind,
         };
         setFiles((prev) => [nextFile, ...prev]);
+        if (reduced)
+            return;
         const stepTickMs = 90;
         const stepIncrement = Math.max(5, Math.min(14, Math.round(135 / Math.sqrt(Math.max(40, sizeKb)))));
         const timerId = window.setInterval(() => {
-            if (typeof document !== 'undefined' && document.hidden)
+            if (!inViewRef.current || (typeof document !== 'undefined' && document.hidden))
                 return;
             setFiles((prev) => prev.map((item) => {
                 if (item.id !== id)
@@ -134,7 +142,7 @@ export const FileDropUploadFlow = ({ className }) => {
         (f.status === 'indexed'
             ? f.estimatedTokens
             : Math.round((f.estimatedTokens * f.progress) / 100)), 0);
-    return (<div className={cn('surface-frame flex flex-col p-5', className)}>
+    return (<div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
       {/* Header */}
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

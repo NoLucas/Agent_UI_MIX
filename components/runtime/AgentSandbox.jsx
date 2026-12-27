@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Box, Cpu, Globe, HardDrive, Lock, Play, RotateCw, Square, Terminal, } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_ZERO_BOUNCE } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { StatusPill, formatDuration } from '../../foundations/components/ToolIcons';
 import { AnimatedCount, Button, CopyMorphButton, Popover, PopoverContent, PopoverTrigger, RaySpinner, ShimmerText, } from '../../foundations/components/ui/primitives';
 const STREAM_POOL = [
@@ -33,6 +34,8 @@ function formatLogTs(totalSec, msJitter) {
     return `${m}:${s}.${ms}`;
 }
 export const AgentSandbox = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [state, setState] = useState('running');
     const [isRestarting, setIsRestarting] = useState(false);
     const [policy, setPolicy] = useState('locked');
@@ -67,7 +70,7 @@ export const AgentSandbox = ({ className }) => {
     }, []);
     // Uptime ticker
     useEffect(() => {
-        if (state !== 'running' || isRestarting)
+        if (state !== 'running' || isRestarting || !viewportActive)
             return;
         const id = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -75,10 +78,10 @@ export const AgentSandbox = ({ className }) => {
             setUptimeSec((s) => s + 1);
         }, 1000);
         return () => window.clearInterval(id);
-    }, [state, isRestarting]);
+    }, [state, isRestarting, viewportActive]);
     // Calm telemetry + live stdout stream
     useEffect(() => {
-        if (state !== 'running' || isRestarting)
+        if (state !== 'running' || isRestarting || !viewportActive)
             return;
         const id = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -98,7 +101,7 @@ export const AgentSandbox = ({ className }) => {
             appendLog(sample.tag, sample.text);
         }, 2200);
         return () => window.clearInterval(id);
-    }, [state, isRestarting]);
+    }, [state, isRestarting, viewportActive]);
     const handleStopOrStart = () => {
         if (isRestarting)
             return;
@@ -162,7 +165,7 @@ export const AgentSandbox = ({ className }) => {
     const stdoutText = useMemo(() => logs.map((l) => `${l.ts} [${l.tag}] ${l.text}`).join('\n'), [logs]);
     const ramPct = Math.round((ramMb / RAM_LIMIT_MB) * 100);
     return (<LayoutGroup id="agent-sandbox">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

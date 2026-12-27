@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1370,6 +1372,29 @@ function cn(...inputs: any[]): string {
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_ZERO_BOUNCE = { type: "spring" as const, ...tokens.springs.zeroBounce };
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1625,6 +1650,8 @@ function formatClock(totalSeconds: number): string {
 }
 
 export const AgentEscalation: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [slaSeconds, setSlaSeconds] = useState(INITIAL_SLA_SECONDS);
   const [customReply, setCustomReply] = useState('');
   const [resolution, setResolution] = useState<{
@@ -1634,13 +1661,13 @@ export const AgentEscalation: React.FC<{ className?: string }> = ({ className })
   } | null>(null);
 
   useEffect(() => {
-    if (resolution !== null) return;
+    if (resolution !== null || !viewportActive) return;
     const timer = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setSlaSeconds((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, [resolution]);
+  }, [resolution, viewportActive]);
 
   const isUrgent = slaSeconds <= 90;
 
@@ -1666,7 +1693,7 @@ export const AgentEscalation: React.FC<{ className?: string }> = ({ className })
   };
 
   return (
-    <LayoutGroup id="agent-escalation"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><AlertCircle className="h-3.5 w-3.5 text-amber-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="agent-escalation"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><AlertCircle className="h-3.5 w-3.5 text-amber-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Agent Escalation
             </Text>
@@ -1737,7 +1764,7 @@ export const AgentEscalation: React.FC<{ className?: string }> = ({ className })
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-500/15 pt-2.5 text-[11px] text-[var(--fg-subtle)]", "inline-flex items-center gap-1.5"])}>Billing Agent resuming Stripe credit note workflow</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-500/15 pt-2.5 text-[11px] text-[var(--fg-subtle)]", "font-mono-num"])}>
                   Resolved in {resolution.respondedInSec}s · SLA met
-                </Text></View></View>)}</AnimatePresence></SurfaceFrame></LayoutGroup>
+                </Text></View></View>)}</AnimatePresence></View></LayoutGroup>
   );
 };
 

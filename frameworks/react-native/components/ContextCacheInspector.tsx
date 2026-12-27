@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1083,6 +1085,29 @@ function cn(...inputs: any[]): string {
 
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1311,6 +1336,8 @@ const COST_PER_TOKEN = 15 / 1_000_000;
 const CACHE_DISCOUNT = 0.9;
 
 export const ContextCacheInspector: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [cachedPrefixCount, setCachedPrefixCount] = useState<number>(CACHEABLE_COUNT);
   const [isWarming, setIsWarming] = useState(false);
   const [ttlSec, setTtlSec] = useState(284);
@@ -1327,13 +1354,13 @@ export const ContextCacheInspector: React.FC<{ className?: string }> = ({ classN
   }, []);
 
   useEffect(() => {
-    if (cachedPrefixCount === 0 || isWarming) return;
+    if (cachedPrefixCount === 0 || isWarming || !viewportActive) return;
     const id = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setTtlSec((s) => (s > 1 ? s - 1 : 300));
     }, 1000);
     return () => clearInterval(id);
-  }, [cachedPrefixCount, isWarming]);
+  }, [cachedPrefixCount, isWarming, viewportActive]);
 
   const handleInvalidate = () => {
     clearWarmTimers();
@@ -1389,7 +1416,7 @@ export const ContextCacheInspector: React.FC<{ className?: string }> = ({ classN
   const isFullyWarm = cachedPrefixCount === CACHEABLE_COUNT && !isWarming;
 
   return (
-    <LayoutGroup id="context-cache-inspector"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Layers className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="context-cache-inspector"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Layers className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Context Cache Inspector
             </Text>
@@ -1500,7 +1527,7 @@ export const ContextCacheInspector: React.FC<{ className?: string }> = ({ classN
                   {(block.tokens / 1000).toFixed(1)}k tok
                 </Text></Pressable>
             );
-          })}</__RnGrid></SurfaceFrame></LayoutGroup>
+          })}</__RnGrid></View></LayoutGroup>
   );
 };
 

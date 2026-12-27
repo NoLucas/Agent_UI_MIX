@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { Flame, RotateCcw, Shield, ShieldOff } from 'lucide-react';
 import { cn, SPRING_CRISP, useOlaValue } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import {
   AnimatedCost,
   BlurSwapLabel,
@@ -16,6 +17,8 @@ const INITIAL_SPEND = 7.42;
 const WARNING_THRESHOLD = 0.8;
 
 export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [cap, setCap] = useState<BudgetCap>(10);
   const [spend, setSpend] = useState<number>(INITIAL_SPEND);
   const [breakerFrozen, setBreakerFrozen] = useState<boolean>(false);
@@ -25,13 +28,13 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
 
   // Gentle live spend accrual while active and below cap
   useEffect(() => {
-    if (isFrozen) return;
+    if (isFrozen || !viewportActive) return;
     const interval = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setSpend((prev) => Math.min(cap, Number((prev + 0.14).toFixed(2))));
     }, 2100);
     return () => window.clearInterval(interval);
-  }, [isFrozen, cap]);
+  }, [isFrozen, cap, viewportActive]);
 
   const handleSelectCap = (nextCap: BudgetCap) => {
     setCap(nextCap);
@@ -83,7 +86,7 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
 
   return (
     <LayoutGroup id="agent-budget-guard">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

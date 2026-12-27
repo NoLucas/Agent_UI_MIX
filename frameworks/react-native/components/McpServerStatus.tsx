@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1047,6 +1049,29 @@ function cn(...inputs: any[]): string {
 
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1386,6 +1411,8 @@ const INITIAL_SERVERS: McpServer[] = [
 ];
 
 export const McpServerStatus: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [servers, setServers] = useState<McpServer[]>(INITIAL_SERVERS);
   const timersRef = useRef<Map<string, number[]>>(new Map());
   const tickRef = useRef(0);
@@ -1406,6 +1433,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
   }, []);
 
   useEffect(() => {
+    if (!viewportActive) return;
     const interval = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       tickRef.current += 1;
@@ -1422,7 +1450,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
     }, 2400);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [viewportActive]);
 
   const reconnectServer = (id: string) => {
     clearServerTimers(id);
@@ -1481,7 +1509,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
   const hasDegraded = servers.some((s) => s.enabled && s.health === 'degraded');
 
   return (
-    <LayoutGroup id="mcp-server-status"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Plug className="h-3.5 w-3.5 text-sky-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="mcp-server-status"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Plug className="h-3.5 w-3.5 text-sky-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               MCP Server Status
             </Text>
@@ -1648,7 +1676,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
 <Text style={__twText("text-[12px] font-medium")}>Reconnect</Text></Button></Tooltip>
 <SpringSwitch checked={server.enabled} onCheckedChange={(checked) => toggleServer(server.id, checked)} aria-label={`Enable ${server.name} MCP server`} /></View></View></View>
             );
-          })}</View></SurfaceFrame></LayoutGroup>
+          })}</View></View></LayoutGroup>
   );
 };
 

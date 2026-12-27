@@ -68,6 +68,8 @@ class _AgentSwarmGridState extends _AgComponentState<AgentSwarmGrid> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic tick = _useStateVal(0, () => 2);
     final dynamic setTick = _useStateSetter(0);
     final dynamic paused = _useStateVal(1, () => false);
@@ -77,7 +79,7 @@ class _AgentSwarmGridState extends _AgComponentState<AgentSwarmGrid> {
     final dynamic selectedId = _useStateVal(3, () => null);
     final dynamic setSelectedId = _useStateSetter(3);
     _useEffectSlot(0, () {
-      if (_bool(paused)) {
+      if ((_bool(paused) || !_bool(viewportActive))) {
         return null;
       }
       dynamic interval = _setInterval(() {
@@ -85,9 +87,9 @@ class _AgentSwarmGridState extends _AgComponentState<AgentSwarmGrid> {
           return null;
         }
         _callFn(setTick, <dynamic>[([dynamic t]) => _mod((_add(t, 1)), 16)]);
-      }, 1250);
+      }, 1950);
       return () => _clearTimer(interval);
-    }, <dynamic>[paused]);
+    }, <dynamic>[paused, viewportActive]);
     dynamic workers = (() {
       return _arrMap(WORKER_BLUEPRINTS, ([dynamic bp, dynamic idx]) {
         if (_gte(idx, capacity)) {
@@ -138,6 +140,7 @@ class _AgentSwarmGridState extends _AgComponentState<AgentSwarmGrid> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-4 flex flex-wrap items-center justify-between gap-2'),
@@ -657,6 +660,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

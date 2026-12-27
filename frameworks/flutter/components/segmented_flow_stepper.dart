@@ -175,7 +175,7 @@ class _SegmentedFlowStepperState extends _AgComponentState<SegmentedFlowStepper>
               <dynamic>[((step == 0) ? _AgBox(
                 cls: _str('space-y-3.5'),
                 layout: 'col',
-                animate: 'center',
+                animate: _resolveMotionAnim('center', SLIDE_VARIANTS, direction),
                 children: _buildChildren(<dynamic>[
                   _AgBox(
                     cls: '',
@@ -271,7 +271,7 @@ class _SegmentedFlowStepperState extends _AgComponentState<SegmentedFlowStepper>
               ) : null), ((step == 1) ? _AgBox(
                 cls: _str('divide-y divide-[var(--hairline)]'),
                 layout: 'col',
-                animate: 'center',
+                animate: _resolveMotionAnim('center', SLIDE_VARIANTS, direction),
                 children: _buildChildren(<dynamic>[
                   _AgBox(
                     cls: _str('flex items-center justify-between gap-3 pb-2.5'),
@@ -355,7 +355,7 @@ class _SegmentedFlowStepperState extends _AgComponentState<SegmentedFlowStepper>
               ) : null), ((step == 2) ? _AgBox(
                 cls: _str('space-y-3'),
                 layout: 'col',
-                animate: 'center',
+                animate: _resolveMotionAnim('center', SLIDE_VARIANTS, direction),
                 children: _buildChildren(<dynamic>[
                   _AgBox(
                     cls: _str('flex items-center justify-between border-b border-[var(--hairline)] pb-2'),
@@ -442,7 +442,7 @@ class _SegmentedFlowStepperState extends _AgComponentState<SegmentedFlowStepper>
               ) : null), ((step == 3) ? _AgBox(
                 cls: _str('flex min-h-[180px] flex-col items-center justify-center text-center'),
                 layout: 'col',
-                animate: 'center',
+                animate: _resolveMotionAnim('center', SLIDE_VARIANTS, direction),
                 children: _buildChildren(<dynamic>[
                   AgentCheckCircle(checked: false, size: _num(30).toDouble()),
                   _AgBox(cls: _str('mt-2.5 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgStyledText('Agent live in${_jsxStr(_prop(config, 'env'))}', cls: _str('mt-2.5 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)]'))]),
@@ -759,6 +759,21 @@ class _AgDomEl {
 
 
 
+
+
+
+Map<String, dynamic>? _resolveMotionAnim(dynamic anim, dynamic variants, dynamic custom) {
+  if (anim is Map) return _asMap(anim);
+  if (anim is String && anim.isNotEmpty && variants is Map) {
+    final dynamic entry = variants[anim];
+    if (entry is Function) {
+      final dynamic res = _callFn(entry, <dynamic>[custom]);
+      return res is Map ? _asMap(res) : null;
+    }
+    if (entry is Map) return _asMap(entry);
+  }
+  return null;
+}
 
 
 

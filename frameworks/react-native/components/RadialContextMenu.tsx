@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1338,11 +1340,11 @@ export const RadialContextMenu: React.FC<{ className?: string }> = ({ className 
 <View ref={(el) => stageRef.__bindHost?.(el)} onLayout={(e) => { stageRef.__w = e.nativeEvent.layout.width; stageRef.__h = e.nativeEvent.layout.height; stageRef.__onLayout?.(e); }} style={__tw("surface-inset flex flex-col items-center justify-between rounded-[10px] px-4 pb-4 pt-3 shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("relative flex w-full items-center justify-center", { height: STAGE_CENTER * 2 }).viewStyle}><Svg {...__svgRootProps(`0 0 ${STAGE_CENTER * 2} ${STAGE_CENTER * 2}`, STAGE_CENTER * 2, STAGE_CENTER * 2, "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible", undefined)}><Circle cx={STAGE_CENTER} cy={STAGE_CENTER} r={40} fill={__svgColor("none", "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} stroke={__svgColor("var(--hairline)", "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} strokeWidth={"1"} /><Circle cx={STAGE_CENTER} cy={STAGE_CENTER} r={WHEEL_RADIUS} fill={__svgColor("none", "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} stroke={__svgColor("var(--hairline-strong)", "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} strokeDasharray={"2 4"} strokeWidth={"1"} {...__svgAnimProps({
                   scale: open ? 1 : 0.62,
                   opacity: open ? 0.9 : 0,
-                }, "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} /><AnimatePresence>{(Boolean(open && hoveredCoords && hoveredAction) && <Line key={hoveredAction.id} x1={STAGE_CENTER} y1={STAGE_CENTER} x2={STAGE_CENTER + hoveredCoords.x * 0.72} y2={STAGE_CENTER + hoveredCoords.y * 0.72} stroke={__svgColor(hoveredAction.ringTint, undefined)} strokeWidth={"1.5"} strokeLinecap={"round"} {...__svgAnimProps({
+                }, "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} /><AnimatePresence>{(Boolean(open && hoveredCoords && hoveredAction) && <Line key={hoveredAction.id} x1={STAGE_CENTER} y1={STAGE_CENTER} x2={STAGE_CENTER + hoveredCoords.x * 0.72} y2={STAGE_CENTER + hoveredCoords.y * 0.72} stroke={__svgColor(hoveredAction.ringTint, "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} strokeWidth={"1.5"} strokeLinecap={"round"} {...__svgAnimProps({
                       opacity: 1,
                       pathLength: 1,
                       transition: { duration: 0.16, ease: EASE_OUT_FAST },
-                    }, undefined)} />)}</AnimatePresence></Svg>
+                    }, "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible")} />)}</AnimatePresence></Svg>
 <AnimatePresence>{(Boolean(open) && RADIAL_ACTIONS.map((action, index) => {
                   const coords = getRadialCoords(index, RADIAL_ACTIONS.length, WHEEL_RADIUS);
                   const Icon = action.Icon;

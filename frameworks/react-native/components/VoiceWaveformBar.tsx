@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -346,10 +348,6 @@ function __bindRnCallbackRef(cb: any, host: any) {
     scrollTop: 0,
   };
   cb(wrapped);
-}
-
-function __rnMatchMedia(_q: string) {
-  return { matches: false, addEventListener: () => {}, removeEventListener: () => {} };
 }
 
 const __PALETTE: Record<string, string> = { "white": "#ffffff", "black": "#000000", "transparent": "transparent", "zinc-50": "#fafafa", "zinc-100": "#f4f4f5", "zinc-200": "#e4e4e7", "zinc-300": "#d4d4d8", "zinc-400": "#a1a1aa", "zinc-500": "#71717a", "zinc-600": "#52525b", "zinc-700": "#3f3f46", "zinc-800": "#27272a", "zinc-900": "#18181b", "zinc-950": "#09090b", "slate-50": "#f8fafc", "slate-100": "#f1f5f9", "slate-200": "#e2e8f0", "slate-300": "#cbd5e1", "slate-400": "#94a3b8", "slate-500": "#64748b", "slate-600": "#475569", "slate-700": "#334155", "slate-800": "#1e293b", "slate-900": "#0f172a", "neutral-100": "#f5f5f5", "neutral-200": "#e5e5e5", "neutral-500": "#737373", "neutral-800": "#262626", "neutral-900": "#171717", "gray-100": "#f3f4f6", "gray-200": "#e5e7eb", "gray-400": "#9ca3af", "gray-500": "#6b7280", "gray-700": "#374151", "gray-900": "#111827", "sky-50": "#f0f9ff", "sky-100": "#e0f2fe", "sky-200": "#bae6fd", "sky-300": "#7dd3fc", "sky-400": "#38bdf8", "sky-500": "#0ea5e9", "sky-600": "#0284c7", "sky-700": "#0369a1", "sky-800": "#075985", "blue-50": "#eff6ff", "blue-100": "#dbeafe", "blue-400": "#60a5fa", "blue-500": "#3b82f6", "blue-600": "#2563eb", "blue-700": "#1d4ed8", "indigo-50": "#eef2ff", "indigo-100": "#e0e7ff", "indigo-400": "#818cf8", "indigo-500": "#6366f1", "indigo-600": "#4f46e5", "indigo-700": "#4338ca", "violet-50": "#f5f3ff", "violet-100": "#ede9fe", "violet-400": "#a78bfa", "violet-500": "#8b5cf6", "violet-600": "#7c3aed", "violet-700": "#6d28d9", "purple-500": "#a855f7", "purple-600": "#9333ea", "purple-700": "#7e22ce", "fuchsia-500": "#d946ef", "fuchsia-600": "#c026d3", "pink-500": "#ec4899", "pink-600": "#db2777", "rose-50": "#fff1f2", "rose-100": "#ffe4e6", "rose-300": "#fda4af", "rose-400": "#fb7185", "rose-500": "#f43f5e", "rose-600": "#e11d48", "rose-700": "#be123c", "rose-800": "#9f1239", "red-50": "#fef2f2", "red-100": "#fee2e2", "red-500": "#ef4444", "red-600": "#dc2626", "red-700": "#b91c1c", "emerald-50": "#ecfdf5", "emerald-100": "#d1fae5", "emerald-300": "#6ee7b7", "emerald-400": "#34d399", "emerald-500": "#10b981", "emerald-600": "#059669", "emerald-700": "#047857", "emerald-800": "#065f46", "green-50": "#f0fdf4", "green-500": "#22c55e", "green-600": "#16a34a", "green-700": "#15803d", "teal-500": "#14b8a6", "teal-600": "#0d9488", "teal-700": "#0f766e", "cyan-500": "#06b6d4", "cyan-600": "#0891b2", "cyan-700": "#0e7490", "amber-50": "#fffbeb", "amber-100": "#fef3c7", "amber-200": "#fde68a", "amber-300": "#fcd34d", "amber-400": "#fbbf24", "amber-500": "#f59e0b", "amber-600": "#d97706", "amber-700": "#b45309", "amber-800": "#92400e", "orange-50": "#fff7ed", "orange-500": "#f97316", "orange-600": "#ea580c", "orange-700": "#c2410c", "yellow-500": "#eab308" };
@@ -1101,6 +1099,8 @@ function cn(...inputs: any[]): string {
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 
+function prefersReducedMotion(): boolean { return false; }
+
 function __useRnCriticallyDampedValue(
   target: number,
   halfLifeSec = 0.085,
@@ -1154,6 +1154,29 @@ function useOlaValue(
 ): number {
   const halfLifeSec = Math.max(0.018, (durationMs / 1000) * 0.36);
   return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
+}
+
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
 }
 
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1498,6 +1521,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
   const [audioDb, setAudioDb] = useState(-14);
 
   const containerRef = __createRnRefHook(null);
+  const { active: viewportActive, inView } = useAutoPlayState(containerRef);
   const rectRefs = __createRnRefHook([]);
   const smoothedRef = useRef<number[]>(Array.from({ length: BAR_COUNT }, () => 4));
   const velocityRef = useRef<number[]>(Array.from({ length: BAR_COUNT }, () => 0));
@@ -1513,12 +1537,13 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
 
   // Smooth word-by-word caption streaming per mode
   useEffect(() => {
-    if (mode === 'idle') {
+    if (mode === 'idle' || prefersReducedMotion()) {
       setVisibleWords(captionWords.length);
       return;
     }
+    if (!inView) return;
 
-    setVisibleWords(mode === 'thinking' ? 3 : 1);
+    setVisibleWords((prev) => (prev > 0 && prev < captionWords.length ? prev : mode === 'thinking' ? 3 : 1));
     const intervalMs = mode === 'thinking' ? 240 : mode === 'listening' ? 165 : 135;
 
     const timer = setInterval(() => {
@@ -1533,7 +1558,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [mode, captionWords.length, streamNonce]);
+  }, [mode, captionWords.length, streamNonce, inView]);
 
   // Subtle live dB meter update
   useEffect(() => {
@@ -1541,6 +1566,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
       setAudioDb(-60);
       return;
     }
+    if (!viewportActive) return;
     const base = activeConfig.baseDb;
     const timer = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
@@ -1549,13 +1575,12 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
       setAudioDb(Math.max(-60, Math.min(-4, next)));
     }, 520);
     return () => clearInterval(timer);
-  }, [mode, muted, activeConfig.baseDb]);
+  }, [mode, muted, activeConfig.baseDb, viewportActive]);
 
   // Critically damped velocity-smoothed 60fps harmonic multi-bar wave physics via RAF
   useEffect(() => {
-    const prefersReduced =
-      typeof globalThis !== 'undefined' &&
-      __rnMatchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!inView) return;
+    const prefersReduced = prefersReducedMotion();
 
     let rafId = 0;
     const startTime = performance.now();
@@ -1637,12 +1662,14 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
         }
       }
 
-      rafId = requestAnimationFrame(frame);
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(frame);
+      }
     };
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [inView, mode, muted]);
 
   const handleSelectMode = (next: VoiceMode) => {
     setInterruptedNote(false);

@@ -298,11 +298,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -313,6 +344,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -321,6 +354,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -344,12 +381,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function formatDuration(sec?: number): string { if (sec === undefined || sec === null) return '0s'; const s = Math.max(0, Math.floor(sec)); if (s < 60) return `${s}s`; const m = Math.floor(s / 60), rem = s % 60; return `${m}m ${rem.toString().padStart(2, '0')}s`; }
 function defaultFormatCost(usd?: number): string { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
@@ -584,7 +791,13 @@ const CACHEABLE_COUNT = PREFIX_BLOCKS.filter((b) => b.cacheable).length;
 const TOTAL_TOKENS = PREFIX_BLOCKS.reduce((sum, b) => sum + b.tokens, 0);
 const COST_PER_TOKEN = 15 / 1_000_000;
 const CACHE_DISCOUNT = 0.9;
+const rootRef: { current: any } = { current: null };
 const warmTimersRef: { current: any } = { current: [] };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const viewportActive = __apActive;
 const cachedPrefixCount = ref<number>(CACHEABLE_COUNT) as Ref<number>;
 const setCachedPrefixCount = (__next: any) => { cachedPrefixCount.value = typeof __next === 'function' ? __next(cachedPrefixCount.value) : __next; };
 const isWarming = ref(false) as Ref<any>;
@@ -653,8 +866,8 @@ watchEffect((onCleanup) => {
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
 watchEffect((onCleanup) => {
-  void ([cachedPrefixCount.value, isWarming.value]); const __cleanup = (() => {
-    if (cachedPrefixCount.value === 0 || isWarming.value) return;
+  void ([cachedPrefixCount.value, isWarming.value, viewportActive.value]); const __cleanup = (() => {
+    if (cachedPrefixCount.value === 0 || isWarming.value || !viewportActive.value) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setTtlSec((s) => (s > 1 ? s - 1 : 300));
@@ -663,8 +876,9 @@ watchEffect((onCleanup) => {
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vf_0() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vf_1() { return (cn(
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vf_1() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vf_2() { return (cn(
                   'inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium',
                   isWarming.value
                     ? 'bg-sky-500/[0.09] text-sky-600 dark:bg-sky-400/12 dark:text-sky-400'
@@ -672,21 +886,21 @@ function __vf_1() { return (cn(
                       ? 'bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400'
                       : 'bg-[var(--surface-muted)] text-[var(--fg-subtle)]'
                 )); }
-function __vf_2() { return (__agStyle(null, {
+function __vf_3() { return (__agStyle(null, {
                   opacity: 1,
                   y: 0,
                   transition: { duration: 0.15, ease: EASE_OUT_FAST },
                 })); }
-function __vf_3() { return (11); }
-function __vf_4() { return (cachedPrefixCount.value > 0); }
-function __vf_5() { return (12); }
-function __vf_6() { return (formatDuration(ttlSec.value)); }
-function __vf_7() { return ('Cold miss'); }
-function __vf_8() { return (cachedPrefixCount.value > 0 && !isWarming.value); }
-function __vf_9() { return (11); }
-function __vf_10() { return (Number((cachedTokens.value / 1000).toFixed(1))); }
-function __vf_11() { return (Number((uncachedTokens.value / 1000).toFixed(1))); }
-function __vlist_12() {
+function __vf_4() { return (11); }
+function __vf_5() { return (cachedPrefixCount.value > 0); }
+function __vf_6() { return (12); }
+function __vf_7() { return (formatDuration(ttlSec.value)); }
+function __vf_8() { return ('Cold miss'); }
+function __vf_9() { return (cachedPrefixCount.value > 0 && !isWarming.value); }
+function __vf_10() { return (11); }
+function __vf_11() { return (Number((cachedTokens.value / 1000).toFixed(1))); }
+function __vf_12() { return (Number((uncachedTokens.value / 1000).toFixed(1))); }
+function __vlist_13() {
   return (PREFIX_BLOCKS || []).map((block: any, idx: number) => {
             const isCached = block.cacheable && idx < cachedPrefixCount.value;
             const widthPct = (block.tokens / TOTAL_TOKENS) * 100;
@@ -695,21 +909,21 @@ function __vlist_12() {
             return { __br: 0, block, idx, isCached, widthPct, dimmed };
           });
 }
-function __vf_13(__r_13: any, idx: any) { return (`${__r_13.block.label} · ${(__r_13.block.tokens / 1000).toFixed(1)}k tok · ${__r_13.isCached ? 'Cached HIT' : 'Uncached'}`); }
-function __vh_14($event: any, __r_13: any, idx: any) { return (() => setHoveredId(__r_13.block.id))($event); }
-function __vh_15($event: any, __r_13: any, idx: any) { return (() => setHoveredId(null))($event); }
-function __vh_16($event: any, __r_13: any, idx: any) { return (() => handleBlockClick(__r_13.idx, __r_13.block.cacheable))($event); }
-function __vf_17(__r_13: any, idx: any) { return (cn(
+function __vf_14(__r_14: any, idx: any) { return (`${__r_14.block.label} · ${(__r_14.block.tokens / 1000).toFixed(1)}k tok · ${__r_14.isCached ? 'Cached HIT' : 'Uncached'}`); }
+function __vh_15($event: any, __r_14: any, idx: any) { return (() => setHoveredId(__r_14.block.id))($event); }
+function __vh_16($event: any, __r_14: any, idx: any) { return (() => setHoveredId(null))($event); }
+function __vh_17($event: any, __r_14: any, idx: any) { return (() => handleBlockClick(__r_14.idx, __r_14.block.cacheable))($event); }
+function __vf_18(__r_14: any, idx: any) { return (cn(
                     'h-full rounded-full transition-colors duration-200',
-                    __r_13.block.cacheable ? 'cursor-pointer' : 'cursor-default',
-                    __r_13.isCached
+                    __r_14.block.cacheable ? 'cursor-pointer' : 'cursor-default',
+                    __r_14.isCached
                       ? 'bg-emerald-500/80 dark:bg-emerald-400/80'
-                      : __r_13.block.cacheable
+                      : __r_14.block.cacheable
                         ? 'bg-amber-500/55 dark:bg-amber-400/50'
                         : 'bg-zinc-400/60 dark:bg-zinc-500/55'
                   )); }
-function __vf_18(__r_13: any, idx: any) { return (__agStyle({ width: `${__r_13.widthPct}%` }, { opacity: __r_13.dimmed ? 0.35 : 1 })); }
-function __vlist_19() {
+function __vf_19(__r_14: any, idx: any) { return (__agStyle({ width: `${__r_14.widthPct}%` }, { opacity: __r_14.dimmed ? 0.35 : 1 })); }
+function __vlist_20() {
   return (PREFIX_BLOCKS || []).map((block: any, idx: number) => {
             const isCached = block.cacheable && idx < cachedPrefixCount.value;
             const isHovered = hoveredId.value === block.id;
@@ -717,35 +931,35 @@ function __vlist_19() {
             return { __br: 0, block, idx, isCached, isHovered };
           });
 }
-function __vf_20(__r_20: any, idx: any) { return (!__r_20.block.cacheable || isWarming.value); }
-function __vh_21($event: any, __r_20: any, idx: any) { return (() => handleBlockClick(__r_20.idx, __r_20.block.cacheable))($event); }
-function __vh_22($event: any, __r_20: any, idx: any) { return (() => setHoveredId(__r_20.block.id))($event); }
-function __vh_23($event: any, __r_20: any, idx: any) { return (() => setHoveredId(null))($event); }
-function __vf_24(__r_20: any, idx: any) { return (cn(
+function __vf_21(__r_21: any, idx: any) { return (!__r_21.block.cacheable || isWarming.value); }
+function __vh_22($event: any, __r_21: any, idx: any) { return (() => handleBlockClick(__r_21.idx, __r_21.block.cacheable))($event); }
+function __vh_23($event: any, __r_21: any, idx: any) { return (() => setHoveredId(__r_21.block.id))($event); }
+function __vh_24($event: any, __r_21: any, idx: any) { return (() => setHoveredId(null))($event); }
+function __vf_25(__r_21: any, idx: any) { return (cn(
                   'flex flex-col px-2.5 py-2.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35',
-                  __r_20.block.cacheable ? 'cursor-pointer' : 'cursor-default',
-                  __r_20.isHovered && 'bg-[var(--surface-hover)]'
+                  __r_21.block.cacheable ? 'cursor-pointer' : 'cursor-default',
+                  __r_21.isHovered && 'bg-[var(--surface-hover)]'
                 )); }
-function __vf_25(__r_20: any, idx: any) { return (cn(
+function __vf_26(__r_21: any, idx: any) { return (cn(
                       'inline-flex items-center rounded-[5px] px-1.5 py-[1px] text-[9.5px] font-medium tracking-[0.02em] uppercase',
-                      __r_20.isCached
+                      __r_21.isCached
                         ? 'bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400'
-                        : __r_20.block.cacheable
+                        : __r_21.block.cacheable
                           ? 'bg-amber-500/[0.12] text-amber-700 dark:bg-amber-400/15 dark:text-amber-300'
                           : 'bg-[var(--surface-muted)] text-[var(--fg-subtle)]'
                     )); }
-function __vf_26(__r_20: any, idx: any) { return (__r_20.isCached ? 'Hit' : __r_20.block.cacheable ? 'Miss' : 'Live'); }
-function __vf_27(__r_20: any, idx: any) { return ((__r_20.block.tokens / 1000).toFixed(1)); }
+function __vf_27(__r_21: any, idx: any) { return (__r_21.isCached ? 'Hit' : __r_21.block.cacheable ? 'Miss' : 'Live'); }
+function __vf_28(__r_21: any, idx: any) { return ((__r_21.block.tokens / 1000).toFixed(1)); }
 </script>
 
 <template>
-<div :class="__vf_0()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Layers class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></Layers><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Context Cache Inspector
-            </span><span :class="__vf_1()" :style="__vf_2()"><template v-if="isWarming"><RaySpinner :size="__vf_3()"></RaySpinner><ShimmerText active>Warming prefix</ShimmerText></template><template v-else><template v-if="__vf_4()"><DrawCheckCircle checked :size="__vf_5()" class="bg-emerald-500 dark:bg-emerald-500"></DrawCheckCircle><span class="font-mono-num">TTL {{ __vf_6() }}</span></template><template v-else>{{ __vf_7() }}</template></template></span></div><div class="flex items-center gap-1.5"><template v-if="isFullyWarm"><Button size="xs" variant="danger" @click="handleInvalidate($event)"><Flame class="h-3 w-3"></Flame>Invalidate
-              </Button></template><template v-else><template v-if="__vf_8()"><Button size="xs" variant="ghost" @click="handleInvalidate($event)">Invalidate
-                  </Button></template><Button size="xs" variant="sky" :disabled="isWarming" @click="handleWarm($event)"><template v-if="isWarming"><RaySpinner :size="__vf_9()"></RaySpinner></template><template v-else><Zap class="h-3 w-3"></Zap></template>Warm cache
-                </Button></template></div></div><div class="mb-3.5 flex flex-wrap items-end justify-between gap-3"><div><div class="flex items-baseline gap-1.5"><span class="text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"><AnimatedCount :value="hitRatePct" suffix="%"></AnimatedCount></span><span class="text-[12px] text-[var(--fg-subtle)]">prefix hit rate</span></div><div class="font-mono-num mt-0.5 flex items-center gap-2 text-[11px] text-[var(--fg-muted)]"><span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><AnimatedCount :value="__vf_10()" suffix="k cached"></AnimatedCount></span><span class="text-[var(--fg-subtle)]">·</span><span class="inline-flex items-center gap-1 text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500"></span><AnimatedCount :value="__vf_11()" suffix="k uncached"></AnimatedCount></span></div></div><div class="text-right"><div class="flex items-baseline justify-end gap-1.5"><span class="rounded-[5px] bg-emerald-500/[0.09] px-1.5 py-[1px] text-[10px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400">−90% prefix
+<div :ref="__vref_0" :class="__vf_1()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Layers class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></Layers><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Context Cache Inspector
+            </span><span :class="__vf_2()" :style="__vf_3()"><template v-if="isWarming"><RaySpinner :size="__vf_4()"></RaySpinner><ShimmerText active>Warming prefix</ShimmerText></template><template v-else><template v-if="__vf_5()"><DrawCheckCircle checked :size="__vf_6()" class="bg-emerald-500 dark:bg-emerald-500"></DrawCheckCircle><span class="font-mono-num">TTL {{ __vf_7() }}</span></template><template v-else>{{ __vf_8() }}</template></template></span></div><div class="flex items-center gap-1.5"><template v-if="isFullyWarm"><Button size="xs" variant="danger" @click="handleInvalidate($event)"><Flame class="h-3 w-3"></Flame>Invalidate
+              </Button></template><template v-else><template v-if="__vf_9()"><Button size="xs" variant="ghost" @click="handleInvalidate($event)">Invalidate
+                  </Button></template><Button size="xs" variant="sky" :disabled="isWarming" @click="handleWarm($event)"><template v-if="isWarming"><RaySpinner :size="__vf_10()"></RaySpinner></template><template v-else><Zap class="h-3 w-3"></Zap></template>Warm cache
+                </Button></template></div></div><div class="mb-3.5 flex flex-wrap items-end justify-between gap-3"><div><div class="flex items-baseline gap-1.5"><span class="text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"><AnimatedCount :value="hitRatePct" suffix="%"></AnimatedCount></span><span class="text-[12px] text-[var(--fg-subtle)]">prefix hit rate</span></div><div class="font-mono-num mt-0.5 flex items-center gap-2 text-[11px] text-[var(--fg-muted)]"><span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><AnimatedCount :value="__vf_11()" suffix="k cached"></AnimatedCount></span><span class="text-[var(--fg-subtle)]">·</span><span class="inline-flex items-center gap-1 text-[var(--fg-subtle)]"><span class="h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500"></span><AnimatedCount :value="__vf_12()" suffix="k uncached"></AnimatedCount></span></div></div><div class="text-right"><div class="flex items-baseline justify-end gap-1.5"><span class="rounded-[5px] bg-emerald-500/[0.09] px-1.5 py-[1px] text-[10px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400">−90% prefix
               </span><span class="text-[15px] font-medium tracking-[-0.02em] text-[var(--fg)]"><AnimatedCost :value="savedPerTurn"></AnimatedCost></span><span class="text-[11px] text-[var(--fg-subtle)]">saved</span></div><div class="font-mono-num mt-0.5 text-[11px] text-[var(--fg-subtle)]"><AnimatedCost :value="effectiveCost"></AnimatedCost>/ turn · 98.0k prompt
-            </div></div></div><div class="flex h-[9px] w-full gap-[2px] overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1.5px]"><template v-for="(__r_13, idx) in __vlist_12()" :key="idx"><Tooltip :content="__vf_13(__r_13, idx)"><div @mouseenter="__vh_14($event, __r_13, idx)" @mouseleave="__vh_15($event, __r_13, idx)" @click="__vh_16($event, __r_13, idx)" :class="__vf_17(__r_13, idx)" :style="__vf_18(__r_13, idx)"></div></Tooltip></template></div><div class="surface-inset mt-3.5 grid grid-cols-1 divide-y divide-[var(--hairline)] overflow-hidden sm:grid-cols-5 sm:divide-x sm:divide-y-0"><template v-for="(__r_20, idx) in __vlist_19()" :key="idx"><button type="button" :disabled="__vf_20(__r_20, idx)" @click="__vh_21($event, __r_20, idx)" @mouseenter="__vh_22($event, __r_20, idx)" @mouseleave="__vh_23($event, __r_20, idx)" :class="__vf_24(__r_20, idx)"><div class="flex items-center justify-between gap-1"><span :class="__vf_25(__r_20, idx)">{{ __vf_26(__r_20, idx) }}</span><span class="font-mono-code text-[9.5px] text-[var(--fg-subtle)]">#{{ __r_20.block.hash }}</span></div><span class="mt-1.5 truncate text-[11.5px] font-medium text-[var(--fg)]">{{ __r_20.block.label }}</span><span class="font-mono-num mt-0.5 text-[11px] text-[var(--fg-muted)]">{{ __vf_27(__r_20, idx) }}k tok
+            </div></div></div><div class="flex h-[9px] w-full gap-[2px] overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1.5px]"><template v-for="(__r_14, idx) in __vlist_13()" :key="idx"><Tooltip :content="__vf_14(__r_14, idx)"><div @mouseenter="__vh_15($event, __r_14, idx)" @mouseleave="__vh_16($event, __r_14, idx)" @click="__vh_17($event, __r_14, idx)" :class="__vf_18(__r_14, idx)" :style="__vf_19(__r_14, idx)"></div></Tooltip></template></div><div class="surface-inset mt-3.5 grid grid-cols-1 divide-y divide-[var(--hairline)] overflow-hidden sm:grid-cols-5 sm:divide-x sm:divide-y-0"><template v-for="(__r_21, idx) in __vlist_20()" :key="idx"><button type="button" :disabled="__vf_21(__r_21, idx)" @click="__vh_22($event, __r_21, idx)" @mouseenter="__vh_23($event, __r_21, idx)" @mouseleave="__vh_24($event, __r_21, idx)" :class="__vf_25(__r_21, idx)"><div class="flex items-center justify-between gap-1"><span :class="__vf_26(__r_21, idx)">{{ __vf_27(__r_21, idx) }}</span><span class="font-mono-code text-[9.5px] text-[var(--fg-subtle)]">#{{ __r_21.block.hash }}</span></div><span class="mt-1.5 truncate text-[11.5px] font-medium text-[var(--fg)]">{{ __r_21.block.label }}</span><span class="font-mono-num mt-0.5 text-[11px] text-[var(--fg-muted)]">{{ __vf_28(__r_21, idx) }}k tok
                 </span></button></template></div></div>
 </template>
 

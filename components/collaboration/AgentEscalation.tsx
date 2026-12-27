@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import {
   AlertCircle,
@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_ZERO_BOUNCE } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { StatusPill, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 import { Button, DrawCheckCircle, Kbd } from '../../foundations/components/ui/primitives';
 
@@ -48,6 +49,8 @@ function formatClock(totalSeconds: number): string {
 }
 
 export const AgentEscalation: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [slaSeconds, setSlaSeconds] = useState(INITIAL_SLA_SECONDS);
   const [customReply, setCustomReply] = useState('');
   const [resolution, setResolution] = useState<{
@@ -57,13 +60,13 @@ export const AgentEscalation: React.FC<{ className?: string }> = ({ className })
   } | null>(null);
 
   useEffect(() => {
-    if (resolution !== null) return;
+    if (resolution !== null || !viewportActive) return;
     const timer = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setSlaSeconds((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [resolution]);
+  }, [resolution, viewportActive]);
 
   const isUrgent = slaSeconds <= 90;
 
@@ -90,7 +93,7 @@ export const AgentEscalation: React.FC<{ className?: string }> = ({ className })
 
   return (
     <LayoutGroup id="agent-escalation">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

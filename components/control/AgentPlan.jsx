@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ListChecks, AlertCircle, Play, RotateCcw, Plus, Trash2, FastForward, } from 'lucide-react';
-import { cn, EASE_OUT_FAST, perceptualSpring } from '../../foundations/lib/utils';
+import { cn, EASE_OUT_FAST, SPRING_SOFT, perceptualSpring, prefersReducedMotion } from '../../foundations/lib/utils';
+import { useInViewport } from '../../foundations/lib/useViewportAutoPlay';
 import { SpinnerRing, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 import { AnimatedCount, Button, DrawCheckCircle, FoldPanel, ShimmerText, } from '../../foundations/components/ui/primitives';
 const DEFAULT_PLAN_STEPS = [
@@ -13,6 +14,9 @@ const DEFAULT_PLAN_STEPS = [
 ];
 const DEFAULT_STEP_DURATIONS = [1.4, 1.8, 1.6, 1.7, 1.3];
 export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime = '~2 min', steps: controlledSteps = undefined, phase: controlledPhase = undefined, elapsedSec: controlledElapsedSec = undefined, onRun, onCancel, onRetryStep, onSkipStep, onRunAgain, onEditStep, onRemoveStep, onAddStep, className, } = {}) => {
+    const rootRef = useRef(null);
+    const { inView } = useInViewport(rootRef, 0.2);
+    const reducedMotion = prefersReducedMotion();
     const isUncontrolled = controlledSteps === undefined && controlledPhase === undefined;
     const [internalSteps, setInternalSteps] = useState(DEFAULT_PLAN_STEPS);
     const [internalPhase, setInternalPhase] = useState('review');
@@ -25,19 +29,22 @@ export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime
     const [newStepText, setNewStepText] = useState('');
     const [adding, setAdding] = useState(false);
     useEffect(() => {
-        if (!isUncontrolled || internalPhase !== 'running')
+        if (!isUncontrolled || internalPhase !== 'running' || !inView || prefersReducedMotion())
             return;
+        let lastTick = performance.now();
         const timer = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
                 return;
             const now = performance.now();
-            setInternalElapsedSec((now - runStartMsRef.current) / 1000);
+            const dtSec = Math.min(0.25, Math.max(0.01, (now - lastTick) / 1000));
+            lastTick = now;
+            setInternalElapsedSec((prev) => prev + dtSec);
             setInternalSteps((prev) => {
                 const idx = prev.findIndex((s) => s.status === 'running');
                 if (idx === -1)
                     return prev;
                 const target = DEFAULT_STEP_DURATIONS[idx] ?? 1.5;
-                const stepElapsed = (now - stepStartMsRef.current) / 1000;
+                const stepElapsed = (prev[idx].durationSec ?? 0) + dtSec;
                 if (stepElapsed < target) {
                     return prev.map((s, i) => i === idx ? { ...s, durationSec: Number(stepElapsed.toFixed(1)) } : s);
                 }
@@ -57,7 +64,7 @@ export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime
             });
         }, 100);
         return () => window.clearInterval(timer);
-    }, [isUncontrolled, internalPhase]);
+    }, [isUncontrolled, internalPhase, inView]);
     const effectiveOnEditStep = isUncontrolled
         ? (stepId, nextTitle) => {
             setInternalSteps((prev) => prev.map((s) => (s.id === stepId ? { ...s, title: nextTitle } : s)));
@@ -81,6 +88,19 @@ export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime
         : onAddStep;
     const effectiveOnRun = () => {
         if (isUncontrolled) {
+            if (prefersReducedMotion()) {
+                const totalDur = internalSteps.reduce((acc, _, i) => acc + (DEFAULT_STEP_DURATIONS[i] ?? 1.5), 0);
+                setInternalElapsedSec(Number(totalDur.toFixed(1)));
+                setInternalSteps((prev) => prev.map((s, i) => ({
+                    ...s,
+                    status: 'done',
+                    durationSec: DEFAULT_STEP_DURATIONS[i] ?? 1.5,
+                    error: undefined,
+                })));
+                setInternalPhase('done');
+                onRun?.();
+                return;
+            }
             const now = performance.now();
             runStartMsRef.current = now;
             stepStartMsRef.current = now;
@@ -150,7 +170,7 @@ export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime
         setNewStepText('');
         setAdding(false);
     };
-    return (<div className={cn('surface-frame relative flex flex-col overflow-hidden', className)}>
+    return (<div ref={rootRef} className={cn('surface-frame relative flex flex-col overflow-hidden', className)}>
       {/* Header */}
       <div className="px-5 pt-4.5 pb-2.5">
         <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--fg-subtle)]">
@@ -191,7 +211,9 @@ export const AgentPlan = ({ title = 'Prepare the Q3 board update', estimatedTime
             const isRunning = step.status === 'running';
             const isFailed = step.status === 'failed';
             const isSkipped = step.status === 'skipped';
-            return (<motion.li key={step.id} layout="position" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -2, transition: { duration: 0.14 } }} transition={{ layout: perceptualSpring(0.44, 0), duration: 0.3, ease: EASE_OUT_FAST }} className={cn('group flex items-start gap-2.5 rounded-[7px] px-2 py-2 transition-colors duration-150', isRunning
+            return (<motion.li key={step.id} layout="position" initial={reducedMotion ? false : { opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -2, transition: { duration: 0.14 } }} transition={reducedMotion
+                    ? { duration: 0 }
+                    : { ...SPRING_SOFT, layout: perceptualSpring(0.44, 0), duration: 0.3, ease: EASE_OUT_FAST }} className={cn('group flex items-start gap-2.5 rounded-[7px] px-2 py-2 transition-colors duration-150', isRunning
                     ? 'bg-sky-500/[0.055] dark:bg-sky-400/[0.08]'
                     : isFailed
                         ? 'bg-rose-500/[0.055] dark:bg-rose-400/[0.08]'

@@ -10,7 +10,8 @@ import {
   FastForward,
 } from 'lucide-react';
 import type { AgentPlanProps, PlanPhase, PlanStep } from '../../foundations/types/agent';
-import { cn, EASE_OUT_FAST, perceptualSpring } from '../../foundations/lib/utils';
+import { cn, EASE_OUT_FAST, SPRING_SOFT, perceptualSpring, prefersReducedMotion } from '../../foundations/lib/utils';
+import { useInViewport } from '../../foundations/lib/useViewportAutoPlay';
 import { SpinnerRing, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 import {
   AnimatedCount,
@@ -63,6 +64,9 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
   onAddStep,
   className,
 } = {}) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { inView } = useInViewport(rootRef, 0.2);
+  const reducedMotion = prefersReducedMotion();
   const isUncontrolled = controlledSteps === undefined && controlledPhase === undefined;
   const [internalSteps, setInternalSteps] = useState<PlanStep[]>(DEFAULT_PLAN_STEPS);
   const [internalPhase, setInternalPhase] = useState<PlanPhase>('review');
@@ -78,16 +82,19 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
   const [adding, setAdding] = useState(false);
 
   useEffect(() => {
-    if (!isUncontrolled || internalPhase !== 'running') return;
+    if (!isUncontrolled || internalPhase !== 'running' || !inView || prefersReducedMotion()) return;
+    let lastTick = performance.now();
     const timer = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       const now = performance.now();
-      setInternalElapsedSec((now - runStartMsRef.current) / 1000);
+      const dtSec = Math.min(0.25, Math.max(0.01, (now - lastTick) / 1000));
+      lastTick = now;
+      setInternalElapsedSec((prev) => prev + dtSec);
       setInternalSteps((prev) => {
         const idx = prev.findIndex((s) => s.status === 'running');
         if (idx === -1) return prev;
         const target = DEFAULT_STEP_DURATIONS[idx] ?? 1.5;
-        const stepElapsed = (now - stepStartMsRef.current) / 1000;
+        const stepElapsed = (prev[idx].durationSec ?? 0) + dtSec;
         if (stepElapsed < target) {
           return prev.map((s, i) =>
             i === idx ? { ...s, durationSec: Number(stepElapsed.toFixed(1)) } : s
@@ -107,7 +114,7 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
       });
     }, 100);
     return () => window.clearInterval(timer);
-  }, [isUncontrolled, internalPhase]);
+  }, [isUncontrolled, internalPhase, inView]);
 
   const effectiveOnEditStep = isUncontrolled
     ? (stepId: string, nextTitle: string) => {
@@ -135,6 +142,24 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
 
   const effectiveOnRun = () => {
     if (isUncontrolled) {
+      if (prefersReducedMotion()) {
+        const totalDur = internalSteps.reduce(
+          (acc, _, i) => acc + (DEFAULT_STEP_DURATIONS[i] ?? 1.5),
+          0
+        );
+        setInternalElapsedSec(Number(totalDur.toFixed(1)));
+        setInternalSteps((prev) =>
+          prev.map((s, i) => ({
+            ...s,
+            status: 'done',
+            durationSec: DEFAULT_STEP_DURATIONS[i] ?? 1.5,
+            error: undefined,
+          }))
+        );
+        setInternalPhase('done');
+        onRun?.();
+        return;
+      }
       const now = performance.now();
       runStartMsRef.current = now;
       stepStartMsRef.current = now;
@@ -218,7 +243,7 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
   };
 
   return (
-    <div className={cn('surface-frame relative flex flex-col overflow-hidden', className)}>
+    <div ref={rootRef} className={cn('surface-frame relative flex flex-col overflow-hidden', className)}>
       {/* Header */}
       <div className="px-5 pt-4.5 pb-2.5">
         <div className="flex items-center justify-between gap-2 text-[11.5px] text-[var(--fg-subtle)]">
@@ -274,10 +299,14 @@ export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
                 <motion.li
                   key={step.id}
                   layout="position"
-                  initial={{ opacity: 0, y: -3 }}
+                  initial={reducedMotion ? false : { opacity: 0, y: -3 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -2, transition: { duration: 0.14 } }}
-                  transition={{ layout: perceptualSpring(0.44, 0), duration: 0.3, ease: EASE_OUT_FAST }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -2, transition: { duration: 0.14 } }}
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : { ...SPRING_SOFT, layout: perceptualSpring(0.44, 0), duration: 0.3, ease: EASE_OUT_FAST }
+                  }
                   className={cn(
                     'group flex items-start gap-2.5 rounded-[7px] px-2 py-2 transition-colors duration-150',
                     isRunning

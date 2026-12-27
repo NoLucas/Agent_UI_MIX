@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1168,6 +1170,29 @@ function useOlaValue(
   return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
 }
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const AnimatedCount: React.FC<{
@@ -1356,6 +1381,8 @@ const GaugeZoneArc: React.FC<GaugeZoneArcProps> = ({
 };
 
 export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [mode, setMode] = useState<ThroughputMode>('steady');
   const [sampleIdx, setSampleIdx] = useState<number>(0);
   const [live, setLive] = useState<boolean>(true);
@@ -1367,13 +1394,13 @@ export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ classNa
   }, []);
 
   useEffect(() => {
-    if (!live) return;
+    if (!live || !viewportActive) return;
     const timer = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setSampleIdx((prev) => (prev + 1) % MODE_SAMPLES[mode].length);
     }, 2200);
     return () => clearInterval(timer);
-  }, [live, mode]);
+  }, [live, mode, viewportActive]);
 
   const sample = MODE_SAMPLES[mode][sampleIdx % MODE_SAMPLES[mode].length];
   const ratio = Math.max(0.02, Math.min(1, sample.tokPerSec / MAX_CAPACITY));
@@ -1437,7 +1464,7 @@ export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ classNa
     : liveAccentColor;
 
   return (
-    <SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Gauge className="h-3.5 w-3.5" style={{ color: 'var(--chart-blue)' }} __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Gauge className="h-3.5 w-3.5" style={{ color: 'var(--chart-blue)' }} __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
             Throughput Gauge
           </Text>
@@ -1521,7 +1548,7 @@ export const AgentThroughputGauge: React.FC<{ className?: string }> = ({ classNa
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"])}>Queue</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"])}>
             <AnimatedCount value={sample.queueDepth} suffix=" req" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "font-mono-num mt-0.5 text-[13.5px] font-medium text-[var(--fg)]"]} />
-          </Text></View></__RnGrid></SurfaceFrame>
+          </Text></View></__RnGrid></View>
   );
 };
 

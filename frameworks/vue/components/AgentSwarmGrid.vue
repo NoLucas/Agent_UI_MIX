@@ -319,11 +319,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -334,6 +365,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -342,6 +375,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -365,12 +402,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function formatDuration(sec?: number): string { if (sec === undefined || sec === null) return '0s'; const s = Math.max(0, Math.floor(sec)); if (s < 60) return `${s}s`; const m = Math.floor(s / 60), rem = s % 60; return `${m}m ${rem.toString().padStart(2, '0')}s`; }
 function defaultFormatCost(usd?: number): string { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
@@ -629,6 +836,12 @@ function mapToNodeStatus(state: WorkerState): AgentNodeStatus {
   if (state === 'standby') return 'stopped';
   return 'queued';
 }
+const rootRef: { current: any } = { current: null };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const viewportActive = __apActive;
 const tick = ref(2) as Ref<any>;
 const setTick = (__next: any) => { tick.value = typeof __next === 'function' ? __next(tick.value) : __next; };
 const paused = ref(false) as Ref<any>;
@@ -715,21 +928,22 @@ const counts = computed(() => ((() => {
   })()));
 const selectedWorker = computed(() => ((workers.value.find((w) => w.id === selectedId.value) ?? null)));
 watchEffect((onCleanup) => {
-  void ([paused.value]); const __cleanup = (() => {
-    if (paused.value) return;
+  void ([paused.value, viewportActive.value]); const __cleanup = (() => {
+    if (paused.value || !viewportActive.value) return;
     const interval = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setTick((t) => (t + 1) % 16);
-    }, 1250);
+    }, 1950);
     return () => window.clearInterval(interval);
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vf_0() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vh_1($event: any) { return (() => setCapacity((c) => (c === 12 ? 6 : 12)))($event); }
-function __vf_2() { return (capacity.value === 12); }
-function __vh_3($event: any) { return (() => setPaused((p) => !p))($event); }
-function __vlist_4() {
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vf_1() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vh_2($event: any) { return (() => setCapacity((c) => (c === 12 ? 6 : 12)))($event); }
+function __vf_3() { return (capacity.value === 12); }
+function __vh_4($event: any) { return (() => setPaused((p) => !p))($event); }
+function __vlist_5() {
   return (workers.value || []).map((worker: any, idx: number) => {
             const isSelected = worker.id === selectedId.value;
             const isActive = worker.state === 'active';
@@ -739,49 +953,49 @@ function __vlist_4() {
             return { __br: 0, worker, idx, isSelected, isActive, isDone, isStandby };
           });
 }
-function __vh_5($event: any, __r_5: any, idx: any) { return (() => setSelectedId((curr) => (curr === __r_5.worker.id ? null : __r_5.worker.id)))($event); }
-function __vf_6(__r_5: any, idx: any) { return (cn(
+function __vh_6($event: any, __r_6: any, idx: any) { return (() => setSelectedId((curr) => (curr === __r_6.worker.id ? null : __r_6.worker.id)))($event); }
+function __vf_7(__r_6: any, idx: any) { return (cn(
                   'relative flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
-                  __r_5.isSelected
+                  __r_6.isSelected
                     ? 'bg-[var(--surface-hover)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.45)]'
-                    : __r_5.isActive
+                    : __r_6.isActive
                       ? 'bg-[var(--surface-subtle)] shadow-[inset_0_0_0_0.5px_var(--hairline-strong)] hover:bg-[var(--surface-hover)]'
                       : 'bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)]'
                 )); }
-function __vf_7(__r_5: any, idx: any) { return (__agStyle(null, { opacity: __r_5.isStandby ? 0.48 : 1, y: 0 })); }
-function __vf_8(__r_5: any, idx: any) { return (12); }
-function __vf_9(__r_5: any, idx: any) { return (13); }
-function __vf_10(__r_5: any, idx: any) { return (cn(
+function __vf_8(__r_6: any, idx: any) { return (__agStyle(null, { opacity: __r_6.isStandby ? 0.48 : 1, y: 0 })); }
+function __vf_9(__r_6: any, idx: any) { return (12); }
+function __vf_10(__r_6: any, idx: any) { return (13); }
+function __vf_11(__r_6: any, idx: any) { return (cn(
                         'h-1.5 w-1.5 rounded-full',
-                        __r_5.isStandby
+                        __r_6.isStandby
                           ? 'bg-zinc-300 dark:bg-zinc-700'
                           : 'bg-zinc-400/70 dark:bg-zinc-500/70'
                       )); }
-function __vf_11(__r_5: any, idx: any) { return (__r_5.isStandby ? 'Standby' : __r_5.worker.shard); }
-function __vf_12(__r_5: any, idx: any) { return (__r_5.isStandby ? '—' : `${__r_5.worker.load}%`); }
-function __vf_13(__r_5: any, idx: any) { return (cn(
+function __vf_12(__r_6: any, idx: any) { return (__r_6.isStandby ? 'Standby' : __r_6.worker.shard); }
+function __vf_13(__r_6: any, idx: any) { return (__r_6.isStandby ? '—' : `${__r_6.worker.load}%`); }
+function __vf_14(__r_6: any, idx: any) { return (cn(
                       'h-full origin-left rounded-full transition-colors duration-200',
-                      __r_5.isActive
+                      __r_6.isActive
                         ? 'bg-sky-500/90'
-                        : __r_5.isDone
+                        : __r_6.isDone
                           ? 'bg-emerald-500/75'
                           : 'bg-zinc-400/35 dark:bg-zinc-500/35'
                     )); }
-function __vf_14(__r_5: any, idx: any) { return (__agStyle(null, { scaleX: __r_5.worker.load / 100 })); }
-function __vf_15() { return (selectedWorker.value !== null); }
-function __vf_16() { return (mapToNodeStatus(selectedWorker.value.state)); }
-function __vf_17() { return (`${selectedWorker.value.id}:${selectedWorker.value.shard}`); }
-function __vh_18($event: any) { return (() => setSelectedId(null))($event); }
+function __vf_15(__r_6: any, idx: any) { return (__agStyle(null, { scaleX: __r_6.worker.load / 100 })); }
+function __vf_16() { return (selectedWorker.value !== null); }
+function __vf_17() { return (mapToNodeStatus(selectedWorker.value.state)); }
+function __vf_18() { return (`${selectedWorker.value.id}:${selectedWorker.value.shard}`); }
+function __vh_19($event: any) { return (() => setSelectedId(null))($event); }
 </script>
 
 <template>
-<div :class="__vf_0()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Cpu class="h-3.5 w-3.5 text-sky-500"></Cpu><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Agent Swarm Grid
+<div :ref="__vref_0" :class="__vf_1()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Cpu class="h-3.5 w-3.5 text-sky-500"></Cpu><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Agent Swarm Grid
             </span><span class="text-[11.5px] text-[var(--fg-subtle)]">· <AnimatedCount :value="counts.active"></AnimatedCount>active / {{ capacity }}pool
-            </span></div><div class="flex items-center gap-1.5"><Button size="xs" variant="secondary" @click="__vh_1($event)"><template v-if="__vf_2()"><Minus class="h-3 w-3"></Minus>Scale down
+            </span></div><div class="flex items-center gap-1.5"><Button size="xs" variant="secondary" @click="__vh_2($event)"><template v-if="__vf_3()"><Minus class="h-3 w-3"></Minus>Scale down
                 </template><template v-else><Plus class="h-3 w-3"></Plus>Scale up
-                </template></Button><Button size="xs" variant="ghost" @click="__vh_3($event)" :aria-pressed="paused"><template v-if="paused"><Play class="h-3 w-3"></Play>Resume
+                </template></Button><Button size="xs" variant="ghost" @click="__vh_4($event)" :aria-pressed="paused"><template v-if="paused"><Play class="h-3 w-3"></Play>Resume
                 </template><template v-else><Pause class="h-3 w-3"></Pause>Pause
-                </template></Button></div></div><div class="grid grid-cols-3 gap-1.5 sm:grid-cols-4"><template v-for="(__r_5, idx) in __vlist_4()" :key="idx"><button type="button" @click="__vh_5($event, __r_5, idx)" :class="__vf_6(__r_5, idx)" :style="__vf_7(__r_5, idx)"><div class="flex items-center justify-between gap-1"><span class="font-mono-code text-[11px] font-medium text-[var(--fg)]">{{ __r_5.worker.id }}</span><template v-if="__r_5.isActive"><RaySpinner :size="__vf_8(__r_5, idx)" class="text-sky-500"></RaySpinner></template><template v-else><template v-if="__r_5.isDone"><DrawCheckCircle checked :size="__vf_9(__r_5, idx)" class="bg-emerald-500 dark:bg-emerald-500"></DrawCheckCircle></template><template v-else><span :class="__vf_10(__r_5, idx)"></span></template></template></div><div class="mt-1 flex items-center justify-between gap-1"><span class="truncate text-[10.5px] text-[var(--fg-muted)]">{{ __vf_11(__r_5, idx) }}</span><span class="font-mono-num text-[10px] text-[var(--fg-subtle)]">{{ __vf_12(__r_5, idx) }}</span></div><div class="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"><div :class="__vf_13(__r_5, idx)" :style="__vf_14(__r_5, idx)"></div></div></button></template></div><FoldPanel :open="__vf_15()"><template v-if="selectedWorker"><div class="surface-inset mt-3 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="font-mono-code rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--fg)]">{{ selectedWorker.id }}</span><span class="text-[12px] font-medium text-[var(--fg)]">{{ selectedWorker.shard }}</span><span class="text-[11px] text-[var(--fg-subtle)]">{{ selectedWorker.model }}</span><ToolBadgeCluster :tools="selectedWorker.tools" size="xs"></ToolBadgeCluster></div><div class="flex items-center gap-1.5"><StatusPill :status="__vf_16()"></StatusPill><CopyMorphButton :text="__vf_17()" size="xs"></CopyMorphButton><button type="button" @click="__vh_18($event)" aria-label="Close telemetry" class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--fg-subtle)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><X class="h-3 w-3"></X></button></div></div><div class="mt-2.5 grid grid-cols-4 gap-2 border-t border-[var(--hairline)] pt-2"><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Load</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.load" suffix="%"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Throughput</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.tokSec" suffix=" t/s"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Latency</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.latencyMs" suffix=" ms"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Shards done</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.completedJobs"></AnimatedCount></span></div></div></div></template></FoldPanel><div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]"><div class="flex items-center gap-3"><span class="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span><AnimatedCount :value="counts.active"></AnimatedCount>active
+                </template></Button></div></div><div class="grid grid-cols-3 gap-1.5 sm:grid-cols-4"><template v-for="(__r_6, idx) in __vlist_5()" :key="idx"><button type="button" @click="__vh_6($event, __r_6, idx)" :class="__vf_7(__r_6, idx)" :style="__vf_8(__r_6, idx)"><div class="flex items-center justify-between gap-1"><span class="font-mono-code text-[11px] font-medium text-[var(--fg)]">{{ __r_6.worker.id }}</span><template v-if="__r_6.isActive"><RaySpinner :size="__vf_9(__r_6, idx)" class="text-sky-500"></RaySpinner></template><template v-else><template v-if="__r_6.isDone"><DrawCheckCircle checked :size="__vf_10(__r_6, idx)" class="bg-emerald-500 dark:bg-emerald-500"></DrawCheckCircle></template><template v-else><span :class="__vf_11(__r_6, idx)"></span></template></template></div><div class="mt-1 flex items-center justify-between gap-1"><span class="truncate text-[10.5px] text-[var(--fg-muted)]">{{ __vf_12(__r_6, idx) }}</span><span class="font-mono-num text-[10px] text-[var(--fg-subtle)]">{{ __vf_13(__r_6, idx) }}</span></div><div class="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"><div :class="__vf_14(__r_6, idx)" :style="__vf_15(__r_6, idx)"></div></div></button></template></div><FoldPanel :open="__vf_16()"><template v-if="selectedWorker"><div class="surface-inset mt-3 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="font-mono-code rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--fg)]">{{ selectedWorker.id }}</span><span class="text-[12px] font-medium text-[var(--fg)]">{{ selectedWorker.shard }}</span><span class="text-[11px] text-[var(--fg-subtle)]">{{ selectedWorker.model }}</span><ToolBadgeCluster :tools="selectedWorker.tools" size="xs"></ToolBadgeCluster></div><div class="flex items-center gap-1.5"><StatusPill :status="__vf_17()"></StatusPill><CopyMorphButton :text="__vf_18()" size="xs"></CopyMorphButton><button type="button" @click="__vh_19($event)" aria-label="Close telemetry" class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--fg-subtle)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"><X class="h-3 w-3"></X></button></div></div><div class="mt-2.5 grid grid-cols-4 gap-2 border-t border-[var(--hairline)] pt-2"><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Load</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.load" suffix="%"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Throughput</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.tokSec" suffix=" t/s"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Latency</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.latencyMs" suffix=" ms"></AnimatedCount></span></div><div class="flex flex-col"><span class="text-[10px] text-[var(--fg-subtle)]">Shards done</span><span class="font-mono-num text-[12px] font-medium text-[var(--fg)]"><AnimatedCount :value="selectedWorker.completedJobs"></AnimatedCount></span></div></div></div></template></FoldPanel><div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]"><div class="flex items-center gap-3"><span class="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span><AnimatedCount :value="counts.active"></AnimatedCount>active
             </span><span class="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><AnimatedCount :value="counts.done"></AnimatedCount>done
             </span><span class="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span><AnimatedCount :value="counts.idle"></AnimatedCount>idle
             </span></div><span class="font-mono-num text-[11px] text-[var(--fg-subtle)]"><AnimatedCount :value="counts.totalTokSec" suffix=" tok/s"></AnimatedCount></span></div></div>

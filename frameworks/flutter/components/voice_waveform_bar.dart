@@ -53,6 +53,8 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
     final dynamic audioDb = _useStateVal(5, () => -14);
     final dynamic setAudioDb = _useStateSetter(5);
     final _AgRef containerRef = _useRefSlot(0, () => null, 'containerRef');
+    final bool viewportActive = _autoPlayActive;
+    final dynamic inView = true;
     final _AgRef rectRefs = _useRefSlot(1, () => <dynamic>[], 'rectRefs');
     final _AgRef smoothedRef = _useRefSlot(2, () => _arrayFrom(<String, dynamic>{'length': BAR_COUNT}, () => 4), 'smoothedRef');
     final _AgRef velocityRef = _useRefSlot(3, () => _arrayFrom(<String, dynamic>{'length': BAR_COUNT}, () => 0), 'velocityRef');
@@ -64,11 +66,14 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
     dynamic captionWords = _strSplit(_prop(activeConfig, 'caption'), ' ');
     dynamic smoothDb = _num(_useOlaValue(0, audioDb, 280, 0.2)).round();
     _useEffectSlot(0, () {
-      if ((mode == 'idle')) {
+      if (((mode == 'idle') || _bool(false))) {
         _callFn(setVisibleWords, <dynamic>[_len(captionWords)]);
         return null;
       }
-      _callFn(setVisibleWords, <dynamic>[((mode == 'thinking') ? 3 : 1)]);
+      if (!_bool(inView)) {
+        return null;
+      }
+      _callFn(setVisibleWords, <dynamic>[([dynamic prev]) => (((_gt(prev, 0) && _lt(prev, _len(captionWords))) ? prev : ((mode == 'thinking') ? 3 : 1)))]);
       dynamic intervalMs = ((mode == 'thinking') ? 240 : ((mode == 'listening') ? 165 : 135));
       dynamic timer = _setInterval(() {
         if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
@@ -83,10 +88,13 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
         }]);
       }, intervalMs);
       return () => _clearTimer(timer);
-    }, <dynamic>[mode, _len(captionWords), streamNonce]);
+    }, <dynamic>[mode, _len(captionWords), streamNonce, inView]);
     _useEffectSlot(1, () {
       if (((mode == 'idle') || ((mode == 'listening') && _bool(muted)))) {
         _callFn(setAudioDb, <dynamic>[-60]);
+        return null;
+      }
+      if (!_bool(viewportActive)) {
         return null;
       }
       dynamic base = _prop(activeConfig, 'baseDb');
@@ -99,9 +107,12 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
         _callFn(setAudioDb, <dynamic>[_mathMax(<dynamic>[-60, _mathMin(<dynamic>[-4, next])])]);
       }, 520);
       return () => _clearTimer(timer);
-    }, <dynamic>[mode, muted, _prop(activeConfig, 'baseDb')]);
+    }, <dynamic>[mode, muted, _prop(activeConfig, 'baseDb'), viewportActive]);
     _useEffectSlot(2, () {
-      dynamic prefersReduced = _and(('object' != 'undefined'), () => _prop(<String, dynamic>{'matches': false, 'addEventListener': ([dynamic _, dynamic __]) {}, 'removeEventListener': ([dynamic _, dynamic __]) {}}, 'matches'));
+      if (!_bool(inView)) {
+        return null;
+      }
+      dynamic prefersReduced = false;
       dynamic rafId = 0;
       dynamic startTime = DateTime.now().millisecondsSinceEpoch;
       dynamic prevTime = startTime;
@@ -170,11 +181,13 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
             _invokeMethod(rect, 'setAttribute', <dynamic>['opacity', _num(opacity).toStringAsFixed(_num(2).toInt().clamp(0, 20))]);
           }
         }
-        (rafId = _requestFrame(frame));
+        if (!_bool(prefersReduced)) {
+          (rafId = _requestFrame(frame));
+        }
       };
       (rafId = _requestFrame(frame));
       return () => _clearTimer(rafId);
-    }, <dynamic>[]);
+    }, <dynamic>[inView, mode, muted]);
     dynamic handleSelectMode;
     handleSelectMode = ([dynamic next]) {
       _callFn(setInterruptedNote, <dynamic>[false]);
@@ -660,6 +673,8 @@ Map<String, double> _stepCriticallyDampedSpringMap(
   );
   return <String, double>{'x': nx, 'v': nv};
 }
+
+
 
 
 

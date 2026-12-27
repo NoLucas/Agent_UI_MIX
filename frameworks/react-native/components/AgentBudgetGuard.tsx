@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1141,6 +1143,29 @@ function useOlaValue(
   return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
 }
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const Button: React.FC<{
@@ -1379,6 +1404,8 @@ const INITIAL_SPEND = 7.42;
 const WARNING_THRESHOLD = 0.8;
 
 export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [cap, setCap] = useState<BudgetCap>(10);
   const [spend, setSpend] = useState<number>(INITIAL_SPEND);
   const [breakerFrozen, setBreakerFrozen] = useState<boolean>(false);
@@ -1388,13 +1415,13 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
 
   // Gentle live spend accrual while active and below cap
   useEffect(() => {
-    if (isFrozen) return;
+    if (isFrozen || !viewportActive) return;
     const interval = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setSpend((prev) => Math.min(cap, Number((prev + 0.14).toFixed(2))));
     }, 2100);
     return () => clearInterval(interval);
-  }, [isFrozen, cap]);
+  }, [isFrozen, cap, viewportActive]);
 
   const handleSelectCap = (nextCap: BudgetCap) => {
     setCap(nextCap);
@@ -1445,7 +1472,7 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
       : 'bg-sky-500/85';
 
   return (
-    <LayoutGroup id="agent-budget-guard"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}>{(isFrozen ? <ShieldOff className="h-3.5 w-3.5 text-rose-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} /> : <Shield className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />)}
+    <LayoutGroup id="agent-budget-guard"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}>{(isFrozen ? <ShieldOff className="h-3.5 w-3.5 text-rose-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} /> : <Shield className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />)}
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Budget Guard
             </Text>
@@ -1527,7 +1554,7 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
                 'text-[11px] font-medium',
                 isFrozen ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--fg-subtle)]'
               )])}>{'Live'}</Text>)}</View>
-<SpringSwitch checked={isFrozen} onCheckedChange={handleToggleBreaker} aria-label="Toggle budget circuit breaker" /></View></View></SurfaceFrame></LayoutGroup>
+<SpringSwitch checked={isFrozen} onCheckedChange={handleToggleBreaker} aria-label="Toggle budget circuit breaker" /></View></View></View></LayoutGroup>
   );
 };
 

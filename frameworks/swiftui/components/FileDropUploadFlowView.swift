@@ -7,15 +7,22 @@ public struct FileDropUploadFlowView: View {
     private let p_props: AgVal
     @State private var autoPlayActive: Bool = true
     @State private var refSizes: [String: CGSize] = [:]
+    @State private var _dragOffsets: [String: CGSize] = [:]
+    @State private var _dragBases: [String: CGPoint] = [:]
+    @State private var _dragPrevTrans: [String: CGSize] = [:]
+    @State private var _pointerDownActive: Set<String> = []
     @State private var _timers = AgTimerBag()
     @State private var s_files: AgVal
     @State private var s_isDragging: AgVal
+    @State private var r_rootRef: AgRefBox
+    @State private var r_inViewRef: AgRefBox
     @State private var r_dragDepthRef: AgRefBox
     @State private var r_inputRef: AgRefBox
     @State private var r_timersRef: AgRefBox
 
     public init() {
         let _initProps: AgVal = .dict([:])
+        let v_inView: AgVal = AgVal.bool(true)
         let v_clsName: AgVal = _initProps["class\u{004E}ame"]
         let v_files: AgVal = FileDropUploadFlowView._agUnwrapInit(FileDropUploadFlowView.m_INITIAL_FILES)
         self._s_files = State(initialValue: v_files)
@@ -23,6 +30,13 @@ public struct FileDropUploadFlowView: View {
         let v_isDragging: AgVal = FileDropUploadFlowView._agUnwrapInit(AgVal.bool(false))
         self._s_isDragging = State(initialValue: v_isDragging)
         let v_setIsDragging: AgVal = AgVal.noopFn
+        let _rb_rootRef = AgRefBox(FileDropUploadFlowView._agTargetElement(nil))
+        self._r_rootRef = State(initialValue: _rb_rootRef)
+        let v_rootRef: AgVal = .dict(["current": _rb_rootRef.current])
+        let _rb_inViewRef = AgRefBox(AgVal.bool(true))
+        self._r_inViewRef = State(initialValue: _rb_inViewRef)
+        let v_inViewRef: AgVal = .dict(["current": _rb_inViewRef.current])
+        v_inViewRef["current"] = v_inView
         let _rb_dragDepthRef = AgRefBox(AgVal.num(0))
         self._r_dragDepthRef = State(initialValue: _rb_dragDepthRef)
         let v_dragDepthRef: AgVal = .dict(["current": _rb_dragDepthRef.current])
@@ -33,11 +47,14 @@ public struct FileDropUploadFlowView: View {
         self._r_timersRef = State(initialValue: _rb_timersRef)
         let v_timersRef: AgVal = .dict(["current": _rb_timersRef.current])
         self.p_props = _initProps
+        _ = v_inView
         _ = v_clsName
         _ = v_files
         _ = v_setFiles
         _ = v_isDragging
         _ = v_setIsDragging
+        _ = v_rootRef
+        _ = v_inViewRef
         _ = v_dragDepthRef
         _ = v_inputRef
         _ = v_timersRef
@@ -92,21 +109,26 @@ public struct FileDropUploadFlowView: View {
 
     private func buildScope() -> [String: AgVal] {
         let v_clsName: AgVal = p_props["class\u{004E}ame"]
+        r_inViewRef.current = AgVal.bool(autoPlayActive)
         let v_enqueueFile: AgVal = AgVal.makeFn { _args in
             let v_name: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
             let v_sizeKb: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
             let v_estimatedTokens: AgVal = (2 < _args.count ? _args[2] : AgVal.null)
             let v_kind: AgVal = (3 < _args.count ? _args[3] : AgVal.null)
             let v_id: AgVal = AgVal.str((v_name).strVal + "-" + (AgVal.num(Date().timeIntervalSince1970 * 1000.0)).strVal + "-" + (((AgVal.mathCall("random", [])).agInvoke("toString", [AgVal.num(36)])).agInvoke("slice", [AgVal.num(2), AgVal.num(6)])).strVal)
-            let v_nextFile: AgVal = AgVal.dict(["id": v_id, "name": v_name, "sizeKb": v_sizeKb, "estimatedTokens": v_estimatedTokens, "progress": AgVal.num(4), "status": AgVal.str("uploading"), "kind": v_kind])
+            let v_reduced: AgVal = AgVal.bool(false)
+            let v_nextFile: AgVal = AgVal.dict(["id": v_id, "name": v_name, "sizeKb": v_sizeKb, "estimatedTokens": v_estimatedTokens, "progress": ((v_reduced).isTruthy ? (AgVal.num(100)) : (AgVal.num(4))), "status": ((v_reduced).isTruthy ? (AgVal.str("indexed")) : (AgVal.str("uploading"))), "kind": v_kind])
             _ = ({ () -> AgVal in s_files = _agResolveNext(s_files, AgVal.makeFn { _args in
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return AgVal.buildArr([.single(v_nextFile), .spread(v_prev)])
                 }); return .null })()
+            if (v_reduced).isTruthy {
+                return AgVal.null
+            }
             let v_stepTickMs: AgVal = AgVal.num(90)
             let v_stepIncrement: AgVal = AgVal.mathCall("max", [AgVal.num(5), AgVal.mathCall("min", [AgVal.num(14), AgVal.mathCall("round", [(AgVal.num(135)).agDiv(AgVal.mathCall("sqrt", [AgVal.mathCall("max", [AgVal.num(40), v_sizeKb])]))])])])
             let v_timerId: AgVal = _timers.setInterval((v_stepTickMs).doubleVal) { _ = (AgVal.makeFn { _args in
-                    if ((AgVal.bool(!((AgVal.null).agTypeof).agEq(AgVal.str("undef\u{0069}ned")))).agAnd(AgVal.dict([:]))).isTruthy {
+                    if (((r_inViewRef.current).agNot).agOr((AgVal.bool(!((AgVal.null).agTypeof).agEq(AgVal.str("undef\u{0069}ned")))).agAnd(AgVal.dict([:])))).isTruthy {
                         return AgVal.null
                     }
                     _ = ({ () -> AgVal in s_files = _agResolveNext(s_files, AgVal.makeFn { _args in
@@ -526,6 +548,7 @@ public struct FileDropUploadFlowView: View {
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (FileDropUploadFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
         )
     }
 
@@ -590,6 +613,45 @@ public struct FileDropUploadFlowView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agResolveMotionAnim(_ anim: AgVal, variants: AgVal, custom: AgVal) -> AgVal {
+        if case .dict = anim { return anim }
+        if case .str(let key) = anim, !key.isEmpty, case .dict(let vd) = variants, let entry = vd[key] {
+            if case .fn(_, let f) = entry { return f([custom]) }
+            if case .dict = entry { return entry }
+        }
+        return .dict([:])
+    }
+
+    private static func _agMakePanInfo(_ v: DragGesture.Value, prev: CGSize, allowX: Bool, allowY: Bool, isStart: Bool = false) -> AgVal {
+        let pt = isStart ? v.startLocation : v.location
+        let ox = allowX && !isStart ? Double(v.translation.width) : 0.0
+        let oy = allowY && !isStart ? Double(v.translation.height) : 0.0
+        let dx = allowX && !isStart ? Double(v.translation.width - prev.width) : 0.0
+        let dy = allowY && !isStart ? Double(v.translation.height - prev.height) : 0.0
+        let vx = allowX && !isStart ? Double(v.predictedEndTranslation.width - v.translation.width) * 4.0 : 0.0
+        let vy = allowY && !isStart ? Double(v.predictedEndTranslation.height - v.translation.height) * 4.0 : 0.0
+        return .dict([
+        "point": .dict(["x": .num(Double(pt.x)), "y": .num(Double(pt.y))]),
+        "offset": .dict(["x": .num(ox), "y": .num(oy)]),
+        "delta": .dict(["x": .num(dx), "y": .num(dy)]),
+        "velocity": .dict(["x": .num(vx), "y": .num(vy)])
+        ])
+    }
+
+    private static func _agClampDragVal(_ val: Double, constraints: AgVal, minKey: String, maxKey: String, stageSpan: CGFloat?, selfSpan: CGFloat, animBase: Double) -> Double {
+        if !constraints[minKey].isNull || !constraints[maxKey].isNull {
+            let lo = constraints[minKey].isNull ? -1e9 : constraints[minKey].doubleVal
+            let hi = constraints[maxKey].isNull ? 1e9 : constraints[maxKey].doubleVal
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        if let sp = stageSpan, sp > 0 {
+            let lo = -animBase
+            let hi = Swift.max(0.0, Double(sp - selfSpan)) - animBase
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        return val
     }
 
     private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
@@ -2871,6 +2933,37 @@ private struct _AgSelectOptionButton<Label: View>: View {
         } label: {
             label()
         }
+    }
+}
+
+private struct _AgDynamicMotionModifier: ViewModifier {
+    var anim: AgVal
+
+    private static func scalar(_ v: AgVal, fallback: CGFloat) -> CGFloat {
+        if v.isNull { return fallback }
+        if case .arr(let a) = v { return a.last?.cgFloat ?? fallback }
+        return v.cgFloat
+    }
+
+    func body(content: Content) -> some View {
+        let sc = Self.scalar(anim["scale"], fallback: 1.0)
+        let scX = anim["scaleX"].isNull ? sc : Self.scalar(anim["scaleX"], fallback: 1.0)
+        let scY = anim["scaleY"].isNull ? sc : Self.scalar(anim["scaleY"], fallback: 1.0)
+        let rotZ = anim["rotate"].isNull ? Self.scalar(anim["rotateZ"], fallback: 0.0) : Self.scalar(anim["rotate"], fallback: 0.0)
+        let rotX = Self.scalar(anim["rotateX"], fallback: 0.0)
+        let rotY = Self.scalar(anim["rotateY"], fallback: 0.0)
+        let dx = Self.scalar(anim["x"], fallback: 0.0)
+        let dy = Self.scalar(anim["y"], fallback: 0.0)
+        let op = Self.scalar(anim["opacity"], fallback: 1.0)
+
+        content
+        .scaleEffect(x: scX, y: scY)
+        .rotationEffect(.degrees(Double(rotZ)))
+        .rotation3DEffect(.degrees(Double(rotX)), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
+        .rotation3DEffect(.degrees(Double(rotY)), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
+        .offset(x: dx, y: dy)
+        .opacity(Double(op))
+        .animation(AgentUI.Motion.snappy, value: anim)
     }
 }
 

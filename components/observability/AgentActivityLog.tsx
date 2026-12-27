@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Terminal, ChevronRight, Pause, ArrowDown } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_CRISP } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { CopyMorphButton, FoldPanel } from '../../foundations/components/ui/primitives';
 
 type EventKind = 'tool' | 'decision' | 'error';
@@ -74,6 +75,8 @@ const FILTERS: { id: 'all' | EventKind; label: string }[] = [
 ];
 
 export const AgentActivityLog: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [filter, setFilter] = useState<'all' | EventKind>('all');
   const [paused, setPaused] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -90,6 +93,7 @@ export const AgentActivityLog: React.FC<{ className?: string }> = ({ className }
 
   // Calm live event stream with Pause-on-Hover buffering (never shifts while reading)
   useEffect(() => {
+    if (!viewportActive) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       const template = STREAM_POOL[cursorRef.current % STREAM_POOL.length];
@@ -107,7 +111,7 @@ export const AgentActivityLog: React.FC<{ className?: string }> = ({ className }
       }
     }, 3200);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, viewportActive]);
 
   const flushBuffer = () => {
     if (buffered.length === 0) return;
@@ -120,6 +124,7 @@ export const AgentActivityLog: React.FC<{ className?: string }> = ({ className }
   return (
     <LayoutGroup id="agent-activity-log">
       <div
+        ref={rootRef}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => {
           setPaused(false);

@@ -63,9 +63,13 @@ class _FileDropUploadFlowState extends _AgComponentState<FileDropUploadFlow> {
     final dynamic setFiles = _useStateSetter(0);
     final dynamic isDragging = _useStateVal(1, () => false);
     final dynamic setIsDragging = _useStateSetter(1);
-    final _AgRef dragDepthRef = _useRefSlot(0, () => 0, 'dragDepthRef');
-    final _AgRef inputRef = _useRefSlot(1, () => null, 'inputRef');
-    final _AgRef timersRef = _useRefSlot(2, () => _makeMap(null), 'timersRef');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final dynamic inView = true;
+    final _AgRef inViewRef = _useRefSlot(1, () => true, 'inViewRef');
+    (() { final dynamic _o2 = inViewRef; return _setProp(_o2, 'current', inView); })();
+    final _AgRef dragDepthRef = _useRefSlot(2, () => 0, 'dragDepthRef');
+    final _AgRef inputRef = _useRefSlot(3, () => null, 'inputRef');
+    final _AgRef timersRef = _useRefSlot(4, () => _makeMap(null), 'timersRef');
     _useEffectSlot(0, () {
       dynamic timers = _refCurrent(timersRef);
       return () {
@@ -76,12 +80,16 @@ class _FileDropUploadFlowState extends _AgComponentState<FileDropUploadFlow> {
     dynamic enqueueFile;
     enqueueFile = ([dynamic name, dynamic sizeKb, dynamic estimatedTokens, dynamic kind]) {
       dynamic id = '${_str(name)}-${_str(DateTime.now().millisecondsSinceEpoch)}-${_str(_slice(_num(_rng.nextDouble()).toInt().toRadixString(_num(36).toInt().clamp(2, 36)), 2, 6))}';
-      dynamic nextFile = <String, dynamic>{'id': id, 'name': name, 'sizeKb': sizeKb, 'estimatedTokens': estimatedTokens, 'progress': 4, 'status': 'uploading', 'kind': kind};
+      dynamic reduced = false;
+      dynamic nextFile = <String, dynamic>{'id': id, 'name': name, 'sizeKb': sizeKb, 'estimatedTokens': estimatedTokens, 'progress': (_bool(reduced) ? 100 : 4), 'status': (_bool(reduced) ? 'indexed' : 'uploading'), 'kind': kind};
       _callFn(setFiles, <dynamic>[([dynamic prev]) => <dynamic>[nextFile, ..._asList(prev)]]);
+      if (_bool(reduced)) {
+        return null;
+      }
       dynamic stepTickMs = 90;
       dynamic stepIncrement = _mathMax(<dynamic>[5, _mathMin(<dynamic>[14, _num((_num(135) / _num(math.sqrt(_num(_mathMax(<dynamic>[40, sizeKb])).toDouble())))).round()])]);
       dynamic timerId = _setInterval(() {
-        if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
+        if ((!_bool(_refCurrent(inViewRef)) || (('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden'))))) {
           return null;
         }
         _callFn(setFiles, <dynamic>[([dynamic prev]) => _arrMap(prev, ([dynamic item]) {
@@ -148,6 +156,7 @@ class _FileDropUploadFlowState extends _AgComponentState<FileDropUploadFlow> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-3.5 flex flex-wrap items-center justify-between gap-2'),
@@ -212,7 +221,7 @@ class _FileDropUploadFlowState extends _AgComponentState<FileDropUploadFlow> {
             children: _buildChildren(<dynamic>[
               _AgTextInput(value: _str(''), placeholder: _str(''), cls: _str('hidden'), multiline: false, readOnly: _bool(false), onChanged: ([dynamic e]) {
                 _callFn(handleFileList, <dynamic>[_prop(_prop(e, 'target'), 'files')]);
-                (() { final dynamic _o10 = _prop(e, 'target'); return _setProp(_o10, 'value', ''); })();
+                (() { final dynamic _o12 = _prop(e, 'target'); return _setProp(_o12, 'value', ''); })();
               }, onKeyDown: null),
               _AgBox(
                 cls: _str(_cn(<dynamic>['mb-2 flex h-7 w-7 items-center justify-center rounded-[8px] shadow-[var(--shadow-hairline)] transition-colors duration-150', (_bool(isDragging) ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400' : 'bg-[var(--surface)] text-[var(--fg-muted)] group-hover:text-[var(--fg)]')])),
@@ -400,8 +409,8 @@ class _Sub_FileKindGlyph extends StatefulWidget {
 class _Sub_FileKindGlyphState extends _AgComponentState<_Sub_FileKindGlyph> {
   @override
   Widget build(BuildContext context) {
-    final dynamic _b12 = widget.props;
-    dynamic kind = _prop(_b12, 'kind');
+    final dynamic _b14 = widget.props;
+    dynamic kind = _prop(_b14, 'kind');
     dynamic cls = 'h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]';
     if ((kind == 'sql')) {
       return _AgLucideIcon(name: 'Database', cls: _str(cls), sizeProp: null, colorProp: null, strokeWidthProp: null);
@@ -614,6 +623,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

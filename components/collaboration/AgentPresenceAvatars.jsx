@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Cpu, Eye, FileCode2, Navigation, Users, X, } from 'lucide-react';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { cn, EASE_OUT_FAST, SPRING_CRISP, TRANSITION_ENTER, TRANSITION_EXIT, } from '../../foundations/lib/utils';
 import { AnimatedCount, Button, Popover, PopoverContent, PopoverTrigger, RaySpinner, ShimmerText, } from '../../foundations/components/ui/primitives';
 import { AnimatedCheck, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
@@ -83,10 +84,14 @@ const INITIAL_MEMBERS = [
     },
 ];
 export const AgentPresenceAvatars = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [members, setMembers] = useState(INITIAL_MEMBERS);
     const [openId, setOpenId] = useState(null);
     const [followingId, setFollowingId] = useState('codex');
     useEffect(() => {
+        if (!viewportActive)
+            return;
         const interval = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
                 return;
@@ -99,7 +104,7 @@ export const AgentPresenceAvatars = ({ className }) => {
             }));
         }, 3400);
         return () => window.clearInterval(interval);
-    }, []);
+    }, [viewportActive]);
     const followingMember = members.find((m) => m.id === followingId) ?? null;
     const humanCount = members.filter((m) => m.kind === 'human').length;
     const agentCount = members.filter((m) => m.kind === 'agent').length;
@@ -107,7 +112,7 @@ export const AgentPresenceAvatars = ({ className }) => {
         setFollowingId((prev) => (prev === id ? null : id));
     };
     return (<LayoutGroup id="agent-presence-avatars">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

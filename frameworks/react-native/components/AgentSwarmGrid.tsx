@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1286,6 +1288,29 @@ function staggerFrom(index: number, total: number, options?: { from?: 'first' | 
   return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4));
 }
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const Button: React.FC<{
@@ -1630,19 +1655,21 @@ function mapToNodeStatus(state: WorkerState): AgentNodeStatus {
 }
 
 export const AgentSwarmGrid: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [tick, setTick] = useState(2);
   const [paused, setPaused] = useState(false);
   const [capacity, setCapacity] = useState<6 | 12>(12);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !viewportActive) return;
     const interval = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setTick((t) => (t + 1) % 16);
-    }, 1250);
+    }, 1950);
     return () => clearInterval(interval);
-  }, [paused]);
+  }, [paused, viewportActive]);
 
   const workers: ComputedWorker[] = useMemo(() => {
     return WORKER_BLUEPRINTS.map((bp, idx) => {
@@ -1728,7 +1755,7 @@ export const AgentSwarmGrid: React.FC<{ className?: string }> = ({ className }) 
   );
 
   return (
-    <LayoutGroup id="agent-swarm-grid"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Cpu className="h-3.5 w-3.5 text-sky-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="agent-swarm-grid"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Cpu className="h-3.5 w-3.5 text-sky-500" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Agent Swarm Grid
             </Text>
@@ -1818,7 +1845,7 @@ export const AgentSwarmGrid: React.FC<{ className?: string }> = ({ className }) 
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]", "inline-flex items-center gap-1.5 text-[var(--fg-muted)]"])}> idle</Text></View></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]", "font-mono-num text-[11px] text-[var(--fg-subtle)]"])}>
             <AnimatedCount value={counts.totalTokSec} suffix=" tok/s" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]", "font-mono-num text-[11px] text-[var(--fg-subtle)]"]} />
-          </Text></View></SurfaceFrame></LayoutGroup>
+          </Text></View></View></LayoutGroup>
   );
 };
 

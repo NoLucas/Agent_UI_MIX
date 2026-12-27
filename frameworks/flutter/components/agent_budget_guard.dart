@@ -36,6 +36,8 @@ class _AgentBudgetGuardState extends _AgComponentState<AgentBudgetGuard> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic cap = _useStateVal(0, () => 10);
     final dynamic setCap = _useStateSetter(0);
     final dynamic spend = _useStateVal(1, () => INITIAL_SPEND);
@@ -45,7 +47,7 @@ class _AgentBudgetGuardState extends _AgComponentState<AgentBudgetGuard> {
     dynamic isOverCap = _gte(spend, cap);
     dynamic isFrozen = _or(breakerFrozen, () => isOverCap);
     _useEffectSlot(0, () {
-      if (_bool(isFrozen)) {
+      if ((_bool(isFrozen) || !_bool(viewportActive))) {
         return null;
       }
       dynamic interval = _setInterval(() {
@@ -55,7 +57,7 @@ class _AgentBudgetGuardState extends _AgComponentState<AgentBudgetGuard> {
         _callFn(setSpend, <dynamic>[([dynamic prev]) => _mathMin(<dynamic>[cap, _num(_num(_add(prev, 0.14)).toStringAsFixed(_num(2).toInt().clamp(0, 20)))])]);
       }, 2100);
       return () => _clearTimer(interval);
-    }, <dynamic>[isFrozen, cap]);
+    }, <dynamic>[isFrozen, cap, viewportActive]);
     dynamic handleSelectCap;
     handleSelectCap = ([dynamic nextCap]) {
       _callFn(setCap, <dynamic>[nextCap]);
@@ -92,6 +94,7 @@ class _AgentBudgetGuardState extends _AgComponentState<AgentBudgetGuard> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-4 flex flex-wrap items-center justify-between gap-2'),
@@ -544,6 +547,8 @@ Map<String, double> _stepCriticallyDampedSpringMap(
   );
   return <String, double>{'x': nx, 'v': nv};
 }
+
+
 
 
 

@@ -67,6 +67,8 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic state = _useStateVal(0, () => 'running');
     final dynamic v_setState = _useStateSetter(0);
     final dynamic isRestarting = _useStateVal(1, () => false);
@@ -83,11 +85,11 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
     final dynamic setUptimeSec = _useStateSetter(6);
     final dynamic logs = _useStateVal(7, () => INITIAL_LOGS);
     final dynamic setLogs = _useStateSetter(7);
-    final _AgRef nextLogId = _useRefSlot(0, () => _add(_len(INITIAL_LOGS), 1), 'nextLogId');
-    final _AgRef poolIndex = _useRefSlot(1, () => 0, 'poolIndex');
-    final _AgRef uptimeRef = _useRefSlot(2, () => uptimeSec, 'uptimeRef');
-    final _AgRef logViewportRef = _useRefSlot(3, () => null, 'logViewportRef');
-    final _AgRef restartTimerRef = _useRefSlot(4, () => null, 'restartTimerRef');
+    final _AgRef nextLogId = _useRefSlot(1, () => _add(_len(INITIAL_LOGS), 1), 'nextLogId');
+    final _AgRef poolIndex = _useRefSlot(2, () => 0, 'poolIndex');
+    final _AgRef uptimeRef = _useRefSlot(3, () => uptimeSec, 'uptimeRef');
+    final _AgRef logViewportRef = _useRefSlot(4, () => null, 'logViewportRef');
+    final _AgRef restartTimerRef = _useRefSlot(5, () => null, 'restartTimerRef');
     (() { final dynamic _o2 = uptimeRef; return _setProp(_o2, 'current', uptimeSec); })();
     dynamic appendLog;
     appendLog = ([dynamic tag, dynamic text]) {
@@ -110,7 +112,7 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
       };
     }, <dynamic>[]);
     _useEffectSlot(2, () {
-      if (((state != 'running') || _bool(isRestarting))) {
+      if ((((state != 'running') || _bool(isRestarting)) || !_bool(viewportActive))) {
         return null;
       }
       dynamic id = _setInterval(() {
@@ -120,9 +122,9 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
         _callFn(setUptimeSec, <dynamic>[([dynamic s]) => _add(s, 1)]);
       }, 1000);
       return () => _clearTimer(id);
-    }, <dynamic>[state, isRestarting]);
+    }, <dynamic>[state, isRestarting, viewportActive]);
     _useEffectSlot(3, () {
-      if (((state != 'running') || _bool(isRestarting))) {
+      if ((((state != 'running') || _bool(isRestarting)) || !_bool(viewportActive))) {
         return null;
       }
       dynamic id = _setInterval(() {
@@ -144,7 +146,7 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
         _callFn(appendLog, <dynamic>[_prop(sample, 'tag'), _prop(sample, 'text')]);
       }, 2200);
       return () => _clearTimer(id);
-    }, <dynamic>[state, isRestarting]);
+    }, <dynamic>[state, isRestarting, viewportActive]);
     dynamic handleStopOrStart;
     handleStopOrStart = () {
       if (_bool(isRestarting)) {
@@ -198,6 +200,7 @@ class _AgentSandboxState extends _AgComponentState<AgentSandbox> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-4 flex flex-wrap items-center justify-between gap-2'),
@@ -725,6 +728,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

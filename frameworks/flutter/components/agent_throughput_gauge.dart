@@ -50,6 +50,8 @@ class _AgentThroughputGaugeState extends _AgComponentState<AgentThroughputGauge>
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic mode = _useStateVal(0, () => 'steady');
     final dynamic setMode = _useStateSetter(0);
     final dynamic sampleIdx = _useStateVal(1, () => 0);
@@ -64,7 +66,7 @@ class _AgentThroughputGaugeState extends _AgComponentState<AgentThroughputGauge>
       _callFn(setMounted, <dynamic>[true]);
     }, <dynamic>[]);
     _useEffectSlot(1, () {
-      if (!_bool(live)) {
+      if ((!_bool(live) || !_bool(viewportActive))) {
         return null;
       }
       dynamic timer = _setInterval(() {
@@ -74,7 +76,7 @@ class _AgentThroughputGaugeState extends _AgComponentState<AgentThroughputGauge>
         _callFn(setSampleIdx, <dynamic>[([dynamic prev]) => _mod((_add(prev, 1)), _len(_idx(MODE_SAMPLES, mode)))]);
       }, 2200);
       return () => _clearTimer(timer);
-    }, <dynamic>[live, mode]);
+    }, <dynamic>[live, mode, viewportActive]);
     dynamic sample = _idx(_idx(MODE_SAMPLES, mode), _mod(sampleIdx, _len(_idx(MODE_SAMPLES, mode))));
     dynamic ratio = _mathMax(<dynamic>[0.02, _mathMin(<dynamic>[1, (_num(_prop(sample, 'tokPerSec')) / _num(MAX_CAPACITY))])]);
     final double smoothRatio = _useOlaValue(0, (_bool(v_mounted) ? ratio : 0.02), 520, 0.0005);
@@ -108,6 +110,7 @@ class _AgentThroughputGaugeState extends _AgComponentState<AgentThroughputGauge>
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-3 flex flex-wrap items-center justify-between gap-2'),
@@ -671,6 +674,8 @@ Map<String, double> _stepCriticallyDampedSpringMap(
   );
   return <String, double>{'x': nx, 'v': nv};
 }
+
+
 
 
 

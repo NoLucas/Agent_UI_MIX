@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { Gauge, Pause, Play } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_CRISP, useOlaValue, } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, RaySpinner } from '../../foundations/components/ui/primitives';
 const MAX_CAPACITY = 5000;
 const THRESHOLD_RATIO = 0.8;
@@ -96,6 +97,8 @@ const GaugeZoneArc = ({ zone, smoothRatio, isActive, isDimmed, isPeakLoad, onHov
     </g>);
 };
 export const AgentThroughputGauge = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [mode, setMode] = useState('steady');
     const [sampleIdx, setSampleIdx] = useState(0);
     const [live, setLive] = useState(true);
@@ -105,7 +108,7 @@ export const AgentThroughputGauge = ({ className }) => {
         setMounted(true);
     }, []);
     useEffect(() => {
-        if (!live)
+        if (!live || !viewportActive)
             return;
         const timer = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -113,7 +116,7 @@ export const AgentThroughputGauge = ({ className }) => {
             setSampleIdx((prev) => (prev + 1) % MODE_SAMPLES[mode].length);
         }, 2200);
         return () => window.clearInterval(timer);
-    }, [live, mode]);
+    }, [live, mode, viewportActive]);
     const sample = MODE_SAMPLES[mode][sampleIdx % MODE_SAMPLES[mode].length];
     const ratio = Math.max(0.02, Math.min(1, sample.tokPerSec / MAX_CAPACITY));
     // C¹ Cubic Hermite velocity-preserving interpolation (franciscop/ola)
@@ -162,7 +165,7 @@ export const AgentThroughputGauge = ({ className }) => {
             ? activeZoneDef.peakColor
             : activeZoneDef.color
         : liveAccentColor;
-    return (<div className={cn('surface-frame flex flex-col p-5', className)}>
+    return (<div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
       {/* Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

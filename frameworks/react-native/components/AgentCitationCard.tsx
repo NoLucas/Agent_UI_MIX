@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1281,7 +1283,7 @@ export const AgentCitationCard: React.FC<{ className?: string }> = ({ className 
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"])}>·</Text>
 <Text numberOfLines={1} style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]", "truncate"])}>{activeSource.section}</Text>
 <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-60" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"]} /></View></View>
-<View style={[{ borderLeftWidth: 2, borderLeftColor: tokens.colors.hairlineStrong, paddingLeft: 10 }, __tw("mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]"])}>“</Text>
+<View style={[{ borderLeftWidth: 2, borderLeftColor: __rnTokens.colors.hairlineStrong, paddingLeft: 10 }, __tw("mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]"])}>“</Text>
 {__rnTextWrap(activeSource.excerptPrefix, __twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]"]))}
 <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("rounded-[3px] bg-sky-500/12 px-0.5 text-[var(--fg)] dark:bg-sky-400/18").viewStyle]}>{__rnTextWrap(activeSource.excerptHighlight, __twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]", "rounded-[3px] bg-sky-500/12 px-0.5 text-[var(--fg)] dark:bg-sky-400/18"]))}</View>
 {__rnTextWrap(activeSource.excerptSuffix, __twText([cn('surface-frame flex flex-col p-5', className), "mt-2.5 border-l-2 border-sky-500/35 pl-2.5 text-[11.5px] leading-[1.55] text-[var(--fg-muted)]"]))}

@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { AlertCircle, ArrowUpRight, Clock, CornerDownLeft, RotateCcw, Send, } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_ZERO_BOUNCE } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { StatusPill, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 import { Button, DrawCheckCircle, Kbd } from '../../foundations/components/ui/primitives';
 const INITIAL_SLA_SECONDS = 282; // 04:42
@@ -30,11 +31,13 @@ function formatClock(totalSeconds) {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 export const AgentEscalation = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [slaSeconds, setSlaSeconds] = useState(INITIAL_SLA_SECONDS);
     const [customReply, setCustomReply] = useState('');
     const [resolution, setResolution] = useState(null);
     useEffect(() => {
-        if (resolution !== null)
+        if (resolution !== null || !viewportActive)
             return;
         const timer = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -42,7 +45,7 @@ export const AgentEscalation = ({ className }) => {
             setSlaSeconds((prev) => (prev > 0 ? prev - 1 : 0));
         }, 1000);
         return () => window.clearInterval(timer);
-    }, [resolution]);
+    }, [resolution, viewportActive]);
     const isUrgent = slaSeconds <= 90;
     const handleResolve = (instruction, via) => {
         const trimmed = instruction.trim();
@@ -64,7 +67,7 @@ export const AgentEscalation = ({ className }) => {
         handleResolve(customReply, 'custom');
     };
     return (<LayoutGroup id="agent-escalation">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Plug, RefreshCw, Wrench } from 'lucide-react';
 import { cn, EASE_OUT_FAST } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, Button, CopyMorphButton, DrawCheckCircle, Popover, PopoverContent, PopoverTrigger, RaySpinner, ShimmerText, SpringSwitch, Tooltip, } from '../../foundations/components/ui/primitives';
 const INITIAL_SERVERS = [
     {
@@ -54,6 +55,8 @@ const INITIAL_SERVERS = [
     },
 ];
 export const McpServerStatus = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [servers, setServers] = useState(INITIAL_SERVERS);
     const timersRef = useRef(new Map());
     const tickRef = useRef(0);
@@ -72,6 +75,8 @@ export const McpServerStatus = ({ className }) => {
         };
     }, []);
     useEffect(() => {
+        if (!viewportActive)
+            return;
         const interval = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
                 return;
@@ -87,7 +92,7 @@ export const McpServerStatus = ({ className }) => {
             }));
         }, 2400);
         return () => window.clearInterval(interval);
-    }, []);
+    }, [viewportActive]);
     const reconnectServer = (id) => {
         clearServerTimers(id);
         setServers((prev) => prev.map((srv) => srv.id === id ? { ...srv, enabled: true, health: 'reconnecting' } : srv));
@@ -120,7 +125,7 @@ export const McpServerStatus = ({ className }) => {
     const exposedTools = enabledServers.reduce((sum, s) => sum + (s.health === 'reconnecting' ? 0 : s.toolCount), 0);
     const hasDegraded = servers.some((s) => s.enabled && s.health === 'degraded');
     return (<LayoutGroup id="mcp-server-status">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

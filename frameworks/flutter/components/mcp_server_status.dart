@@ -35,10 +35,12 @@ class _McpServerStatusState extends _AgComponentState<McpServerStatus> {
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic servers = _useStateVal(0, () => INITIAL_SERVERS);
     final dynamic setServers = _useStateSetter(0);
-    final _AgRef timersRef = _useRefSlot(0, () => _makeMap(null), 'timersRef');
-    final _AgRef tickRef = _useRefSlot(1, () => 0, 'tickRef');
+    final _AgRef timersRef = _useRefSlot(1, () => _makeMap(null), 'timersRef');
+    final _AgRef tickRef = _useRefSlot(2, () => 0, 'tickRef');
     dynamic clearServerTimers;
     clearServerTimers = ([dynamic id]) {
       dynamic ids = _colGet(_refCurrent(timersRef), id);
@@ -56,6 +58,9 @@ class _McpServerStatusState extends _AgComponentState<McpServerStatus> {
       };
     }, <dynamic>[]);
     _useEffectSlot(1, () {
+      if (!_bool(viewportActive)) {
+        return null;
+      }
       dynamic interval = _setInterval(() {
         if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
           return null;
@@ -73,7 +78,7 @@ class _McpServerStatusState extends _AgComponentState<McpServerStatus> {
         })]);
       }, 2400);
       return () => _clearTimer(interval);
-    }, <dynamic>[]);
+    }, <dynamic>[viewportActive]);
     dynamic reconnectServer;
     reconnectServer = ([dynamic id]) {
       _callFn(clearServerTimers, <dynamic>[id]);
@@ -103,6 +108,7 @@ class _McpServerStatusState extends _AgComponentState<McpServerStatus> {
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-3.5 flex flex-wrap items-center justify-between gap-2'),
@@ -527,6 +533,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

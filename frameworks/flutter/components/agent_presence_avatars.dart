@@ -56,6 +56,8 @@ class _AgentPresenceAvatarsState extends _AgComponentState<AgentPresenceAvatars>
   Widget build(BuildContext context) {
     final dynamic _b1 = widget.props;
     dynamic clsProp = _prop(_b1, 'cls');
+    final _AgRef rootRef = _useRefSlot(0, () => null, 'rootRef');
+    final bool viewportActive = _autoPlayActive;
     final dynamic members = _useStateVal(0, () => INITIAL_MEMBERS);
     final dynamic setMembers = _useStateSetter(0);
     final dynamic openId = _useStateVal(1, () => null);
@@ -63,6 +65,9 @@ class _AgentPresenceAvatarsState extends _AgComponentState<AgentPresenceAvatars>
     final dynamic followingId = _useStateVal(2, () => 'codex');
     final dynamic setFollowingId = _useStateSetter(2);
     _useEffectSlot(0, () {
+      if (!_bool(viewportActive)) {
+        return null;
+      }
       dynamic interval = _setInterval(() {
         if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
           return null;
@@ -77,7 +82,7 @@ class _AgentPresenceAvatarsState extends _AgComponentState<AgentPresenceAvatars>
         })]);
       }, 3400);
       return () => _clearTimer(interval);
-    }, <dynamic>[]);
+    }, <dynamic>[viewportActive]);
     dynamic followingMember = (_arrFind(members, ([dynamic m]) => (_prop(m, 'id') == followingId)) ?? null);
     dynamic humanCount = _len(_arrFilter(members, ([dynamic m]) => (_prop(m, 'kind') == 'human')));
     dynamic agentCount = _len(_arrFilter(members, ([dynamic m]) => (_prop(m, 'kind') == 'agent')));
@@ -89,6 +94,7 @@ class _AgentPresenceAvatarsState extends _AgComponentState<AgentPresenceAvatars>
       cls: _str(_cn(<dynamic>['surface-frame flex flex-col p-5', clsProp])),
       layout: 'col',
       useSurfaceFrame: true,
+      agRef: rootRef,
       children: _buildChildren(<dynamic>[
         _AgBox(
           cls: _str('mb-3.5 flex flex-wrap items-center justify-between gap-2'),
@@ -640,6 +646,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

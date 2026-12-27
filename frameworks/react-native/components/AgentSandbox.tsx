@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -1304,6 +1306,29 @@ function cn(...inputs: any[]): string {
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_ZERO_BOUNCE = { type: "spring" as const, ...tokens.springs.zeroBounce };
 
+function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
+  const [userStopped, setUserStopped] = useState(false);
+  const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
+  const active = playing && !userStopped;
+  const yieldToUser = () => {
+    setUserStopped(true);
+    setPlaying(false);
+  };
+  const resumeAutoPlay = () => {
+    setUserStopped(false);
+    setPlaying(true);
+  };
+  return {
+    inView: true,
+    hasEntered: true,
+    active,
+    playing: active,
+    setPlaying,
+    yieldToUser,
+    resumeAutoPlay,
+  };
+}
+
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1638,6 +1663,8 @@ function formatLogTs(totalSec: number, msJitter: number): string {
 }
 
 export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = __createRnRefHook(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [state, setState] = useState<SandboxState>('running');
   const [isRestarting, setIsRestarting] = useState(false);
   const [policy, setPolicy] = useState<NetworkPolicy>('locked');
@@ -1677,17 +1704,17 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
 
   // Uptime ticker
   useEffect(() => {
-    if (state !== 'running' || isRestarting) return;
+    if (state !== 'running' || isRestarting || !viewportActive) return;
     const id = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setUptimeSec((s) => s + 1);
     }, 1000);
     return () => clearInterval(id);
-  }, [state, isRestarting]);
+  }, [state, isRestarting, viewportActive]);
 
   // Calm telemetry + live stdout stream
   useEffect(() => {
-    if (state !== 'running' || isRestarting) return;
+    if (state !== 'running' || isRestarting || !viewportActive) return;
     const id = setInterval(() => {
       if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       const idx = poolIndex.current % STREAM_POOL.length;
@@ -1709,7 +1736,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
     }, 2200);
 
     return () => clearInterval(id);
-  }, [state, isRestarting]);
+  }, [state, isRestarting, viewportActive]);
 
   const handleStopOrStart = () => {
     if (isRestarting) return;
@@ -1784,7 +1811,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
   const ramPct = Math.round((ramMb / RAM_LIMIT_MB) * 100);
 
   return (
-    <LayoutGroup id="agent-sandbox"><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Box className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <LayoutGroup id="agent-sandbox"><View ref={(el) => rootRef.__bindHost?.(el)} onLayout={(e) => { rootRef.__w = e.nativeEvent.layout.width; rootRef.__h = e.nativeEvent.layout.height; rootRef.__onLayout?.(e); }} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Box className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Agent Sandbox
             </Text>
@@ -1923,7 +1950,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
                             : 'text-[var(--fg-subtle)]'
                     )])}>]</Text></View>
 <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("min-w-0 break-words text-[var(--fg-muted)]").viewStyle]}>{__rnTextWrap(line.text, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", "min-w-0 break-words text-[var(--fg-muted)]"]))}</View></View>
-              ))}</AnimatePresence></View></View></SurfaceFrame></LayoutGroup>
+              ))}</AnimatePresence></View></View></View></LayoutGroup>
   );
 };
 

@@ -44,6 +44,8 @@ import {
  * React Native Layout, Pointer & Tailwind AST Runtime Bridge
  * ------------------------------------------------------------------------ */
 
+const __rnTokens = tokens;
+
 interface __RnBoundingRect {
   left: number;
   top: number;
@@ -999,6 +1001,20 @@ const __RnGrid: React.FC<{
   );
 };
 
+function __resolveRnMotionAnim(
+  anim: any,
+  variants?: any,
+  custom?: any
+): Record<string, any> | undefined {
+  if (anim && typeof anim === 'object' && !Array.isArray(anim)) return anim;
+  if (typeof anim === 'string' && variants && typeof variants === 'object') {
+    const entry = variants[anim];
+    const resolved = typeof entry === 'function' ? entry(custom) : entry;
+    if (resolved && typeof resolved === 'object') return resolved;
+  }
+  return undefined;
+}
+
 function __resolveLucideProps(
   sizeProp: number | string | undefined,
   colorProp: string | undefined,
@@ -1594,7 +1610,7 @@ export const SegmentedFlowStepper: React.FC<{ className?: string }> = ({ classNa
 <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("hidden truncate sm:inline").viewStyle]}>{__rnTextWrap(s.label, __twText([cn('surface-frame flex flex-col p-5', className), "hidden truncate sm:inline"]))}</View></Pressable>
             );
           })}</__RnGrid>
-<View style={__tw("relative min-h-[212px] overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] p-4 shadow-[var(--shadow-hairline)]").viewStyle}><AnimatePresence mode="wait" initial={false} custom={direction}>{(Boolean(step === 0) && <View key={"step-target"} style={__tw("space-y-3.5", undefined, "center").viewStyle}><View><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]").viewStyle]}><Server className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]"]} />
+<View style={__tw("relative min-h-[212px] overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] p-4 shadow-[var(--shadow-hairline)]").viewStyle}><AnimatePresence mode="wait" initial={false} custom={direction}>{(Boolean(step === 0) && <View key={"step-target"} style={__tw("space-y-3.5", undefined, __resolveRnMotionAnim("center", SLIDE_VARIANTS, direction)).viewStyle}><View><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]").viewStyle]}><Server className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--fg-muted)]"])}>Deployment Environment</Text></View>
 <__RnGrid cols={3} classStr={"grid grid-cols-3 gap-1.5"}>{(['Staging', 'Canary 10%', 'Production'] as EnvOption[]).map((env) => (
                       <Pressable key={env} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setConfig((c) => ({ ...c, env })), __synthRnEvent(e))} style={__tw(cn(
@@ -1643,7 +1659,7 @@ export const SegmentedFlowStepper: React.FC<{ className?: string }> = ({ classNa
                             )]))}</Pressable>
                         )
                       )}</View></View></__RnGrid></View>)}
-{(Boolean(step === 1) && <View key={"step-guardrails"} style={__tw("divide-y divide-[var(--hairline)]", undefined, "center").viewStyle}><View style={__tw("flex items-center justify-between gap-3 pb-2.5").viewStyle}><View><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] font-medium text-[var(--fg)]"])}>
+{(Boolean(step === 1) && <View key={"step-guardrails"} style={__tw("divide-y divide-[var(--hairline)]", undefined, __resolveRnMotionAnim("center", SLIDE_VARIANTS, direction)).viewStyle}><View style={__tw("flex items-center justify-between gap-3 pb-2.5").viewStyle}><View><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] font-medium text-[var(--fg)]"])}>
                       Require human approval for writes
                     </Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11px] text-[var(--fg-subtle)]"])}>
@@ -1685,7 +1701,7 @@ export const SegmentedFlowStepper: React.FC<{ className?: string }> = ({ classNa
                             : 'bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]'
                         )]))}</Pressable>
                     ))}</View></View></View>)}
-{(Boolean(step === 2) && <View key={"step-review"} style={__tw("space-y-3", undefined, "center").viewStyle}><View style={__tw("flex items-center justify-between border-b border-[var(--hairline)] pb-2").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] font-medium text-[var(--fg)]"])}>
+{(Boolean(step === 2) && <View key={"step-review"} style={__tw("space-y-3", undefined, __resolveRnMotionAnim("center", SLIDE_VARIANTS, direction)).viewStyle}><View style={__tw("flex items-center justify-between border-b border-[var(--hairline)] pb-2").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] font-medium text-[var(--fg)]"])}>
                     Deployment Manifest
                   </Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code text-[11px] text-[var(--fg-subtle)]"])}>
@@ -1709,7 +1725,7 @@ export const SegmentedFlowStepper: React.FC<{ className?: string }> = ({ classNa
                     )) : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11px] text-amber-600 dark:text-amber-400"])}>
                       No guardrails enabled
                     </Text>)}</View></View>)}
-{(Boolean(step === 3) && <View key={"step-live"} style={__tw("flex min-h-[180px] flex-col items-center justify-center text-center", undefined, "center").viewStyle}><DrawCheckCircle checked size={30} />
+{(Boolean(step === 3) && <View key={"step-live"} style={__tw("flex min-h-[180px] flex-col items-center justify-center text-center", undefined, __resolveRnMotionAnim("center", SLIDE_VARIANTS, direction)).viewStyle}><DrawCheckCircle checked size={30} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[180px] flex-col items-center justify-center text-center", "mt-2.5 text-[13.5px] font-medium tracking-[-0.01em] text-[var(--fg)]"], undefined, "strong")}>
                   Agent live in {config.env}
                 </Text>

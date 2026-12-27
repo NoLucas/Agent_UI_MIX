@@ -298,11 +298,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -313,6 +344,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -321,6 +354,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -344,12 +381,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function createAgMotionValue<T = any>(init: T) {
   const sig = ref<any>(init);
@@ -564,6 +771,12 @@ type BudgetCap = (typeof BUDGET_CAPS)[number];
 const BUDGET_CAPS = [5, 10, 25, 50] as const;
 const INITIAL_SPEND = 7.42;
 const WARNING_THRESHOLD = 0.8;
+const rootRef: { current: any } = { current: null };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const viewportActive = __apActive;
 const cap = ref<BudgetCap>(10) as Ref<BudgetCap>;
 const setCap = (__next: any) => { cap.value = typeof __next === 'function' ? __next(cap.value) : __next; };
 const spend = ref<number>(INITIAL_SPEND) as Ref<number>;
@@ -616,8 +829,8 @@ const barTone = computed(() => (isFrozen.value
       : 'bg-sky-500/85'));
 __sp_smoothBarPct.start();
 watchEffect((onCleanup) => {
-  void ([isFrozen.value, cap.value]); const __cleanup = (() => {
-    if (isFrozen.value) return;
+  void ([isFrozen.value, cap.value, viewportActive.value]); const __cleanup = (() => {
+    if (isFrozen.value || !viewportActive.value) return;
     const interval = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       setSpend((prev) => Math.min(cap.value, Number((prev + 0.14).toFixed(2))));
@@ -626,8 +839,9 @@ watchEffect((onCleanup) => {
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vf_0() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vf_1() { return (cn(
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vf_1() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vf_2() { return (cn(
                 'rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150',
                 isFrozen.value
                   ? 'bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300'
@@ -635,9 +849,9 @@ function __vf_1() { return (cn(
                     ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300'
                     : 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
               )); }
-function __vf_2() { return ((spend.value !== INITIAL_SPEND || breakerFrozen.value || cap.value !== 10)); }
-function __vf_3() { return (cap.value.toFixed(0)); }
-function __vf_4() { return (isFrozen.value
+function __vf_3() { return ((spend.value !== INITIAL_SPEND || breakerFrozen.value || cap.value !== 10)); }
+function __vf_4() { return (cap.value.toFixed(0)); }
+function __vf_5() { return (isFrozen.value
                 ? isOverCap.value
                   ? 'Ceiling reached · Tool & LLM spend halted'
                   : 'Manual freeze active · No tokens billed'
@@ -648,49 +862,49 @@ function __vf_4() { return (isFrozen.value
                         ? `${Math.floor(remainingMinutes.value / 60)}h ${remainingMinutes.value % 60}m`
                         : `${remainingMinutes.value}m`
                     } runway at current pace`); }
-function __vf_5() { return (cn(
+function __vf_6() { return (cn(
                   'h-3 w-3 transition-colors duration-150',
                   isFrozen.value ? 'text-[var(--fg-subtle)]' : 'text-amber-500'
                 )); }
-function __vf_6() { return (cn('h-full rounded-full transition-colors duration-200', barTone.value)); }
-function __vf_7() { return (__agStyle({ width: `${smoothBarPct.value.toFixed(2)}%` }, null)); }
-function __vf_8() { return (__agStyle({ left: `${WARNING_THRESHOLD * 100}%` }, null)); }
-function __vlist_9() {
+function __vf_7() { return (cn('h-full rounded-full transition-colors duration-200', barTone.value)); }
+function __vf_8() { return (__agStyle({ width: `${smoothBarPct.value.toFixed(2)}%` }, null)); }
+function __vf_9() { return (__agStyle({ left: `${WARNING_THRESHOLD * 100}%` }, null)); }
+function __vlist_10() {
   return (BUDGET_CAPS || []).map((option: any, __idx: number) => {
               const active = cap.value === option;
               return { __br: 0, option, active, __idx };
             });
 }
-function __vh_10($event: any, __r_10: any, __idx_10: any) { return (() => handleSelectCap(__r_10.option))($event); }
-function __vf_11(__r_10: any, __idx_10: any) { return (cn(
+function __vh_11($event: any, __r_11: any, __idx_11: any) { return (() => handleSelectCap(__r_11.option))($event); }
+function __vf_12(__r_11: any, __idx_11: any) { return (cn(
                     'font-mono-num relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
-                    __r_10.active
+                    __r_11.active
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )); }
-function __vf_12() { return (cn(
+function __vf_13() { return (cn(
             'flex items-center justify-between gap-3 rounded-[10px] px-3.5 py-2.5 transition-colors duration-150',
             isFrozen.value
               ? 'bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.2)]'
               : 'bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]'
           )); }
-function __vf_13() { return (isFrozen.value
+function __vf_14() { return (isFrozen.value
                 ? 'Engaged · Toggle off to resume spend'
                 : 'Standby · Flip to freeze all agent spend'); }
-function __vf_14() { return (cn(
+function __vf_15() { return (cn(
                 'text-[11px] font-medium',
                 isFrozen.value ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--fg-subtle)]'
               )); }
-function __vf_15() { return (isFrozen.value ? 'Frozen' : 'Live'); }
+function __vf_16() { return (isFrozen.value ? 'Frozen' : 'Live'); }
 </script>
 
 <template>
-<div :class="__vf_0()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><template v-if="isFrozen"><ShieldOff class="h-3.5 w-3.5 text-rose-500"></ShieldOff></template><template v-else><Shield class="h-3.5 w-3.5 text-[var(--fg-muted)]"></Shield></template><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Budget Guard
-            </span><span :class="__vf_1()"><BlurSwapLabel :text="statusLabel"></BlurSwapLabel></span></div><template v-if="__vf_2()"><Button size="xs" variant="ghost" @click="handleReset($event)"><RotateCcw class="h-3 w-3"></RotateCcw>Reset
-            </Button></template></div><div class="mb-3.5 flex items-baseline justify-between gap-3"><div><div class="flex items-baseline gap-1.5"><span class="text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"><AnimatedCost :value="spend"></AnimatedCost></span><span class="font-mono-num text-[12px] text-[var(--fg-subtle)]">/ ${{ __vf_3() }}cap ({{ usedPctDisplay }}%)
-              </span></div><div class="mt-0.5 text-[11.5px] text-[var(--fg-subtle)]">{{ __vf_4() }}</div></div><div class="text-right"><div class="inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--fg)]"><Flame :class="__vf_5()"></Flame><AnimatedCost :value="burnRatePerHour"></AnimatedCost><span class="text-[11px] font-normal text-[var(--fg-subtle)]">/hr</span></div><div class="font-mono-num text-[11px] text-[var(--fg-subtle)]"><AnimatedCost :value="remainingUsd"></AnimatedCost>left
-            </div></div></div><div class="relative pt-1 pb-4"><div class="relative h-[10px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1.5px]"><div :class="__vf_6()" :style="__vf_7()"></div></div><div class="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center" :style="__vf_8()"><div class="h-[14px] w-[1.5px] rounded-full bg-amber-500/75 dark:bg-amber-400/75"></div><span class="font-mono-num mt-0.5 text-[10px] font-medium text-amber-700/90 dark:text-amber-300/85">80%
-            </span></div></div><div class="mb-3 flex items-center justify-between gap-2"><span class="text-[11.5px] font-medium text-[var(--fg-muted)]">Session cap</span><div role="radiogroup" aria-label="Session budget cap" class="inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-muted)] p-[2.5px]"><template v-for="(__r_10, __idx_10) in __vlist_9()" :key="__idx_10"><button type="button" role="radio" :aria-checked="__r_10.active" @click="__vh_10($event, __r_10, __idx_10)" :class="__vf_11(__r_10, __idx_10)"><template v-if="__r_10.active"><span class="absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template><span class="relative z-10">${{ __r_10.option }}</span></button></template></div></div><div :class="__vf_12()"><div class="min-w-0"><div class="text-[12px] font-medium text-[var(--fg)]">Circuit breaker</div><div class="text-[11px] text-[var(--fg-subtle)]">{{ __vf_13() }}</div></div><div class="flex shrink-0 items-center gap-2"><span :class="__vf_14()">{{ __vf_15() }}</span><SpringSwitch :checked="isFrozen" :onCheckedChange="handleToggleBreaker" aria-label="Toggle budget circuit breaker"></SpringSwitch></div></div></div>
+<div :ref="__vref_0" :class="__vf_1()"><div class="mb-4 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><template v-if="isFrozen"><ShieldOff class="h-3.5 w-3.5 text-rose-500"></ShieldOff></template><template v-else><Shield class="h-3.5 w-3.5 text-[var(--fg-muted)]"></Shield></template><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Budget Guard
+            </span><span :class="__vf_2()"><BlurSwapLabel :text="statusLabel"></BlurSwapLabel></span></div><template v-if="__vf_3()"><Button size="xs" variant="ghost" @click="handleReset($event)"><RotateCcw class="h-3 w-3"></RotateCcw>Reset
+            </Button></template></div><div class="mb-3.5 flex items-baseline justify-between gap-3"><div><div class="flex items-baseline gap-1.5"><span class="text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"><AnimatedCost :value="spend"></AnimatedCost></span><span class="font-mono-num text-[12px] text-[var(--fg-subtle)]">/ ${{ __vf_4() }}cap ({{ usedPctDisplay }}%)
+              </span></div><div class="mt-0.5 text-[11.5px] text-[var(--fg-subtle)]">{{ __vf_5() }}</div></div><div class="text-right"><div class="inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--fg)]"><Flame :class="__vf_6()"></Flame><AnimatedCost :value="burnRatePerHour"></AnimatedCost><span class="text-[11px] font-normal text-[var(--fg-subtle)]">/hr</span></div><div class="font-mono-num text-[11px] text-[var(--fg-subtle)]"><AnimatedCost :value="remainingUsd"></AnimatedCost>left
+            </div></div></div><div class="relative pt-1 pb-4"><div class="relative h-[10px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1.5px]"><div :class="__vf_7()" :style="__vf_8()"></div></div><div class="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center" :style="__vf_9()"><div class="h-[14px] w-[1.5px] rounded-full bg-amber-500/75 dark:bg-amber-400/75"></div><span class="font-mono-num mt-0.5 text-[10px] font-medium text-amber-700/90 dark:text-amber-300/85">80%
+            </span></div></div><div class="mb-3 flex items-center justify-between gap-2"><span class="text-[11.5px] font-medium text-[var(--fg-muted)]">Session cap</span><div role="radiogroup" aria-label="Session budget cap" class="inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-muted)] p-[2.5px]"><template v-for="(__r_11, __idx_11) in __vlist_10()" :key="__idx_11"><button type="button" role="radio" :aria-checked="__r_11.active" @click="__vh_11($event, __r_11, __idx_11)" :class="__vf_12(__r_11, __idx_11)"><template v-if="__r_11.active"><span class="absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template><span class="relative z-10">${{ __r_11.option }}</span></button></template></div></div><div :class="__vf_13()"><div class="min-w-0"><div class="text-[12px] font-medium text-[var(--fg)]">Circuit breaker</div><div class="text-[11px] text-[var(--fg-subtle)]">{{ __vf_14() }}</div></div><div class="flex shrink-0 items-center gap-2"><span :class="__vf_15()">{{ __vf_16() }}</span><SpringSwitch :checked="isFrozen" :onCheckedChange="handleToggleBreaker" aria-label="Toggle budget circuit breaker"></SpringSwitch></div></div></div>
 </template>
 
 <style scoped>

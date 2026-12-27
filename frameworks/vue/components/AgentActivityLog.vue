@@ -298,11 +298,42 @@ function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) 
 function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
 function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
 function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
+const __MOTION_PROPS = new Set(["initial","animate","exit","transition","variants","custom","whileHover","whileTap","whileFocus","whileDrag","whileInView","viewport","layout","layoutId","layoutDependency","layoutScroll","layoutRoot","drag","dragConstraints","dragElastic","dragMomentum","dragTransition","dragControls","dragListener","dragPropagation","dragSnapToOrigin","dragDirectionLock","onDrag","onDragStart","onDragEnd","onDirectionLock","onAnimationStart","onAnimationComplete","onUpdate","onLayoutAnimationStart","onLayoutAnimationComplete","transformTemplate","onHoverStart","onHoverEnd","onTap","onTapStart","onTapCancel","onPan","onPanStart","onPanEnd","onViewportEnter","onViewportLeave","inherit"]);
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
 const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
 const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
 const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
-function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
+function __agResolveVariant(anim: any, variants?: Record<string, any> | null, custom?: any): Record<string, any> | null {
+  if (typeof anim === 'string') {
+    if (variants && typeof variants === 'object' && anim in variants) {
+      const v = variants[anim];
+      return typeof v === 'function' ? v(custom) : v;
+    }
+    return null;
+  }
+  if (Array.isArray(anim) && variants && typeof variants === 'object') {
+    const out: Record<string, any> = {};
+    for (const key of anim) {
+      if (typeof key === 'string' && key in variants) {
+        const v = variants[key];
+        const obj = typeof v === 'function' ? v(custom) : v;
+        if (obj && typeof obj === 'object') Object.assign(out, obj);
+      }
+    }
+    return out;
+  }
+  if (anim && typeof anim === 'object') return anim;
+  if ((anim === undefined || anim === null) && variants && typeof variants === 'object') {
+    for (const k of ['show', 'visible', 'center', 'animate', 'active', 'open']) {
+      if (k in variants) {
+        const v = variants[k];
+        return typeof v === 'function' ? v(custom) : v;
+      }
+    }
+  }
+  return null;
+}
+function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null, drag?: any): string {
   const merged: Record<string, any> = {};
   const tfMap: Record<string, any> = {};
   const tfBase: string[] = [];
@@ -313,6 +344,8 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
       const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
       if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transitionEnd' && typeof v === 'object') { ingest(v); continue; }
+      if (typeof v === 'object') continue;
       if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
       else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
@@ -321,6 +354,10 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
   };
   ingest(base);
   ingest(anim);
+  if (drag) {
+    if (!merged.touchAction) merged.touchAction = drag === 'x' ? 'pan-y' : drag === 'y' ? 'pan-x' : 'none';
+    if (!merged.userSelect) merged.userSelect = 'none';
+  }
   const tf: string[] = [...tfBase];
   for (const [k, v] of Object.entries(tfMap)) {
     if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
@@ -344,12 +381,182 @@ function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any>
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
     const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (val === undefined || val === null || typeof val === 'object') continue;
     if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
+}
+let __agDragSeq = 0;
+function __agStartDrag(e: any, opts: any): void {
+  if (!opts || !opts.drag) return;
+  if (e && typeof e.button === 'number' && e.button !== 0) return;
+  const el = (e?.currentTarget || e?.target) as any;
+  if (!el || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+  const allowX = opts.drag === true || opts.drag === 'x' || opts.drag === '';
+  const allowY = opts.drag === true || opts.drag === 'y' || opts.drag === '';
+  if (!allowX && !allowY) return;
+  const pointerId = e?.pointerId;
+  const startX = Number(e?.clientX ?? 0);
+  const startY = Number(e?.clientY ?? 0);
+  let prevX = startX;
+  let prevY = startY;
+  const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const samples: Array<{ x: number; y: number; t: number }> = [{ x: startX, y: startY, t: nowFn() }];
+  const rawSx = opts.style?.x;
+  const rawSy = opts.style?.y;
+  const mvX = rawSx && typeof rawSx === 'object' && typeof rawSx.get === 'function' && typeof rawSx.set === 'function' ? rawSx : null;
+  const mvY = rawSy && typeof rawSy === 'object' && typeof rawSy.get === 'function' && typeof rawSy.set === 'function' ? rawSy : null;
+  const animObj = opts.anim && typeof opts.anim === 'object' ? opts.anim : null;
+  const hasAnimX = Boolean(animObj && 'x' in animObj);
+  const hasAnimY = Boolean(animObj && 'y' in animObj);
+  const cRaw = opts.constraints;
+  const isRefConstraint = Boolean(cRaw && typeof cRaw === 'object' && 'current' in cRaw);
+  const cObj = cRaw && typeof cRaw === 'object' && !isRefConstraint ? cRaw : null;
+  const isZeroBox = Boolean(cObj && ((cObj.top === 0 && cObj.bottom === 0) || (cObj.left === 0 && cObj.right === 0)));
+  const isFree = !mvX && !mvY && !hasAnimX && !hasAnimY && !opts.snapToOrigin && !isZeroBox;
+  let baseX = 0;
+  let baseY = 0;
+  if (isFree) {
+    const fp = el.__agFreePos || { x: 0, y: 0 };
+    baseX = Number(fp.x) || 0;
+    baseY = Number(fp.y) || 0;
+  } else {
+    baseX = mvX ? Number(mvX.get() ?? 0) : hasAnimX ? Number(__unwrapMV(animObj.x) ?? 0) : Number(__unwrapMV(rawSx) ?? 0);
+    baseY = mvY ? Number(mvY.get() ?? 0) : hasAnimY ? Number(__unwrapMV(animObj.y) ?? 0) : Number(__unwrapMV(rawSy) ?? 0);
+    if (!Number.isFinite(baseX)) baseX = 0;
+    if (!Number.isFinite(baseY)) baseY = 0;
+  }
+  let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+  if (isRefConstraint) {
+    const cEl = cRaw.current || el?.offsetParent || el?.parentElement || el?.parentNode;
+    if (cEl && typeof cEl.getBoundingClientRect === 'function' && typeof el.getBoundingClientRect === 'function') {
+      const cRect = cEl.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (cRect && eRect && cRect.width > 0 && cRect.height > 0) {
+        minX = baseX + (cRect.left - eRect.left);
+        maxX = baseX + (cRect.right - eRect.right);
+        minY = baseY + (cRect.top - eRect.top);
+        maxY = baseY + (cRect.bottom - eRect.bottom);
+        if (minX > maxX) { const m = (minX + maxX) * 0.5; minX = maxX = m; }
+        if (minY > maxY) { const m = (minY + maxY) * 0.5; minY = maxY = m; }
+      }
+    }
+  } else if (cObj) {
+    if (typeof cObj.left === 'number') minX = Math.min(cObj.left, baseX);
+    if (typeof cObj.right === 'number') maxX = Math.max(cObj.right, baseX);
+    if (typeof cObj.top === 'number') minY = Math.min(cObj.top, baseY);
+    if (typeof cObj.bottom === 'number') maxY = Math.max(cObj.bottom, baseY);
+  }
+  const elastic = opts.elastic === false ? 0 : opts.elastic === true ? 0.2 : typeof opts.elastic === 'number' ? Math.max(0, Math.min(1, opts.elastic)) : 0.12;
+  const clampAxis = (v: number, lo: number, hi: number): number => (v < lo ? lo - (lo - v) * elastic : v > hi ? hi + (v - hi) * elastic : v);
+  const hardClamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+  let started = false;
+  let curX = baseX;
+  let curY = baseY;
+  const token = ++__agDragSeq;
+  const pushSample = (cx: number, cy: number) => {
+    const t = nowFn();
+    samples.push({ x: cx, y: cy, t });
+    while (samples.length > 2 && t - samples[0].t > 90) samples.shift();
+  };
+  const getVelocity = (cx: number, cy: number) => {
+    const first = samples[0];
+    const dt = (nowFn() - first.t) / 1000;
+    return {
+      x: allowX && dt > 0.003 ? (cx - first.x) / dt : 0,
+      y: allowY && dt > 0.003 ? (cy - first.y) / dt : 0,
+    };
+  };
+  const makeInfo = (cx: number, cy: number, sdx: number, sdy: number) => ({
+    point: { x: cx, y: cy },
+    offset: { x: allowX ? cx - startX : 0, y: allowY ? cy - startY : 0 },
+    delta: { x: allowX ? sdx : 0, y: allowY ? sdy : 0 },
+    velocity: getVelocity(cx, cy),
+  });
+  const applyDomTf = (nx: number, ny: number, useTrans: boolean) => {
+    if (!el?.style) return;
+    const tf: string[] = [];
+    if (allowX || hasAnimX || mvX) tf.push(`translateX(${nx}px)`);
+    if (allowY || hasAnimY || mvY) tf.push(`translateY(${ny}px)`);
+    const sc = animObj?.scale ?? opts.style?.scale;
+    if (sc !== undefined && sc !== null) tf.push(`scale(${__unwrapMV(sc)})`);
+    const rot = animObj?.rotate ?? opts.style?.rotate;
+    if (rot !== undefined && rot !== null) {
+      const rv = __unwrapMV(rot);
+      tf.push(`rotate(${typeof rv === 'number' ? rv + 'deg' : rv})`);
+    }
+    el.style.transition = useTrans ? (__prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION) : 'none';
+    if (tf.length > 0) el.style.transform = tf.join(' ');
+  };
+  const onMove = (me: any) => {
+    if (pointerId !== undefined && me?.pointerId !== undefined && me.pointerId !== pointerId) return;
+    const cx = Number(me?.clientX ?? prevX);
+    const cy = Number(me?.clientY ?? prevY);
+    const rawDx = allowX ? cx - startX : 0;
+    const rawDy = allowY ? cy - startY : 0;
+    if (!started) {
+      if (Math.hypot(rawDx, rawDy) < 3) return;
+      started = true;
+      el.__agDragActive = token;
+      if (mvX) mvX.stop?.();
+      if (mvY) mvY.stop?.();
+      try { if (pointerId !== undefined) el.setPointerCapture?.(pointerId); } catch {}
+      opts.onDragStart?.(me, makeInfo(cx, cy, cx - prevX, cy - prevY));
+    }
+    pushSample(cx, cy);
+    const sdx = cx - prevX;
+    const sdy = cy - prevY;
+    prevX = cx;
+    prevY = cy;
+    curX = allowX ? clampAxis(baseX + rawDx, minX, maxX) : baseX;
+    curY = allowY ? clampAxis(baseY + rawDy, minY, maxY) : baseY;
+    applyDomTf(curX, curY, false);
+    if (mvX && allowX) mvX.set(curX);
+    if (mvY && allowY) mvY.set(curY);
+    if (typeof queueMicrotask === 'function') {
+      const snapX = curX, snapY = curY;
+      queueMicrotask(() => { if (el.__agDragActive === token) applyDomTf(snapX, snapY, false); });
+    }
+    opts.onDrag?.(me, makeInfo(cx, cy, sdx, sdy));
+  };
+  const onUp = (ue: any) => {
+    if (pointerId !== undefined && ue?.pointerId !== undefined && ue.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (!started) return;
+    if (el.__agDragActive === token) el.__agDragActive = 0;
+    try { if (pointerId !== undefined) el.releasePointerCapture?.(pointerId); } catch {}
+    if (typeof el.addEventListener === 'function') {
+      const suppress = (ce: any) => { ce?.stopPropagation?.(); ce?.preventDefault?.(); el.removeEventListener?.('click', suppress, true); };
+      el.addEventListener('click', suppress, true);
+      setTimeout(() => { el.removeEventListener?.('click', suppress, true); }, 60);
+    }
+    const cx = Number(ue?.clientX ?? prevX);
+    const cy = Number(ue?.clientY ?? prevY);
+    pushSample(cx, cy);
+    const endInfo = makeInfo(cx, cy, cx - prevX, cy - prevY);
+    if (isFree) {
+      const sx = allowX ? hardClamp(curX, minX, maxX) : 0;
+      const sy = allowY ? hardClamp(curY, minY, maxY) : 0;
+      el.__agFreePos = { x: sx, y: sy };
+      applyDomTf(sx, sy, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else if ((!mvX && allowX) || (!mvY && allowY)) {
+      const snapBackX = opts.snapToOrigin ? 0 : baseX;
+      const snapBackY = opts.snapToOrigin ? 0 : baseY;
+      applyDomTf(snapBackX, snapBackY, true);
+      opts.onDragEnd?.(ue, endInfo);
+    } else {
+      opts.onDragEnd?.(ue, endInfo);
+    }
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 function createAgMotionValue<T = any>(init: T) {
   const sig = ref<any>(init);
@@ -624,7 +831,13 @@ const FILTERS: { id: 'all' | EventKind; label: string }[] = [
   { id: 'decision', label: 'Decisions' },
   { id: 'error', label: 'Errors' },
 ];
+const rootRef: { current: any } = { current: null };
 const cursorRef: { current: any } = { current: 4 };
+const __apActive = ref(true);
+const __yieldToUser = () => { __apActive.value = false; };
+const __resumeAutoPlay = () => { __apActive.value = true; };
+const __setPlaying = (__n: any) => { __apActive.value = typeof __n === 'function' ? Boolean(__n(__apActive.value)) : Boolean(__n); };
+const viewportActive = __apActive;
 const filter = ref<'all' | EventKind>('all') as Ref<'all' | EventKind>;
 const setFilter = (__next: any) => { filter.value = typeof __next === 'function' ? __next(filter.value) : __next; };
 const paused = ref(false) as Ref<any>;
@@ -647,7 +860,8 @@ const flushBuffer = () => {
   };
 const visible = computed(() => (entries.value.filter((e) => filter.value === 'all' || e.kind === filter.value)));
 watchEffect((onCleanup) => {
-  void ([paused.value]); const __cleanup = (() => {
+  void ([paused.value, viewportActive.value]); const __cleanup = (() => {
+    if (!viewportActive.value) return;
     const id = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       const template = STREAM_POOL[cursorRef.current % STREAM_POOL.length];
@@ -668,58 +882,59 @@ watchEffect((onCleanup) => {
   })();
   if (typeof __cleanup === 'function') onCleanup(__cleanup);
 });
-function __vh_0($event: any) { return (() => setPaused(true))($event); }
-function __vh_1($event: any) { return (() => {
+function __vref_0(el: any) { const __r: any = (rootRef); if (typeof __r === 'function') __r(el); else if (__r) __r.current = el; }
+function __vh_1($event: any) { return (() => setPaused(true))($event); }
+function __vh_2($event: any) { return (() => {
           setPaused(false);
           flushBuffer();
         })($event); }
-function __vf_2() { return (cn('surface-frame flex flex-col p-5', className.value)); }
-function __vlist_3() {
+function __vf_3() { return (cn('surface-frame flex flex-col p-5', className.value)); }
+function __vlist_4() {
   return (FILTERS || []).map((f: any, __idx: number) => {
               const active = filter.value === f.id;
               return { __br: 0, f, active, __idx };
             });
 }
-function __vh_4($event: any, __r_4: any, __idx_4: any) { return (() => setFilter(__r_4.f.id))($event); }
-function __vf_5(__r_4: any, __idx_4: any) { return (cn(
+function __vh_5($event: any, __r_5: any, __idx_5: any) { return (() => setFilter(__r_5.f.id))($event); }
+function __vf_6(__r_5: any, __idx_5: any) { return (cn(
                     'relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150',
-                    __r_4.active
+                    __r_5.active
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )); }
-function __vf_6() { return (buffered.value.length > 0); }
-function __vf_7() { return (buffered.value.length === 1 ? 'event' : 'events'); }
-function __vlist_8() {
+function __vf_7() { return (buffered.value.length > 0); }
+function __vf_8() { return (buffered.value.length === 1 ? 'event' : 'events'); }
+function __vlist_9() {
   return (visible.value || []).map((entry: any, __idx: number) => {
               const isOpen = expandedId.value === entry.id;
               return { __br: 0, entry, isOpen, __idx };
             });
 }
-function __vf_9(__r_9: any, __idx_9: any) { return (__agStyle(null, { opacity: 1, y: 0 })); }
-function __vh_10($event: any, __r_9: any, __idx_9: any) { return (() => setExpandedId(__r_9.isOpen ? null : __r_9.entry.id))($event); }
-function __vf_11(__r_9: any, __idx_9: any) { return (cn(
+function __vf_10(__r_10: any, __idx_10: any) { return (__agStyle(null, { opacity: 1, y: 0 })); }
+function __vh_11($event: any, __r_10: any, __idx_10: any) { return (() => setExpandedId(__r_10.isOpen ? null : __r_10.entry.id))($event); }
+function __vf_12(__r_10: any, __idx_10: any) { return (cn(
                         'h-3 w-3 shrink-0 text-[var(--fg-subtle)] transition-transform duration-150',
-                        __r_9.isOpen && 'rotate-90'
+                        __r_10.isOpen && 'rotate-90'
                       )); }
-function __vf_12(__r_9: any, __idx_9: any) { return (cn(
+function __vf_13(__r_10: any, __idx_10: any) { return (cn(
                         'font-mono-code shrink-0 rounded-[5px] px-1.5 py-[1px] text-[10px]',
-                        __r_9.entry.kind === 'error'
+                        __r_10.entry.kind === 'error'
                           ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
                           : 'bg-[var(--surface-subtle)] text-[var(--fg-subtle)]'
                       )); }
-function __vf_13(__r_9: any, __idx_9: any) { return (cn(
+function __vf_14(__r_10: any, __idx_10: any) { return (cn(
                         'min-w-0 flex-1 truncate text-[12px]',
-                        __r_9.entry.kind === 'error'
+                        __r_10.entry.kind === 'error'
                           ? 'text-rose-600 dark:text-rose-400'
                           : 'text-[var(--fg-muted)]'
                       )); }
 </script>
 
 <template>
-<div @mouseenter="__vh_0($event)" @mouseleave="__vh_1($event)" :class="__vf_2()"><div class="mb-3 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Terminal class="h-3.5 w-3.5 text-[var(--fg-subtle)]"></Terminal><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Activity Log
+<div :ref="__vref_0" @mouseenter="__vh_1($event)" @mouseleave="__vh_2($event)" :class="__vf_3()"><div class="mb-3 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><Terminal class="h-3.5 w-3.5 text-[var(--fg-subtle)]"></Terminal><span class="text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]">Activity Log
             </span><template v-if="paused"><span class="inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--fg-muted)]"><Pause class="h-2.5 w-2.5"></Pause>Paused
-              </span></template></div><div class="surface-inset relative inline-flex items-center rounded-[8px] p-0.5 text-[11px]"><template v-for="(__r_4, __idx_4) in __vlist_3()" :key="__idx_4"><button type="button" @click="__vh_4($event, __r_4, __idx_4)" :class="__vf_5(__r_4, __idx_4)"><template v-if="__r_4.active"><span class="absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template>{{ __r_4.f.label }}</button></template></div></div><FoldPanel :open="__vf_6()"><div class="pb-2"><button type="button" @click="flushBuffer($event)" class="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-sky-500/10 py-1 text-[11px] font-medium text-sky-700 transition-colors duration-150 hover:bg-sky-500/15 dark:text-sky-300"><ArrowDown class="h-3 w-3"></ArrowDown>{{ buffered.length }}new {{ __vf_7() }}buffered
-            </button></div></FoldPanel><div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]"><template v-for="(__r_9, __idx_9) in __vlist_8()" :key="__idx_9"><div class="py-2 first:pt-2.5 last:pb-0.5" :style="__vf_9(__r_9, __idx_9)"><button type="button" @click="__vh_10($event, __r_9, __idx_9)" :aria-expanded="__r_9.isOpen" class="flex w-full cursor-pointer items-center gap-2 text-left outline-none"><ChevronRight :class="__vf_11(__r_9, __idx_9)"></ChevronRight><span class="font-mono-num w-[50px] shrink-0 text-[10.5px] text-[var(--fg-subtle)]">{{ __r_9.entry.ts }}</span><span class="w-[74px] shrink-0 truncate text-[11.5px] font-medium text-[var(--fg)]">{{ __r_9.entry.agent }}</span><span :class="__vf_12(__r_9, __idx_9)">{{ __r_9.entry.toolTag }}</span><span :class="__vf_13(__r_9, __idx_9)">{{ __r_9.entry.message }}</span></button><FoldPanel :open="__r_9.isOpen"><div class="mt-2 ml-[68px] flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5"><pre class="font-mono-code min-w-0 flex-1 overflow-x-auto text-[11px] text-[var(--fg-muted)]">{{ __r_9.entry.payload }}</pre><CopyMorphButton :text="__r_9.entry.payload"></CopyMorphButton></div></FoldPanel></div></template></div></div>
+              </span></template></div><div class="surface-inset relative inline-flex items-center rounded-[8px] p-0.5 text-[11px]"><template v-for="(__r_5, __idx_5) in __vlist_4()" :key="__idx_5"><button type="button" @click="__vh_5($event, __r_5, __idx_5)" :class="__vf_6(__r_5, __idx_5)"><template v-if="__r_5.active"><span class="absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]"></span></template>{{ __r_5.f.label }}</button></template></div></div><FoldPanel :open="__vf_7()"><div class="pb-2"><button type="button" @click="flushBuffer($event)" class="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-sky-500/10 py-1 text-[11px] font-medium text-sky-700 transition-colors duration-150 hover:bg-sky-500/15 dark:text-sky-300"><ArrowDown class="h-3 w-3"></ArrowDown>{{ buffered.length }}new {{ __vf_8() }}buffered
+            </button></div></FoldPanel><div class="divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]"><template v-for="(__r_10, __idx_10) in __vlist_9()" :key="__idx_10"><div class="py-2 first:pt-2.5 last:pb-0.5" :style="__vf_10(__r_10, __idx_10)"><button type="button" @click="__vh_11($event, __r_10, __idx_10)" :aria-expanded="__r_10.isOpen" class="flex w-full cursor-pointer items-center gap-2 text-left outline-none"><ChevronRight :class="__vf_12(__r_10, __idx_10)"></ChevronRight><span class="font-mono-num w-[50px] shrink-0 text-[10.5px] text-[var(--fg-subtle)]">{{ __r_10.entry.ts }}</span><span class="w-[74px] shrink-0 truncate text-[11.5px] font-medium text-[var(--fg)]">{{ __r_10.entry.agent }}</span><span :class="__vf_13(__r_10, __idx_10)">{{ __r_10.entry.toolTag }}</span><span :class="__vf_14(__r_10, __idx_10)">{{ __r_10.entry.message }}</span></button><FoldPanel :open="__r_10.isOpen"><div class="mt-2 ml-[68px] flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5"><pre class="font-mono-code min-w-0 flex-1 overflow-x-auto text-[11px] text-[var(--fg-muted)]">{{ __r_10.entry.payload }}</pre><CopyMorphButton :text="__r_10.entry.payload"></CopyMorphButton></div></FoldPanel></div></template></div></div>
 </template>
 
 <style scoped>

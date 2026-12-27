@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { AudioLines, Hand, Mic, MicOff, RotateCcw } from 'lucide-react';
-import { cn, EASE_OUT_FAST, SPRING_CRISP, useOlaValue } from '../../foundations/lib/utils';
+import { cn, EASE_OUT_FAST, prefersReducedMotion, SPRING_CRISP, useOlaValue } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { AnimatedCount, BlurSwapLabel, Button, Kbd, ShimmerText, Tooltip, } from '../../foundations/components/ui/primitives';
 const MODES = [
     {
@@ -54,6 +55,7 @@ export const VoiceWaveformBar = ({ className }) => {
     const [streamNonce, setStreamNonce] = useState(0);
     const [audioDb, setAudioDb] = useState(-14);
     const containerRef = useRef(null);
+    const { active: viewportActive, inView } = useAutoPlayState(containerRef);
     const rectRefs = useRef([]);
     const smoothedRef = useRef(Array.from({ length: BAR_COUNT }, () => 4));
     const velocityRef = useRef(Array.from({ length: BAR_COUNT }, () => 0));
@@ -66,11 +68,13 @@ export const VoiceWaveformBar = ({ className }) => {
     const smoothDb = Math.round(useOlaValue(audioDb, 280, 0.2));
     // Smooth word-by-word caption streaming per mode
     useEffect(() => {
-        if (mode === 'idle') {
+        if (mode === 'idle' || prefersReducedMotion()) {
             setVisibleWords(captionWords.length);
             return;
         }
-        setVisibleWords(mode === 'thinking' ? 3 : 1);
+        if (!inView)
+            return;
+        setVisibleWords((prev) => (prev > 0 && prev < captionWords.length ? prev : mode === 'thinking' ? 3 : 1));
         const intervalMs = mode === 'thinking' ? 240 : mode === 'listening' ? 165 : 135;
         const timer = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -84,13 +88,15 @@ export const VoiceWaveformBar = ({ className }) => {
             });
         }, intervalMs);
         return () => window.clearInterval(timer);
-    }, [mode, captionWords.length, streamNonce]);
+    }, [mode, captionWords.length, streamNonce, inView]);
     // Subtle live dB meter update
     useEffect(() => {
         if (mode === 'idle' || (mode === 'listening' && muted)) {
             setAudioDb(-60);
             return;
         }
+        if (!viewportActive)
+            return;
         const base = activeConfig.baseDb;
         const timer = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
@@ -100,11 +106,12 @@ export const VoiceWaveformBar = ({ className }) => {
             setAudioDb(Math.max(-60, Math.min(-4, next)));
         }, 520);
         return () => window.clearInterval(timer);
-    }, [mode, muted, activeConfig.baseDb]);
+    }, [mode, muted, activeConfig.baseDb, viewportActive]);
     // Critically damped velocity-smoothed 60fps harmonic multi-bar wave physics via RAF
     useEffect(() => {
-        const prefersReduced = typeof window !== 'undefined' &&
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!inView)
+            return;
+        const prefersReduced = prefersReducedMotion();
         let rafId = 0;
         const startTime = performance.now();
         let prevTime = startTime;
@@ -183,11 +190,13 @@ export const VoiceWaveformBar = ({ className }) => {
                     rect.setAttribute('opacity', opacity.toFixed(2));
                 }
             }
-            rafId = window.requestAnimationFrame(frame);
+            if (!prefersReduced) {
+                rafId = window.requestAnimationFrame(frame);
+            }
         };
         rafId = window.requestAnimationFrame(frame);
         return () => window.cancelAnimationFrame(rafId);
-    }, []);
+    }, [inView, mode, muted]);
     const handleSelectMode = (next) => {
         setInterruptedNote(false);
         setMode(next);

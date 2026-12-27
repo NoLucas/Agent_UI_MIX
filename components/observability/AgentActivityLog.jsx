@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Terminal, ChevronRight, Pause, ArrowDown } from 'lucide-react';
 import { cn, EASE_OUT_FAST, SPRING_CRISP } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import { CopyMorphButton, FoldPanel } from '../../foundations/components/ui/primitives';
 const STREAM_POOL = [
     {
@@ -58,6 +59,8 @@ const FILTERS = [
     { id: 'error', label: 'Errors' },
 ];
 export const AgentActivityLog = ({ className }) => {
+    const rootRef = useRef(null);
+    const { active: viewportActive } = useAutoPlayState(rootRef);
     const [filter, setFilter] = useState('all');
     const [paused, setPaused] = useState(false);
     const [expandedId, setExpandedId] = useState(null);
@@ -70,6 +73,8 @@ export const AgentActivityLog = ({ className }) => {
     })));
     // Calm live event stream with Pause-on-Hover buffering (never shifts while reading)
     useEffect(() => {
+        if (!viewportActive)
+            return;
         const id = window.setInterval(() => {
             if (typeof document !== 'undefined' && document.hidden)
                 return;
@@ -88,7 +93,7 @@ export const AgentActivityLog = ({ className }) => {
             }
         }, 3200);
         return () => window.clearInterval(id);
-    }, [paused]);
+    }, [paused, viewportActive]);
     const flushBuffer = () => {
         if (buffered.length === 0)
             return;
@@ -97,7 +102,7 @@ export const AgentActivityLog = ({ className }) => {
     };
     const visible = entries.filter((e) => filter === 'all' || e.kind === filter);
     return (<LayoutGroup id="agent-activity-log">
-      <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => {
+      <div ref={rootRef} onMouseEnter={() => setPaused(true)} onMouseLeave={() => {
             setPaused(false);
             flushBuffer();
         }} className={cn('surface-frame flex flex-col p-5', className)}>

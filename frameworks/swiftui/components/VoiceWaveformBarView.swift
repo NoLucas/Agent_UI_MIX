@@ -7,6 +7,10 @@ public struct VoiceWaveformBarView: View {
     private let p_props: AgVal
     @State private var autoPlayActive: Bool = true
     @State private var refSizes: [String: CGSize] = [:]
+    @State private var _dragOffsets: [String: CGSize] = [:]
+    @State private var _dragBases: [String: CGPoint] = [:]
+    @State private var _dragPrevTrans: [String: CGSize] = [:]
+    @State private var _pointerDownActive: Set<String> = []
     @State private var _timers = AgTimerBag()
     @State private var s_mode: AgVal
     @State private var s_muted: AgVal
@@ -23,6 +27,8 @@ public struct VoiceWaveformBarView: View {
 
     public init() {
         let _initProps: AgVal = .dict([:])
+        let v_viewportActive: AgVal = AgVal.bool(true)
+        let v_inView: AgVal = AgVal.bool(true)
         let v_clsName: AgVal = _initProps["class\u{004E}ame"]
         let v_mode: AgVal = VoiceWaveformBarView._agUnwrapInit(AgVal.str("speaking"))
         self._s_mode = State(initialValue: v_mode)
@@ -65,6 +71,8 @@ public struct VoiceWaveformBarView: View {
         self._r_mutedRef = State(initialValue: _rb_mutedRef)
         let v_mutedRef: AgVal = .dict(["current": _rb_mutedRef.current])
         self.p_props = _initProps
+        _ = v_viewportActive
+        _ = v_inView
         _ = v_clsName
         _ = v_mode
         _ = v_setMode
@@ -453,7 +461,7 @@ public struct VoiceWaveformBarView: View {
         let v_isStreaming: AgVal = _env["isStreaming"] ?? .null
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
-        return AgVal.arr([s_mode, (v_captionWords)["length"], s_streamNonce])
+        return AgVal.arr([s_mode, (v_captionWords)["length"], s_streamNonce, AgVal.bool(autoPlayActive)])
     }
 
     @MainActor
@@ -471,11 +479,17 @@ public struct VoiceWaveformBarView: View {
         let v_isStreaming: AgVal = _env["isStreaming"] ?? .null
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
-        if (AgVal.bool((s_mode).agEq(AgVal.str("idle")))).isTruthy {
+        if ((AgVal.bool((s_mode).agEq(AgVal.str("idle")))).agOr(AgVal.bool(false))).isTruthy {
             _ = ({ () -> AgVal in s_visibleWords = _agResolveNext(s_visibleWords, (v_captionWords)["length"]); return .null })()
             return AgVal.null
         }
-        _ = ({ () -> AgVal in s_visibleWords = _agResolveNext(s_visibleWords, ((AgVal.bool((s_mode).agEq(AgVal.str("thinking")))).isTruthy ? (AgVal.num(3)) : (AgVal.num(1)))); return .null })()
+        if ((AgVal.bool(autoPlayActive)).agNot).isTruthy {
+            return AgVal.null
+        }
+        _ = ({ () -> AgVal in s_visibleWords = _agResolveNext(s_visibleWords, AgVal.makeFn { _args in
+                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                return (((AgVal.bool((v_prev).agGt(AgVal.num(0)))).agAnd(AgVal.bool((v_prev).agLt((v_captionWords)["length"])))).isTruthy ? (v_prev) : (((AgVal.bool((s_mode).agEq(AgVal.str("thinking")))).isTruthy ? (AgVal.num(3)) : (AgVal.num(1)))))
+            }); return .null })()
         let v_intervalMs: AgVal = ((AgVal.bool((s_mode).agEq(AgVal.str("thinking")))).isTruthy ? (AgVal.num(240)) : (((AgVal.bool((s_mode).agEq(AgVal.str("listening")))).isTruthy ? (AgVal.num(165)) : (AgVal.num(135)))))
         let v_timer: AgVal = _timers.setInterval((v_intervalMs).doubleVal) { _ = (AgVal.makeFn { _args in
                 if ((AgVal.bool(!((AgVal.null).agTypeof).agEq(AgVal.str("undef\u{0069}ned")))).agAnd(AgVal.dict([:]))).isTruthy {
@@ -511,7 +525,7 @@ public struct VoiceWaveformBarView: View {
         let v_isStreaming: AgVal = _env["isStreaming"] ?? .null
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
-        return AgVal.arr([s_mode, s_muted, (v_activeConfig)["baseDb"]])
+        return AgVal.arr([s_mode, s_muted, (v_activeConfig)["baseDb"], AgVal.bool(autoPlayActive)])
     }
 
     @MainActor
@@ -531,6 +545,9 @@ public struct VoiceWaveformBarView: View {
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
         if ((AgVal.bool((s_mode).agEq(AgVal.str("idle")))).agOr((AgVal.bool((s_mode).agEq(AgVal.str("listening")))).agAnd(s_muted))).isTruthy {
             _ = ({ () -> AgVal in s_audioDb = _agResolveNext(s_audioDb, (AgVal.num(60)).agNeg); return .null })()
+            return AgVal.null
+        }
+        if ((AgVal.bool(autoPlayActive)).agNot).isTruthy {
             return AgVal.null
         }
         let v_base: AgVal = (v_activeConfig)["baseDb"]
@@ -563,7 +580,7 @@ public struct VoiceWaveformBarView: View {
         let v_isStreaming: AgVal = _env["isStreaming"] ?? .null
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
-        return AgVal.arr([])
+        return AgVal.arr([AgVal.bool(autoPlayActive), s_mode, s_muted])
     }
 
     @MainActor
@@ -581,7 +598,10 @@ public struct VoiceWaveformBarView: View {
         let v_isStreaming: AgVal = _env["isStreaming"] ?? .null
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
-        let v_prefersReduced: AgVal = (AgVal.bool(!((AgVal.null).agTypeof).agEq(AgVal.str("undef\u{0069}ned")))).agAnd((AgVal.dict(["matches": .bool(false), "addEventListener": AgVal.noopFn, "removeEventListener": AgVal.noopFn]))["matches"])
+        if ((AgVal.bool(autoPlayActive)).agNot).isTruthy {
+            return AgVal.null
+        }
+        let v_prefersReduced: AgVal = AgVal.bool(false)
         var v_rafId: AgVal = AgVal.num(0)
         let v_startTime: AgVal = AgVal.num(Date().timeIntervalSince1970 * 1000.0)
         var v_prevTime: AgVal = v_startTime
@@ -663,7 +683,9 @@ public struct VoiceWaveformBarView: View {
                     }
                 }
             }
-            v_rafId = _timers.setTimeout((AgVal.num(33)).doubleVal) { _ = (v_frame).call([.num(Date().timeIntervalSince1970 * 1000.0)]) }
+            if ((v_prefersReduced).agNot).isTruthy {
+                v_rafId = _timers.setTimeout((AgVal.num(33)).doubleVal) { _ = (v_frame).call([.num(Date().timeIntervalSince1970 * 1000.0)]) }
+            }
             return AgVal.null
         }
         v_rafId = _timers.setTimeout((AgVal.num(33)).doubleVal) { _ = (v_frame).call([.num(Date().timeIntervalSince1970 * 1000.0)]) }
@@ -733,6 +755,45 @@ public struct VoiceWaveformBarView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agResolveMotionAnim(_ anim: AgVal, variants: AgVal, custom: AgVal) -> AgVal {
+        if case .dict = anim { return anim }
+        if case .str(let key) = anim, !key.isEmpty, case .dict(let vd) = variants, let entry = vd[key] {
+            if case .fn(_, let f) = entry { return f([custom]) }
+            if case .dict = entry { return entry }
+        }
+        return .dict([:])
+    }
+
+    private static func _agMakePanInfo(_ v: DragGesture.Value, prev: CGSize, allowX: Bool, allowY: Bool, isStart: Bool = false) -> AgVal {
+        let pt = isStart ? v.startLocation : v.location
+        let ox = allowX && !isStart ? Double(v.translation.width) : 0.0
+        let oy = allowY && !isStart ? Double(v.translation.height) : 0.0
+        let dx = allowX && !isStart ? Double(v.translation.width - prev.width) : 0.0
+        let dy = allowY && !isStart ? Double(v.translation.height - prev.height) : 0.0
+        let vx = allowX && !isStart ? Double(v.predictedEndTranslation.width - v.translation.width) * 4.0 : 0.0
+        let vy = allowY && !isStart ? Double(v.predictedEndTranslation.height - v.translation.height) * 4.0 : 0.0
+        return .dict([
+        "point": .dict(["x": .num(Double(pt.x)), "y": .num(Double(pt.y))]),
+        "offset": .dict(["x": .num(ox), "y": .num(oy)]),
+        "delta": .dict(["x": .num(dx), "y": .num(dy)]),
+        "velocity": .dict(["x": .num(vx), "y": .num(vy)])
+        ])
+    }
+
+    private static func _agClampDragVal(_ val: Double, constraints: AgVal, minKey: String, maxKey: String, stageSpan: CGFloat?, selfSpan: CGFloat, animBase: Double) -> Double {
+        if !constraints[minKey].isNull || !constraints[maxKey].isNull {
+            let lo = constraints[minKey].isNull ? -1e9 : constraints[minKey].doubleVal
+            let hi = constraints[maxKey].isNull ? 1e9 : constraints[maxKey].doubleVal
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        if let sp = stageSpan, sp > 0 {
+            let lo = -animBase
+            let hi = Swift.max(0.0, Double(sp - selfSpan)) - animBase
+            return Swift.min(hi, Swift.max(lo, val))
+        }
+        return val
     }
 
     private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
@@ -3014,6 +3075,37 @@ private struct _AgSelectOptionButton<Label: View>: View {
         } label: {
             label()
         }
+    }
+}
+
+private struct _AgDynamicMotionModifier: ViewModifier {
+    var anim: AgVal
+
+    private static func scalar(_ v: AgVal, fallback: CGFloat) -> CGFloat {
+        if v.isNull { return fallback }
+        if case .arr(let a) = v { return a.last?.cgFloat ?? fallback }
+        return v.cgFloat
+    }
+
+    func body(content: Content) -> some View {
+        let sc = Self.scalar(anim["scale"], fallback: 1.0)
+        let scX = anim["scaleX"].isNull ? sc : Self.scalar(anim["scaleX"], fallback: 1.0)
+        let scY = anim["scaleY"].isNull ? sc : Self.scalar(anim["scaleY"], fallback: 1.0)
+        let rotZ = anim["rotate"].isNull ? Self.scalar(anim["rotateZ"], fallback: 0.0) : Self.scalar(anim["rotate"], fallback: 0.0)
+        let rotX = Self.scalar(anim["rotateX"], fallback: 0.0)
+        let rotY = Self.scalar(anim["rotateY"], fallback: 0.0)
+        let dx = Self.scalar(anim["x"], fallback: 0.0)
+        let dy = Self.scalar(anim["y"], fallback: 0.0)
+        let op = Self.scalar(anim["opacity"], fallback: 1.0)
+
+        content
+        .scaleEffect(x: scX, y: scY)
+        .rotationEffect(.degrees(Double(rotZ)))
+        .rotation3DEffect(.degrees(Double(rotX)), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
+        .rotation3DEffect(.degrees(Double(rotY)), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
+        .offset(x: dx, y: dy)
+        .opacity(Double(op))
+        .animation(AgentUI.Motion.snappy, value: anim)
     }
 }
 

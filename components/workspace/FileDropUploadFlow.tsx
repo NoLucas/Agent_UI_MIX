@@ -10,7 +10,8 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { cn, EASE_OUT_FAST, SPRING_CRISP, TRANSITION_EXIT } from '../../foundations/lib/utils';
+import { cn, EASE_OUT_FAST, prefersReducedMotion, SPRING_CRISP, TRANSITION_EXIT } from '../../foundations/lib/utils';
+import { useInViewport } from '../../foundations/lib/useViewportAutoPlay';
 import {
   AnimatedCount,
   Button,
@@ -83,6 +84,10 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
   const [files, setFiles] = useState<IngestedFile[]>(INITIAL_FILES);
   const [isDragging, setIsDragging] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { inView } = useInViewport(rootRef);
+  const inViewRef = useRef(true);
+  inViewRef.current = inView;
   const dragDepthRef = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const timersRef = useRef<Map<string, number>>(new Map());
@@ -103,17 +108,19 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
     kind: IngestedFile['kind']
   ) => {
     const id = `${name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const reduced = prefersReducedMotion();
     const nextFile: IngestedFile = {
       id,
       name,
       sizeKb,
       estimatedTokens,
-      progress: 4,
-      status: 'uploading',
+      progress: reduced ? 100 : 4,
+      status: reduced ? 'indexed' : 'uploading',
       kind,
     };
 
     setFiles((prev) => [nextFile, ...prev]);
+    if (reduced) return;
 
     const stepTickMs = 90;
     const stepIncrement = Math.max(
@@ -122,7 +129,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
     );
 
     const timerId = window.setInterval(() => {
-      if (typeof document !== 'undefined' && document.hidden) return;
+      if (!inViewRef.current || (typeof document !== 'undefined' && document.hidden)) return;
       setFiles((prev) =>
         prev.map((item) => {
           if (item.id !== id) return item;
@@ -198,7 +205,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
   );
 
   return (
-    <div className={cn('surface-frame flex flex-col p-5', className)}>
+    <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
       {/* Header */}
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

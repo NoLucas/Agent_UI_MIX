@@ -126,7 +126,7 @@ class _DistributionDonutCardState extends _AgComponentState<DistributionDonutCar
                     dynamic isDimmed = _and((activeId != null), () => (!_bool(isActive)));
                     final dynamic _b2 = _laggedStagger(_prop(seg, 'index'), _len(segments), <String, dynamic>{'lagRatio': 0.14, 'itemDuration': 0.4, 'maxTotalDelay': 0.2});
                     dynamic delay = _prop(_b2, 'delay');
-                    return _AgSvgNode('circle', <String, dynamic>{'cx': CENTER, 'cy': CENTER, 'r': RADIUS, 'fill': 'none', 'stroke': _prop(seg, 'color'), 'strokeDasharray': CIRCUMFERENCE, 'strokeLinecap': 'butt', 'transform': 'rotate(${_str(_prop(seg, 'startAngle'))} ${_str(CENTER)} ${_str(CENTER)})', 'animate': <String, dynamic>{'strokeDashoffset': _prop(seg, 'targetOffset'), 'strokeWidth': (_bool(isActive) ? STROKE_ACTIVE : STROKE_BASE), 'opacity': (_bool(isDimmed) ? 0.36 : 1)}, 'onMouseEnter': () => _callFn(setHoveredId, <dynamic>[_prop(seg, 'id')]), 'onClick': () => _callFn(setPinnedId, <dynamic>[([dynamic prev]) => (((prev == _prop(seg, 'id')) ? null : _prop(seg, 'id')))]), 'cls': 'cursor-pointer'}, <dynamic>[]);
+                    return _AgSvgNode('circle', <String, dynamic>{'cx': CENTER, 'cy': CENTER, 'r': RADIUS, 'fill': 'none', 'stroke': _prop(seg, 'color'), 'strokeDasharray': CIRCUMFERENCE, 'strokeLinecap': 'butt', 'transform': 'rotate(${_str(_prop(seg, 'startAngle'))} ${_str(CENTER)} ${_str(CENTER)})', 'onMouseEnter': () => _callFn(setHoveredId, <dynamic>[_prop(seg, 'id')]), 'onClick': () => _callFn(setPinnedId, <dynamic>[([dynamic prev]) => (((prev == _prop(seg, 'id')) ? null : _prop(seg, 'id')))]), 'cls': 'cursor-pointer', 'animate': <String, dynamic>{'strokeDashoffset': _prop(seg, 'targetOffset'), 'strokeWidth': (_bool(isActive) ? STROKE_ACTIVE : STROKE_BASE), 'opacity': (_bool(isDimmed) ? 0.36 : 1)}}, <dynamic>[]);
                   }), _AgSvgNode('g', <String, dynamic>{'pointerEvents': 'none'}, <dynamic>[_arrMap(segments, ([dynamic seg]) => _AgSvgNode('line', <String, dynamic>{'x1': _prop(seg, 'sepX1'), 'y1': _prop(seg, 'sepY1'), 'x2': _prop(seg, 'sepX2'), 'y2': _prop(seg, 'sepY2'), 'stroke': 'var(--surface)', 'strokeWidth': 2.75, 'strokeLinecap': 'butt'}, <dynamic>[])), _AgSvgNode('circle', <String, dynamic>{'cx': CENTER, 'cy': CENTER, 'r': INNER_KNOCKOUT_R, 'fill': 'var(--surface)'}, <dynamic>[]), _AgSvgNode('circle', <String, dynamic>{'cx': CENTER, 'cy': CENTER, 'r': (_num(INNER_KNOCKOUT_R) - _num(5.5)), 'fill': 'none', 'stroke': 'var(--chart-grid)', 'strokeWidth': 0.75, 'vectorEffect': 'non-scaling-stroke'}, <dynamic>[])])]),
                   _AgPositioned(cls: _str('pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center'), style: null, animate: null, child: _AgBox(
                     cls: _str('pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center'),
@@ -448,6 +448,8 @@ class _AgDomEl {
     }
   }
 }
+
+
 
 
 

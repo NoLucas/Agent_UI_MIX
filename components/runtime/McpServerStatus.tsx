@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { Plug, RefreshCw, Wrench } from 'lucide-react';
 import { cn, EASE_OUT_FAST } from '../../foundations/lib/utils';
+import { useAutoPlayState } from '../../foundations/lib/useViewportAutoPlay';
 import {
   AnimatedCount,
   Button,
@@ -83,6 +84,8 @@ const INITIAL_SERVERS: McpServer[] = [
 ];
 
 export const McpServerStatus: React.FC<{ className?: string }> = ({ className }) => {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: viewportActive } = useAutoPlayState(rootRef);
   const [servers, setServers] = useState<McpServer[]>(INITIAL_SERVERS);
   const timersRef = useRef<Map<string, number[]>>(new Map());
   const tickRef = useRef(0);
@@ -103,6 +106,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
   }, []);
 
   useEffect(() => {
+    if (!viewportActive) return;
     const interval = window.setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
       tickRef.current += 1;
@@ -119,7 +123,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
     }, 2400);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [viewportActive]);
 
   const reconnectServer = (id: string) => {
     clearServerTimers(id);
@@ -179,7 +183,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
 
   return (
     <LayoutGroup id="mcp-server-status">
-      <div className={cn('surface-frame flex flex-col p-5', className)}>
+      <div ref={rootRef} className={cn('surface-frame flex flex-col p-5', className)}>
         {/* Header */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
