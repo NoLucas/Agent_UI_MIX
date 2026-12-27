@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline Milestone Rail — Agent UI Mix</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f8f9fb; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .demo-shell { max-width: 560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <ag-timeline-milestone-rail></ag-timeline-milestone-rail>
+  </div>
+
+  <script type="module">
+    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n";
+    const __SVG_NS = 'http://www.w3.org/2000/svg';
+    const __SVG_TAGS = new Set(["svg","defs","pattern","linearGradient","radialGradient","stop","clipPath","mask","g","path","circle","ellipse","rect","line","polyline","polygon","text","tspan","foreignObject","filter","feGaussianBlur","feOffset","feBlend","feColorMatrix","feMerge","feMergeNode","feDropShadow","feComposite","feFlood","feMorphology","feTurbulence","feDisplacementMap","marker","symbol","use","image"]);
+
+    "use strict";
+function cn(...inputs) {
+    const out = [];
+    const push = (v) => {
+        if (!v)
+            return;
+        if (typeof v === 'string' || typeof v === 'number')
+            out.push(String(v));
+        else if (Array.isArray(v))
+            v.forEach(push);
+        else if (typeof v === 'object')
+            Object.entries(v).forEach(([k, ok]) => { if (ok)
+                out.push(k); });
+    };
+    inputs.forEach(push);
+    return out.join(' ');
+}
+const EASE_OUT_FAST = [0.22, 1, 0.36, 1];
+const EASE_AFFECTUI = EASE_OUT_FAST;
+const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
+const EASE_AFFECTUI_SWEEP = [0.19, 1, 0.22, 1];
+const EASE_CHART = [0.32, 0.72, 0.24, 1];
+const EASE_CHART_GLIDE = EASE_CHART;
+const EASE_IN_OUT_SMOOTH = [0.4, 0, 0.2, 1];
+const EXIT_RATIO = 0.72;
+const DECELERATION_NORMAL = 0.998;
+const DECELERATION_FAST = 0.992;
+function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring', duration, bounce }; }
+const SPRING_CRISP = perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = SPRING_CRISP;
+const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = SPRING_SHEET;
+const SPRING_SOFT = perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function interpolateRange(v, inMin, inMax, outMin, outMax) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
+function perceptualScale(t) { return 0.96 + 0.04 * clamp01(t); }
+function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+function opticalDuration(px) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
+function projectVelocity(v, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
+function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) {
+    if (v >= min && v <= max)
+        return v;
+    const over = v < min ? min - v : v - max;
+    const safeDim = Math.max(1e-3, dim);
+    const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
+    return v < min ? min - damped : max + damped;
+}
+function laggedStagger(i, total, opts) {
+    const dur = opts?.itemDuration ?? 0.28;
+    const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
+    return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
+}
+function staggerFrom(i, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+const __UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'scale', 'scaleX', 'scaleY', 'pathLength', 'fillOpacity', 'strokeOpacity', 'stopOpacity', 'columnCount', 'gridRow', 'gridColumn']);
+function __agStyle(base, anim) {
+    const merged = { ...(base || {}) };
+    const tf = [];
+    if (merged.transform)
+        tf.push(String(merged.transform));
+    if (anim && typeof anim === 'object') {
+        for (const [k, raw] of Object.entries(anim)) {
+            const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+            if (v === undefined || v === null)
+                continue;
+            if (k === 'x')
+                tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'y')
+                tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'scale')
+                tf.push(`scale(${v})`);
+            else if (k === 'scaleX')
+                tf.push(`scaleX(${v})`);
+            else if (k === 'scaleY')
+                tf.push(`scaleY(${v})`);
+            else if (k === 'rotate' || k === 'rotateZ')
+                tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateX')
+                tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateY')
+                tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'pathLength') {
+                merged.strokeDasharray = '1 1';
+                merged.strokeDashoffset = String(1 - Number(v));
+            }
+            else
+                merged[k] = v;
+        }
+        if (!merged.transition)
+            merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    }
+    if (tf.length > 0)
+        merged.transform = tf.join(' ');
+    const parts = [];
+    for (const [k, raw] of Object.entries(merged)) {
+        if (raw === undefined || raw === null || raw === false)
+            continue;
+        if (k === 'cssText') {
+            parts.push(String(raw));
+            continue;
+        }
+        const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+        const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+        const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
+        parts.push(`${cssKey}:${cssVal}`);
+    }
+    return parts.join(';');
+}
+function formatDuration(sec) {
+    if (sec === undefined || sec === null)
+        return '0s';
+    const s = Math.max(0, Math.floor(sec));
+    if (s < 60)
+        return `${s}s`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}m ${rem.toString().padStart(2, '0')}s`;
+}
+function defaultFormatCost(usd) { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
+function __statusPillMeta(status) {
+    const s = status ?? 'queued';
+    const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+    const label = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+    return { cls: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
+}
+    "use strict";
+const __LUCIDE_ICONS = {
+    "ArrowRight": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Calendar": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "FileCheck2": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Flag": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "RotateCcw": [["circle", { "cx": "12", "cy": "12", "r": "8" }]]
+};
+
+    const __Frag = Symbol('Fragment');
+    function __h(tag, props, ...children) {
+      const flat = [];
+      const push = (c) => {
+        if (c === null || c === undefined || typeof c === 'boolean') return;
+        if (Array.isArray(c)) c.forEach(push);
+        else flat.push(c);
+      };
+      children.forEach(push);
+      if (tag === __Frag) return flat;
+      if (typeof tag === 'function') return tag({ ...(props || {}), children: flat.length <= 1 ? flat[0] : flat });
+      return { tag, props: props || {}, children: flat };
+    }
+
+    function __renderLucide(name, p = {}) {
+      const nodes = __LUCIDE_ICONS[name] || [];
+      return __h('svg', { viewBox: '0 0 24 24', width: p.size ?? 16, height: p.size ?? 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', className: p.className || p.class || '', style: p.style, 'aria-hidden': 'true' },
+        nodes.map(([t, a]) => __h(t, a))
+      );
+    }
+    const ArrowRight = (p) => __renderLucide("ArrowRight", p);
+const Calendar = (p) => __renderLucide("Calendar", p);
+const FileCheck2 = (p) => __renderLucide("FileCheck2", p);
+const Flag = (p) => __renderLucide("Flag", p);
+const RotateCcw = (p) => __renderLucide("RotateCcw", p);
+
+    // Minimal hooks runtime bound to the active Custom Element instance
+    let __inst = null;
+    const React = { createElement: __h, Fragment: __Frag, forwardRef: (fn) => fn, memo: (fn) => fn };
+    function useId() {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = 'ag-' + Math.random().toString(36).slice(2, 8);
+      return i.hooks[idx];
+    }
+    function useRef(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = { current: init ?? null };
+      return i.hooks[idx];
+    }
+    function useState(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = typeof init === 'function' ? init() : init;
+      const set = (next) => {
+        const val = typeof next === 'function' ? next(i.hooks[idx]) : next;
+        if (!Object.is(val, i.hooks[idx])) { i.hooks[idx] = val; i.schedule(); }
+      };
+      return [i.hooks[idx], set];
+    }
+    function useMemo(factory, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.memos[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps[k]))) {
+        i.memos[idx] = { val: factory(), deps };
+      }
+      return i.memos[idx].val;
+    }
+    function useCallback(fn, deps) { return useMemo(() => fn, deps); }
+    function useEffect(cb, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.effects[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps?.[k]))) {
+        i.pendingEffects.push({ idx, cb, deps });
+      }
+    }
+    const useLayoutEffect = useEffect;
+    function useAutoPlayState() {
+      const [active, setActive] = useState(true);
+      return { inView: active, hasEntered: true, active, playing: active, inViewport: active, setPlaying: setActive, yieldToUser: () => setActive(false), resumeAutoPlay: () => setActive(true) };
+    }
+    const useInViewport = useAutoPlayState;
+    function useCriticallyDampedValue(target) { return target; }
+    function useOlaValue(target) { return target; }
+    function useOlaPoint(x, y) { return typeof x === 'object' && x !== null ? x : { x: x ?? 0, y: y ?? 0 }; }
+    function useMotionValue(init) { return { get: () => init, set: () => {} }; }
+    function useSpring(v) { return v; }
+    function useTransform(v) { return v; }
+
+    // Motion & Quiet Studio Primitives
+    const LayoutGroup = (p) => p.children;
+    const AnimatePresence = (p) => p.children;
+    const TooltipProvider = (p) => p.children;
+    const motion = new Proxy({}, {
+      get: (_, tag) => (p) => {
+        const { animate, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
+        return __h(String(tag), { ...rest, style: __agStyle(style, animate) }, children);
+      }
+    });
+    function Button(p) {
+      const v = p.variant ?? 'secondary', sz = p.size ?? 'sm';
+      const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
+      const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
+      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
+    }
+    function AnimatedCount(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `${p.prefix ?? ''}${typeof p.value === 'number' ? p.value.toLocaleString('en-US') : (p.value ?? '')}${p.suffix ?? ''}`); }
+    function AnimatedCost(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `$${Number(p.value ?? 0).toFixed(p.decimals ?? 2)}`); }
+    function BlurSwapLabel(p) { return __h('span', { className: cn('inline-block transition-opacity duration-150', p.className) }, p.text ?? ''); }
+    function FoldPanel(p) { return __h('div', { className: cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: cn('ag-fold-inner', p.innerClassName) }, p.children)); }
+    function CopyMorphButton(p) {
+      const [copied, setCopied] = useState(false);
+      return __h('button', { type: 'button', className: cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
+    }
+    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
+    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
+    function SpinnerRing(p) { return RaySpinner({ size: 14, className: p.className }); }
+    function AnimatedCheck(p) { return __h('svg', { viewBox: '0 0 14 14', fill: 'none', className: p.className ?? 'h-2.5 w-2.5', 'aria-hidden': 'true' }, __h('path', { d: 'M2.8 7.3L5.6 10.2L11.4 3.8', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })); }
+    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
+    function ShimmerText(p) { return __h('span', { className: cn(p.active !== false && 'animate-pulse', p.className) }, p.text ?? p.children); }
+    function Kbd(p) { return __h('kbd', { className: cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
+    function Tooltip(p) { return __h('span', { title: typeof p.content === 'string' ? p.content : undefined }, p.children); }
+    function Popover(p) { return __h('div', {}, p.children); }
+    function PopoverTrigger(p) { return __h('div', {}, p.children); }
+    function PopoverContent(p) { return __h('div', { className: p.className, onClick: p.onClick }, p.children); }
+    function FixedSkeleton(p) { return __h('div', { style: p.style, className: cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
+    function ToolBadgeCluster(p) { return __h('span', { className: cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
+    function AgentStatusPill(p) { return __h('span', { className: cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
+    function StatusPill(p) {
+      const s = p.status ?? 'queued';
+      const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+      const lbl = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
+    }
+    function ToolChip(p) { return __h('span', { className: cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
+    
+
+    "use strict";
+const MILESTONES = [
+    {
+        id: 'spec',
+        title: 'Spec',
+        date: 'Apr 02',
+        owner: 'Architect Agent',
+        summary: 'Finalized multi-turn tool schema, latency budgets, and deterministic fallback contracts.',
+        tools: ['doc', 'sparkle'],
+        deliverables: [
+            { id: 's1', label: 'Agent contract RFC', artifact: 'rfc-091.md', metric: 'Approved' },
+            { id: 's2', label: 'Guardrail boundary matrix', artifact: 'policy.yaml', metric: '14 rules' },
+            { id: 's3', label: 'Golden eval rubric', artifact: 'rubric-v4.json', metric: '240 cases' },
+        ],
+    },
+    {
+        id: 'prototype',
+        title: 'Prototype',
+        date: 'Apr 05',
+        owner: 'Builder Agent',
+        summary: 'Implemented parallel tool dispatch and streaming cache hooks across staging workers.',
+        tools: ['code', 'terminal'],
+        deliverables: [
+            { id: 'p1', label: 'Async tool dispatcher', artifact: 'runner.ts', metric: '+38% faster' },
+            { id: 'p2', label: 'Prompt prefix caching', artifact: 'cache-kv.ts', metric: '74% hit' },
+            { id: 'p3', label: 'Integration smoke suite', artifact: 'smoke.log', metric: '68/68 pass' },
+        ],
+    },
+    {
+        id: 'eval-gate',
+        title: 'Eval Gate',
+        date: 'Apr 08',
+        owner: 'Evaluator Agent',
+        summary: 'Validating regression threshold (>= 95% pass rate) and p95 latency ceiling on shadow replay.',
+        tools: ['chart', 'shield'],
+        deliverables: [
+            { id: 'e1', label: 'Shadow replay benchmark', artifact: 'eval-run-48.json', metric: '96.4% pass' },
+            { id: 'e2', label: 'PII & prompt-injection audit', artifact: 'redteam.pdf', metric: '0 leaks' },
+            { id: 'e3', label: 'Token cost variance check', artifact: 'cost-diff.csv', metric: '-11.2%' },
+        ],
+    },
+    {
+        id: 'release',
+        title: 'Release',
+        date: 'Apr 11',
+        owner: 'Release Guard',
+        summary: 'Progressive 10% -> 50% -> 100% traffic ramp with automated rollback trigger on error spike.',
+        tools: ['github', 'database'],
+        deliverables: [
+            { id: 'r1', label: 'Signed container attestation', artifact: 'v2.9.0.sig', metric: 'Verified' },
+            { id: 'r2', label: 'Canary SLO monitor', artifact: 'slo-guard.json', metric: 'p99 < 420ms' },
+            { id: 'r3', label: 'Rollback snapshot', artifact: 'snap-v2.8.4', metric: 'Ready' },
+        ],
+    },
+];
+const TimelineMilestoneRail = ({ className }) => {
+    const uid = useId().replace(/:/g, '');
+    // completedCount = 2 => Spec & Prototype done, Eval Gate active, Release upcoming
+    const [completedCount, setCompletedCount] = useState(2);
+    const [selectedIdx, setSelectedIdx] = useState(2);
+    const isSprintComplete = completedCount >= MILESTONES.length;
+    const getMilestoneStatus = (idx) => {
+        if (idx < completedCount)
+            return 'done';
+        if (idx === completedCount)
+            return 'running';
+        return 'queued';
+    };
+    const advanceSprint = () => {
+        if (isSprintComplete)
+            return;
+        const nextCompleted = Math.min(MILESTONES.length, completedCount + 1);
+        setCompletedCount(nextCompleted);
+        setSelectedIdx(Math.min(MILESTONES.length - 1, nextCompleted));
+    };
+    const resetSprint = () => {
+        setCompletedCount(2);
+        setSelectedIdx(2);
+    };
+    const selected = MILESTONES[selectedIdx];
+    const selectedStatus = getMilestoneStatus(selectedIdx);
+    // Spine extends smoothly from node 0 center to the active (or final) node center
+    const spineProgress = Math.min(1, completedCount / (MILESTONES.length - 1));
+    return (__h(LayoutGroup, { id: `timeline-milestone-rail-${uid}` },
+        __h("div", { className: cn('surface-frame flex flex-col p-5', className) },
+            __h("div", { className: "mb-4 flex flex-wrap items-center justify-between gap-2" },
+                __h("div", { className: "flex items-center gap-2" },
+                    __h(Flag, { className: "h-3.5 w-3.5", style: { color: 'var(--chart-blue)' } }),
+                    __h("span", { className: "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]" }, "Sprint Milestones"),
+                    __h("span", { className: "font-mono-num text-[11.5px] text-[var(--fg-subtle)]" },
+                        "\u00B7 ",
+                        __h(BlurSwapLabel, { text: `${completedCount}/${MILESTONES.length} complete` }))),
+                __h("div", { className: "flex items-center gap-1.5" },
+                    !isSprintComplete && (__h(Button, { size: "xs", variant: "sky", onClick: advanceSprint },
+                        completedCount === MILESTONES.length - 1 ? 'Ship release' : 'Pass gate',
+                        __h(ArrowRight, { className: "h-3 w-3" }))),
+                    __h(Button, { size: "xs", variant: "ghost", onClick: resetSprint },
+                        __h(RotateCcw, { className: "h-3 w-3" }),
+                        "Reset"))),
+            __h("div", { className: "relative pt-1 pb-2" },
+                __h("div", { className: "pointer-events-none absolute top-[23px] right-[12.5%] left-[12.5%] h-[2px] overflow-hidden rounded-full bg-[var(--surface-muted)]" },
+                    __h(motion.div, { initial: false, animate: { scaleX: spineProgress }, transition: { duration: 0.38, ease: EASE_CHART }, style: { transformOrigin: 'left center' }, className: cn('relative h-full w-full overflow-hidden rounded-full transition-colors duration-200', isSprintComplete ? 'bg-emerald-500/85' : 'bg-sky-500/80') },
+                        __h("span", { key: `spine-shine-${completedCount}`, className: "ui-bar-shine pointer-events-none absolute inset-0" }))),
+                __h("div", { className: "relative grid grid-cols-4 gap-1.5" }, MILESTONES.map((milestone, idx) => {
+                    const status = getMilestoneStatus(idx);
+                    const isSelected = idx === selectedIdx;
+                    const isDone = status === 'done';
+                    const isRunning = status === 'running';
+                    return (__h("button", { key: milestone.id, type: "button", "aria-current": isSelected ? 'step' : undefined, onClick: () => setSelectedIdx(idx), className: cn('relative flex cursor-pointer flex-col items-center rounded-[9px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35', isSelected
+                            ? 'text-[var(--fg)]'
+                            : 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70') },
+                        isSelected && (__h(motion.span, { layoutId: `milestone-active-focus-${uid}`, transition: SPRING_CRISP, className: "pointer-events-none absolute inset-0 rounded-[9px] bg-[var(--surface-subtle)]" })),
+                        __h("span", { className: "relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] ring-[3px] ring-[var(--surface)]" }, isDone ? (__h(DrawCheckCircle, { checked: true, size: 19, className: "!bg-emerald-600 dark:!bg-emerald-500" })) : isRunning ? (__h("span", { className: "flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400" },
+                            __h(RaySpinner, { size: 12 }))) : (__h("span", { className: "flex h-5 w-5 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--fg-subtle)]" },
+                            __h("span", { className: "h-1.5 w-1.5 rounded-full bg-zinc-400/70 dark:bg-zinc-600" })))),
+                        __h("span", { className: cn('relative z-10 mt-1.5 text-[11.5px] font-medium tracking-[-0.01em]', isSelected || isDone || isRunning
+                                ? 'text-[var(--fg)]'
+                                : 'text-[var(--fg-subtle)]') }, milestone.title),
+                        __h("span", { className: "font-mono-num relative z-10 mt-0.5 text-[10px] text-[var(--fg-subtle)]" }, milestone.date)));
+                }))),
+            __h("div", { className: "surface-inset mt-2.5 overflow-hidden p-3.5" },
+                __h(AnimatePresence, { mode: "wait", initial: false },
+                    __h(motion.div, { key: `${selected.id}-${selectedStatus}`, initial: { opacity: 0, y: 4 }, animate: { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT_FAST } }, exit: { opacity: 0, y: -3, transition: { duration: 0.13, ease: EASE_OUT_FAST } } },
+                        __h("div", { className: "flex flex-wrap items-center justify-between gap-2" },
+                            __h("div", { className: "flex flex-wrap items-center gap-2" },
+                                __h("span", { className: "text-[12.5px] font-medium text-[var(--fg)]" }, selected.title),
+                                __h("span", { className: "inline-flex items-center gap-1 text-[11px] text-[var(--fg-subtle)]" },
+                                    __h(Calendar, { className: "h-3 w-3" }),
+                                    selected.date),
+                                __h("span", { className: "text-[11px] text-[var(--fg-subtle)]" },
+                                    "\u00B7 ",
+                                    selected.owner),
+                                __h(ToolBadgeCluster, { tools: selected.tools, size: "xs" })),
+                            __h(StatusPill, { status: selectedStatus })),
+                        __h("p", { className: "mt-1.5 text-[12px] leading-relaxed text-[var(--fg-muted)]" }, selected.summary),
+                        __h("div", { className: "mt-3 divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]" }, selected.deliverables.map((item, itemIdx) => {
+                            const itemDone = selectedStatus === 'done' ||
+                                (selectedStatus === 'running' && itemIdx < 2);
+                            const itemRunning = selectedStatus === 'running' && !itemDone;
+                            return (__h("div", { key: item.id, className: "flex items-center justify-between gap-2 py-2 first:pt-2.5 last:pb-0.5" },
+                                __h("div", { className: "flex min-w-0 items-center gap-2" },
+                                    itemDone ? (__h(DrawCheckCircle, { checked: true, size: 15, className: "!bg-emerald-600 dark:!bg-emerald-500" })) : itemRunning ? (__h("span", { className: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sky-500/12 text-sky-600 dark:text-sky-400" },
+                                        __h(RaySpinner, { size: 11 }))) : (__h("span", { className: "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--fg-subtle)]" },
+                                        __h(FileCheck2, { className: "h-2.5 w-2.5" }))),
+                                    __h("span", { "data-done": itemDone ? 'true' : 'false', className: cn('ui-strike-line truncate text-[11.5px] font-medium', itemDone ? 'text-[var(--fg-muted)]' : 'text-[var(--fg)]') }, itemRunning ? (__h(ShimmerText, { active: true }, item.label)) : (item.label)),
+                                    __h("span", { className: "font-mono-code hidden text-[10.5px] text-[var(--fg-subtle)] sm:inline" }, item.artifact)),
+                                __h("span", { className: "font-mono-num shrink-0 rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[10.5px] text-[var(--fg-muted)]" }, item.metric)));
+                        }))))))));
+};
+
+    // Persistent in-place DOM/SVG reconciler (preserves refs, transitions, backdrop-filter & input focus)
+    function __patchProps(el, nextProps, prevProps, isSvg) {
+      el.__ev = el.__ev || {};
+      for (const k of Object.keys(prevProps)) {
+        if (!(k in nextProps) && !k.startsWith('on') && k !== 'key' && k !== 'ref') {
+          el.removeAttribute(k === 'className' ? 'class' : k);
+        }
+      }
+      for (const [k, v] of Object.entries(nextProps)) {
+        if (k === 'key' || k === 'children') continue;
+        if (k === 'ref') { if (v && typeof v === 'object') v.current = el; else if (typeof v === 'function') v(el); continue; }
+        if (k.startsWith('on') && typeof v === 'function') {
+          const ev = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && k === 'onChange' ? 'input' : k === 'onDoubleClick' ? 'dblclick' : k.slice(2).toLowerCase();
+          if (!el.__ev[ev]) {
+            const fn = (e) => el.__ev[ev]?.fn?.(e);
+            el.addEventListener(ev, fn);
+            el.__ev[ev] = { fn: v };
+          } else {
+            el.__ev[ev].fn = v;
+          }
+          continue;
+        }
+        if (k === 'style') {
+          const cssStr = typeof v === 'string' ? v : __agStyle(v, null);
+          if (el.getAttribute('style') !== cssStr) el.setAttribute('style', cssStr);
+          continue;
+        }
+        if (k === 'className' || k === 'class') {
+          const cls = v || '';
+          if (el.getAttribute('class') !== cls) el.setAttribute('class', cls);
+          continue;
+        }
+        if (!isSvg && (k === 'value' || k === 'checked' || k === 'disabled')) {
+          if (el[k] !== v) el[k] = v;
+          continue;
+        }
+        if (v === false || v === null || v === undefined) el.removeAttribute(k);
+        else {
+          const attrName = isSvg && k !== 'viewBox' && k !== 'gradientUnits' && k !== 'patternUnits' && k !== 'patternTransform' && k !== 'preserveAspectRatio'
+            ? k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+            : k === 'htmlFor' ? 'for' : k;
+          el.setAttribute(attrName, v === true ? '' : String(v));
+        }
+      }
+    }
+
+    function __reconcile(parent, vnode, oldDom, inSvg = false) {
+      if (vnode === null || vnode === undefined || typeof vnode === 'boolean') {
+        if (oldDom) parent.removeChild(oldDom);
+        return null;
+      }
+      if (typeof vnode === 'string' || typeof vnode === 'number') {
+        const txt = String(vnode);
+        if (oldDom && oldDom.nodeType === 3) {
+          if (oldDom.nodeValue !== txt) oldDom.nodeValue = txt;
+          return oldDom;
+        }
+        const tn = document.createTextNode(txt);
+        if (oldDom) parent.replaceChild(tn, oldDom); else parent.appendChild(tn);
+        return tn;
+      }
+      const isSvg = inSvg || __SVG_TAGS.has(vnode.tag);
+      let el = oldDom;
+      if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== vnode.tag.toLowerCase()) {
+        el = isSvg ? document.createElementNS(__SVG_NS, vnode.tag) : document.createElement(vnode.tag);
+        el.__props = {};
+        if (oldDom) parent.replaceChild(el, oldDom); else parent.appendChild(el);
+      }
+      __patchProps(el, vnode.props, el.__props || {}, isSvg);
+      el.__props = vnode.props;
+
+      const flatKids = [];
+      const flatten = (arr) => arr.forEach((c) => Array.isArray(c) ? flatten(c) : flatKids.push(c));
+      flatten(vnode.children || []);
+
+      const curNodes = Array.from(el.childNodes);
+      const max = Math.max(flatKids.length, curNodes.length);
+      for (let i = 0; i < max; i++) {
+        if (i >= flatKids.length) {
+          if (curNodes[i] && curNodes[i].parentNode === el) el.removeChild(curNodes[i]);
+        } else {
+          __reconcile(el, flatKids[i], curNodes[i] || null, isSvg);
+        }
+      }
+      return el;
+    }
+
+    class TimelineMilestoneRailElement extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this.hooks = [];
+        this.memos = [];
+        this.effects = [];
+        this.pendingEffects = [];
+        this.hookIdx = 0;
+        this.scheduled = false;
+        this.rootDom = null;
+      }
+      connectedCallback() {
+        const styleEl = document.createElement('style');
+        styleEl.textContent = __STYLE_TEXT;
+        this.mountEl = document.createElement('div');
+        this.mountEl.className = 'ag-root';
+        this.shadowRoot.replaceChildren(styleEl, this.mountEl);
+        this.renderNow();
+      }
+      disconnectedCallback() {
+        for (const ef of this.effects) { if (typeof ef?.cleanup === 'function') ef.cleanup(); }
+      }
+      schedule() {
+        if (this.scheduled) return;
+        this.scheduled = true;
+        queueMicrotask(() => { this.scheduled = false; if (this.isConnected) this.renderNow(); });
+      }
+      renderNow() {
+        __inst = this;
+        this.hookIdx = 0;
+        this.pendingEffects = [];
+        const vtree = TimelineMilestoneRail({ className: this.getAttribute('class') || '' });
+        __inst = null;
+        this.rootDom = __reconcile(this.mountEl, Array.isArray(vtree) ? __h('div', {}, vtree) : vtree, this.rootDom, false);
+        for (const p of this.pendingEffects) {
+          const prev = this.effects[p.idx];
+          if (typeof prev?.cleanup === 'function') prev.cleanup();
+          const cleanup = p.cb();
+          this.effects[p.idx] = { deps: p.deps, cleanup };
+        }
+      }
+    }
+
+    if (!customElements.get('ag-timeline-milestone-rail')) {
+      customElements.define('ag-timeline-milestone-rail', TimelineMilestoneRailElement);
+    }
+  </script>
+</body>
+</html>

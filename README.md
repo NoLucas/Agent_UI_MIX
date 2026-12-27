@@ -201,14 +201,14 @@ Other MCP clients (Cursor, Codex, Antigravity, VS Code):
 | --- | --- | --- | --- |
 | **React (TypeScript)** | `.tsx` | 79 native components + full foundations | [`components/`](./components) |
 | **React (JavaScript)** | `.jsx` | 79 lossless AST-compiled components | [`components/`](./components) |
-| **Vue 3** | `.vue` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 3 foundation files) | [`frameworks/vue/`](./frameworks/vue) |
-| **Svelte 5** | `.svelte` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/svelte/`](./frameworks/svelte) |
-| **HTML / JS** | `.html` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/html/`](./frameworks/html) |
-| **Angular 19** | `.component.ts` | 8 handcrafted + 71 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/angular/`](./frameworks/angular) |
-| **SolidJS** | `.tsx` | 8 handcrafted + 71 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/solid/`](./frameworks/solid) |
-| **React Native** | `.tsx` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/react-native/`](./frameworks/react-native) |
-| **Flutter (Dart)** | `.dart` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/flutter/`](./frameworks/flutter) |
-| **SwiftUI** | `.swift` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/swiftui/`](./frameworks/swiftui) |
+| **Vue 3** | `.vue` | **79 native `.vue` components** (12 handcrafted + 67 1:1 AST-compiled) + 3 foundation files | [`frameworks/vue/`](./frameworks/vue) |
+| **Svelte 5** | `.svelte` | **79 native `.svelte` components** (12 handcrafted + 67 1:1 AST-compiled) + 2 foundation files | [`frameworks/svelte/`](./frameworks/svelte) |
+| **HTML / JS** | `.html` | **79 native `.html` Web Components** (12 handcrafted + 67 1:1 AST-compiled) + 2 foundation files | [`frameworks/html/`](./frameworks/html) |
+| **Angular 19** | `.component.ts` | **79 native Angular 19 components** (8 handcrafted + 71 1:1 AST-compiled) + 2 foundation files | [`frameworks/angular/`](./frameworks/angular) |
+| **SolidJS** | `.tsx` | **79 native SolidJS components** (8 handcrafted + 71 1:1 AST-compiled) + 2 foundation files | [`frameworks/solid/`](./frameworks/solid) |
+| **React Native** | `.tsx` | **79 native React Native components** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/react-native/`](./frameworks/react-native) |
+| **Flutter (Dart)** | `.dart` | **79 native Flutter Dart 3 widgets** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/flutter/`](./frameworks/flutter) |
+| **SwiftUI** | `.swift` | **79 native SwiftUI views** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/swiftui/`](./frameworks/swiftui) |
 
 ## 79 Free Components
 

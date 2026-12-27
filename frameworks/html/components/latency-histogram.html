@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latency Histogram — Agent UI Mix</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f8f9fb; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .demo-shell { max-width: 560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <ag-latency-histogram></ag-latency-histogram>
+  </div>
+
+  <script type="module">
+    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n";
+    const __SVG_NS = 'http://www.w3.org/2000/svg';
+    const __SVG_TAGS = new Set(["svg","defs","pattern","linearGradient","radialGradient","stop","clipPath","mask","g","path","circle","ellipse","rect","line","polyline","polygon","text","tspan","foreignObject","filter","feGaussianBlur","feOffset","feBlend","feColorMatrix","feMerge","feMergeNode","feDropShadow","feComposite","feFlood","feMorphology","feTurbulence","feDisplacementMap","marker","symbol","use","image"]);
+
+    "use strict";
+function cn(...inputs) {
+    const out = [];
+    const push = (v) => {
+        if (!v)
+            return;
+        if (typeof v === 'string' || typeof v === 'number')
+            out.push(String(v));
+        else if (Array.isArray(v))
+            v.forEach(push);
+        else if (typeof v === 'object')
+            Object.entries(v).forEach(([k, ok]) => { if (ok)
+                out.push(k); });
+    };
+    inputs.forEach(push);
+    return out.join(' ');
+}
+const EASE_OUT_FAST = [0.22, 1, 0.36, 1];
+const EASE_AFFECTUI = EASE_OUT_FAST;
+const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
+const EASE_AFFECTUI_SWEEP = [0.19, 1, 0.22, 1];
+const EASE_CHART = [0.32, 0.72, 0.24, 1];
+const EASE_CHART_GLIDE = EASE_CHART;
+const EASE_IN_OUT_SMOOTH = [0.4, 0, 0.2, 1];
+const EXIT_RATIO = 0.72;
+const DECELERATION_NORMAL = 0.998;
+const DECELERATION_FAST = 0.992;
+function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring', duration, bounce }; }
+const SPRING_CRISP = perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = SPRING_CRISP;
+const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = SPRING_SHEET;
+const SPRING_SOFT = perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function interpolateRange(v, inMin, inMax, outMin, outMax) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
+function perceptualScale(t) { return 0.96 + 0.04 * clamp01(t); }
+function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+function opticalDuration(px) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
+function projectVelocity(v, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
+function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) {
+    if (v >= min && v <= max)
+        return v;
+    const over = v < min ? min - v : v - max;
+    const safeDim = Math.max(1e-3, dim);
+    const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
+    return v < min ? min - damped : max + damped;
+}
+function laggedStagger(i, total, opts) {
+    const dur = opts?.itemDuration ?? 0.28;
+    const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
+    return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
+}
+function staggerFrom(i, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+function buildSmoothPath(points) {
+    if (!points || points.length === 0)
+        return '';
+    if (points.length === 1)
+        return `M ${points[0].x} ${points[0].y}`;
+    if (points.length === 2)
+        return `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y}`;
+    const n = points.length;
+    const dx = [], dy = [], m = [];
+    for (let i = 0; i < n - 1; i++) {
+        dx[i] = points[i + 1].x - points[i].x;
+        dy[i] = points[i + 1].y - points[i].y;
+        m[i] = dx[i] !== 0 ? dy[i] / dx[i] : 0;
+    }
+    const t = new Array(n).fill(0);
+    t[0] = m[0];
+    t[n - 1] = m[n - 2];
+    for (let i = 1; i < n - 1; i++)
+        t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+        if (Math.abs(m[i]) < 1e-6) {
+            t[i] = 0;
+            t[i + 1] = 0;
+        }
+        else {
+            const a = t[i] / m[i], b = t[i + 1] / m[i], h = Math.hypot(a, b);
+            if (h > 3) {
+                t[i] = (3 / h) * a * m[i];
+                t[i + 1] = (3 / h) * b * m[i];
+            }
+        }
+    }
+    let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+    for (let i = 0; i < n - 1; i++) {
+        const p0 = points[i], p1 = points[i + 1], seg = dx[i] / 3;
+        d += ` C ${(p0.x + seg).toFixed(2)} ${(p0.y + t[i] * seg).toFixed(2)}, ${(p1.x - seg).toFixed(2)} ${(p1.y - t[i + 1] * seg).toFixed(2)}, ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+    }
+    return d;
+}
+const __UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'scale', 'scaleX', 'scaleY', 'pathLength', 'fillOpacity', 'strokeOpacity', 'stopOpacity', 'columnCount', 'gridRow', 'gridColumn']);
+function __agStyle(base, anim) {
+    const merged = { ...(base || {}) };
+    const tf = [];
+    if (merged.transform)
+        tf.push(String(merged.transform));
+    if (anim && typeof anim === 'object') {
+        for (const [k, raw] of Object.entries(anim)) {
+            const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+            if (v === undefined || v === null)
+                continue;
+            if (k === 'x')
+                tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'y')
+                tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'scale')
+                tf.push(`scale(${v})`);
+            else if (k === 'scaleX')
+                tf.push(`scaleX(${v})`);
+            else if (k === 'scaleY')
+                tf.push(`scaleY(${v})`);
+            else if (k === 'rotate' || k === 'rotateZ')
+                tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateX')
+                tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateY')
+                tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'pathLength') {
+                merged.strokeDasharray = '1 1';
+                merged.strokeDashoffset = String(1 - Number(v));
+            }
+            else
+                merged[k] = v;
+        }
+        if (!merged.transition)
+            merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    }
+    if (tf.length > 0)
+        merged.transform = tf.join(' ');
+    const parts = [];
+    for (const [k, raw] of Object.entries(merged)) {
+        if (raw === undefined || raw === null || raw === false)
+            continue;
+        if (k === 'cssText') {
+            parts.push(String(raw));
+            continue;
+        }
+        const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+        const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+        const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
+        parts.push(`${cssKey}:${cssVal}`);
+    }
+    return parts.join(';');
+}
+    "use strict";
+const __LUCIDE_ICONS = {
+    "BarChart3": [["circle", { "cx": "12", "cy": "12", "r": "8" }]]
+};
+
+    const __Frag = Symbol('Fragment');
+    function __h(tag, props, ...children) {
+      const flat = [];
+      const push = (c) => {
+        if (c === null || c === undefined || typeof c === 'boolean') return;
+        if (Array.isArray(c)) c.forEach(push);
+        else flat.push(c);
+      };
+      children.forEach(push);
+      if (tag === __Frag) return flat;
+      if (typeof tag === 'function') return tag({ ...(props || {}), children: flat.length <= 1 ? flat[0] : flat });
+      return { tag, props: props || {}, children: flat };
+    }
+
+    function __renderLucide(name, p = {}) {
+      const nodes = __LUCIDE_ICONS[name] || [];
+      return __h('svg', { viewBox: '0 0 24 24', width: p.size ?? 16, height: p.size ?? 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', className: p.className || p.class || '', style: p.style, 'aria-hidden': 'true' },
+        nodes.map(([t, a]) => __h(t, a))
+      );
+    }
+    const BarChart3 = (p) => __renderLucide("BarChart3", p);
+
+    // Minimal hooks runtime bound to the active Custom Element instance
+    let __inst = null;
+    const React = { createElement: __h, Fragment: __Frag, forwardRef: (fn) => fn, memo: (fn) => fn };
+    function useId() {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = 'ag-' + Math.random().toString(36).slice(2, 8);
+      return i.hooks[idx];
+    }
+    function useRef(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = { current: init ?? null };
+      return i.hooks[idx];
+    }
+    function useState(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = typeof init === 'function' ? init() : init;
+      const set = (next) => {
+        const val = typeof next === 'function' ? next(i.hooks[idx]) : next;
+        if (!Object.is(val, i.hooks[idx])) { i.hooks[idx] = val; i.schedule(); }
+      };
+      return [i.hooks[idx], set];
+    }
+    function useMemo(factory, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.memos[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps[k]))) {
+        i.memos[idx] = { val: factory(), deps };
+      }
+      return i.memos[idx].val;
+    }
+    function useCallback(fn, deps) { return useMemo(() => fn, deps); }
+    function useEffect(cb, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.effects[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps?.[k]))) {
+        i.pendingEffects.push({ idx, cb, deps });
+      }
+    }
+    const useLayoutEffect = useEffect;
+    function useAutoPlayState() {
+      const [active, setActive] = useState(true);
+      return { inView: active, hasEntered: true, active, playing: active, inViewport: active, setPlaying: setActive, yieldToUser: () => setActive(false), resumeAutoPlay: () => setActive(true) };
+    }
+    const useInViewport = useAutoPlayState;
+    function useCriticallyDampedValue(target) { return target; }
+    function useOlaValue(target) { return target; }
+    function useOlaPoint(x, y) { return typeof x === 'object' && x !== null ? x : { x: x ?? 0, y: y ?? 0 }; }
+    function useMotionValue(init) { return { get: () => init, set: () => {} }; }
+    function useSpring(v) { return v; }
+    function useTransform(v) { return v; }
+
+    // Motion & Quiet Studio Primitives
+    const LayoutGroup = (p) => p.children;
+    const AnimatePresence = (p) => p.children;
+    const TooltipProvider = (p) => p.children;
+    const motion = new Proxy({}, {
+      get: (_, tag) => (p) => {
+        const { animate, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
+        return __h(String(tag), { ...rest, style: __agStyle(style, animate) }, children);
+      }
+    });
+    function Button(p) {
+      const v = p.variant ?? 'secondary', sz = p.size ?? 'sm';
+      const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
+      const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
+      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
+    }
+    function AnimatedCount(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `${p.prefix ?? ''}${typeof p.value === 'number' ? p.value.toLocaleString('en-US') : (p.value ?? '')}${p.suffix ?? ''}`); }
+    function AnimatedCost(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `$${Number(p.value ?? 0).toFixed(p.decimals ?? 2)}`); }
+    function BlurSwapLabel(p) { return __h('span', { className: cn('inline-block transition-opacity duration-150', p.className) }, p.text ?? ''); }
+    function FoldPanel(p) { return __h('div', { className: cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: cn('ag-fold-inner', p.innerClassName) }, p.children)); }
+    function CopyMorphButton(p) {
+      const [copied, setCopied] = useState(false);
+      return __h('button', { type: 'button', className: cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
+    }
+    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
+    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
+    function SpinnerRing(p) { return RaySpinner({ size: 14, className: p.className }); }
+    function AnimatedCheck(p) { return __h('svg', { viewBox: '0 0 14 14', fill: 'none', className: p.className ?? 'h-2.5 w-2.5', 'aria-hidden': 'true' }, __h('path', { d: 'M2.8 7.3L5.6 10.2L11.4 3.8', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })); }
+    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
+    function ShimmerText(p) { return __h('span', { className: cn(p.active !== false && 'animate-pulse', p.className) }, p.text ?? p.children); }
+    function Kbd(p) { return __h('kbd', { className: cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
+    function Tooltip(p) { return __h('span', { title: typeof p.content === 'string' ? p.content : undefined }, p.children); }
+    function Popover(p) { return __h('div', {}, p.children); }
+    function PopoverTrigger(p) { return __h('div', {}, p.children); }
+    function PopoverContent(p) { return __h('div', { className: p.className, onClick: p.onClick }, p.children); }
+    function FixedSkeleton(p) { return __h('div', { style: p.style, className: cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
+    function ToolBadgeCluster(p) { return __h('span', { className: cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
+    function AgentStatusPill(p) { return __h('span', { className: cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
+    function StatusPill(p) {
+      const s = p.status ?? 'queued';
+      const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+      const lbl = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
+    }
+    function ToolChip(p) { return __h('span', { className: cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
+    
+
+    "use strict";
+const METRIC_DATA = {
+    ttft: {
+        id: 'ttft',
+        label: 'TTFT',
+        fullLabel: 'Time to first token',
+        targetMs: 320,
+        buckets: [
+            { minMs: 40, maxMs: 80, count: 410 },
+            { minMs: 80, maxMs: 120, count: 1620 },
+            { minMs: 120, maxMs: 160, count: 2940 },
+            { minMs: 160, maxMs: 200, count: 3180 },
+            { minMs: 200, maxMs: 240, count: 2390 },
+            { minMs: 240, maxMs: 280, count: 1580 },
+            { minMs: 280, maxMs: 320, count: 1020 },
+            { minMs: 320, maxMs: 360, count: 640 },
+            { minMs: 360, maxMs: 400, count: 410 },
+            { minMs: 400, maxMs: 440, count: 270 },
+            { minMs: 440, maxMs: 480, count: 175 },
+            { minMs: 480, maxMs: 520, count: 112 },
+            { minMs: 520, maxMs: 560, count: 74 },
+            { minMs: 560, maxMs: 600, count: 52 },
+            { minMs: 600, maxMs: 640, count: 36 },
+            { minMs: 640, maxMs: 720, count: 28 },
+        ],
+    },
+    turn: {
+        id: 'turn',
+        label: 'Turn',
+        fullLabel: 'End-to-end agent turn',
+        targetMs: 2400,
+        buckets: [
+            { minMs: 200, maxMs: 450, count: 290 },
+            { minMs: 450, maxMs: 700, count: 840 },
+            { minMs: 700, maxMs: 950, count: 1680 },
+            { minMs: 950, maxMs: 1200, count: 2460 },
+            { minMs: 1200, maxMs: 1450, count: 2710 },
+            { minMs: 1450, maxMs: 1700, count: 2150 },
+            { minMs: 1700, maxMs: 1950, count: 1540 },
+            { minMs: 1950, maxMs: 2200, count: 1090 },
+            { minMs: 2200, maxMs: 2450, count: 760 },
+            { minMs: 2450, maxMs: 2700, count: 510 },
+            { minMs: 2700, maxMs: 2950, count: 340 },
+            { minMs: 2950, maxMs: 3200, count: 220 },
+            { minMs: 3200, maxMs: 3450, count: 145 },
+            { minMs: 3450, maxMs: 3700, count: 96 },
+            { minMs: 3700, maxMs: 3950, count: 64 },
+            { minMs: 3950, maxMs: 4400, count: 48 },
+        ],
+    },
+    tool: {
+        id: 'tool',
+        label: 'Tool',
+        fullLabel: 'MCP & tool roundtrip',
+        targetMs: 420,
+        buckets: [
+            { minMs: 20, maxMs: 60, count: 1420 },
+            { minMs: 60, maxMs: 100, count: 2890 },
+            { minMs: 100, maxMs: 140, count: 2640 },
+            { minMs: 140, maxMs: 180, count: 1980 },
+            { minMs: 180, maxMs: 220, count: 1490 },
+            { minMs: 220, maxMs: 260, count: 1120 },
+            { minMs: 260, maxMs: 300, count: 860 },
+            { minMs: 300, maxMs: 340, count: 690 },
+            { minMs: 340, maxMs: 380, count: 540 },
+            { minMs: 380, maxMs: 420, count: 410 },
+            { minMs: 420, maxMs: 460, count: 295 },
+            { minMs: 460, maxMs: 500, count: 205 },
+            { minMs: 500, maxMs: 540, count: 148 },
+            { minMs: 540, maxMs: 580, count: 96 },
+            { minMs: 580, maxMs: 620, count: 68 },
+            { minMs: 620, maxMs: 700, count: 54 },
+        ],
+    },
+};
+const METRIC_ORDER = ['ttft', 'turn', 'tool'];
+const W = 540;
+const H = 200;
+const PAD = { top: 24, right: 12, bottom: 26, left: 38 };
+const PLOT_W = W - PAD.left - PAD.right;
+const PLOT_H = H - PAD.top - PAD.bottom;
+const BASELINE_Y = PAD.top + PLOT_H;
+function computePercentile(buckets, total, q) {
+    const target = total * q;
+    let cumulative = 0;
+    for (let i = 0; i < buckets.length; i++) {
+        const b = buckets[i];
+        const next = cumulative + b.count;
+        if (next >= target) {
+            const within = b.count > 0 ? (target - cumulative) / b.count : 0;
+            const ms = Math.round(b.minMs + within * (b.maxMs - b.minMs));
+            const plotFraction = (i + within) / buckets.length;
+            return { ms, bucketIndex: i, plotFraction };
+        }
+        cumulative = next;
+    }
+    const last = buckets[buckets.length - 1];
+    return { ms: last.maxMs, bucketIndex: buckets.length - 1, plotFraction: 0.98 };
+}
+function formatCountTick(n) {
+    if (n === 0)
+        return '0';
+    if (n >= 1000) {
+        const k = n / 1000;
+        return Number.isInteger(k) ? `${k}k` : `${k.toFixed(1)}k`;
+    }
+    return `${n}`;
+}
+const LatencyHistogram = ({ className }) => {
+    const uid = useId().replace(/:/g, '');
+    const [metric, setMetric] = useState('ttft');
+    const [hoveredIdx, setHoveredIdx] = useState(null);
+    const [focusedPercentile, setFocusedPercentile] = useState(null);
+    const plotRef = useRef(null);
+    const dataset = METRIC_DATA[metric];
+    const stats = useMemo(() => {
+        const total = dataset.buckets.reduce((acc, b) => acc + b.count, 0);
+        const maxCount = Math.max(...dataset.buckets.map((b) => b.count), 1);
+        const peakIndex = dataset.buckets.findIndex((b) => b.count === maxCount);
+        const niceCeiling = Math.ceil(maxCount / 1000) * 1000;
+        const stepCount = niceCeiling / 1000;
+        const yTicks = Array.from({ length: stepCount + 1 }, (_, i) => i * 1000);
+        const p50 = computePercentile(dataset.buckets, total, 0.5);
+        const p95 = computePercentile(dataset.buckets, total, 0.95);
+        const p99 = computePercentile(dataset.buckets, total, 0.99);
+        let running = 0;
+        const cumulativePcts = dataset.buckets.map((b) => {
+            running += b.count;
+            return Math.min(100, Math.round((running / total) * 1000) / 10);
+        });
+        return { total, maxCount, peakIndex, niceCeiling, yTicks, p50, p95, p99, cumulativePcts };
+    }, [dataset]);
+    const geometry = useMemo(() => {
+        const n = dataset.buckets.length;
+        const slotW = PLOT_W / n;
+        const barGap = 4;
+        const barW = Math.max(4, slotW - barGap);
+        const bars = dataset.buckets.map((b, i) => {
+            const centerX = PAD.left + slotW * (i + 0.5);
+            const x = centerX - barW / 2;
+            const barH = Math.max(3, (b.count / stats.niceCeiling) * PLOT_H);
+            const y = BASELINE_Y - barH;
+            return {
+                ...b,
+                i,
+                x,
+                y,
+                barW,
+                barH,
+                centerX,
+                sharePct: ((b.count / stats.total) * 100).toFixed(1),
+                cdfPct: stats.cumulativePcts[i],
+            };
+        });
+        const curvePts = bars.map((b) => ({ x: b.centerX, y: b.y }));
+        const densityPath = buildSmoothPath(curvePts);
+        const densityAreaPath = curvePts.length > 0
+            ? `${densityPath} L ${curvePts[curvePts.length - 1].x.toFixed(2)} ${BASELINE_Y} L ${curvePts[0].x.toFixed(2)} ${BASELINE_Y} Z`
+            : '';
+        return { bars, densityPath, densityAreaPath };
+    }, [dataset.buckets, stats]);
+    const activeIdx = hoveredIdx !== null
+        ? hoveredIdx
+        : focusedPercentile !== null
+            ? stats[focusedPercentile].bucketIndex
+            : null;
+    const activeBar = activeIdx !== null ? geometry.bars[activeIdx] : null;
+    const inspectedBar = activeBar ?? geometry.bars[stats.peakIndex];
+    const getBucketMeta = (idx) => {
+        if (idx <= stats.p50.bucketIndex) {
+            return {
+                label: '≤ P50',
+                badgeClass: 'bg-zinc-500/[0.09] text-zinc-700 dark:bg-zinc-400/14 dark:text-zinc-300',
+                colorVar: 'var(--chart-slate-line)',
+            };
+        }
+        if (idx <= stats.p95.bucketIndex) {
+            return {
+                label: 'P50–P95',
+                badgeClass: 'bg-sky-500/[0.12] text-sky-700 dark:bg-sky-400/16 dark:text-sky-300',
+                colorVar: 'var(--chart-blue)',
+            };
+        }
+        if (idx <= stats.p99.bucketIndex) {
+            return {
+                label: 'P95–P99',
+                badgeClass: 'bg-amber-500/[0.13] text-amber-700 dark:bg-amber-400/16 dark:text-amber-300',
+                colorVar: 'var(--chart-amber)',
+            };
+        }
+        return {
+            label: '> P99 tail',
+            badgeClass: 'bg-rose-500/[0.12] text-rose-700 dark:bg-rose-400/16 dark:text-rose-300',
+            colorVar: 'var(--chart-red)',
+        };
+    };
+    const inspectedMeta = getBucketMeta(inspectedBar.i);
+    const activeMeta = activeBar ? getBucketMeta(activeBar.i) : null;
+    const handlePointerMove = (e) => {
+        const rect = plotRef.current?.getBoundingClientRect();
+        if (!rect || rect.width <= 0)
+            return;
+        const relX = ((e.clientX - rect.left) / rect.width) * W;
+        const clamped = Math.max(PAD.left, Math.min(W - PAD.right - 0.001, relX));
+        const idx = Math.floor(((clamped - PAD.left) / PLOT_W) * dataset.buckets.length);
+        setHoveredIdx(Math.max(0, Math.min(dataset.buckets.length - 1, idx)));
+    };
+    const percentileChips = [
+        {
+            key: 'p50',
+            label: 'P50',
+            sublabel: 'Median',
+            value: stats.p50.ms,
+            colorVar: 'var(--chart-slate-line)',
+        },
+        {
+            key: 'p95',
+            label: 'P95',
+            sublabel: 'Tail',
+            value: stats.p95.ms,
+            colorVar: 'var(--chart-blue)',
+        },
+        {
+            key: 'p99',
+            label: 'P99',
+            sublabel: 'Extreme',
+            value: stats.p99.ms,
+            colorVar: 'var(--chart-amber)',
+        },
+    ];
+    const xTickIndices = [0, 5, 10, dataset.buckets.length - 1];
+    const densityFillId = `latency-density-fill-${uid}`;
+    const barClipId = `latency-bar-clip-${uid}`;
+    const activeLeftPct = activeBar ? (activeBar.centerX / W) * 100 : 0;
+    const activeTopPct = activeBar ? (activeBar.y / H) * 100 : 0;
+    const tooltipSide = activeLeftPct > 56 ? 'left' : 'right';
+    const markerX = (plotFraction) => ((PAD.left + Math.min(0.97, plotFraction) * PLOT_W) / W) * 100;
+    return (__h(LayoutGroup, { id: `latency-histogram-${uid}` },
+        __h("div", { className: cn('surface-frame font-mono-num flex flex-col p-5', className) },
+            __h("div", { className: "mb-3.5 flex flex-wrap items-start justify-between gap-2" },
+                __h("div", null,
+                    __h("div", { className: "flex items-center gap-2" },
+                        __h(BarChart3, { className: "h-3.5 w-3.5", style: { color: 'var(--chart-blue)' } }),
+                        __h("span", { className: "text-[13px] font-medium tracking-[-0.012em] text-[var(--fg-strong)]" }, "Latency Histogram"),
+                        __h("span", { className: "text-[11px] text-[var(--fg-subtle)]" },
+                            "\u00B7 ",
+                            stats.total.toLocaleString('en-US'),
+                            " reqs")),
+                    __h("div", { className: "mt-0.5 text-[11px] text-[var(--fg-subtle)]" },
+                        dataset.fullLabel,
+                        " \u00B7 SLA \u2264 ",
+                        dataset.targetMs,
+                        " ms")),
+                __h("div", { role: "tablist", "aria-label": "Latency metric", className: "inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-subtle)] p-0.5 text-[11px]" }, METRIC_ORDER.map((key) => {
+                    const active = metric === key;
+                    return (__h("button", { key: key, type: "button", role: "tab", "aria-selected": active, onClick: () => {
+                            setMetric(key);
+                            setHoveredIdx(null);
+                        }, className: cn('relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150', active
+                            ? 'text-[var(--fg-strong)]'
+                            : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]') },
+                        active && (__h(motion.span, { layoutId: `latency-metric-pill-${uid}`, transition: SPRING_CRISP, className: "absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]" })),
+                        __h("span", null, METRIC_DATA[key].label)));
+                }))),
+            __h("div", { className: "surface-inset mb-3.5 grid grid-cols-3 divide-x divide-[var(--hairline)] overflow-hidden" }, percentileChips.map((chip) => {
+                const isFocused = focusedPercentile === chip.key;
+                return (__h("button", { key: chip.key, type: "button", onMouseEnter: () => setFocusedPercentile(chip.key), onMouseLeave: () => setFocusedPercentile(null), onClick: () => setFocusedPercentile((prev) => (prev === chip.key ? null : chip.key)), className: cn('cursor-pointer px-3 py-2 text-left transition-colors duration-150 outline-none hover:bg-[var(--surface-hover)]', isFocused && 'bg-[var(--surface-hover)]') },
+                    __h("div", { className: "flex items-center justify-between gap-1 text-[10.5px] text-[var(--fg-subtle)]" },
+                        __h("span", { className: "inline-flex items-center gap-1.5 font-medium text-[var(--fg-muted)]" },
+                            __h("span", { className: "h-1.5 w-1.5 rounded-full", style: { backgroundColor: chip.colorVar } }),
+                            chip.label),
+                        __h("span", { className: "hidden sm:inline" }, chip.sublabel)),
+                    __h("div", { className: "mt-1 text-[15px] font-medium leading-none tracking-[-0.02em] text-[var(--fg-strong)]" },
+                        __h(AnimatedCount, { value: chip.value, suffix: " ms" }))));
+            })),
+            __h("div", { ref: plotRef, onPointerMove: handlePointerMove, onPointerDown: handlePointerMove, onPointerLeave: () => setHoveredIdx(null), className: "relative w-full cursor-crosshair touch-none select-none" },
+                __h("svg", { key: metric, viewBox: `0 0 ${W} ${H}`, className: "block h-auto w-full overflow-visible", role: "img", "aria-label": `${dataset.fullLabel} latency distribution histogram` },
+                    __h("defs", null,
+                        __h("clipPath", { id: barClipId },
+                            __h("rect", { x: PAD.left, y: PAD.top, width: PLOT_W, height: PLOT_H })),
+                        __h("linearGradient", { id: densityFillId, x1: "0", y1: "0", x2: "0", y2: "1" },
+                            __h("stop", { offset: "0%", stopColor: "var(--chart-blue)", stopOpacity: "0.18" }),
+                            __h("stop", { offset: "100%", stopColor: "var(--chart-blue)", stopOpacity: "0" }))),
+                    stats.yTicks.map((val) => {
+                        const y = BASELINE_Y - (val / stats.niceCeiling) * PLOT_H;
+                        return (__h("g", { key: val },
+                            __h("line", { x1: PAD.left, x2: W - PAD.right, y1: y, y2: y, stroke: val === 0 ? 'var(--chart-axis-zero)' : 'var(--chart-grid)', strokeWidth: "1", shapeRendering: "crispEdges" }),
+                            __h("text", { x: PAD.left - 8, y: y + 3.5, textAnchor: "end", fill: "var(--fg-subtle)", fontSize: "10.5" }, formatCountTick(val))));
+                    }),
+                    __h(motion.path, { d: geometry.densityAreaPath, fill: `url(#${densityFillId})`, initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.48, delay: 0.1, ease: EASE_OUT_FAST } }),
+                    __h("g", { clipPath: `url(#${barClipId})` }, geometry.bars.map((bar, idx) => {
+                        const isHighlighted = activeIdx === idx;
+                        const isDimmed = activeIdx !== null && activeIdx !== idx;
+                        const meta = getBucketMeta(idx);
+                        const baseOpacity = idx <= stats.p50.bucketIndex
+                            ? 0.24
+                            : idx <= stats.p95.bucketIndex
+                                ? 0.34
+                                : idx <= stats.p99.bucketIndex
+                                    ? 0.44
+                                    : 0.48;
+                        const { delay, duration } = laggedStagger(idx, geometry.bars.length, {
+                            lagRatio: 0.08,
+                            itemDuration: 0.42,
+                            maxTotalDelay: 0.24,
+                        });
+                        return (__h(motion.rect, { key: idx, x: bar.x, width: bar.barW, rx: 3, fill: meta.colorVar, initial: { y: BASELINE_Y, height: 0, opacity: 0 }, animate: {
+                                y: bar.y,
+                                height: bar.barH + 3,
+                                opacity: isHighlighted ? 0.92 : isDimmed ? baseOpacity * 0.5 : baseOpacity,
+                            }, transition: {
+                                y: { duration, delay, ease: EASE_CHART },
+                                height: { duration, delay, ease: EASE_CHART },
+                                opacity: { duration: 0.14, ease: EASE_OUT_FAST },
+                            } }));
+                    })),
+                    __h(motion.path, { d: geometry.densityPath, fill: "none", stroke: "var(--surface)", strokeWidth: "4.2", strokeLinecap: "round", vectorEffect: "non-scaling-stroke", initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.68, ease: EASE_CHART } }),
+                    __h(motion.path, { d: geometry.densityPath, fill: "none", stroke: "var(--chart-blue)", strokeWidth: "1.75", strokeLinecap: "round", vectorEffect: "non-scaling-stroke", initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.68, ease: EASE_CHART } }),
+                    xTickIndices.map((idx, pos) => {
+                        const b = geometry.bars[idx];
+                        const isLast = pos === xTickIndices.length - 1;
+                        return (__h("text", { key: idx, x: isLast ? W - PAD.right : pos === 0 ? PAD.left : b.centerX, y: H - 6, textAnchor: pos === 0 ? 'start' : isLast ? 'end' : 'middle', fill: "var(--fg-subtle)", fontSize: "10.5" }, isLast ? `${b.maxMs}ms` : `${b.minMs}ms`));
+                    })),
+                __h("div", { "aria-hidden": "true", className: "pointer-events-none absolute inset-0" }, ([
+                    {
+                        key: 'p50',
+                        label: 'P50',
+                        leftPct: markerX(stats.p50.plotFraction),
+                        color: 'var(--fg-subtle)',
+                        lineCls: 'border-zinc-400/50 dark:border-zinc-500/55',
+                    },
+                    {
+                        key: 'p95',
+                        label: 'P95',
+                        leftPct: markerX(stats.p95.plotFraction),
+                        color: 'var(--chart-blue)',
+                        lineCls: 'border-sky-500/45 dark:border-sky-400/50',
+                    },
+                    {
+                        key: 'p99',
+                        label: 'P99',
+                        leftPct: markerX(stats.p99.plotFraction),
+                        color: 'var(--chart-amber)',
+                        lineCls: 'border-amber-500/55 dark:border-amber-400/55',
+                    },
+                ]).map((m) => (__h(motion.div, { key: m.key, initial: false, animate: {
+                        left: `${m.leftPct}%`,
+                        opacity: focusedPercentile === null || focusedPercentile === m.key ? 0.95 : 0.24,
+                    }, transition: { duration: 0.32, ease: EASE_OUT_FAST }, style: {
+                        top: '2px',
+                        bottom: `${(PAD.bottom / H) * 100}%`,
+                    }, className: "absolute -translate-x-1/2" },
+                    __h("span", { style: { color: m.color }, className: "absolute top-0 left-1/2 -translate-x-1/2 text-[9.5px] font-medium tracking-[-0.01em]" }, m.label),
+                    __h("div", { className: cn('absolute top-4 bottom-0 left-1/2 -translate-x-1/2 border-l border-dashed', m.lineCls) }))))),
+                activeBar && activeMeta && (__h(__Frag, null,
+                    __h("div", { "aria-hidden": "true", style: {
+                            left: `${activeLeftPct}%`,
+                            top: `${(PAD.top / H) * 100}%`,
+                            bottom: `${(PAD.bottom / H) * 100}%`,
+                        }, className: "chart-scrub-smooth pointer-events-none absolute z-10 w-[1px] bg-black/14 dark:bg-white/18" }),
+                    __h("div", { "aria-hidden": "true", style: {
+                            left: `${activeLeftPct}%`,
+                            top: `${activeTopPct}%`,
+                            borderColor: activeMeta.colorVar,
+                        }, className: "chart-scrub-smooth pointer-events-none absolute z-20 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-[var(--surface)] shadow-[0_0_0_2px_var(--surface)]" }),
+                    hoveredIdx !== null && (__h("div", { style: {
+                            left: tooltipSide === 'left'
+                                ? `calc(${activeLeftPct}% - 14px)`
+                                : `calc(${activeLeftPct}% + 14px)`,
+                            top: '20px',
+                            transform: tooltipSide === 'left' ? 'translateX(-100%)' : 'translateX(0)',
+                        }, className: "chart-scrub-smooth chart-tooltip-popover pointer-events-none absolute z-30 min-w-[178px] px-3 py-2.5 text-[11.5px]" },
+                        __h("div", { className: "flex items-center justify-between gap-2" },
+                            __h("span", { className: "font-medium text-[var(--fg-strong)]" },
+                                activeBar.minMs,
+                                "\u2013",
+                                activeBar.maxMs,
+                                " ms"),
+                            __h("span", { className: cn('rounded-[5px] px-1.5 py-[1px] text-[9.5px] font-medium', activeMeta.badgeClass) }, activeMeta.label)),
+                        __h("div", { className: "mt-1.5 space-y-1" },
+                            __h("div", { className: "flex items-center justify-between gap-3" },
+                                __h("span", { className: "inline-flex items-center gap-1.5 text-[var(--fg-muted)]" },
+                                    __h("span", { className: "h-2 w-2 rounded-full", style: { backgroundColor: activeMeta.colorVar } }),
+                                    "Requests"),
+                                __h("span", { className: "font-medium text-[var(--fg-strong)]" }, activeBar.count.toLocaleString('en-US'))),
+                            __h("div", { className: "flex items-center justify-between gap-3 text-[11px]" },
+                                __h("span", { className: "text-[var(--fg-subtle)]" }, "Share \u00B7 CDF"),
+                                __h("span", { className: "text-[var(--fg-muted)]" },
+                                    activeBar.sharePct,
+                                    "% \u00B7 ",
+                                    activeBar.cdfPct,
+                                    "%")))))))),
+            __h("div", { className: "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11.5px]" },
+                __h("div", { className: "flex items-center gap-2" },
+                    __h("span", { className: "text-[var(--fg-subtle)]" }, activeBar ? 'Bucket' : 'Peak bucket'),
+                    __h("span", { className: "font-medium text-[var(--fg-strong)]" },
+                        inspectedBar.minMs,
+                        "\u2013",
+                        inspectedBar.maxMs,
+                        " ms"),
+                    __h("span", { className: cn('rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium', inspectedMeta.badgeClass) }, inspectedMeta.label)),
+                __h("div", { className: "flex items-center gap-2 text-[11px]" },
+                    __h("span", { className: "font-medium text-[var(--fg-strong)]" },
+                        inspectedBar.count.toLocaleString('en-US'),
+                        " reqs"),
+                    __h("span", { className: "text-[var(--fg-subtle)]" },
+                        "(",
+                        inspectedBar.sharePct,
+                        "% \u00B7 P",
+                        Math.round(inspectedBar.cdfPct),
+                        ")"))))));
+};
+
+    // Persistent in-place DOM/SVG reconciler (preserves refs, transitions, backdrop-filter & input focus)
+    function __patchProps(el, nextProps, prevProps, isSvg) {
+      el.__ev = el.__ev || {};
+      for (const k of Object.keys(prevProps)) {
+        if (!(k in nextProps) && !k.startsWith('on') && k !== 'key' && k !== 'ref') {
+          el.removeAttribute(k === 'className' ? 'class' : k);
+        }
+      }
+      for (const [k, v] of Object.entries(nextProps)) {
+        if (k === 'key' || k === 'children') continue;
+        if (k === 'ref') { if (v && typeof v === 'object') v.current = el; else if (typeof v === 'function') v(el); continue; }
+        if (k.startsWith('on') && typeof v === 'function') {
+          const ev = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && k === 'onChange' ? 'input' : k === 'onDoubleClick' ? 'dblclick' : k.slice(2).toLowerCase();
+          if (!el.__ev[ev]) {
+            const fn = (e) => el.__ev[ev]?.fn?.(e);
+            el.addEventListener(ev, fn);
+            el.__ev[ev] = { fn: v };
+          } else {
+            el.__ev[ev].fn = v;
+          }
+          continue;
+        }
+        if (k === 'style') {
+          const cssStr = typeof v === 'string' ? v : __agStyle(v, null);
+          if (el.getAttribute('style') !== cssStr) el.setAttribute('style', cssStr);
+          continue;
+        }
+        if (k === 'className' || k === 'class') {
+          const cls = v || '';
+          if (el.getAttribute('class') !== cls) el.setAttribute('class', cls);
+          continue;
+        }
+        if (!isSvg && (k === 'value' || k === 'checked' || k === 'disabled')) {
+          if (el[k] !== v) el[k] = v;
+          continue;
+        }
+        if (v === false || v === null || v === undefined) el.removeAttribute(k);
+        else {
+          const attrName = isSvg && k !== 'viewBox' && k !== 'gradientUnits' && k !== 'patternUnits' && k !== 'patternTransform' && k !== 'preserveAspectRatio'
+            ? k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+            : k === 'htmlFor' ? 'for' : k;
+          el.setAttribute(attrName, v === true ? '' : String(v));
+        }
+      }
+    }
+
+    function __reconcile(parent, vnode, oldDom, inSvg = false) {
+      if (vnode === null || vnode === undefined || typeof vnode === 'boolean') {
+        if (oldDom) parent.removeChild(oldDom);
+        return null;
+      }
+      if (typeof vnode === 'string' || typeof vnode === 'number') {
+        const txt = String(vnode);
+        if (oldDom && oldDom.nodeType === 3) {
+          if (oldDom.nodeValue !== txt) oldDom.nodeValue = txt;
+          return oldDom;
+        }
+        const tn = document.createTextNode(txt);
+        if (oldDom) parent.replaceChild(tn, oldDom); else parent.appendChild(tn);
+        return tn;
+      }
+      const isSvg = inSvg || __SVG_TAGS.has(vnode.tag);
+      let el = oldDom;
+      if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== vnode.tag.toLowerCase()) {
+        el = isSvg ? document.createElementNS(__SVG_NS, vnode.tag) : document.createElement(vnode.tag);
+        el.__props = {};
+        if (oldDom) parent.replaceChild(el, oldDom); else parent.appendChild(el);
+      }
+      __patchProps(el, vnode.props, el.__props || {}, isSvg);
+      el.__props = vnode.props;
+
+      const flatKids = [];
+      const flatten = (arr) => arr.forEach((c) => Array.isArray(c) ? flatten(c) : flatKids.push(c));
+      flatten(vnode.children || []);
+
+      const curNodes = Array.from(el.childNodes);
+      const max = Math.max(flatKids.length, curNodes.length);
+      for (let i = 0; i < max; i++) {
+        if (i >= flatKids.length) {
+          if (curNodes[i] && curNodes[i].parentNode === el) el.removeChild(curNodes[i]);
+        } else {
+          __reconcile(el, flatKids[i], curNodes[i] || null, isSvg);
+        }
+      }
+      return el;
+    }
+
+    class LatencyHistogramElement extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this.hooks = [];
+        this.memos = [];
+        this.effects = [];
+        this.pendingEffects = [];
+        this.hookIdx = 0;
+        this.scheduled = false;
+        this.rootDom = null;
+      }
+      connectedCallback() {
+        const styleEl = document.createElement('style');
+        styleEl.textContent = __STYLE_TEXT;
+        this.mountEl = document.createElement('div');
+        this.mountEl.className = 'ag-root';
+        this.shadowRoot.replaceChildren(styleEl, this.mountEl);
+        this.renderNow();
+      }
+      disconnectedCallback() {
+        for (const ef of this.effects) { if (typeof ef?.cleanup === 'function') ef.cleanup(); }
+      }
+      schedule() {
+        if (this.scheduled) return;
+        this.scheduled = true;
+        queueMicrotask(() => { this.scheduled = false; if (this.isConnected) this.renderNow(); });
+      }
+      renderNow() {
+        __inst = this;
+        this.hookIdx = 0;
+        this.pendingEffects = [];
+        const vtree = LatencyHistogram({ className: this.getAttribute('class') || '' });
+        __inst = null;
+        this.rootDom = __reconcile(this.mountEl, Array.isArray(vtree) ? __h('div', {}, vtree) : vtree, this.rootDom, false);
+        for (const p of this.pendingEffects) {
+          const prev = this.effects[p.idx];
+          if (typeof prev?.cleanup === 'function') prev.cleanup();
+          const cleanup = p.cb();
+          this.effects[p.idx] = { deps: p.deps, cleanup };
+        }
+      }
+    }
+
+    if (!customElements.get('ag-latency-histogram')) {
+      customElements.define('ag-latency-histogram', LatencyHistogramElement);
+    }
+  </script>
+</body>
+</html>

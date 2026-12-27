@@ -14,7 +14,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { compileComponentToFramework } from './transpiler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -151,7 +150,7 @@ function handleTool(name, args = {}) {
         activeFw === 'react-jsx' ||
         (Array.isArray(i.nativeFrameworks) && i.nativeFrameworks.includes(activeFw))
           ? 'handcrafted'
-          : 'compiled-native',
+          : 'ast-compiled-native',
     }));
     return toolRes({ framework: activeFw, deliveryMode: 'native', count: mapped.length, items: mapped });
   }
@@ -216,7 +215,8 @@ function handleTool(name, args = {}) {
         name: item.name,
         framework: fw,
         mode: 'native',
-        quality: 'compiled-native',
+        quality: 'ast-compiled-native',
+        compiler: 'ts-ast-v2',
         fileName: regItem.jsxFileName,
         dependencies: regItem.dependencies,
         usage: regItem.usage,
@@ -226,48 +226,23 @@ function handleTool(name, args = {}) {
 
     const nativePath = path.join(REGISTRY_DIR, 'frameworks', fw, `${id}.json`);
     if (fs.existsSync(nativePath)) {
+      const parsed = JSON.parse(fs.readFileSync(nativePath, 'utf8'));
       return toolRes({
-        ...JSON.parse(fs.readFileSync(nativePath, 'utf8')),
+        ...parsed,
         mode: 'native',
-        quality: 'handcrafted',
+        quality: parsed.quality || 'handcrafted',
       });
     }
 
-    const compiled = compileComponentToFramework(
+    return toolRes(
       {
+        error: 'NATIVE_FILE_MISSING',
         id,
-        name: item.name,
-        category: item.category,
-        tier: 'free',
-        description: item.description,
-        fileName: item.fileName,
-        tsxCode: regItem.files[0].content,
-        jsxFileName: regItem.jsxFileName || item.fileName.replace(/\.tsx$/, '.jsx'),
-        jsxCode: regItem.jsxCode || '',
-        lineCount: regItem.lineCount || 0,
-        dependencies: regItem.dependencies || [],
-        registryDependencies: regItem.registryDependencies || [],
-        usage: regItem.usage || '',
-        nativeFrameworks: item.nativeFrameworks || [],
+        framework: fw,
+        message: `Native ${fw} payload missing for "${id}".`,
       },
-      fw
+      true
     );
-    return toolRes({
-      id,
-      name: item.name,
-      category: item.category,
-      tier: 'free',
-      framework: fw,
-      mode: 'native',
-      quality: 'compiled-native',
-      fileName: compiled.fileName,
-      extension: compiled.extension,
-      dependencies: compiled.dependencies,
-      installHint: FRAMEWORKS[fw].installHint,
-      foundationHint: `Install Quiet Studio foundation files first via get_foundation_files({ framework: "${fw}" }).`,
-      extractedSummary: compiled.extractedSummary,
-      content: compiled.content,
-    });
   }
 
   return toolRes({ error: 'UNKNOWN_TOOL', name }, true);

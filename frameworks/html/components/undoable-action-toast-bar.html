@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undoable Action Toast Bar — Agent UI Mix</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f8f9fb; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .demo-shell { max-width: 560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <ag-undoable-action-toast-bar></ag-undoable-action-toast-bar>
+  </div>
+
+  <script type="module">
+    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n";
+    const __SVG_NS = 'http://www.w3.org/2000/svg';
+    const __SVG_TAGS = new Set(["svg","defs","pattern","linearGradient","radialGradient","stop","clipPath","mask","g","path","circle","ellipse","rect","line","polyline","polygon","text","tspan","foreignObject","filter","feGaussianBlur","feOffset","feBlend","feColorMatrix","feMerge","feMergeNode","feDropShadow","feComposite","feFlood","feMorphology","feTurbulence","feDisplacementMap","marker","symbol","use","image"]);
+
+    "use strict";
+function cn(...inputs) {
+    const out = [];
+    const push = (v) => {
+        if (!v)
+            return;
+        if (typeof v === 'string' || typeof v === 'number')
+            out.push(String(v));
+        else if (Array.isArray(v))
+            v.forEach(push);
+        else if (typeof v === 'object')
+            Object.entries(v).forEach(([k, ok]) => { if (ok)
+                out.push(k); });
+    };
+    inputs.forEach(push);
+    return out.join(' ');
+}
+const EASE_OUT_FAST = [0.22, 1, 0.36, 1];
+const EASE_AFFECTUI = EASE_OUT_FAST;
+const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
+const EASE_AFFECTUI_SWEEP = [0.19, 1, 0.22, 1];
+const EASE_CHART = [0.32, 0.72, 0.24, 1];
+const EASE_CHART_GLIDE = EASE_CHART;
+const EASE_IN_OUT_SMOOTH = [0.4, 0, 0.2, 1];
+const EXIT_RATIO = 0.72;
+const DECELERATION_NORMAL = 0.998;
+const DECELERATION_FAST = 0.992;
+function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring', duration, bounce }; }
+const SPRING_CRISP = perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = SPRING_CRISP;
+const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = SPRING_SHEET;
+const SPRING_SOFT = perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function interpolateRange(v, inMin, inMax, outMin, outMax) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
+function perceptualScale(t) { return 0.96 + 0.04 * clamp01(t); }
+function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+function opticalDuration(px) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
+function projectVelocity(v, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
+function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) {
+    if (v >= min && v <= max)
+        return v;
+    const over = v < min ? min - v : v - max;
+    const safeDim = Math.max(1e-3, dim);
+    const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
+    return v < min ? min - damped : max + damped;
+}
+function laggedStagger(i, total, opts) {
+    const dur = opts?.itemDuration ?? 0.28;
+    const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
+    return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
+}
+function staggerFrom(i, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+const __UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'scale', 'scaleX', 'scaleY', 'pathLength', 'fillOpacity', 'strokeOpacity', 'stopOpacity', 'columnCount', 'gridRow', 'gridColumn']);
+function __agStyle(base, anim) {
+    const merged = { ...(base || {}) };
+    const tf = [];
+    if (merged.transform)
+        tf.push(String(merged.transform));
+    if (anim && typeof anim === 'object') {
+        for (const [k, raw] of Object.entries(anim)) {
+            const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+            if (v === undefined || v === null)
+                continue;
+            if (k === 'x')
+                tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'y')
+                tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'scale')
+                tf.push(`scale(${v})`);
+            else if (k === 'scaleX')
+                tf.push(`scaleX(${v})`);
+            else if (k === 'scaleY')
+                tf.push(`scaleY(${v})`);
+            else if (k === 'rotate' || k === 'rotateZ')
+                tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateX')
+                tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateY')
+                tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'pathLength') {
+                merged.strokeDasharray = '1 1';
+                merged.strokeDashoffset = String(1 - Number(v));
+            }
+            else
+                merged[k] = v;
+        }
+        if (!merged.transition)
+            merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    }
+    if (tf.length > 0)
+        merged.transform = tf.join(' ');
+    const parts = [];
+    for (const [k, raw] of Object.entries(merged)) {
+        if (raw === undefined || raw === null || raw === false)
+            continue;
+        if (k === 'cssText') {
+            parts.push(String(raw));
+            continue;
+        }
+        const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+        const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+        const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
+        parts.push(`${cssKey}:${cssVal}`);
+    }
+    return parts.join(';');
+}
+function formatDuration(sec) {
+    if (sec === undefined || sec === null)
+        return '0s';
+    const s = Math.max(0, Math.floor(sec));
+    if (s < 60)
+        return `${s}s`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}m ${rem.toString().padStart(2, '0')}s`;
+}
+function defaultFormatCost(usd) { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
+function __statusPillMeta(status) {
+    const s = status ?? 'queued';
+    const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+    const label = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+    return { cls: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
+}
+    "use strict";
+const __LUCIDE_ICONS = {
+    "Archive": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "RotateCcw": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Undo2": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "X": [["circle", { "cx": "12", "cy": "12", "r": "8" }]]
+};
+
+    const __Frag = Symbol('Fragment');
+    function __h(tag, props, ...children) {
+      const flat = [];
+      const push = (c) => {
+        if (c === null || c === undefined || typeof c === 'boolean') return;
+        if (Array.isArray(c)) c.forEach(push);
+        else flat.push(c);
+      };
+      children.forEach(push);
+      if (tag === __Frag) return flat;
+      if (typeof tag === 'function') return tag({ ...(props || {}), children: flat.length <= 1 ? flat[0] : flat });
+      return { tag, props: props || {}, children: flat };
+    }
+
+    function __renderLucide(name, p = {}) {
+      const nodes = __LUCIDE_ICONS[name] || [];
+      return __h('svg', { viewBox: '0 0 24 24', width: p.size ?? 16, height: p.size ?? 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', className: p.className || p.class || '', style: p.style, 'aria-hidden': 'true' },
+        nodes.map(([t, a]) => __h(t, a))
+      );
+    }
+    const Archive = (p) => __renderLucide("Archive", p);
+const RotateCcw = (p) => __renderLucide("RotateCcw", p);
+const Undo2 = (p) => __renderLucide("Undo2", p);
+const X = (p) => __renderLucide("X", p);
+
+    // Minimal hooks runtime bound to the active Custom Element instance
+    let __inst = null;
+    const React = { createElement: __h, Fragment: __Frag, forwardRef: (fn) => fn, memo: (fn) => fn };
+    function useId() {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = 'ag-' + Math.random().toString(36).slice(2, 8);
+      return i.hooks[idx];
+    }
+    function useRef(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = { current: init ?? null };
+      return i.hooks[idx];
+    }
+    function useState(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = typeof init === 'function' ? init() : init;
+      const set = (next) => {
+        const val = typeof next === 'function' ? next(i.hooks[idx]) : next;
+        if (!Object.is(val, i.hooks[idx])) { i.hooks[idx] = val; i.schedule(); }
+      };
+      return [i.hooks[idx], set];
+    }
+    function useMemo(factory, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.memos[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps[k]))) {
+        i.memos[idx] = { val: factory(), deps };
+      }
+      return i.memos[idx].val;
+    }
+    function useCallback(fn, deps) { return useMemo(() => fn, deps); }
+    function useEffect(cb, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.effects[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps?.[k]))) {
+        i.pendingEffects.push({ idx, cb, deps });
+      }
+    }
+    const useLayoutEffect = useEffect;
+    function useAutoPlayState() {
+      const [active, setActive] = useState(true);
+      return { inView: active, hasEntered: true, active, playing: active, inViewport: active, setPlaying: setActive, yieldToUser: () => setActive(false), resumeAutoPlay: () => setActive(true) };
+    }
+    const useInViewport = useAutoPlayState;
+    function useCriticallyDampedValue(target) { return target; }
+    function useOlaValue(target) { return target; }
+    function useOlaPoint(x, y) { return typeof x === 'object' && x !== null ? x : { x: x ?? 0, y: y ?? 0 }; }
+    function useMotionValue(init) { return { get: () => init, set: () => {} }; }
+    function useSpring(v) { return v; }
+    function useTransform(v) { return v; }
+
+    // Motion & Quiet Studio Primitives
+    const LayoutGroup = (p) => p.children;
+    const AnimatePresence = (p) => p.children;
+    const TooltipProvider = (p) => p.children;
+    const motion = new Proxy({}, {
+      get: (_, tag) => (p) => {
+        const { animate, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
+        return __h(String(tag), { ...rest, style: __agStyle(style, animate) }, children);
+      }
+    });
+    function Button(p) {
+      const v = p.variant ?? 'secondary', sz = p.size ?? 'sm';
+      const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
+      const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
+      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
+    }
+    function AnimatedCount(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `${p.prefix ?? ''}${typeof p.value === 'number' ? p.value.toLocaleString('en-US') : (p.value ?? '')}${p.suffix ?? ''}`); }
+    function AnimatedCost(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `$${Number(p.value ?? 0).toFixed(p.decimals ?? 2)}`); }
+    function BlurSwapLabel(p) { return __h('span', { className: cn('inline-block transition-opacity duration-150', p.className) }, p.text ?? ''); }
+    function FoldPanel(p) { return __h('div', { className: cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: cn('ag-fold-inner', p.innerClassName) }, p.children)); }
+    function CopyMorphButton(p) {
+      const [copied, setCopied] = useState(false);
+      return __h('button', { type: 'button', className: cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
+    }
+    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
+    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
+    function SpinnerRing(p) { return RaySpinner({ size: 14, className: p.className }); }
+    function AnimatedCheck(p) { return __h('svg', { viewBox: '0 0 14 14', fill: 'none', className: p.className ?? 'h-2.5 w-2.5', 'aria-hidden': 'true' }, __h('path', { d: 'M2.8 7.3L5.6 10.2L11.4 3.8', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })); }
+    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
+    function ShimmerText(p) { return __h('span', { className: cn(p.active !== false && 'animate-pulse', p.className) }, p.text ?? p.children); }
+    function Kbd(p) { return __h('kbd', { className: cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
+    function Tooltip(p) { return __h('span', { title: typeof p.content === 'string' ? p.content : undefined }, p.children); }
+    function Popover(p) { return __h('div', {}, p.children); }
+    function PopoverTrigger(p) { return __h('div', {}, p.children); }
+    function PopoverContent(p) { return __h('div', { className: p.className, onClick: p.onClick }, p.children); }
+    function FixedSkeleton(p) { return __h('div', { style: p.style, className: cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
+    function ToolBadgeCluster(p) { return __h('span', { className: cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
+    function AgentStatusPill(p) { return __h('span', { className: cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
+    function StatusPill(p) {
+      const s = p.status ?? 'queued';
+      const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+      const lbl = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
+    }
+    function ToolChip(p) { return __h('span', { className: cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
+    
+
+    "use strict";
+const INITIAL_RUNS = [
+    {
+        id: 'run-412',
+        agent: 'pr-diff-reviewer',
+        title: 'PR #412 webhook idempotency audit',
+        status: 'done',
+        durationSec: 42,
+        cost: 0.18,
+        finishedAgo: '4m ago',
+        tools: ['github', 'code'],
+    },
+    {
+        id: 'run-409',
+        agent: 'schema-migrator',
+        title: 'Backfill org_usage composite index',
+        status: 'done',
+        durationSec: 78,
+        cost: 0.34,
+        finishedAgo: '19m ago',
+        tools: ['database', 'terminal'],
+    },
+    {
+        id: 'run-406',
+        agent: 'pricing-watcher',
+        title: 'Weekly competitor tier snapshot',
+        status: 'stopped',
+        durationSec: 28,
+        cost: 0.09,
+        finishedAgo: '41m ago',
+        tools: ['browser', 'sheet'],
+    },
+    {
+        id: 'run-402',
+        agent: 'incident-triage',
+        title: 'Redis p99 latency spike RCA draft',
+        status: 'done',
+        durationSec: 54,
+        cost: 0.26,
+        finishedAgo: '1h ago',
+        tools: ['slack', 'chart'],
+    },
+];
+const UNDO_DURATION_MS = 5000;
+const UndoToastBanner = ({ agent, onUndo, onCommit }) => {
+    const [secondsLeft, setSecondsLeft] = useState(() => Math.ceil(UNDO_DURATION_MS / 1000));
+    const [paused, setPaused] = useState(false);
+    const barRef = useRef(null);
+    const remainingRef = useRef(UNDO_DURATION_MS);
+    const pausedRef = useRef(false);
+    const onCommitRef = useRef(onCommit);
+    const lastFrameRef = useRef(null);
+    useEffect(() => {
+        pausedRef.current = paused;
+    }, [paused]);
+    useEffect(() => {
+        onCommitRef.current = onCommit;
+    }, [onCommit]);
+    useEffect(() => {
+        remainingRef.current = UNDO_DURATION_MS;
+        lastFrameRef.current = null;
+        let frameId = null;
+        let active = true;
+        const tick = (now) => {
+            if (!active)
+                return;
+            if (lastFrameRef.current === null) {
+                lastFrameRef.current = now;
+            }
+            const delta = now - lastFrameRef.current;
+            lastFrameRef.current = now;
+            if (!pausedRef.current) {
+                remainingRef.current = Math.max(0, remainingRef.current - delta);
+            }
+            const ratio = remainingRef.current / UNDO_DURATION_MS;
+            if (barRef.current) {
+                barRef.current.style.transform = `scaleX(${ratio})`;
+            }
+            const nextSec = Math.max(1, Math.ceil(remainingRef.current / 1000));
+            setSecondsLeft((prev) => (prev === nextSec ? prev : nextSec));
+            if (remainingRef.current <= 0) {
+                onCommitRef.current();
+                return;
+            }
+            frameId = window.requestAnimationFrame(tick);
+        };
+        frameId = window.requestAnimationFrame(tick);
+        return () => {
+            active = false;
+            if (frameId !== null) {
+                window.cancelAnimationFrame(frameId);
+            }
+        };
+    }, []);
+    return (__h(motion.div, { initial: { opacity: 0, y: 10, scale: 0.985 }, animate: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { duration: 0.2, ease: EASE_OUT_FAST },
+        }, exit: {
+            opacity: 0,
+            y: 8,
+            scale: 0.985,
+            transition: { duration: 0.13, ease: EASE_OUT_FAST },
+        }, onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), role: "status", "aria-live": "polite", style: { boxShadow: 'var(--shadow-floating)' }, className: "relative mt-2.5 overflow-hidden rounded-[9px] bg-zinc-900 px-3 py-2 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950" },
+        __h("div", { className: "flex items-center justify-between gap-2.5" },
+            __h("div", { className: "flex min-w-0 items-center gap-2" },
+                __h("span", { className: "truncate text-[11.5px] font-medium" },
+                    "Archived ",
+                    __h("span", { className: "font-mono-code opacity-80" }, agent)),
+                __h("span", { className: "font-mono-num shrink-0 text-[10.5px] opacity-65" },
+                    __h(BlurSwapLabel, { text: paused ? 'paused' : `${secondsLeft}s` }))),
+            __h("div", { className: "flex shrink-0 items-center gap-1" },
+                __h("button", { type: "button", onClick: onUndo, className: "inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] bg-white/14 px-2 text-[11px] font-medium text-white transition-colors hover:bg-white/22 active:scale-[0.985] outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 dark:bg-zinc-950/12 dark:text-zinc-950 dark:hover:bg-zinc-950/20" },
+                    __h(Undo2, { className: "h-3 w-3" }),
+                    "Undo"),
+                __h("button", { type: "button", onClick: onCommit, "aria-label": "Dismiss undo notice", className: "inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] opacity-65 transition-[opacity,background-color] hover:bg-white/10 hover:opacity-100 outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 dark:hover:bg-zinc-950/10" },
+                    __h(X, { className: "h-3 w-3" })))),
+        __h("div", { className: "absolute inset-x-0 bottom-0 h-[2px] bg-white/12 dark:bg-zinc-950/12" },
+            __h("div", { ref: barRef, style: { transformOrigin: 'left center', transform: 'scaleX(1)' }, className: "h-full w-full bg-sky-400 dark:bg-sky-600" }))));
+};
+const UndoableActionToastBar = ({ className }) => {
+    const uid = useId().replace(/:/g, '');
+    const [runs, setRuns] = useState(INITIAL_RUNS);
+    const [pending, setPending] = useState(null);
+    const [committedCount, setCommittedCount] = useState(0);
+    const toastCounterRef = useRef(0);
+    const pendingRef = useRef(null);
+    useEffect(() => {
+        pendingRef.current = pending;
+    }, [pending]);
+    const commitPending = useCallback((toastKey) => {
+        const current = pendingRef.current;
+        if (!current || current.toastKey !== toastKey)
+            return;
+        pendingRef.current = null;
+        setPending(null);
+        setCommittedCount((c) => c + 1);
+    }, []);
+    const handleArchive = (runId) => {
+        const idx = runs.findIndex((r) => r.id === runId);
+        if (idx === -1)
+            return;
+        const target = runs[idx];
+        if (pendingRef.current) {
+            setCommittedCount((c) => c + 1);
+        }
+        toastCounterRef.current += 1;
+        const nextPending = {
+            item: target,
+            originalIndex: idx,
+            toastKey: toastCounterRef.current,
+        };
+        pendingRef.current = nextPending;
+        setRuns((prev) => prev.filter((r) => r.id !== runId));
+        setPending(nextPending);
+    };
+    const handleUndo = useCallback(() => {
+        const current = pendingRef.current;
+        if (!current)
+            return;
+        const { item, originalIndex } = current;
+        pendingRef.current = null;
+        setPending(null);
+        setRuns((prev) => {
+            if (prev.some((r) => r.id === item.id))
+                return prev;
+            const next = [...prev];
+            const insertAt = Math.min(originalIndex, next.length);
+            next.splice(insertAt, 0, item);
+            return next;
+        });
+    }, []);
+    const handleRestoreAll = () => {
+        pendingRef.current = null;
+        setPending(null);
+        setCommittedCount(0);
+        setRuns(INITIAL_RUNS);
+    };
+    const archivedTotal = INITIAL_RUNS.length - runs.length;
+    return (__h(LayoutGroup, { id: `undoable-action-toast-bar-${uid}` },
+        __h("div", { className: cn('surface-frame flex flex-col p-5', className) },
+            __h("div", { className: "mb-3.5 flex items-center justify-between gap-2" },
+                __h("div", { className: "flex items-center gap-2" },
+                    __h(Archive, { className: "h-3.5 w-3.5 text-[var(--fg-muted)]" }),
+                    __h("span", { className: "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]" }, "Recent Agent Runs"),
+                    __h("span", { className: "font-mono-num inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-[1px] text-[10.5px] font-medium text-[var(--fg-muted)]" },
+                        __h(AnimatedCount, { value: runs.length }))),
+                __h(AnimatePresence, { initial: false }, (archivedTotal > 0 || committedCount > 0) && (__h(motion.div, { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1, transition: { duration: 0.16, ease: EASE_OUT_FAST } }, exit: { opacity: 0, scale: 0.96, transition: { duration: 0.12, ease: EASE_OUT_FAST } } },
+                    __h(Button, { size: "xs", variant: "ghost", onClick: handleRestoreAll },
+                        __h(RotateCcw, { className: "h-3 w-3" }),
+                        "Restore all"))))),
+            __h("div", { className: "surface-inset relative overflow-hidden" },
+                __h("div", { className: "flex min-h-[216px] flex-col divide-y divide-[var(--hairline)]" },
+                    __h(AnimatePresence, { mode: "popLayout", initial: false }, runs.length > 0 ? (runs.map((run) => (__h(motion.div, { key: run.id, layout: "position", initial: { opacity: 0, y: 6 }, animate: {
+                            opacity: 1,
+                            y: 0,
+                            transition: { duration: 0.2, ease: EASE_OUT_FAST },
+                        }, exit: {
+                            opacity: 0,
+                            x: -10,
+                            transition: { duration: 0.14, ease: EASE_OUT_FAST },
+                        }, transition: SPRING_CRISP, className: "group flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors duration-150 hover:bg-[var(--surface-hover)]" },
+                        __h("div", { className: "min-w-0 flex-1" },
+                            __h("div", { className: "flex items-center gap-2" },
+                                __h("span", { className: "truncate text-[12px] font-medium text-[var(--fg)]" }, run.title),
+                                __h(ToolBadgeCluster, { tools: run.tools, size: "xs" })),
+                            __h("div", { className: "mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[var(--fg-subtle)]" },
+                                __h("span", { className: "font-mono-code text-[10.5px] text-[var(--fg-muted)]" }, run.agent),
+                                __h("span", { "aria-hidden": "true" }, "\u00B7"),
+                                __h("span", { className: "font-mono-num" }, formatDuration(run.durationSec)),
+                                __h("span", { "aria-hidden": "true" }, "\u00B7"),
+                                __h("span", { className: "font-mono-num" }, defaultFormatCost(run.cost)),
+                                __h("span", { "aria-hidden": "true" }, "\u00B7"),
+                                __h("span", null, run.finishedAgo))),
+                        __h("div", { className: "flex shrink-0 items-center gap-1.5" },
+                            __h(StatusPill, { status: run.status }),
+                            __h(Tooltip, { content: "Archive run" },
+                                __h(Button, { size: "icon", variant: "ghost", onClick: () => handleArchive(run.id), "aria-label": `Archive ${run.title}`, className: "h-7 w-7 text-[var(--fg-subtle)] opacity-75 transition-opacity group-hover:opacity-100 hover:text-[var(--fg)]" },
+                                    __h(Archive, { className: "h-3.5 w-3.5" })))))))) : (__h(motion.div, { key: "all-archived", initial: { opacity: 0, y: 4 }, animate: { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT_FAST } }, exit: { opacity: 0, transition: { duration: 0.12, ease: EASE_OUT_FAST } }, className: "flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center" },
+                        __h("div", { className: "flex h-8 w-8 items-center justify-center rounded-[8px] bg-[var(--surface)] text-[var(--fg-subtle)] ring-[0.5px] ring-[var(--hairline)]" },
+                            __h(Archive, { className: "h-4 w-4" })),
+                        __h("div", null,
+                            __h("p", { className: "text-[12px] font-medium text-[var(--fg)]" }, "Inbox cleared"),
+                            __h("p", { className: "mt-0.5 text-[11px] text-[var(--fg-subtle)]" }, "All recent runs have been archived.")),
+                        __h(Button, { size: "xs", variant: "secondary", onClick: handleRestoreAll, className: "mt-1" },
+                            __h(RotateCcw, { className: "h-3 w-3" }),
+                            "Restore runs")))))),
+            __h(AnimatePresence, { mode: "wait" }, pending && (__h(UndoToastBanner, { key: pending.toastKey, agent: pending.item.agent, onUndo: handleUndo, onCommit: () => commitPending(pending.toastKey) }))),
+            __h("div", { className: "mt-2.5 flex items-center justify-between text-[11px] text-[var(--fg-subtle)]" },
+                __h("span", null, "Archive any row to trigger the 5s contextual undo bar"),
+                __h("span", { className: "font-mono-num" },
+                    committedCount,
+                    " archived")))));
+};
+
+    // Persistent in-place DOM/SVG reconciler (preserves refs, transitions, backdrop-filter & input focus)
+    function __patchProps(el, nextProps, prevProps, isSvg) {
+      el.__ev = el.__ev || {};
+      for (const k of Object.keys(prevProps)) {
+        if (!(k in nextProps) && !k.startsWith('on') && k !== 'key' && k !== 'ref') {
+          el.removeAttribute(k === 'className' ? 'class' : k);
+        }
+      }
+      for (const [k, v] of Object.entries(nextProps)) {
+        if (k === 'key' || k === 'children') continue;
+        if (k === 'ref') { if (v && typeof v === 'object') v.current = el; else if (typeof v === 'function') v(el); continue; }
+        if (k.startsWith('on') && typeof v === 'function') {
+          const ev = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && k === 'onChange' ? 'input' : k === 'onDoubleClick' ? 'dblclick' : k.slice(2).toLowerCase();
+          if (!el.__ev[ev]) {
+            const fn = (e) => el.__ev[ev]?.fn?.(e);
+            el.addEventListener(ev, fn);
+            el.__ev[ev] = { fn: v };
+          } else {
+            el.__ev[ev].fn = v;
+          }
+          continue;
+        }
+        if (k === 'style') {
+          const cssStr = typeof v === 'string' ? v : __agStyle(v, null);
+          if (el.getAttribute('style') !== cssStr) el.setAttribute('style', cssStr);
+          continue;
+        }
+        if (k === 'className' || k === 'class') {
+          const cls = v || '';
+          if (el.getAttribute('class') !== cls) el.setAttribute('class', cls);
+          continue;
+        }
+        if (!isSvg && (k === 'value' || k === 'checked' || k === 'disabled')) {
+          if (el[k] !== v) el[k] = v;
+          continue;
+        }
+        if (v === false || v === null || v === undefined) el.removeAttribute(k);
+        else {
+          const attrName = isSvg && k !== 'viewBox' && k !== 'gradientUnits' && k !== 'patternUnits' && k !== 'patternTransform' && k !== 'preserveAspectRatio'
+            ? k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+            : k === 'htmlFor' ? 'for' : k;
+          el.setAttribute(attrName, v === true ? '' : String(v));
+        }
+      }
+    }
+
+    function __reconcile(parent, vnode, oldDom, inSvg = false) {
+      if (vnode === null || vnode === undefined || typeof vnode === 'boolean') {
+        if (oldDom) parent.removeChild(oldDom);
+        return null;
+      }
+      if (typeof vnode === 'string' || typeof vnode === 'number') {
+        const txt = String(vnode);
+        if (oldDom && oldDom.nodeType === 3) {
+          if (oldDom.nodeValue !== txt) oldDom.nodeValue = txt;
+          return oldDom;
+        }
+        const tn = document.createTextNode(txt);
+        if (oldDom) parent.replaceChild(tn, oldDom); else parent.appendChild(tn);
+        return tn;
+      }
+      const isSvg = inSvg || __SVG_TAGS.has(vnode.tag);
+      let el = oldDom;
+      if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== vnode.tag.toLowerCase()) {
+        el = isSvg ? document.createElementNS(__SVG_NS, vnode.tag) : document.createElement(vnode.tag);
+        el.__props = {};
+        if (oldDom) parent.replaceChild(el, oldDom); else parent.appendChild(el);
+      }
+      __patchProps(el, vnode.props, el.__props || {}, isSvg);
+      el.__props = vnode.props;
+
+      const flatKids = [];
+      const flatten = (arr) => arr.forEach((c) => Array.isArray(c) ? flatten(c) : flatKids.push(c));
+      flatten(vnode.children || []);
+
+      const curNodes = Array.from(el.childNodes);
+      const max = Math.max(flatKids.length, curNodes.length);
+      for (let i = 0; i < max; i++) {
+        if (i >= flatKids.length) {
+          if (curNodes[i] && curNodes[i].parentNode === el) el.removeChild(curNodes[i]);
+        } else {
+          __reconcile(el, flatKids[i], curNodes[i] || null, isSvg);
+        }
+      }
+      return el;
+    }
+
+    class UndoableActionToastBarElement extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this.hooks = [];
+        this.memos = [];
+        this.effects = [];
+        this.pendingEffects = [];
+        this.hookIdx = 0;
+        this.scheduled = false;
+        this.rootDom = null;
+      }
+      connectedCallback() {
+        const styleEl = document.createElement('style');
+        styleEl.textContent = __STYLE_TEXT;
+        this.mountEl = document.createElement('div');
+        this.mountEl.className = 'ag-root';
+        this.shadowRoot.replaceChildren(styleEl, this.mountEl);
+        this.renderNow();
+      }
+      disconnectedCallback() {
+        for (const ef of this.effects) { if (typeof ef?.cleanup === 'function') ef.cleanup(); }
+      }
+      schedule() {
+        if (this.scheduled) return;
+        this.scheduled = true;
+        queueMicrotask(() => { this.scheduled = false; if (this.isConnected) this.renderNow(); });
+      }
+      renderNow() {
+        __inst = this;
+        this.hookIdx = 0;
+        this.pendingEffects = [];
+        const vtree = UndoableActionToastBar({ className: this.getAttribute('class') || '' });
+        __inst = null;
+        this.rootDom = __reconcile(this.mountEl, Array.isArray(vtree) ? __h('div', {}, vtree) : vtree, this.rootDom, false);
+        for (const p of this.pendingEffects) {
+          const prev = this.effects[p.idx];
+          if (typeof prev?.cleanup === 'function') prev.cleanup();
+          const cleanup = p.cb();
+          this.effects[p.idx] = { deps: p.deps, cleanup };
+        }
+      }
+    }
+
+    if (!customElements.get('ag-undoable-action-toast-bar')) {
+      customElements.define('ag-undoable-action-toast-bar', UndoableActionToastBarElement);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Swarm Grid — Agent UI Mix</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f8f9fb; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .demo-shell { max-width: 560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <ag-agent-swarm-grid></ag-agent-swarm-grid>
+  </div>
+
+  <script type="module">
+    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n.w-01 { width:4px }\n.w-02 { width:8px }\n.w-03 { width:12px }\n.w-04 { width:16px }\n.w-05 { width:20px }\n.w-06 { width:24px }\n.w-07 { width:28px }\n.w-08 { width:32px }\n.w-09 { width:36px }\n.w-10 { width:40px }\n.w-11 { width:44px }\n.w-12 { width:48px }\n.flex { display:flex }\n.flex-col { flex-direction:column }\n.p-5 { padding:20px }\n.mb-4 { margin-bottom:16px }\n.flex-wrap { flex-wrap:wrap }\n.items-center { align-items:center }\n.justify-between { justify-content:space-between }\n.gap-2 { gap:8px }\n.h-3\\.5 { height:14px }\n.w-3\\.5 { width:14px }\n.text-sky-500 { color:#0ea5e9 }\n.text-\\[13px\\] { font-size:13px }\n.font-medium { font-weight:500 }\n.tracking-\\[-0\\.01em\\] { letter-spacing:-0.01em }\n.text-\\[var\\(--fg\\)\\] { color:var(--fg) }\n.text-\\[11\\.5px\\] { font-size:11.5px }\n.text-\\[var\\(--fg-subtle\\)\\] { color:var(--fg-subtle) }\n.gap-1\\.5 { gap:6px }\n.h-3 { height:12px }\n.w-3 { width:12px }\n.grid { display:grid }\n.grid-cols-3 { grid-template-columns:repeat(3, minmax(0, 1fr)) }\n.relative { position:relative }\n.cursor-pointer { cursor:pointer }\n.rounded-\\[8px\\] { border-radius:8px }\n.px-2\\.5 { padding-left:10px;padding-right:10px }\n.py-2 { padding-top:8px;padding-bottom:8px }\n.text-left { text-align:left }\n.duration-150 { transition-duration:150ms }\n.outline-none { outline:none }\n.bg-\\[var\\(--surface-hover\\)\\] { background-color:var(--surface-hover) }\n.shadow-\\[inset_0_0_0_1px_rgba\\(14\\,165\\,233\\,0\\.45\\)\\] { box-shadow:inset 0 0 0 1px rgba(14,165,233,0.45) }\n.bg-\\[var\\(--surface-subtle\\)\\] { background-color:var(--surface-subtle) }\n.shadow-\\[inset_0_0_0_0\\.5px_var\\(--hairline-strong\\)\\] { box-shadow:inset 0 0 0 0.5px var(--hairline-strong) }\n.hover\\:bg-\\[var\\(--surface-hover\\)\\]:hover { background-color:var(--surface-hover) }\n.gap-1 { gap:4px }\n.text-\\[11px\\] { font-size:11px }\n.bg-emerald-500 { background-color:#10b981 }\n.h-1\\.5 { height:6px }\n.w-1\\.5 { width:6px }\n.rounded-full { border-radius:9999px }\n.bg-zinc-300 { background-color:#d4d4d8 }\n.bg-zinc-400\\/70 { background-color:rgba(161, 161, 170, 0.7) }\n.mt-1 { margin-top:4px }\n.truncate { overflow:hidden;text-overflow:ellipsis;white-space:nowrap }\n.text-\\[10\\.5px\\] { font-size:10.5px }\n.text-\\[var\\(--fg-muted\\)\\] { color:var(--fg-muted) }\n.text-\\[10px\\] { font-size:10px }";
+    const __SVG_NS = 'http://www.w3.org/2000/svg';
+    const __SVG_TAGS = new Set(["svg","defs","pattern","linearGradient","radialGradient","stop","clipPath","mask","g","path","circle","ellipse","rect","line","polyline","polygon","text","tspan","foreignObject","filter","feGaussianBlur","feOffset","feBlend","feColorMatrix","feMerge","feMergeNode","feDropShadow","feComposite","feFlood","feMorphology","feTurbulence","feDisplacementMap","marker","symbol","use","image"]);
+
+    "use strict";
+function cn(...inputs) {
+    const out = [];
+    const push = (v) => {
+        if (!v)
+            return;
+        if (typeof v === 'string' || typeof v === 'number')
+            out.push(String(v));
+        else if (Array.isArray(v))
+            v.forEach(push);
+        else if (typeof v === 'object')
+            Object.entries(v).forEach(([k, ok]) => { if (ok)
+                out.push(k); });
+    };
+    inputs.forEach(push);
+    return out.join(' ');
+}
+const EASE_OUT_FAST = [0.22, 1, 0.36, 1];
+const EASE_AFFECTUI = EASE_OUT_FAST;
+const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
+const EASE_AFFECTUI_SWEEP = [0.19, 1, 0.22, 1];
+const EASE_CHART = [0.32, 0.72, 0.24, 1];
+const EASE_CHART_GLIDE = EASE_CHART;
+const EASE_IN_OUT_SMOOTH = [0.4, 0, 0.2, 1];
+const EXIT_RATIO = 0.72;
+const DECELERATION_NORMAL = 0.998;
+const DECELERATION_FAST = 0.992;
+function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring', duration, bounce }; }
+const SPRING_CRISP = perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = SPRING_CRISP;
+const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = SPRING_SHEET;
+const SPRING_SOFT = perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function interpolateRange(v, inMin, inMax, outMin, outMax) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
+function perceptualScale(t) { return 0.96 + 0.04 * clamp01(t); }
+function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+function opticalDuration(px) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
+function projectVelocity(v, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
+function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) {
+    if (v >= min && v <= max)
+        return v;
+    const over = v < min ? min - v : v - max;
+    const safeDim = Math.max(1e-3, dim);
+    const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
+    return v < min ? min - damped : max + damped;
+}
+function laggedStagger(i, total, opts) {
+    const dur = opts?.itemDuration ?? 0.28;
+    const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
+    return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
+}
+function staggerFrom(i, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+const __UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'scale', 'scaleX', 'scaleY', 'pathLength', 'fillOpacity', 'strokeOpacity', 'stopOpacity', 'columnCount', 'gridRow', 'gridColumn']);
+function __agStyle(base, anim) {
+    const merged = { ...(base || {}) };
+    const tf = [];
+    if (merged.transform)
+        tf.push(String(merged.transform));
+    if (anim && typeof anim === 'object') {
+        for (const [k, raw] of Object.entries(anim)) {
+            const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+            if (v === undefined || v === null)
+                continue;
+            if (k === 'x')
+                tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'y')
+                tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+            else if (k === 'scale')
+                tf.push(`scale(${v})`);
+            else if (k === 'scaleX')
+                tf.push(`scaleX(${v})`);
+            else if (k === 'scaleY')
+                tf.push(`scaleY(${v})`);
+            else if (k === 'rotate' || k === 'rotateZ')
+                tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateX')
+                tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'rotateY')
+                tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+            else if (k === 'pathLength') {
+                merged.strokeDasharray = '1 1';
+                merged.strokeDashoffset = String(1 - Number(v));
+            }
+            else
+                merged[k] = v;
+        }
+        if (!merged.transition)
+            merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    }
+    if (tf.length > 0)
+        merged.transform = tf.join(' ');
+    const parts = [];
+    for (const [k, raw] of Object.entries(merged)) {
+        if (raw === undefined || raw === null || raw === false)
+            continue;
+        if (k === 'cssText') {
+            parts.push(String(raw));
+            continue;
+        }
+        const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+        const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+        const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
+        parts.push(`${cssKey}:${cssVal}`);
+    }
+    return parts.join(';');
+}
+function formatDuration(sec) {
+    if (sec === undefined || sec === null)
+        return '0s';
+    const s = Math.max(0, Math.floor(sec));
+    if (s < 60)
+        return `${s}s`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}m ${rem.toString().padStart(2, '0')}s`;
+}
+function defaultFormatCost(usd) { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
+function __statusPillMeta(status) {
+    const s = status ?? 'queued';
+    const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+    const label = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+    return { cls: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
+}
+    "use strict";
+const __LUCIDE_ICONS = {
+    "Cpu": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Minus": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Pause": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Play": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "Plus": [["circle", { "cx": "12", "cy": "12", "r": "8" }]],
+    "X": [["circle", { "cx": "12", "cy": "12", "r": "8" }]]
+};
+
+    const __Frag = Symbol('Fragment');
+    function __h(tag, props, ...children) {
+      const flat = [];
+      const push = (c) => {
+        if (c === null || c === undefined || typeof c === 'boolean') return;
+        if (Array.isArray(c)) c.forEach(push);
+        else flat.push(c);
+      };
+      children.forEach(push);
+      if (tag === __Frag) return flat;
+      if (typeof tag === 'function') return tag({ ...(props || {}), children: flat.length <= 1 ? flat[0] : flat });
+      return { tag, props: props || {}, children: flat };
+    }
+
+    function __renderLucide(name, p = {}) {
+      const nodes = __LUCIDE_ICONS[name] || [];
+      return __h('svg', { viewBox: '0 0 24 24', width: p.size ?? 16, height: p.size ?? 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', className: p.className || p.class || '', style: p.style, 'aria-hidden': 'true' },
+        nodes.map(([t, a]) => __h(t, a))
+      );
+    }
+    const Cpu = (p) => __renderLucide("Cpu", p);
+const Minus = (p) => __renderLucide("Minus", p);
+const Pause = (p) => __renderLucide("Pause", p);
+const Play = (p) => __renderLucide("Play", p);
+const Plus = (p) => __renderLucide("Plus", p);
+const X = (p) => __renderLucide("X", p);
+
+    // Minimal hooks runtime bound to the active Custom Element instance
+    let __inst = null;
+    const React = { createElement: __h, Fragment: __Frag, forwardRef: (fn) => fn, memo: (fn) => fn };
+    function useId() {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = 'ag-' + Math.random().toString(36).slice(2, 8);
+      return i.hooks[idx];
+    }
+    function useRef(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = { current: init ?? null };
+      return i.hooks[idx];
+    }
+    function useState(init) {
+      const i = __inst, idx = i.hookIdx++;
+      if (!(idx in i.hooks)) i.hooks[idx] = typeof init === 'function' ? init() : init;
+      const set = (next) => {
+        const val = typeof next === 'function' ? next(i.hooks[idx]) : next;
+        if (!Object.is(val, i.hooks[idx])) { i.hooks[idx] = val; i.schedule(); }
+      };
+      return [i.hooks[idx], set];
+    }
+    function useMemo(factory, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.memos[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps[k]))) {
+        i.memos[idx] = { val: factory(), deps };
+      }
+      return i.memos[idx].val;
+    }
+    function useCallback(fn, deps) { return useMemo(() => fn, deps); }
+    function useEffect(cb, deps) {
+      const i = __inst, idx = i.hookIdx++;
+      const prev = i.effects[idx];
+      if (!prev || !deps || deps.some((d, k) => !Object.is(d, prev.deps?.[k]))) {
+        i.pendingEffects.push({ idx, cb, deps });
+      }
+    }
+    const useLayoutEffect = useEffect;
+    function useAutoPlayState() {
+      const [active, setActive] = useState(true);
+      return { inView: active, hasEntered: true, active, playing: active, inViewport: active, setPlaying: setActive, yieldToUser: () => setActive(false), resumeAutoPlay: () => setActive(true) };
+    }
+    const useInViewport = useAutoPlayState;
+    function useCriticallyDampedValue(target) { return target; }
+    function useOlaValue(target) { return target; }
+    function useOlaPoint(x, y) { return typeof x === 'object' && x !== null ? x : { x: x ?? 0, y: y ?? 0 }; }
+    function useMotionValue(init) { return { get: () => init, set: () => {} }; }
+    function useSpring(v) { return v; }
+    function useTransform(v) { return v; }
+
+    // Motion & Quiet Studio Primitives
+    const LayoutGroup = (p) => p.children;
+    const AnimatePresence = (p) => p.children;
+    const TooltipProvider = (p) => p.children;
+    const motion = new Proxy({}, {
+      get: (_, tag) => (p) => {
+        const { animate, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
+        return __h(String(tag), { ...rest, style: __agStyle(style, animate) }, children);
+      }
+    });
+    function Button(p) {
+      const v = p.variant ?? 'secondary', sz = p.size ?? 'sm';
+      const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
+      const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
+      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
+    }
+    function AnimatedCount(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `${p.prefix ?? ''}${typeof p.value === 'number' ? p.value.toLocaleString('en-US') : (p.value ?? '')}${p.suffix ?? ''}`); }
+    function AnimatedCost(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `$${Number(p.value ?? 0).toFixed(p.decimals ?? 2)}`); }
+    function BlurSwapLabel(p) { return __h('span', { className: cn('inline-block transition-opacity duration-150', p.className) }, p.text ?? ''); }
+    function FoldPanel(p) { return __h('div', { className: cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: cn('ag-fold-inner', p.innerClassName) }, p.children)); }
+    function CopyMorphButton(p) {
+      const [copied, setCopied] = useState(false);
+      return __h('button', { type: 'button', className: cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
+    }
+    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
+    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
+    function SpinnerRing(p) { return RaySpinner({ size: 14, className: p.className }); }
+    function AnimatedCheck(p) { return __h('svg', { viewBox: '0 0 14 14', fill: 'none', className: p.className ?? 'h-2.5 w-2.5', 'aria-hidden': 'true' }, __h('path', { d: 'M2.8 7.3L5.6 10.2L11.4 3.8', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })); }
+    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
+    function ShimmerText(p) { return __h('span', { className: cn(p.active !== false && 'animate-pulse', p.className) }, p.text ?? p.children); }
+    function Kbd(p) { return __h('kbd', { className: cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
+    function Tooltip(p) { return __h('span', { title: typeof p.content === 'string' ? p.content : undefined }, p.children); }
+    function Popover(p) { return __h('div', {}, p.children); }
+    function PopoverTrigger(p) { return __h('div', {}, p.children); }
+    function PopoverContent(p) { return __h('div', { className: p.className, onClick: p.onClick }, p.children); }
+    function FixedSkeleton(p) { return __h('div', { style: p.style, className: cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
+    function ToolBadgeCluster(p) { return __h('span', { className: cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
+    function AgentStatusPill(p) { return __h('span', { className: cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
+    function StatusPill(p) {
+      const s = p.status ?? 'queued';
+      const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
+      const lbl = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
+      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
+    }
+    function ToolChip(p) { return __h('span', { className: cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
+    
+
+    "use strict";
+const WORKER_BLUEPRINTS = [
+    { id: 'w-01', shard: 'Index A1', model: 'Flash 3.8', tools: ['search', 'database'], baseLatencyMs: 118, baseTokSec: 184 },
+    { id: 'w-02', shard: 'Index A2', model: 'Flash 3.8', tools: ['search', 'doc'], baseLatencyMs: 126, baseTokSec: 172 },
+    { id: 'w-03', shard: 'Parse B1', model: 'Haiku 4.5', tools: ['code', 'terminal'], baseLatencyMs: 142, baseTokSec: 196 },
+    { id: 'w-04', shard: 'Parse B2', model: 'Haiku 4.5', tools: ['code', 'github'], baseLatencyMs: 134, baseTokSec: 204 },
+    { id: 'w-05', shard: 'Embed C1', model: 'Flash 3.8', tools: ['database', 'sparkle'], baseLatencyMs: 96, baseTokSec: 238 },
+    { id: 'w-06', shard: 'Embed C2', model: 'Flash 3.8', tools: ['database', 'chart'], baseLatencyMs: 104, baseTokSec: 221 },
+    { id: 'w-07', shard: 'Verify D1', model: 'Sonnet 5.5', tools: ['shield', 'code'], baseLatencyMs: 188, baseTokSec: 148 },
+    { id: 'w-08', shard: 'Verify D2', model: 'Sonnet 5.5', tools: ['terminal', 'shield'], baseLatencyMs: 176, baseTokSec: 156 },
+    { id: 'w-09', shard: 'Diff E1', model: 'Haiku 4.5', tools: ['github', 'doc'], baseLatencyMs: 131, baseTokSec: 188 },
+    { id: 'w-10', shard: 'Diff E2', model: 'Haiku 4.5', tools: ['code', 'sheet'], baseLatencyMs: 129, baseTokSec: 191 },
+    { id: 'w-11', shard: 'Synth F1', model: 'Sonnet 5.5', tools: ['doc', 'sparkle'], baseLatencyMs: 164, baseTokSec: 162 },
+    { id: 'w-12', shard: 'Synth F2', model: 'Sonnet 5.5', tools: ['chart', 'slack'], baseLatencyMs: 158, baseTokSec: 169 },
+];
+function mapToNodeStatus(state) {
+    if (state === 'active')
+        return 'running';
+    if (state === 'done')
+        return 'done';
+    if (state === 'standby')
+        return 'stopped';
+    return 'queued';
+}
+const AgentSwarmGrid = ({ className }) => {
+    const [tick, setTick] = useState(2);
+    const [paused, setPaused] = useState(false);
+    const [capacity, setCapacity] = useState(12);
+    const [selectedId, setSelectedId] = useState(null);
+    useEffect(() => {
+        if (paused)
+            return;
+        const interval = window.setInterval(() => {
+            setTick((t) => (t + 1) % 16);
+        }, 1250);
+        return () => window.clearInterval(interval);
+    }, [paused]);
+    const workers = useMemo(() => {
+        return WORKER_BLUEPRINTS.map((bp, idx) => {
+            if (idx >= capacity) {
+                return {
+                    ...bp,
+                    state: 'standby',
+                    load: 0,
+                    tokSec: 0,
+                    latencyMs: 0,
+                    completedJobs: 4 + (idx % 3),
+                };
+            }
+            const waveHead = tick % capacity;
+            const dist = (idx - waveHead + capacity) % capacity;
+            const activeSpan = capacity === 12 ? 4 : 3;
+            const doneSpan = capacity === 12 ? 5 : 2;
+            let state;
+            let load;
+            if (dist < activeSpan) {
+                state = 'active';
+                const peak = 88 - dist * 11 + ((tick + idx * 3) % 9);
+                load = Math.min(98, Math.max(46, peak));
+            }
+            else if (dist < activeSpan + doneSpan) {
+                state = 'done';
+                load = 100;
+            }
+            else {
+                state = 'idle';
+                load = 10 + ((idx * 7 + tick * 2) % 12);
+            }
+            const tokSec = state === 'active'
+                ? Math.round(bp.baseTokSec * (0.85 + (load / 100) * 0.28))
+                : state === 'done'
+                    ? bp.baseTokSec
+                    : 0;
+            const latencyMs = state === 'active'
+                ? bp.baseLatencyMs + ((tick * 11 + idx * 7) % 24)
+                : state === 'done'
+                    ? bp.baseLatencyMs
+                    : 0;
+            const completedJobs = 6 + ((idx * 2 + Math.floor((tick + idx) / 3)) % 9);
+            return {
+                ...bp,
+                state,
+                load,
+                tokSec,
+                latencyMs,
+                completedJobs,
+            };
+        });
+    }, [tick, capacity]);
+    const counts = useMemo(() => {
+        let active = 0;
+        let done = 0;
+        let idle = 0;
+        let totalTokSec = 0;
+        for (const w of workers) {
+            if (w.state === 'active') {
+                active += 1;
+                totalTokSec += w.tokSec;
+            }
+            else if (w.state === 'done') {
+                done += 1;
+            }
+            else if (w.state === 'idle') {
+                idle += 1;
+            }
+        }
+        return { active, done, idle, totalTokSec };
+    }, [workers]);
+    const selectedWorker = useMemo(() => workers.find((w) => w.id === selectedId) ?? null, [workers, selectedId]);
+    return (__h(LayoutGroup, { id: "agent-swarm-grid" },
+        __h("div", { className: cn('surface-frame flex flex-col p-5', className) },
+            __h("div", { className: "mb-4 flex flex-wrap items-center justify-between gap-2" },
+                __h("div", { className: "flex items-center gap-2" },
+                    __h(Cpu, { className: "h-3.5 w-3.5 text-sky-500" }),
+                    __h("span", { className: "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]" }, "Agent Swarm Grid"),
+                    __h("span", { className: "text-[11.5px] text-[var(--fg-subtle)]" },
+                        "\u00B7 ",
+                        __h(AnimatedCount, { value: counts.active }),
+                        " active / ",
+                        capacity,
+                        " pool")),
+                __h("div", { className: "flex items-center gap-1.5" },
+                    __h(Button, { size: "xs", variant: "secondary", onClick: () => setCapacity((c) => (c === 12 ? 6 : 12)) }, capacity === 12 ? (__h(__Frag, null,
+                        __h(Minus, { className: "h-3 w-3" }),
+                        "Scale down")) : (__h(__Frag, null,
+                        __h(Plus, { className: "h-3 w-3" }),
+                        "Scale up"))),
+                    __h(Button, { size: "xs", variant: "ghost", onClick: () => setPaused((p) => !p), "aria-pressed": paused }, paused ? (__h(__Frag, null,
+                        __h(Play, { className: "h-3 w-3" }),
+                        "Resume")) : (__h(__Frag, null,
+                        __h(Pause, { className: "h-3 w-3" }),
+                        "Pause"))))),
+            __h("div", { className: "grid grid-cols-3 gap-1.5 sm:grid-cols-4" }, workers.map((worker, idx) => {
+                const isSelected = worker.id === selectedId;
+                const isActive = worker.state === 'active';
+                const isDone = worker.state === 'done';
+                const isStandby = worker.state === 'standby';
+                return (__h(motion.button, { key: worker.id, type: "button", initial: { opacity: 0, y: 4 }, animate: { opacity: isStandby ? 0.48 : 1, y: 0 }, transition: {
+                        duration: 0.22,
+                        delay: staggerFrom(idx, workers.length, { from: 'center', step: 0.02 }),
+                        ease: EASE_OUT_FAST,
+                    }, onClick: () => setSelectedId((curr) => (curr === worker.id ? null : worker.id)), className: cn('relative flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35', isSelected
+                        ? 'bg-[var(--surface-hover)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.45)]'
+                        : isActive
+                            ? 'bg-[var(--surface-subtle)] shadow-[inset_0_0_0_0.5px_var(--hairline-strong)] hover:bg-[var(--surface-hover)]'
+                            : 'bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)]') },
+                    __h("div", { className: "flex items-center justify-between gap-1" },
+                        __h("span", { className: "font-mono-code text-[11px] font-medium text-[var(--fg)]" }, worker.id),
+                        isActive ? (__h(RaySpinner, { size: 12, className: "text-sky-500" })) : isDone ? (__h(DrawCheckCircle, { checked: true, size: 13, className: "bg-emerald-500 dark:bg-emerald-500" })) : (__h("span", { className: cn('h-1.5 w-1.5 rounded-full', isStandby
+                                ? 'bg-zinc-300 dark:bg-zinc-700'
+                                : 'bg-zinc-400/70 dark:bg-zinc-500/70') }))),
+                    __h("div", { className: "mt-1 flex items-center justify-between gap-1" },
+                        __h("span", { className: "truncate text-[10.5px] text-[var(--fg-muted)]" }, isStandby ? 'Standby' : worker.shard),
+                        __h("span", { className: "font-mono-num text-[10px] text-[var(--fg-subtle)]" }, isStandby ? '—' : `${worker.load}%`)),
+                    __h("div", { className: "mt-2 h-[3px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]" },
+                        __h(motion.div, { initial: false, animate: { scaleX: worker.load / 100 }, transition: { duration: 0.36, ease: EASE_OUT_FAST }, className: cn('h-full origin-left rounded-full transition-colors duration-200', isActive
+                                ? 'bg-sky-500/90'
+                                : isDone
+                                    ? 'bg-emerald-500/75'
+                                    : 'bg-zinc-400/35 dark:bg-zinc-500/35') }))));
+            })),
+            __h(FoldPanel, { open: selectedWorker !== null }, selectedWorker && (__h("div", { className: "surface-inset mt-3 p-3" },
+                __h("div", { className: "flex flex-wrap items-center justify-between gap-2" },
+                    __h("div", { className: "flex items-center gap-2" },
+                        __h("span", { className: "font-mono-code rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--fg)]" }, selectedWorker.id),
+                        __h("span", { className: "text-[12px] font-medium text-[var(--fg)]" }, selectedWorker.shard),
+                        __h("span", { className: "text-[11px] text-[var(--fg-subtle)]" }, selectedWorker.model),
+                        __h(ToolBadgeCluster, { tools: selectedWorker.tools, size: "xs" })),
+                    __h("div", { className: "flex items-center gap-1.5" },
+                        __h(StatusPill, { status: mapToNodeStatus(selectedWorker.state) }),
+                        __h(CopyMorphButton, { text: `${selectedWorker.id}:${selectedWorker.shard}`, size: "xs" }),
+                        __h("button", { type: "button", onClick: () => setSelectedId(null), "aria-label": "Close telemetry", className: "inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] text-[var(--fg-subtle)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]" },
+                            __h(X, { className: "h-3 w-3" })))),
+                __h("div", { className: "mt-2.5 grid grid-cols-4 gap-2 border-t border-[var(--hairline)] pt-2" },
+                    __h("div", { className: "flex flex-col" },
+                        __h("span", { className: "text-[10px] text-[var(--fg-subtle)]" }, "Load"),
+                        __h("span", { className: "font-mono-num text-[12px] font-medium text-[var(--fg)]" },
+                            __h(AnimatedCount, { value: selectedWorker.load, suffix: "%" }))),
+                    __h("div", { className: "flex flex-col" },
+                        __h("span", { className: "text-[10px] text-[var(--fg-subtle)]" }, "Throughput"),
+                        __h("span", { className: "font-mono-num text-[12px] font-medium text-[var(--fg)]" },
+                            __h(AnimatedCount, { value: selectedWorker.tokSec, suffix: " t/s" }))),
+                    __h("div", { className: "flex flex-col" },
+                        __h("span", { className: "text-[10px] text-[var(--fg-subtle)]" }, "Latency"),
+                        __h("span", { className: "font-mono-num text-[12px] font-medium text-[var(--fg)]" },
+                            __h(AnimatedCount, { value: selectedWorker.latencyMs, suffix: " ms" }))),
+                    __h("div", { className: "flex flex-col" },
+                        __h("span", { className: "text-[10px] text-[var(--fg-subtle)]" }, "Shards done"),
+                        __h("span", { className: "font-mono-num text-[12px] font-medium text-[var(--fg)]" },
+                            __h(AnimatedCount, { value: selectedWorker.completedJobs }))))))),
+            __h("div", { className: "mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--hairline)] pt-3 text-[11.5px]" },
+                __h("div", { className: "flex items-center gap-3" },
+                    __h("span", { className: "inline-flex items-center gap-1.5 text-[var(--fg-muted)]" },
+                        __h("span", { className: "h-1.5 w-1.5 rounded-full bg-sky-500" }),
+                        __h(AnimatedCount, { value: counts.active }),
+                        " active"),
+                    __h("span", { className: "inline-flex items-center gap-1.5 text-[var(--fg-muted)]" },
+                        __h("span", { className: "h-1.5 w-1.5 rounded-full bg-emerald-500" }),
+                        __h(AnimatedCount, { value: counts.done }),
+                        " done"),
+                    __h("span", { className: "inline-flex items-center gap-1.5 text-[var(--fg-muted)]" },
+                        __h("span", { className: "h-1.5 w-1.5 rounded-full bg-zinc-400" }),
+                        __h(AnimatedCount, { value: counts.idle }),
+                        " idle")),
+                __h("span", { className: "font-mono-num text-[11px] text-[var(--fg-subtle)]" },
+                    __h(AnimatedCount, { value: counts.totalTokSec, suffix: " tok/s" }))))));
+};
+
+    // Persistent in-place DOM/SVG reconciler (preserves refs, transitions, backdrop-filter & input focus)
+    function __patchProps(el, nextProps, prevProps, isSvg) {
+      el.__ev = el.__ev || {};
+      for (const k of Object.keys(prevProps)) {
+        if (!(k in nextProps) && !k.startsWith('on') && k !== 'key' && k !== 'ref') {
+          el.removeAttribute(k === 'className' ? 'class' : k);
+        }
+      }
+      for (const [k, v] of Object.entries(nextProps)) {
+        if (k === 'key' || k === 'children') continue;
+        if (k === 'ref') { if (v && typeof v === 'object') v.current = el; else if (typeof v === 'function') v(el); continue; }
+        if (k.startsWith('on') && typeof v === 'function') {
+          const ev = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && k === 'onChange' ? 'input' : k === 'onDoubleClick' ? 'dblclick' : k.slice(2).toLowerCase();
+          if (!el.__ev[ev]) {
+            const fn = (e) => el.__ev[ev]?.fn?.(e);
+            el.addEventListener(ev, fn);
+            el.__ev[ev] = { fn: v };
+          } else {
+            el.__ev[ev].fn = v;
+          }
+          continue;
+        }
+        if (k === 'style') {
+          const cssStr = typeof v === 'string' ? v : __agStyle(v, null);
+          if (el.getAttribute('style') !== cssStr) el.setAttribute('style', cssStr);
+          continue;
+        }
+        if (k === 'className' || k === 'class') {
+          const cls = v || '';
+          if (el.getAttribute('class') !== cls) el.setAttribute('class', cls);
+          continue;
+        }
+        if (!isSvg && (k === 'value' || k === 'checked' || k === 'disabled')) {
+          if (el[k] !== v) el[k] = v;
+          continue;
+        }
+        if (v === false || v === null || v === undefined) el.removeAttribute(k);
+        else {
+          const attrName = isSvg && k !== 'viewBox' && k !== 'gradientUnits' && k !== 'patternUnits' && k !== 'patternTransform' && k !== 'preserveAspectRatio'
+            ? k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
+            : k === 'htmlFor' ? 'for' : k;
+          el.setAttribute(attrName, v === true ? '' : String(v));
+        }
+      }
+    }
+
+    function __reconcile(parent, vnode, oldDom, inSvg = false) {
+      if (vnode === null || vnode === undefined || typeof vnode === 'boolean') {
+        if (oldDom) parent.removeChild(oldDom);
+        return null;
+      }
+      if (typeof vnode === 'string' || typeof vnode === 'number') {
+        const txt = String(vnode);
+        if (oldDom && oldDom.nodeType === 3) {
+          if (oldDom.nodeValue !== txt) oldDom.nodeValue = txt;
+          return oldDom;
+        }
+        const tn = document.createTextNode(txt);
+        if (oldDom) parent.replaceChild(tn, oldDom); else parent.appendChild(tn);
+        return tn;
+      }
+      const isSvg = inSvg || __SVG_TAGS.has(vnode.tag);
+      let el = oldDom;
+      if (!el || el.nodeType !== 1 || el.tagName.toLowerCase() !== vnode.tag.toLowerCase()) {
+        el = isSvg ? document.createElementNS(__SVG_NS, vnode.tag) : document.createElement(vnode.tag);
+        el.__props = {};
+        if (oldDom) parent.replaceChild(el, oldDom); else parent.appendChild(el);
+      }
+      __patchProps(el, vnode.props, el.__props || {}, isSvg);
+      el.__props = vnode.props;
+
+      const flatKids = [];
+      const flatten = (arr) => arr.forEach((c) => Array.isArray(c) ? flatten(c) : flatKids.push(c));
+      flatten(vnode.children || []);
+
+      const curNodes = Array.from(el.childNodes);
+      const max = Math.max(flatKids.length, curNodes.length);
+      for (let i = 0; i < max; i++) {
+        if (i >= flatKids.length) {
+          if (curNodes[i] && curNodes[i].parentNode === el) el.removeChild(curNodes[i]);
+        } else {
+          __reconcile(el, flatKids[i], curNodes[i] || null, isSvg);
+        }
+      }
+      return el;
+    }
+
+    class AgentSwarmGridElement extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+        this.hooks = [];
+        this.memos = [];
+        this.effects = [];
+        this.pendingEffects = [];
+        this.hookIdx = 0;
+        this.scheduled = false;
+        this.rootDom = null;
+      }
+      connectedCallback() {
+        const styleEl = document.createElement('style');
+        styleEl.textContent = __STYLE_TEXT;
+        this.mountEl = document.createElement('div');
+        this.mountEl.className = 'ag-root';
+        this.shadowRoot.replaceChildren(styleEl, this.mountEl);
+        this.renderNow();
+      }
+      disconnectedCallback() {
+        for (const ef of this.effects) { if (typeof ef?.cleanup === 'function') ef.cleanup(); }
+      }
+      schedule() {
+        if (this.scheduled) return;
+        this.scheduled = true;
+        queueMicrotask(() => { this.scheduled = false; if (this.isConnected) this.renderNow(); });
+      }
+      renderNow() {
+        __inst = this;
+        this.hookIdx = 0;
+        this.pendingEffects = [];
+        const vtree = AgentSwarmGrid({ className: this.getAttribute('class') || '' });
+        __inst = null;
+        this.rootDom = __reconcile(this.mountEl, Array.isArray(vtree) ? __h('div', {}, vtree) : vtree, this.rootDom, false);
+        for (const p of this.pendingEffects) {
+          const prev = this.effects[p.idx];
+          if (typeof prev?.cleanup === 'function') prev.cleanup();
+          const cleanup = p.cb();
+          this.effects[p.idx] = { deps: p.deps, cleanup };
+        }
+      }
+    }
+
+    if (!customElements.get('ag-agent-swarm-grid')) {
+      customElements.define('ag-agent-swarm-grid', AgentSwarmGridElement);
+    }
+  </script>
+</body>
+</html>
