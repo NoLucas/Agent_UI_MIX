@@ -235,7 +235,11 @@ rl.on('line', (line) => {
       id,
       result: {
         protocolVersion: params?.protocolVersion || '2025-03-26',
-        capabilities: { tools: {} },
+        capabilities: {
+          tools: { listChanged: false },
+          resources: { subscribe: false, listChanged: false },
+          prompts: { listChanged: false },
+        },
         serverInfo: { name: 'agent-ui-mix-free', version: '3.0.0' },
       },
     });
@@ -245,6 +249,10 @@ rl.on('line', (line) => {
     send({ jsonrpc: '2.0', id, result: {} });
   } else if (method === 'tools/list') {
     send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+  } else if (method === 'resources/list') {
+    send({ jsonrpc: '2.0', id, result: { resources: [] } });
+  } else if (method === 'prompts/list') {
+    send({ jsonrpc: '2.0', id, result: { prompts: [] } });
   } else if (method === 'tools/call') {
     send({ jsonrpc: '2.0', id, result: handleTool(params?.name, params?.arguments) });
   } else if (id !== undefined) {

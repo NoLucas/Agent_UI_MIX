@@ -12,10 +12,10 @@
     "motion"
   ],
   "registryDependencies": [
-    "/r/tokens.json",
-    "/r/motion-engine.json",
-    "/r/utils.json",
-    "/r/primitives.json"
+    "https://agentuimix.dev/r/tokens.json",
+    "https://agentuimix.dev/r/motion-engine.json",
+    "https://agentuimix.dev/r/utils.json",
+    "https://agentuimix.dev/r/primitives.json"
   ],
   "nativeFrameworks": [
     "react-tsx",

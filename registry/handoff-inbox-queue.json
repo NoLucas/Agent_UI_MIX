@@ -12,11 +12,11 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "/r/tokens.json",
-    "/r/motion-engine.json",
-    "/r/utils.json",
-    "/r/primitives.json",
-    "/r/tool-icons.json"
+    "https://agentuimix.dev/r/tokens.json",
+    "https://agentuimix.dev/r/motion-engine.json",
+    "https://agentuimix.dev/r/utils.json",
+    "https://agentuimix.dev/r/primitives.json",
+    "https://agentuimix.dev/r/tool-icons.json"
   ],
   "nativeFrameworks": [
     "react-tsx",
