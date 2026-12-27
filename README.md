@@ -201,14 +201,14 @@ Other MCP clients (Cursor, Codex, Antigravity, VS Code):
 | --- | --- | --- | --- |
 | **React (TypeScript)** | `.tsx` | 79 native components + full foundations | [`components/`](./components) |
 | **React (JavaScript)** | `.jsx` | 79 lossless AST-compiled components | [`components/`](./components) |
-| **Vue 3** | `.vue` | 12 native starter ports + 3 foundation files (+ 79 via MCP) | [`frameworks/vue/`](./frameworks/vue) |
-| **Svelte 5** | `.svelte` | 12 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/svelte/`](./frameworks/svelte) |
-| **HTML / JS** | `.html` | 12 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/html/`](./frameworks/html) |
-| **Angular 19** | `.component.ts` | 8 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/angular/`](./frameworks/angular) |
-| **SolidJS** | `.tsx` | 8 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/solid/`](./frameworks/solid) |
-| **React Native** | `.tsx` | 6 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/react-native/`](./frameworks/react-native) |
-| **Flutter (Dart)** | `.dart` | 6 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/flutter/`](./frameworks/flutter) |
-| **SwiftUI** | `.swift` | 6 native starter ports + 2 foundation files (+ 79 via MCP) | [`frameworks/swiftui/`](./frameworks/swiftui) |
+| **Vue 3** | `.vue` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 3 foundation files) | [`frameworks/vue/`](./frameworks/vue) |
+| **Svelte 5** | `.svelte` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/svelte/`](./frameworks/svelte) |
+| **HTML / JS** | `.html` | 12 handcrafted + 67 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/html/`](./frameworks/html) |
+| **Angular 19** | `.component.ts` | 8 handcrafted + 71 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/angular/`](./frameworks/angular) |
+| **SolidJS** | `.tsx` | 8 handcrafted + 71 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/solid/`](./frameworks/solid) |
+| **React Native** | `.tsx` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/react-native/`](./frameworks/react-native) |
+| **Flutter (Dart)** | `.dart` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/flutter/`](./frameworks/flutter) |
+| **SwiftUI** | `.swift` | 6 handcrafted + 73 compiled-native = **79 ready-to-use via MCP** (+ 2 foundation files) | [`frameworks/swiftui/`](./frameworks/swiftui) |
 
 ## 79 Free Components
 

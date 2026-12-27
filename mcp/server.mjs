@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { compileComponentToFramework } from './transpiler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -107,11 +108,25 @@ function toolRes(payload, isError = false) {
 
 function handleTool(name, args = {}) {
   if (name === 'list_frameworks') {
+    const frameworks = Object.values(FRAMEWORKS).map((fw) => {
+      const isReact = fw.id === 'react-tsx' || fw.id === 'react-jsx';
+      const handcraftedPorts = isReact
+        ? INDEX.freeComponents
+        : INDEX.items.filter((i) => Array.isArray(i.nativeFrameworks) && i.nativeFrameworks.includes(fw.id)).length;
+      return {
+        ...fw,
+        deliveryMode: 'native',
+        readyToUseComponents: INDEX.freeComponents,
+        handcraftedPorts,
+        compiledNativeComponents: INDEX.freeComponents - handcraftedPorts,
+      };
+    });
     return toolRes({
       edition: 'free-mit',
+      deliveryMode: 'native',
       freeComponents: INDEX.freeComponents,
       remoteProMcp: INDEX.remoteMcpEndpoint,
-      frameworks: INDEX.frameworks,
+      frameworks,
     });
   }
 
@@ -121,9 +136,24 @@ function handleTool(name, args = {}) {
     let items = INDEX.items;
     if (cat) items = items.filter((i) => i.category === cat);
     if (fw && fw !== 'react-tsx' && fw !== 'react-jsx') {
-      items = items.filter((i) => i.nativeFrameworks.includes(fw));
+      items = [...items].sort((a, b) => {
+        const aHand = Array.isArray(a.nativeFrameworks) && a.nativeFrameworks.includes(fw) ? 1 : 0;
+        const bHand = Array.isArray(b.nativeFrameworks) && b.nativeFrameworks.includes(fw) ? 1 : 0;
+        return bHand - aHand;
+      });
     }
-    return toolRes({ count: items.length, items });
+    const activeFw = fw || 'react-tsx';
+    const mapped = items.map((i) => ({
+      ...i,
+      deliveryMode: 'native',
+      quality:
+        activeFw === 'react-tsx' ||
+        activeFw === 'react-jsx' ||
+        (Array.isArray(i.nativeFrameworks) && i.nativeFrameworks.includes(activeFw))
+          ? 'handcrafted'
+          : 'compiled-native',
+    }));
+    return toolRes({ framework: activeFw, deliveryMode: 'native', count: mapped.length, items: mapped });
   }
 
   if (name === 'search_components') {
@@ -160,7 +190,7 @@ function handleTool(name, args = {}) {
         {
           error: 'NOT_IN_FREE_REPO',
           id,
-          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,202 components (2,123 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/#/pricing.`,
+          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,202 components (2,123 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
         },
         true
       );
@@ -173,6 +203,7 @@ function handleTool(name, args = {}) {
         name: item.name,
         framework: fw,
         mode: 'native',
+        quality: 'handcrafted',
         fileName: item.fileName,
         dependencies: regItem.dependencies,
         usage: regItem.usage,
@@ -185,6 +216,7 @@ function handleTool(name, args = {}) {
         name: item.name,
         framework: fw,
         mode: 'native',
+        quality: 'compiled-native',
         fileName: regItem.jsxFileName,
         dependencies: regItem.dependencies,
         usage: regItem.usage,
@@ -194,20 +226,47 @@ function handleTool(name, args = {}) {
 
     const nativePath = path.join(REGISTRY_DIR, 'frameworks', fw, `${id}.json`);
     if (fs.existsSync(nativePath)) {
-      return toolRes(JSON.parse(fs.readFileSync(nativePath, 'utf8')));
+      return toolRes({
+        ...JSON.parse(fs.readFileSync(nativePath, 'utf8')),
+        mode: 'native',
+        quality: 'handcrafted',
+      });
     }
 
-    const fdnPath = path.join(REGISTRY_DIR, 'frameworks', fw, 'foundations.json');
-    const foundation = fs.existsSync(fdnPath) ? JSON.parse(fs.readFileSync(fdnPath, 'utf8')) : null;
+    const compiled = compileComponentToFramework(
+      {
+        id,
+        name: item.name,
+        category: item.category,
+        tier: 'free',
+        description: item.description,
+        fileName: item.fileName,
+        tsxCode: regItem.files[0].content,
+        jsxFileName: regItem.jsxFileName || item.fileName.replace(/\.tsx$/, '.jsx'),
+        jsxCode: regItem.jsxCode || '',
+        lineCount: regItem.lineCount || 0,
+        dependencies: regItem.dependencies || [],
+        registryDependencies: regItem.registryDependencies || [],
+        usage: regItem.usage || '',
+        nativeFrameworks: item.nativeFrameworks || [],
+      },
+      fw
+    );
     return toolRes({
       id,
       name: item.name,
+      category: item.category,
+      tier: 'free',
       framework: fw,
-      mode: 'mcp_port_blueprint',
-      meta: FRAMEWORKS[fw],
-      foundationFiles: foundation?.files || [],
-      canonicalSourceTsx: regItem.files[0].content,
-      note: `Port canonically to ${FRAMEWORKS[fw].label} (${FRAMEWORKS[fw].extension}) using the included native foundation tokens.`,
+      mode: 'native',
+      quality: 'compiled-native',
+      fileName: compiled.fileName,
+      extension: compiled.extension,
+      dependencies: compiled.dependencies,
+      installHint: FRAMEWORKS[fw].installHint,
+      foundationHint: `Install Quiet Studio foundation files first via get_foundation_files({ framework: "${fw}" }).`,
+      extractedSummary: compiled.extractedSummary,
+      content: compiled.content,
     });
   }
 
