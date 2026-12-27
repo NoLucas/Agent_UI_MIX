@@ -29,31 +29,55 @@
 
 ## Showcase
 
-Captured live from [agentuimix.dev](https://agentuimix.dev). Items marked <sup>Pro</sup> are part of [Agent UI Mix Pro](https://agentuimix.dev/#/pricing) (2,123 additional components) and are not in this repository; all 79 free items install directly from here under the MIT license.
+Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview below is a real animated recording of the component in motion. Items marked <sup>Pro</sup> are part of [Agent UI Mix Pro](https://agentuimix.dev/#/pricing) (2,123 additional components) and are not in this repository; everything else installs directly from here for free under the MIT license.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/#/item/agent-plan"><img alt="Agent Plan: Editable multi-step execution plan with live timers and 10 native framework code tabs" src="./.github/assets/showcase/agent-plan-free.png" width="100%"></a>
-<br><a href="https://agentuimix.dev/#/item/agent-plan"><b>Agent Plan</b></a><br>
-<sub>Editable step plan with live timers — free MIT code across all 10 stacks</sub>
+<a href="https://agentuimix.dev"><img alt="Multi-Agent Studio Workbench: Live Bézier swarm topology with glowing data packets, scrubbable monotone spline telemetry, autonomy physics dial and ink-bleed guard" src="./.github/assets/showcase/hero-workbench.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev"><b>Multi-Agent Studio Workbench</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
+<sub>Live Bézier swarm topology, scrubbable spline &amp; tactile physics</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/#/item/aperture-blur-card"><img alt="Aperture Blur Card: Circular iris optical focus lens with soft peripheral blur and pointer tracking" src="./.github/assets/showcase/aperture-blur-card.png" width="100%"></a>
-<br><a href="https://agentuimix.dev/#/item/aperture-blur-card"><b>Aperture Blur Card</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
-<sub>Pointer-reactive circular iris lens with soft edge blur &amp; live coordinate readout</sub>
+<a href="https://agentuimix.dev/#/item/agent-plan"><img alt="Agent Plan: Editable multi-step execution plan with live wall-clock timers, animated progress and step recovery" src="./.github/assets/showcase/agent-plan.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/agent-plan"><b>Agent Plan</b></a><br>
+<sub>Editable multi-step execution plan with live timers</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev"><img alt="Hero Multi-Agent Workbench: Live orchestration topology, monotone spline telemetry and tactile spring playground" src="./.github/assets/banner.png" width="100%"></a>
-<br><a href="https://agentuimix.dev"><b>Multi-Agent Studio Workbench</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
-<sub>Live Bézier swarm topology, 60fps scrubbable spline &amp; ink-bleed physics</sub>
+<a href="https://agentuimix.dev/#/item/aperture-blur-card"><img alt="Aperture Blur Card: Pointer-reactive circular iris lens revealing sharp schematic cards through soft peripheral blur with Pinpoint, Balanced and Wide presets" src="./.github/assets/showcase/aperture-blur-card.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/aperture-blur-card"><b>Aperture Blur Card</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
+<sub>Circular iris focus lens with soft peripheral blur</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/#/library/free"><img alt="10-Framework Remote MCP Server connecting React TS, React JS, Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native, Flutter and SwiftUI" src="./.github/assets/showcase/mcp-pro-setup.png" width="100%"></a>
-<br><a href="https://agentuimix.dev/#/library/free"><b>10-Stack Remote MCP Server</b></a><br>
-<sub>Install any component across 10 languages &amp; frameworks via Streamable HTTP MCP</sub>
+<a href="https://agentuimix.dev/#/item/agent-handoff"><img alt="Agent Handoff: Specialist baton pass transferring shared-layoutId context packets smoothly across Triage, Researcher, Coder and Reviewer agents" src="./.github/assets/showcase/agent-handoff.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/agent-handoff"><b>Agent Handoff</b></a><br>
+<sub>Specialist baton pass with shared-layoutId packet flight</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/#/item/ink-bleed-switch"><img alt="Ink Bleed Switch: Circular clip-path ink spill and tactile thumb squash-stretch rebound across execution policy toggles" src="./.github/assets/showcase/ink-bleed-switch.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/ink-bleed-switch"><b>Ink Bleed Switch</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
+<sub>Circular clip-path ink spill &amp; spring thumb rebound</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/#/item/token-cost-meter"><img alt="Token & Cost Meter: Proportional context-window visualizer with rolling NumberFlow metrics and one-click turn compaction" src="./.github/assets/showcase/token-cost-meter.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/token-cost-meter"><b>Token &amp; Cost Meter</b></a><br>
+<sub>Proportional context-window visualizer with compaction</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/#/item/token-forecast-chart"><img alt="Agent Token Forecast: Smooth monotone forecast curve with diagonal hatch confidence fan, 6m/12m switcher and 90ms pointer crosshair scrub" src="./.github/assets/showcase/token-forecast-chart.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/token-forecast-chart"><b>Agent Token Forecast</b></a> <sup><a href="https://agentuimix.dev/#/pricing">Pro</a></sup><br>
+<sub>Smooth monotone forecast curve with confidence fan &amp; scrub</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/#/item/reasoning-accordion"><img alt="Reasoning Accordion: Zero-measure FoldPanel expanding and collapsing structured agent thinking steps with an eight-ray optical spinner" src="./.github/assets/showcase/reasoning-accordion.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/#/item/reasoning-accordion"><b>Reasoning Accordion</b></a><br>
+<sub>Shadow-safe FoldPanel revealing live thinking steps</sub>
 </td>
 </tr>
 </table>
