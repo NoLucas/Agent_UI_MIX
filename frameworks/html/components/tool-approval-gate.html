@@ -1,0 +1,179 @@
+<!-- Tool Approval Gate — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-gate {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    padding: 20px;
+  }
+  .aui-gate *, .aui-gate *::before, .aui-gate *::after { box-sizing: border-box; }
+  .aui-gate__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .aui-gate__title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-strong, #0c1220); }
+  .aui-gate__status-group { display: inline-flex; align-items: center; gap: 6px; }
+  .aui-gate__badge { border-radius: 5px; padding: 2px 6px; font-size: 10.5px; font-weight: 500; }
+  .aui-gate__badge--elevated { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+  .aui-gate__badge--approved { background: rgba(30, 158, 104, 0.12); color: #15803d; }
+  .aui-gate__badge--denied { background: var(--surface-muted, rgba(15, 23, 42, 0.052)); color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .dark .aui-gate__badge--elevated, [data-theme="dark"] .aui-gate__badge--elevated { color: #fcd34d; }
+  .dark .aui-gate__badge--approved, [data-theme="dark"] .aui-gate__badge--approved { color: #4ade80; }
+  .aui-gate__body { border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); padding-top: 14px; }
+  .aui-gate__subject { display: flex; align-items: flex-start; gap: 10px; }
+  .aui-gate__marker { margin-top: 2px; flex-shrink: 0; }
+  .aui-gate__circle { width: 17px; height: 17px; border-radius: 9999px; display: inline-grid; place-items: center; box-shadow: inset 0 0 0 1px var(--hairline-strong, rgba(15, 23, 42, 0.14)); transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease; }
+  .aui-gate__circle[data-state="approved"] { background: var(--aui-green, #1e9e68); box-shadow: none; }
+  .aui-gate__circle[data-state="denied"] { background: var(--surface-muted, rgba(15, 23, 42, 0.052)); box-shadow: none; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-gate__check-path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1) 80ms; }
+  .aui-gate__circle[data-state="approved"] .aui-gate__check-path { stroke-dashoffset: 0; }
+  .aui-gate__headline { font-size: 13px; font-weight: 500; color: var(--fg-strong, #0c1220); background: linear-gradient(var(--fg-subtle, rgba(15, 23, 42, 0.49)), var(--fg-subtle, rgba(15, 23, 42, 0.49))) 0 58% / 0% 1px no-repeat; transition: background-size 340ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease; }
+  .aui-gate__headline[data-denied="true"] { color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); background-size: 100% 1px; }
+  .aui-gate__code { font-family: var(--aui-font-mono, ui-monospace, monospace); border-radius: 5px; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); padding: 1px 6px; font-size: 11.5px; }
+  .aui-gate__sub { margin-top: 4px; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-gate__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease; }
+  .aui-gate__fold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .aui-gate__fold-inner { min-height: 0; overflow: hidden; }
+  .aui-gate__pending-wrap { padding: 12px 0 0 27px; }
+  .aui-gate__params { border-radius: 8px; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); padding: 12px 14px; font-size: 12px; }
+  .aui-gate__params-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .aui-gate__params-text { color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-gate__params-text strong { font-weight: 500; color: var(--fg-strong, #0c1220); font-variant-numeric: tabular-nums; }
+  .aui-gate__num-input { width: 48px; margin: 0 2px; border: 0; border-radius: 5px; padding: 2px 6px; font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--surface, #ffffff); color: var(--fg-strong, #0c1220); box-shadow: 0 0 0 1px rgba(1, 144, 254, 0.5); outline: none; }
+  .aui-gate__impact { margin: 6px 0 0; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-gate__actions { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .aui-gate__receipt { margin-top: 12px; border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); padding: 12px 0 0 27px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-gate__btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, transform 120ms ease; }
+  .aui-gate__btn:active { transform: scale(0.97); }
+  .aui-gate__btn--primary { background: var(--aui-primary, #111318); color: var(--aui-on-primary, #ffffff); }
+  .aui-gate__btn--secondary { background: var(--surface, #ffffff); color: var(--fg, rgba(15, 23, 42, 0.89)); box-shadow: var(--shadow-hairline, 0 0 0 0.5px rgba(15, 23, 42, 0.088)); }
+  .aui-gate__btn--ghost { background: transparent; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-gate__btn--ghost:hover, .aui-gate__btn--secondary:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); color: var(--fg-strong, #0c1220); }
+</style>
+
+<section class="aui-gate surface-frame" data-aui-component="tool-approval-gate" aria-label="Tool Approval Gate">
+  <header class="aui-gate__head">
+    <span class="aui-gate__title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle, rgba(15,23,42,0.49))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      Tool Approval Gate
+    </span>
+    <div class="aui-gate__status-group" data-slot="status"></div>
+  </header>
+
+  <div class="aui-gate__body">
+    <div class="aui-gate__subject">
+      <div class="aui-gate__marker" data-slot="marker"></div>
+      <div style="flex:1;min-width:0">
+        <span class="aui-gate__headline" data-slot="headline" data-denied="false">
+          Create Stripe coupon <span class="aui-gate__code" data-slot="coupon">WELCOME20</span>
+        </span>
+        <div class="aui-gate__sub">
+          Requested by Coder · Live production workspace · <span style="font-family:var(--aui-font-mono,monospace)">stripe.coupons.create</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="aui-gate__fold" data-slot="pending-fold" data-open="true">
+      <div class="aui-gate__fold-inner">
+        <div class="aui-gate__pending-wrap">
+          <div class="aui-gate__params">
+            <div class="aui-gate__params-top">
+              <span class="aui-gate__params-text" data-slot="param-line"></span>
+              <button type="button" class="aui-gate__btn aui-gate__btn--ghost" data-action="edit">Edit</button>
+            </div>
+            <p class="aui-gate__impact">Impact: Active immediately on checkout. Existing subscribers are unaffected.</p>
+          </div>
+          <div class="aui-gate__actions">
+            <button type="button" class="aui-gate__btn aui-gate__btn--ghost" data-action="deny">✕ Deny</button>
+            <button type="button" class="aui-gate__btn aui-gate__btn--secondary" data-action="allow-session">Allow for session</button>
+            <button type="button" class="aui-gate__btn aui-gate__btn--primary" data-action="allow-once">✓ Allow once</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aui-gate__fold" data-slot="resolved-fold" data-open="false">
+      <div class="aui-gate__fold-inner">
+        <div class="aui-gate__receipt" data-slot="receipt"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  document.querySelectorAll('[data-aui-component="tool-approval-gate"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const q = (s) => root.querySelector(`[data-slot="${s}"]`);
+    let state = 'pending';
+    let discountPct = '20';
+    let editing = false;
+    let copied = false;
+    let copyTimer = 0;
+
+    const render = () => {
+      const pct = discountPct || '20';
+      const coupon = `WELCOME${pct}`;
+      const isPending = state === 'pending';
+      const isApproved = state === 'approved-once' || state === 'approved-session';
+      const isDenied = state === 'denied';
+
+      q('coupon').textContent = coupon;
+      q('headline').dataset.denied = String(isDenied);
+
+      q('status').innerHTML = isPending
+        ? `<span class="aui-gate__badge aui-gate__badge--elevated">Elevated</span>`
+        : `<span class="aui-gate__badge ${isApproved ? 'aui-gate__badge--approved' : 'aui-gate__badge--denied'}">${isApproved ? 'Approved' : 'Denied'}</span><button type="button" class="aui-gate__btn aui-gate__btn--ghost" data-action="reset">↺ Reset</button>`;
+
+      q('marker').innerHTML = isDenied
+        ? `<span class="aui-gate__circle" data-state="denied" aria-hidden="true">✕</span>`
+        : `<span class="aui-gate__circle" data-state="${isApproved ? 'approved' : 'pending'}" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="aui-gate__check-path" d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1"/></svg></span>`;
+
+      q('pending-fold').dataset.open = String(isPending);
+      q('resolved-fold').dataset.open = String(!isPending);
+
+      const editBtn = root.querySelector('[data-action="edit"]');
+      editBtn.textContent = editing ? 'Done' : 'Edit';
+      q('param-line').innerHTML = editing
+        ? `Apply <input type="number" min="5" max="50" value="${pct}" class="aui-gate__num-input" data-discount-input aria-label="Discount percentage">% discount to <strong>3 annual plans</strong>`
+        : `Apply <strong>−${pct}%</strong> discount to <strong>3 annual plans</strong>`;
+      if (editing) q('param-line').querySelector('input')?.focus();
+
+      const msg = state === 'approved-session'
+        ? `Executed −${pct}% coupon · Session rule saved for stripe.coupons.*`
+        : state === 'approved-once'
+          ? `Executed −${pct}% coupon · Audit receipt #8821`
+          : 'Denied · Coder notified to propose an alternative';
+
+      q('receipt').innerHTML = `<span>${msg}</span>${isApproved ? `<button type="button" class="aui-gate__btn aui-gate__btn--ghost" data-action="copy-receipt">${copied ? '✓ Copied' : '#8821'}</button>` : ''}`;
+    };
+
+    root.addEventListener('input', (e) => {
+      if (e.target.matches('[data-discount-input]')) {
+        discountPct = e.target.value.replace(/\D/g, '').slice(0, 2);
+        q('coupon').textContent = `WELCOME${discountPct || '20'}`;
+      }
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.target.matches('[data-discount-input]') && e.key === 'Enter') { editing = false; render(); }
+    });
+    root.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+      if (act === 'edit') { editing = !editing; render(); }
+      else if (act === 'deny') { state = 'denied'; editing = false; render(); }
+      else if (act === 'allow-session') { state = 'approved-session'; editing = false; render(); }
+      else if (act === 'allow-once') { state = 'approved-once'; editing = false; render(); }
+      else if (act === 'reset') { state = 'pending'; editing = false; copied = false; render(); }
+      else if (act === 'copy-receipt') {
+        const pct = discountPct || '20';
+        try { await navigator.clipboard?.writeText(`stripe.coupons.create(WELCOME${pct}, -${pct}%) #8821`); } catch {}
+        copied = true; render();
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { copied = false; render(); }, 1600);
+      }
+    });
+
+    render();
+  });
+</script>

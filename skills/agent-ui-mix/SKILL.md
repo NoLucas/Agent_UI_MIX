@@ -1,0 +1,38 @@
+---
+name: agent-ui-mix
+description: Install and wire Agent UI Mix components for AI products across 10 languages & frameworks (React TS/JS, Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native, Flutter, SwiftUI). Covers multi-agent orchestration, observability telemetry, human-in-the-loop approvals, runtime sandboxes, prompt diffs, spatial motion, and tactile micro-interactions. Use when building AI agent UIs, dashboards, or when the user mentions Agent UI Mix or agentuimix.dev.
+---
+
+# Agent UI Mix
+
+Calm, physically spring-tuned UI components built for AI products — **79 Free MIT components** in this open-source repository and **2,202 total components (2,123 Pro)** at [agentuimix.dev](https://agentuimix.dev).
+
+## Recommended Setup (Hosted Remote MCP — Zero Local Install)
+
+Connect once to use all 79 Free components + 10-framework native foundations immediately with zero API key:
+
+```bash
+claude mcp add --transport http agent-ui-mix https://mcp.agentuimix.dev/mcp
+```
+
+Or add to Cursor / Windsurf / Codex / Antigravity MCP config:
+
+```json
+{
+  "mcpServers": {
+    "agent-ui-mix": {
+      "url": "https://mcp.agentuimix.dev/mcp"
+    }
+  }
+}
+```
+
+For Pro / Team users (all 2,202 components unlocked across 10 stacks), pass `"headers": { "Authorization": "Bearer agui_pro_..." }`.
+
+## Workflow
+
+1. Browse [references/catalog.md](./references/catalog.md) or call `search_components({ query })` via MCP.
+2. Call `get_foundation_files({ framework })` once for your target stack (`react-tsx`, `react-jsx`, `vue`, `svelte`, `html`, `angular`, `solid`, `react-native`, `flutter`, `swiftui`).
+3. Call `get_component_code({ id, framework })` — or install React directly with `npx shadcn@latest add https://agentuimix.dev/r/<id>.json`.
+4. Wire real runtime state & callbacks; never hardcode mock delays into production handlers.
+5. Verify keyboard navigation, `prefers-reduced-motion`, and zero horizontal overflow on mobile (`390px`).

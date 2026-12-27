@@ -1,0 +1,62 @@
+{
+  "framework": "flutter",
+  "label": "Flutter (Dart)",
+  "extension": ".dart",
+  "dependencies": [
+    "flutter"
+  ],
+  "foundationFiles": [
+    "foundation/agent_ui_tokens.dart",
+    "foundation/surface_frame.dart"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.dart",
+      "title": "Agent Plan",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.dart",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.dart",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.dart",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.dart",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.dart",
+      "title": "Hold To Confirm Button",
+      "dependencies": [
+        "flutter"
+      ]
+    }
+  ]
+}

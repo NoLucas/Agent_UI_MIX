@@ -1,0 +1,130 @@
+<!-- Agent Handoff — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-handoff {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    padding: 20px;
+  }
+  .aui-handoff *, .aui-handoff *::before, .aui-handoff *::after { box-sizing: border-box; }
+  .aui-handoff__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+  .aui-handoff__title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-strong, #0c1220); }
+  .aui-handoff__sub { font-size: 11.5px; font-weight: 400; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-handoff__replay { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 11px; font-weight: 500; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+  .aui-handoff__replay:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); color: var(--fg-strong, #0c1220); }
+  .aui-handoff__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 560px) { .aui-handoff__track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .aui-handoff__card { display: flex; flex-direction: column; border: 0; border-radius: 8px; padding: 12px; text-align: left; font: inherit; cursor: pointer; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-handoff__card:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); }
+  .aui-handoff__card[data-active="true"] { background: var(--surface, #ffffff); box-shadow: inset 0 0 0 1px rgba(1, 144, 254, 0.45); }
+  .aui-handoff__card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .aui-handoff__agent { font-size: 12.5px; font-weight: 500; color: var(--fg-strong, #0c1220); }
+  .aui-handoff__model { margin-top: 2px; font-size: 10.5px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-handoff__tools { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .aui-handoff__tool { font-family: var(--aui-font-mono, ui-monospace, monospace); border-radius: 5px; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); padding: 1px 6px; font-size: 10px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-handoff__baton { margin-top: 12px; height: 20px; display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-handoff__baton--active { border-radius: 5px; background: rgba(1, 144, 254, 0.11); padding: 0 6px; font-weight: 500; color: #0369a1; }
+  .dark .aui-handoff__baton--active, [data-theme="dark"] .aui-handoff__baton--active { color: #7dd3fc; }
+  .aui-handoff__detail { margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); animation: auiHandoffFade 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-handoff__detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+  .aui-handoff__route { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--fg-strong, #0c1220); }
+  .aui-handoff__tokens { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-handoff__note { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-handoff__arts { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .aui-handoff__art { font-family: var(--aui-font-mono, ui-monospace, monospace); border-radius: 5px; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); padding: 2px 8px; font-size: 10.5px; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-handoff__ray line { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; animation: auiHandoffRay 800ms linear infinite; }
+  @keyframes auiHandoffFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes auiHandoffRay { 0% { opacity: 1; } 100% { opacity: 0.16; } }
+</style>
+
+<section class="aui-handoff surface-frame" data-aui-component="agent-handoff" aria-label="Agent Handoff">
+  <header class="aui-handoff__head">
+    <div class="aui-handoff__title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle, rgba(15,23,42,0.49))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+      Agent Handoff
+      <span class="aui-handoff__sub" data-slot="summary">· Baton 1 of 4</span>
+    </div>
+    <button type="button" class="aui-handoff__replay" data-action="replay">↺ Replay</button>
+  </header>
+
+  <div class="aui-handoff__track" data-slot="track"></div>
+  <div class="aui-handoff__detail" data-slot="detail"></div>
+</section>
+
+<script type="module">
+  const STAGES = [
+    { id: 'triage', agent: 'Triage', model: 'Gemini 3.8 Flash', tools: ['slack', 'crm'], note: 'High-priority annual seat proration mismatch for Acme Corp.', tokens: 1840, artifacts: ['ticket-4821.json'] },
+    { id: 'researcher', agent: 'Researcher', model: 'Sonnet 5.5', tools: ['stripe', 'postgres'], note: 'Found bug in proration_calc.ts line 114 when annual discount stacks.', tokens: 4320, artifacts: ['invoice_trace.sql', 'repro_case.md'] },
+    { id: 'coder', agent: 'Coder', model: 'GPT-6 Sui', tools: ['code', 'shell'], note: 'All 42 billing specs pass; ready for security & edge-case review.', tokens: 6180, artifacts: ['proration_calc.ts', 'billing.spec.ts'] },
+    { id: 'reviewer', agent: 'Reviewer', model: 'Opus 5.5', tools: ['github', 'auth'], note: 'Clean diff, zero regression risk — queued for production deploy.', tokens: 2940, artifacts: ['PR #489 Approved'] },
+  ];
+  const raySvg = `<svg class="aui-handoff__ray" width="13" height="13" viewBox="0 0 16 16" fill="none" style="color:var(--aui-blue,#0190fe)" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<line x1="8" y1="2.2" x2="8" y2="5.1" transform="rotate(${i * 45} 8 8)" style="animation-delay:${(i - 8) * 100}ms"/>`).join('')}</svg>`;
+  const checkDot = `<span style="width:14px;height:14px;border-radius:9999px;background:var(--aui-green,#1e9e68);display:inline-grid;place-items:center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>`;
+
+  document.querySelectorAll('[data-aui-component="agent-handoff"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const q = (s) => root.querySelector(`[data-slot="${s}"]`);
+    let activeIdx = 0, completedAll = false, userYielded = false, inView = false, timer = 0;
+
+    const render = () => {
+      q('summary').textContent = completedAll ? '· 4 of 4 complete' : `· Baton ${activeIdx + 1} of ${STAGES.length}`;
+      q('track').innerHTML = STAGES.map((st, idx) => {
+        const isDone = completedAll || idx < activeIdx;
+        const isActive = !completedAll && idx === activeIdx;
+        const icon = isDone ? checkDot : isActive ? raySvg : `<span style="width:8px;height:8px;border-radius:9999px;background:var(--hairline-strong,rgba(15,23,42,0.2))"></span>`;
+        const baton = isActive
+          ? `<div class="aui-handoff__baton aui-handoff__baton--active">Holding context</div>`
+          : `<div class="aui-handoff__baton">${isDone ? 'Passed →' : 'Waiting'}</div>`;
+        return `<button type="button" class="aui-handoff__card" data-idx="${idx}" data-active="${isActive}">
+          <div class="aui-handoff__card-top"><span class="aui-handoff__agent">${st.agent}</span>${icon}</div>
+          <div class="aui-handoff__model">${st.model}</div>
+          <div class="aui-handoff__tools">${st.tools.map((t) => `<span class="aui-handoff__tool">${t}</span>`).join('')}</div>
+          ${baton}
+        </button>`;
+      }).join('');
+
+      const cur = STAGES[activeIdx];
+      const next = STAGES[activeIdx + 1];
+      const detail = q('detail');
+      detail.innerHTML = `
+        <div class="aui-handoff__detail-top">
+          <div class="aui-handoff__route"><span>${cur.agent}</span>${next ? `<span style="color:var(--fg-subtle)">→</span><span style="color:var(--fg-muted)">${next.agent}</span>` : ''}</div>
+          <span class="aui-handoff__tokens">${cur.tokens.toLocaleString('en-US')} ctx tokens</span>
+        </div>
+        <p class="aui-handoff__note">${cur.note}</p>
+        <div class="aui-handoff__arts">${cur.artifacts.map((a) => `<span class="aui-handoff__art">${a}</span>`).join('')}</div>`;
+      detail.style.animation = 'none'; void detail.offsetWidth; detail.style.animation = '';
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      if (userYielded || !inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setTimeout(() => {
+        if (completedAll) { completedAll = false; activeIdx = 0; }
+        else if (activeIdx < STAGES.length - 1) { activeIdx += 1; }
+        else { completedAll = true; }
+        render();
+        schedule();
+      }, completedAll ? 3400 : 2700);
+    };
+
+    root.addEventListener('click', (e) => {
+      const replay = e.target.closest('[data-action="replay"]');
+      if (replay) { userYielded = false; activeIdx = 0; completedAll = false; render(); return schedule(); }
+      const card = e.target.closest('[data-idx]');
+      if (card) { userYielded = true; clearTimeout(timer); completedAll = false; activeIdx = Number(card.dataset.idx); render(); }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((en) => en.isIntersecting);
+        if (inView) schedule(); else clearTimeout(timer);
+      }, { threshold: 0.22 }).observe(root);
+    } else { inView = true; schedule(); }
+
+    render();
+  });
+</script>

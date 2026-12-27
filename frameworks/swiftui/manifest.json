@@ -1,0 +1,62 @@
+{
+  "framework": "swiftui",
+  "label": "SwiftUI",
+  "extension": ".swift",
+  "dependencies": [
+    "SwiftUI"
+  ],
+  "foundationFiles": [
+    "foundation/AgentUITokens.swift",
+    "foundation/SurfaceFrame.swift"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.swift",
+      "title": "Agent Plan",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.swift",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.swift",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.swift",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.swift",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.swift",
+      "title": "Hold To Confirm Button",
+      "dependencies": [
+        "SwiftUI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "framework": "svelte",
+  "label": "Svelte 5",
+  "extension": ".svelte",
+  "dependencies": [
+    "svelte",
+    "lucide-svelte"
+  ],
+  "foundationFiles": [
+    "foundation/tokens.css",
+    "foundation/motion.ts"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.svelte",
+      "title": "Agent Plan",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.svelte",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "clean-area-trend-card",
+      "file": "components/clean-area-trend-card.svelte",
+      "title": "Clean Area Trend Card",
+      "dependencies": [
+        "svelte"
+      ]
+    },
+    {
+      "id": "install-command-bar",
+      "file": "components/install-command-bar.svelte",
+      "title": "Install Command Bar",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.svelte",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.svelte",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.svelte",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.svelte",
+      "title": "Hold-to-Confirm Button",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "copyable-code-block",
+      "file": "components/copyable-code-block.svelte",
+      "title": "Copyable Code Block",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "mcp-server-status",
+      "file": "components/mcp-server-status.svelte",
+      "title": "MCP Server Status",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "agent-handoff",
+      "file": "components/agent-handoff.svelte",
+      "title": "Agent Handoff",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    },
+    {
+      "id": "otp-verification-input",
+      "file": "components/otp-verification-input.svelte",
+      "title": "OTP Verification Input",
+      "dependencies": [
+        "svelte",
+        "lucide-svelte"
+      ]
+    }
+  ]
+}

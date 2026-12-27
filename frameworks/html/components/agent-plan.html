@@ -1,0 +1,325 @@
+<!-- Agent Plan — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-plan {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    overflow: hidden;
+    transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aui-plan *, .aui-plan *::before, .aui-plan *::after { box-sizing: border-box; }
+  .aui-plan:hover { box-shadow: var(--shadow-card-hover, 0 0 0 0.5px rgba(15, 23, 42, 0.13), 0 4px 10px -3px rgba(15, 23, 42, 0.075)); }
+  .aui-plan__head { padding: 18px 20px 10px; }
+  .aui-plan__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-plan__meta-left { display: inline-flex; align-items: center; gap: 6px; }
+  .aui-plan__title { margin: 4px 0 0; font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg-strong, #0c1220); }
+  .aui-plan__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, margin-top 300ms ease; }
+  .aui-plan__fold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .aui-plan__fold-inner { min-height: 0; overflow: hidden; }
+  .aui-plan__bar-wrap[data-open="true"] { margin-top: 10px; }
+  .aui-plan__track { position: relative; height: 3px; width: 100%; border-radius: 9999px; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); overflow: hidden; }
+  .aui-plan__fill { position: absolute; inset: 0; transform-origin: left; border-radius: 9999px; background: var(--aui-blue, #0190fe); transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease; }
+  .aui-plan__fill[data-phase="done"] { background: var(--aui-green, #1e9e68); }
+  .aui-plan__fill[data-phase="stopped"] { background: var(--aui-red, #e5484d); }
+  .aui-plan__body { padding: 4px 16px; }
+  .aui-plan__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .aui-plan__row { display: flex; align-items: flex-start; gap: 10px; border-radius: 7px; padding: 8px; transition: background-color 150ms ease; }
+  .aui-plan__row:hover { background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); }
+  .aui-plan__row[data-status="running"] { background: rgba(1, 144, 254, 0.055); }
+  .aui-plan__row[data-status="failed"] { background: rgba(229, 72, 77, 0.06); }
+  .aui-plan__marker { margin-top: 2px; width: 16px; height: 16px; flex-shrink: 0; display: grid; place-items: center; font-variant-numeric: tabular-nums; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-plan__check { width: 16px; height: 16px; border-radius: 9999px; background: var(--aui-blue, #0190fe); display: grid; place-items: center; animation: auiPlanPop 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-plan__content { flex: 1; min-width: 0; }
+  .aui-plan__row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .aui-plan__input { width: 100%; border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; color: var(--fg, rgba(15, 23, 42, 0.89)); outline: none; }
+  .aui-plan__input:focus { color: var(--aui-blue, #0190fe); }
+  .aui-plan__step-text { font-size: 13px; line-height: 1.35; background: linear-gradient(var(--fg-subtle, rgba(15, 23, 42, 0.49)), var(--fg-subtle, rgba(15, 23, 42, 0.49))) 0 58% / 0% 1px no-repeat; transition: background-size 400ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease; }
+  .aui-plan__step-text[data-status="pending"] { color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-plan__step-text[data-status="running"] { font-weight: 500; color: var(--fg-strong, #0c1220); }
+  .aui-plan__step-text[data-status="done"] { color: var(--fg-muted, rgba(15, 23, 42, 0.62)); background-size: 100% 1px; }
+  .aui-plan__step-text[data-status="skipped"] { color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); background-size: 100% 1px; }
+  .aui-plan__step-text[data-status="failed"] { font-weight: 500; color: #be123c; }
+  .aui-plan__right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .aui-plan__tools { display: inline-flex; gap: 3px; }
+  .aui-plan__tool { font-family: var(--aui-font-mono, ui-monospace, monospace); font-size: 9.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-plan__remove { border: 0; background: transparent; padding: 2px; border-radius: 4px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); opacity: 0; cursor: pointer; transition: opacity 140ms ease, color 140ms ease; }
+  .aui-plan__row:hover .aui-plan__remove, .aui-plan__remove:focus-visible { opacity: 1; }
+  .aui-plan__remove:hover { color: var(--aui-red, #e5484d); }
+  .aui-plan__dur { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-plan__error { margin: 4px 0 0; font-size: 11.5px; color: var(--aui-red, #e5484d); }
+  .aui-plan__add-wrap { padding: 6px 0 2px 6px; }
+  .aui-plan__add-form { display: flex; align-items: center; gap: 6px; }
+  .aui-plan__add-input { flex: 1; border: 0; border-radius: 7px; padding: 6px 10px; font: inherit; font-size: 12.5px; color: var(--fg, rgba(15, 23, 42, 0.89)); background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: var(--shadow-hairline, 0 0 0 0.5px rgba(15, 23, 42, 0.088)); outline: none; }
+  .aui-plan__add-input:focus { box-shadow: 0 0 0 1.5px rgba(1, 144, 254, 0.45); }
+  .aui-plan__foot { margin-top: 8px; padding: 12px 20px; border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .aui-plan__foot-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-plan__foot-actions { display: inline-flex; align-items: center; gap: 6px; }
+  .aui-plan__btn { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 0; border-radius: 7px; font: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer; transition: background-color 140ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-plan__btn:active { transform: scale(0.975); }
+  .aui-plan__btn--primary { background: var(--aui-primary, #111318); color: var(--aui-on-primary, #ffffff); }
+  .aui-plan__btn--secondary { background: var(--surface, #ffffff); color: var(--fg, rgba(15, 23, 42, 0.89)); box-shadow: var(--shadow-hairline, 0 0 0 0.5px rgba(15, 23, 42, 0.088)); }
+  .aui-plan__btn--ghost { background: transparent; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-plan__btn--ghost:hover, .aui-plan__btn--secondary:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); }
+  .aui-plan__shimmer { background: linear-gradient(110deg, var(--shimmer-text-base, rgba(15, 23, 42, 0.46)) 32%, var(--shimmer-text-peak, rgba(15, 23, 42, 0.92)) 50%, var(--shimmer-text-base, rgba(15, 23, 42, 0.46)) 68%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; animation: auiPlanShimmer 2.1s linear infinite; }
+  .aui-plan__ray line { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; animation: auiPlanRay 800ms linear infinite; }
+  @keyframes auiPlanPop { 0% { transform: scale(0.88); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @keyframes auiPlanShimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+  @keyframes auiPlanRay { 0% { opacity: 1; } 100% { opacity: 0.16; } }
+  @media (prefers-reduced-motion: reduce) { .aui-plan__shimmer, .aui-plan__ray line, .aui-plan__check { animation: none; } .aui-plan__shimmer { color: var(--fg-muted, rgba(15, 23, 42, 0.62)); background: none; } }
+</style>
+
+<section class="aui-plan surface-frame" data-aui-component="agent-plan" aria-label="Agent Plan">
+  <header class="aui-plan__head">
+    <div class="aui-plan__meta">
+      <span class="aui-plan__meta-left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+        <span data-slot="step-count">Plan · 5 steps</span>
+      </span>
+      <span class="font-mono-num" data-slot="header-right">~2 min</span>
+    </div>
+    <h3 class="aui-plan__title">Prepare the Q3 board update</h3>
+    <div class="aui-plan__fold aui-plan__bar-wrap" data-slot="bar-fold" data-open="false">
+      <div class="aui-plan__fold-inner">
+        <div class="aui-plan__track"><div class="aui-plan__fill" data-slot="bar-fill" style="transform:scaleX(0.05)"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="aui-plan__body">
+    <ol class="aui-plan__list" data-slot="steps"></ol>
+    <div class="aui-plan__fold" data-slot="add-fold" data-open="true">
+      <div class="aui-plan__fold-inner aui-plan__add-wrap" data-slot="add-area"></div>
+    </div>
+  </div>
+
+  <footer class="aui-plan__foot" data-slot="footer"></footer>
+</section>
+
+<script type="module">
+  const INITIAL = [
+    { id: 's1', title: 'Pull Q3 revenue and ARR', tools: ['sheet', 'stripe'], target: 1.8 },
+    { id: 's2', title: 'Summarize product launches', tools: ['doc'], target: 2.2 },
+    { id: 's3', title: 'Draft the board memo', tools: ['doc'], target: 1.8 },
+    { id: 's4', title: 'Build the KPI slides', tools: ['slides', 'chart'], target: 2.1 },
+    { id: 's5', title: 'Send the draft to Maya for review', tools: ['mail'], target: 1.6 },
+  ];
+
+  const raySvg = (color = '#0190fe') => `<svg class="aui-plan__ray" width="14" height="14" viewBox="0 0 16 16" fill="none" style="color:${color}" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<line x1="8" y1="2.2" x2="8" y2="5.1" transform="rotate(${i * 45} 8 8)" style="animation-delay:${(i - 8) * 100}ms"/>`).join('')}</svg>`;
+  const checkSvg = (bg = 'var(--aui-blue, #0190fe)') => `<span class="aui-plan__check" style="background:${bg}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span>`;
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  document.querySelectorAll('[data-aui-component="agent-plan"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const q = (slot) => root.querySelector(`[data-slot="${slot}"]`);
+
+    let steps = INITIAL.map((s) => ({ ...s, status: 'pending', durationSec: undefined, error: undefined }));
+    let phase = 'review';
+    let elapsedSec = 0;
+    let adding = false;
+    let failedOnce = false;
+    let runStart = 0;
+    let stepStart = 0;
+    let tickId = 0;
+    let autoId = 0;
+    let userYielded = false;
+    let inView = false;
+
+    const clearTimers = () => { clearInterval(tickId); clearTimeout(autoId); tickId = 0; autoId = 0; };
+
+    const scheduleAuto = () => {
+      clearTimeout(autoId);
+      if (userYielded || !inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (phase === 'review') autoId = setTimeout(startRun, 1400);
+      else if (phase === 'stopped') autoId = setTimeout(() => retryStep('s4'), 2400);
+      else if (phase === 'done') autoId = setTimeout(resetPlan, 4600);
+    };
+
+    const render = () => {
+      const doneCount = steps.filter((s) => s.status === 'done' || s.status === 'skipped').length;
+      const runIdx = steps.findIndex((s) => s.status === 'running');
+      const failIdx = steps.findIndex((s) => s.status === 'failed');
+      const showBar = phase !== 'review' && phase !== 'cancelled';
+
+      q('step-count').textContent = `Plan · ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}`;
+      q('header-right').textContent = phase === 'review' ? '~2 min' : `${doneCount}/${steps.length}`;
+      q('bar-fold').dataset.open = String(showBar);
+      const fill = q('bar-fill');
+      fill.dataset.phase = phase;
+      fill.style.transform = `scaleX(${Math.max(0.05, steps.length ? doneCount / steps.length : 0)})`;
+
+      q('steps').innerHTML = steps.map((step, i) => {
+        const marker = step.status === 'done'
+          ? checkSvg()
+          : step.status === 'running'
+            ? raySvg()
+            : step.status === 'failed'
+              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--aui-red,#e5484d)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+              : `<span>${i + 1}</span>`;
+
+        const titleHtml = phase === 'review'
+          ? `<input class="aui-plan__input" type="text" data-edit="${step.id}" value="${esc(step.title)}" aria-label="Step ${i + 1}">`
+          : `<span class="aui-plan__step-text" data-status="${step.status}">${esc(step.title)}</span>`;
+
+        const rightHtml = phase === 'review'
+          ? `<span class="aui-plan__tools">${(step.tools || []).map((t) => `<span class="aui-plan__tool">${esc(t)}</span>`).join('')}</span>${steps.length > 1 ? `<button type="button" class="aui-plan__remove" data-remove="${step.id}" aria-label="Remove step">✕</button>` : ''}`
+          : step.status === 'skipped'
+            ? `<span class="aui-plan__dur">Skipped</span>`
+            : step.durationSec !== undefined
+              ? `<span class="aui-plan__dur">${step.durationSec.toFixed(1)}s</span>`
+              : '';
+
+        return `<li class="aui-plan__row" data-status="${step.status}">
+          <div class="aui-plan__marker">${marker}</div>
+          <div class="aui-plan__content">
+            <div class="aui-plan__row-top">${titleHtml}<div class="aui-plan__right">${rightHtml}</div></div>
+            ${step.status === 'failed' && step.error ? `<p class="aui-plan__error">${esc(step.error)}</p>` : ''}
+          </div>
+        </li>`;
+      }).join('');
+
+      q('add-fold').dataset.open = String(phase === 'review');
+      q('add-area').innerHTML = adding
+        ? `<form class="aui-plan__add-form" data-add-form><input class="aui-plan__add-input" name="step" placeholder="Add a step..." autocomplete="off"><button type="submit" class="aui-plan__btn aui-plan__btn--primary">Add</button><button type="button" class="aui-plan__btn aui-plan__btn--ghost" data-action="cancel-add">Cancel</button></form>`
+        : `<button type="button" class="aui-plan__btn aui-plan__btn--ghost" data-action="open-add">+ Add step</button>`;
+      if (adding) q('add-area').querySelector('input')?.focus();
+
+      const activeNum = runIdx >= 0 ? runIdx + 1 : Math.min(steps.length, doneCount + 1);
+      if (phase === 'review') {
+        q('footer').innerHTML = `<span class="aui-plan__foot-status">Ready · ~2 min</span><div class="aui-plan__foot-actions"><button type="button" class="aui-plan__btn aui-plan__btn--ghost" data-action="cancel">Cancel</button><button type="button" class="aui-plan__btn aui-plan__btn--primary" data-action="run">Run plan ▶</button></div>`;
+      } else if (phase === 'running') {
+        q('footer').innerHTML = `<span class="aui-plan__foot-status">${raySvg()}<span class="aui-plan__shimmer">Running · ${activeNum} of ${steps.length}</span></span><span class="aui-plan__foot-status">${Math.max(1, Math.round(elapsedSec))}s</span>`;
+      } else if (phase === 'stopped' && failIdx >= 0) {
+        q('footer').innerHTML = `<span class="aui-plan__foot-status" style="color:var(--aui-red,#e5484d);font-weight:500">Stopped · step ${failIdx + 1} failed</span><div class="aui-plan__foot-actions"><button type="button" class="aui-plan__btn aui-plan__btn--ghost" data-action="skip" data-id="${steps[failIdx].id}">Skip</button><button type="button" class="aui-plan__btn aui-plan__btn--primary" data-action="retry" data-id="${steps[failIdx].id}">Retry step</button></div>`;
+      } else if (phase === 'done') {
+        q('footer').innerHTML = `<span class="aui-plan__foot-status" style="color:var(--aui-green,#1e9e68);font-weight:500">${checkSvg('var(--aui-green,#1e9e68)')} Done in ${Math.max(1, Math.round(elapsedSec))}s</span><button type="button" class="aui-plan__btn aui-plan__btn--secondary" data-action="reset">Run again</button>`;
+      } else {
+        q('footer').innerHTML = `<span class="aui-plan__foot-status">Plan cancelled</span><button type="button" class="aui-plan__btn aui-plan__btn--secondary" data-action="reset">Restore</button>`;
+      }
+    };
+
+    const startTicker = () => {
+      clearInterval(tickId);
+      tickId = setInterval(() => {
+        const now = performance.now();
+        elapsedSec = (now - runStart) / 1000;
+        const idx = steps.findIndex((s) => s.status === 'running');
+        if (idx === -1) return clearInterval(tickId);
+        const step = steps[idx];
+        const stepSec = (now - stepStart) / 1000;
+        if (stepSec < (step.target || 1.8)) {
+          step.durationSec = Number(stepSec.toFixed(1));
+          return render();
+        }
+        if (step.id === 's4' && !failedOnce) {
+          failedOnce = true;
+          step.status = 'failed';
+          step.durationSec = undefined;
+          step.error = 'Slides API timed out after 30s';
+          phase = 'stopped';
+          clearInterval(tickId);
+          render();
+          return scheduleAuto();
+        }
+        step.status = 'done';
+        step.durationSec = step.target || 1.8;
+        const nextIdx = steps.findIndex((s, i) => i > idx && s.status === 'pending');
+        stepStart = now;
+        if (nextIdx === -1) {
+          phase = 'done';
+          clearInterval(tickId);
+          render();
+          return scheduleAuto();
+        }
+        steps[nextIdx].status = 'running';
+        steps[nextIdx].durationSec = 0;
+        render();
+      }, 100);
+    };
+
+    const startRun = () => {
+      clearTimers();
+      runStart = stepStart = performance.now();
+      elapsedSec = 0;
+      adding = false;
+      phase = 'running';
+      steps.forEach((s, i) => { s.status = i === 0 ? 'running' : 'pending'; s.durationSec = i === 0 ? 0 : undefined; s.error = undefined; });
+      render();
+      startTicker();
+    };
+
+    const retryStep = (id) => {
+      const target = steps.find((s) => s.id === id);
+      if (!target) return;
+      stepStart = performance.now();
+      target.status = 'running';
+      target.durationSec = 0;
+      target.error = undefined;
+      phase = 'running';
+      render();
+      startTicker();
+    };
+
+    const skipStep = (id) => {
+      const idx = steps.findIndex((s) => s.id === id);
+      if (idx < 0) return;
+      steps[idx].status = 'skipped';
+      steps[idx].error = undefined;
+      const nextIdx = steps.findIndex((s, i) => i > idx && s.status === 'pending');
+      stepStart = performance.now();
+      if (nextIdx === -1) { phase = 'done'; clearInterval(tickId); }
+      else { steps[nextIdx].status = 'running'; steps[nextIdx].durationSec = 0; phase = 'running'; startTicker(); }
+      render();
+    };
+
+    const resetPlan = () => {
+      clearTimers();
+      failedOnce = false;
+      elapsedSec = 0;
+      adding = false;
+      phase = 'review';
+      steps = INITIAL.map((s) => ({ ...s, status: 'pending', durationSec: undefined, error: undefined }));
+      render();
+      scheduleAuto();
+    };
+
+    root.addEventListener('pointerdown', () => { userYielded = true; clearTimeout(autoId); });
+    root.addEventListener('input', (e) => {
+      const id = e.target.dataset?.edit;
+      if (id) { const s = steps.find((x) => x.id === id); if (s) s.title = e.target.value; }
+    });
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.remove) { steps = steps.filter((s) => s.id !== btn.dataset.remove); return render(); }
+      const act = btn.dataset.action;
+      if (act === 'run') startRun();
+      else if (act === 'cancel') { clearTimers(); phase = 'cancelled'; render(); }
+      else if (act === 'retry') retryStep(btn.dataset.id);
+      else if (act === 'skip') skipStep(btn.dataset.id);
+      else if (act === 'reset') resetPlan();
+      else if (act === 'open-add') { adding = true; render(); }
+      else if (act === 'cancel-add') { adding = false; render(); }
+    });
+    root.addEventListener('submit', (e) => {
+      if (!e.target.matches('[data-add-form]')) return;
+      e.preventDefault();
+      const val = new FormData(e.target).get('step')?.toString().trim();
+      if (val) steps.push({ id: `c-${Date.now()}`, title: val, tools: ['agent'], target: 1.7, status: 'pending' });
+      adding = false;
+      render();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((en) => en.isIntersecting);
+        if (inView) scheduleAuto();
+        else clearTimeout(autoId);
+      }, { threshold: 0.22 }).observe(root);
+    } else { inView = true; scheduleAuto(); }
+
+    render();
+  });
+</script>

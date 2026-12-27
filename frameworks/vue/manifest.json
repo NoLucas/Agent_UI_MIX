@@ -1,0 +1,124 @@
+{
+  "framework": "vue",
+  "label": "Vue 3",
+  "extension": ".vue",
+  "dependencies": [
+    "vue",
+    "lucide-vue-next"
+  ],
+  "foundationFiles": [
+    "foundation/tokens.css",
+    "foundation/useAutoPlayState.ts",
+    "foundation/motion.ts"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.vue",
+      "title": "Agent Plan",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.vue",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "clean-area-trend-card",
+      "file": "components/clean-area-trend-card.vue",
+      "title": "Clean Area Trend Card",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "install-command-bar",
+      "file": "components/install-command-bar.vue",
+      "title": "Install Command Bar",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.vue",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.vue",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.vue",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.vue",
+      "title": "Hold to Confirm Button",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "copyable-code-block",
+      "file": "components/copyable-code-block.vue",
+      "title": "Copyable Code Block",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "mcp-server-status",
+      "file": "components/mcp-server-status.vue",
+      "title": "MCP Server Status",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "agent-handoff",
+      "file": "components/agent-handoff.vue",
+      "title": "Agent Handoff",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    },
+    {
+      "id": "otp-verification-input",
+      "file": "components/otp-verification-input.vue",
+      "title": "OTP Verification Input",
+      "dependencies": [
+        "vue",
+        "lucide-vue-next"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "framework": "html",
+  "label": "HTML / JS",
+  "extension": ".html",
+  "dependencies": [],
+  "foundationFiles": [
+    "foundation/agent-ui-tokens.css",
+    "foundation/agent-ui-core.js"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.html",
+      "title": "Agent Plan",
+      "dependencies": []
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.html",
+      "title": "Reasoning Accordion",
+      "dependencies": []
+    },
+    {
+      "id": "clean-area-trend-card",
+      "file": "components/clean-area-trend-card.html",
+      "title": "Clean Area Trend Card",
+      "dependencies": []
+    },
+    {
+      "id": "install-command-bar",
+      "file": "components/install-command-bar.html",
+      "title": "Install Command Bar",
+      "dependencies": []
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.html",
+      "title": "Tool Approval Gate",
+      "dependencies": []
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.html",
+      "title": "Token & Cost Meter",
+      "dependencies": []
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.html",
+      "title": "Dynamic Status Island",
+      "dependencies": []
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.html",
+      "title": "Hold To Confirm Button",
+      "dependencies": []
+    },
+    {
+      "id": "copyable-code-block",
+      "file": "components/copyable-code-block.html",
+      "title": "Copyable Code Block",
+      "dependencies": []
+    },
+    {
+      "id": "mcp-server-status",
+      "file": "components/mcp-server-status.html",
+      "title": "MCP Server Status",
+      "dependencies": []
+    },
+    {
+      "id": "agent-handoff",
+      "file": "components/agent-handoff.html",
+      "title": "Agent Handoff",
+      "dependencies": []
+    },
+    {
+      "id": "otp-verification-input",
+      "file": "components/otp-verification-input.html",
+      "title": "OTP Verification Input",
+      "dependencies": []
+    }
+  ]
+}

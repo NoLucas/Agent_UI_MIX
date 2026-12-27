@@ -1,0 +1,1730 @@
+{
+  "name": "Agent UI Mix (Free Open-Source Edition)",
+  "version": "3.0.0",
+  "license": "MIT",
+  "website": "https://agentuimix.dev",
+  "proUpgradeUrl": "https://agentuimix.dev/#/pricing",
+  "remoteMcpEndpoint": "https://mcp.agentuimix.dev/mcp",
+  "freeComponents": 79,
+  "proComponentsAvailableOnWebsite": 2123,
+  "totalComponentsOnWebsite": 2202,
+  "frameworks": [
+    {
+      "id": "react-tsx",
+      "label": "React (TS)",
+      "extension": ".tsx",
+      "nativeCount": 79
+    },
+    {
+      "id": "react-jsx",
+      "label": "React (JS)",
+      "extension": ".jsx",
+      "nativeCount": 79
+    },
+    {
+      "id": "vue",
+      "label": "Vue 3",
+      "extension": ".vue",
+      "foundationCount": 3,
+      "nativeCount": 12
+    },
+    {
+      "id": "svelte",
+      "label": "Svelte 5",
+      "extension": ".svelte",
+      "foundationCount": 2,
+      "nativeCount": 12
+    },
+    {
+      "id": "html",
+      "label": "HTML / JS",
+      "extension": ".html",
+      "foundationCount": 2,
+      "nativeCount": 12
+    },
+    {
+      "id": "angular",
+      "label": "Angular 19",
+      "extension": ".component.ts",
+      "foundationCount": 2,
+      "nativeCount": 8
+    },
+    {
+      "id": "solid",
+      "label": "SolidJS",
+      "extension": ".tsx",
+      "foundationCount": 2,
+      "nativeCount": 8
+    },
+    {
+      "id": "react-native",
+      "label": "React Native",
+      "extension": ".tsx",
+      "foundationCount": 2,
+      "nativeCount": 6
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter (Dart)",
+      "extension": ".dart",
+      "foundationCount": 2,
+      "nativeCount": 6
+    },
+    {
+      "id": "swiftui",
+      "label": "SwiftUI",
+      "extension": ".swift",
+      "foundationCount": 2,
+      "nativeCount": 6
+    }
+  ],
+  "items": [
+    {
+      "id": "agent-handoff",
+      "name": "Agent Handoff",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Smooth specialist baton pass with shared-layoutId context packet transfer.",
+      "fileName": "AgentHandoff.tsx",
+      "tsxPath": "components/orchestration/AgentHandoff.tsx",
+      "jsxPath": "components/orchestration/AgentHandoff.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-handoff.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-handoff"
+    },
+    {
+      "id": "agent-branches",
+      "name": "Agent Branches",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner.",
+      "fileName": "AgentBranches.tsx",
+      "tsxPath": "components/orchestration/AgentBranches.tsx",
+      "jsxPath": "components/orchestration/AgentBranches.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-branches.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-branches"
+    },
+    {
+      "id": "agent-consensus",
+      "name": "Agent Consensus",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Multi-model deliberation with staggered verdict reveals and quorum synthesis.",
+      "fileName": "AgentConsensus.tsx",
+      "tsxPath": "components/orchestration/AgentConsensus.tsx",
+      "jsxPath": "components/orchestration/AgentConsensus.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-consensus.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-consensus"
+    },
+    {
+      "id": "agent-lanes",
+      "name": "Agent Lanes",
+      "category": "observability",
+      "tier": "free",
+      "description": "Continuous swimlane timeline with hover crosshair scrubbing and inline approval.",
+      "fileName": "AgentLanes.tsx",
+      "tsxPath": "components/observability/AgentLanes.tsx",
+      "jsxPath": "components/observability/AgentLanes.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-lanes.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-lanes"
+    },
+    {
+      "id": "agent-flame-graph",
+      "name": "Agent Flame Graph",
+      "category": "observability",
+      "tier": "free",
+      "description": "Interactive nested span waterfall — click any span to zoom smoothly into its latency slice.",
+      "fileName": "AgentFlameGraph.tsx",
+      "tsxPath": "components/observability/AgentFlameGraph.tsx",
+      "jsxPath": "components/observability/AgentFlameGraph.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-flame-graph.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-flame-graph"
+    },
+    {
+      "id": "agent-activity-log",
+      "name": "Agent Activity Log",
+      "category": "observability",
+      "tier": "free",
+      "description": "Structured event stream that pauses automatically on hover and buffers new events.",
+      "fileName": "AgentActivityLog.tsx",
+      "tsxPath": "components/observability/AgentActivityLog.tsx",
+      "jsxPath": "components/observability/AgentActivityLog.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-activity-log.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-activity-log"
+    },
+    {
+      "id": "token-cost-meter",
+      "name": "Token & Cost Meter",
+      "category": "observability",
+      "tier": "free",
+      "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
+      "fileName": "TokenCostMeter.tsx",
+      "tsxPath": "components/observability/TokenCostMeter.tsx",
+      "jsxPath": "components/observability/TokenCostMeter.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/token-cost-meter.json",
+      "previewUrl": "https://agentuimix.dev/#/item/token-cost-meter"
+    },
+    {
+      "id": "live-metric-spark-cards",
+      "name": "Live Metric Spark Cards",
+      "category": "observability",
+      "tier": "free",
+      "description": "4 synchronized telemetry sparklines sharing one live crosshair scrubber across all cards.",
+      "fileName": "LiveMetricSparkCards.tsx",
+      "tsxPath": "components/observability/LiveMetricSparkCards.tsx",
+      "jsxPath": "components/observability/LiveMetricSparkCards.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/live-metric-spark-cards.json",
+      "previewUrl": "https://agentuimix.dev/#/item/live-metric-spark-cards"
+    },
+    {
+      "id": "agent-plan",
+      "name": "Agent Plan",
+      "category": "control",
+      "tier": "free",
+      "description": "Editable step plan with wall-clock execution timers and step-4 timeout recovery.",
+      "fileName": "AgentPlan.tsx",
+      "tsxPath": "components/control/AgentPlan.tsx",
+      "jsxPath": "components/control/AgentPlan.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-plan.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-plan"
+    },
+    {
+      "id": "agent-steering",
+      "name": "Agent Steering",
+      "category": "control",
+      "tier": "free",
+      "description": "Queue next-step notes or interrupt live steps with layoutId flight from queue into step.",
+      "fileName": "AgentSteering.tsx",
+      "tsxPath": "components/control/AgentSteering.tsx",
+      "jsxPath": "components/control/AgentSteering.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-steering.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-steering"
+    },
+    {
+      "id": "agent-checkpoints",
+      "name": "Agent Checkpoints",
+      "category": "control",
+      "tier": "free",
+      "description": "Time-travel workspace snapshots with file diff previews and reversible one-click restore.",
+      "fileName": "AgentCheckpoints.tsx",
+      "tsxPath": "components/control/AgentCheckpoints.tsx",
+      "jsxPath": "components/control/AgentCheckpoints.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-checkpoints.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-checkpoints"
+    },
+    {
+      "id": "tool-approval-gate",
+      "name": "Tool Approval Gate",
+      "category": "control",
+      "tier": "free",
+      "description": "Human-in-the-loop permission card with inline parameter editing and immutable execution receipt.",
+      "fileName": "ToolApprovalGate.tsx",
+      "tsxPath": "components/control/ToolApprovalGate.tsx",
+      "jsxPath": "components/control/ToolApprovalGate.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/tool-approval-gate.json",
+      "previewUrl": "https://agentuimix.dev/#/item/tool-approval-gate"
+    },
+    {
+      "id": "agent-budget-guard",
+      "name": "Agent Budget Guard",
+      "category": "control",
+      "tier": "free",
+      "description": "Real-time spend cap, soft warning threshold, burn projection, and circuit-breaker switch.",
+      "fileName": "AgentBudgetGuard.tsx",
+      "tsxPath": "components/control/AgentBudgetGuard.tsx",
+      "jsxPath": "components/control/AgentBudgetGuard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-budget-guard.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-budget-guard"
+    },
+    {
+      "id": "agent-memory-bank",
+      "name": "Agent Memory Bank",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo.",
+      "fileName": "AgentMemoryBank.tsx",
+      "tsxPath": "components/runtime/AgentMemoryBank.tsx",
+      "jsxPath": "components/runtime/AgentMemoryBank.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-memory-bank.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-memory-bank"
+    },
+    {
+      "id": "agent-sandbox",
+      "name": "Agent Sandbox",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout.",
+      "fileName": "AgentSandbox.tsx",
+      "tsxPath": "components/runtime/AgentSandbox.tsx",
+      "jsxPath": "components/runtime/AgentSandbox.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-sandbox.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-sandbox"
+    },
+    {
+      "id": "agent-scheduler",
+      "name": "Agent Scheduler",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Recurring autonomous job triggers with SpringSwitch toggles and live Run Now flow.",
+      "fileName": "AgentScheduler.tsx",
+      "tsxPath": "components/runtime/AgentScheduler.tsx",
+      "jsxPath": "components/runtime/AgentScheduler.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-scheduler.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-scheduler"
+    },
+    {
+      "id": "agent-eval-matrix",
+      "name": "Agent Eval Matrix",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Sortable multi-model benchmark matrix with smooth layout reordering and expandable notes.",
+      "fileName": "AgentEvalMatrix.tsx",
+      "tsxPath": "components/runtime/AgentEvalMatrix.tsx",
+      "jsxPath": "components/runtime/AgentEvalMatrix.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-eval-matrix.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-eval-matrix"
+    },
+    {
+      "id": "agent-tool-inspector",
+      "name": "Agent Tool Inspector",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Interactive MCP/tool call debugger with Args/Response/Schema tabs and live call replay.",
+      "fileName": "AgentToolInspector.tsx",
+      "tsxPath": "components/runtime/AgentToolInspector.tsx",
+      "jsxPath": "components/runtime/AgentToolInspector.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-tool-inspector.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-tool-inspector"
+    },
+    {
+      "id": "delegate-board",
+      "name": "Delegate Board",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Bidirectional @dnd-kit task routing with inline ghost landing slots and Auto dispatch.",
+      "fileName": "DelegateBoard.tsx",
+      "tsxPath": "components/collaboration/DelegateBoard.tsx",
+      "jsxPath": "components/collaboration/DelegateBoard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/delegate-board.json",
+      "previewUrl": "https://agentuimix.dev/#/item/delegate-board"
+    },
+    {
+      "id": "agent-cursors",
+      "name": "Agent Cursors",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
+      "fileName": "AgentCursors.tsx",
+      "tsxPath": "components/collaboration/AgentCursors.tsx",
+      "jsxPath": "components/collaboration/AgentCursors.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-cursors.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-cursors"
+    },
+    {
+      "id": "agent-fleet",
+      "name": "Agent Fleet",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Parallel workflow fleet monitor with activity sparklines, status filters, and quick pause.",
+      "fileName": "AgentFleet.tsx",
+      "tsxPath": "components/collaboration/AgentFleet.tsx",
+      "jsxPath": "components/collaboration/AgentFleet.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-fleet.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-fleet"
+    },
+    {
+      "id": "agent-findings",
+      "name": "Agent Findings",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Structured code/security triage feed with evidence snippets, PR creation, and inline undo.",
+      "fileName": "AgentFindings.tsx",
+      "tsxPath": "components/collaboration/AgentFindings.tsx",
+      "jsxPath": "components/collaboration/AgentFindings.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-findings.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-findings"
+    },
+    {
+      "id": "agent-escalation",
+      "name": "Agent Escalation",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Priority human handoff brief with ticking SLA, quick-reply choices, and smooth handback.",
+      "fileName": "AgentEscalation.tsx",
+      "tsxPath": "components/collaboration/AgentEscalation.tsx",
+      "jsxPath": "components/collaboration/AgentEscalation.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-escalation.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-escalation"
+    },
+    {
+      "id": "prompt-composer",
+      "name": "Prompt Composer",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Agent-native composer with @mention popover, context file chips, and model cycling.",
+      "fileName": "PromptComposer.tsx",
+      "tsxPath": "components/prompts/PromptComposer.tsx",
+      "jsxPath": "components/prompts/PromptComposer.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/prompt-composer.json",
+      "previewUrl": "https://agentuimix.dev/#/item/prompt-composer"
+    },
+    {
+      "id": "reasoning-accordion",
+      "name": "Reasoning Accordion",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive.",
+      "fileName": "ReasoningAccordion.tsx",
+      "tsxPath": "components/prompts/ReasoningAccordion.tsx",
+      "jsxPath": "components/prompts/ReasoningAccordion.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/reasoning-accordion.json",
+      "previewUrl": "https://agentuimix.dev/#/item/reasoning-accordion"
+    },
+    {
+      "id": "live-diff-review",
+      "name": "Live Diff Review",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Hunk-level AI patch reviewer with rationale sidecars and individual accept/reject controls.",
+      "fileName": "LiveDiffReview.tsx",
+      "tsxPath": "components/prompts/LiveDiffReview.tsx",
+      "jsxPath": "components/prompts/LiveDiffReview.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/live-diff-review.json",
+      "previewUrl": "https://agentuimix.dev/#/item/live-diff-review"
+    },
+    {
+      "id": "agent-prompt-diff",
+      "name": "Agent Prompt Diff",
+      "category": "prompts",
+      "tier": "free",
+      "description": "System prompt v12 vs v13 line diff paired with a live traffic rollout split selector.",
+      "fileName": "AgentPromptDiff.tsx",
+      "tsxPath": "components/prompts/AgentPromptDiff.tsx",
+      "jsxPath": "components/prompts/AgentPromptDiff.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-prompt-diff.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-prompt-diff"
+    },
+    {
+      "id": "agent-citation-card",
+      "name": "Agent Citation Card",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Grounded answer with hoverable/clickable [1][2][3] inline pills revealing source passages.",
+      "fileName": "AgentCitationCard.tsx",
+      "tsxPath": "components/prompts/AgentCitationCard.tsx",
+      "jsxPath": "components/prompts/AgentCitationCard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-citation-card.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-citation-card"
+    },
+    {
+      "id": "dynamic-status-island",
+      "name": "Dynamic Status Island",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states.",
+      "fileName": "DynamicStatusIsland.tsx",
+      "tsxPath": "components/spatial/DynamicStatusIsland.tsx",
+      "jsxPath": "components/spatial/DynamicStatusIsland.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/dynamic-status-island.json",
+      "previewUrl": "https://agentuimix.dev/#/item/dynamic-status-island"
+    },
+    {
+      "id": "fluid-morph-modal",
+      "name": "Fluid Morph Modal",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Shared-layoutId card-to-detail spatial morphing with distortion-free text transitions.",
+      "fileName": "FluidMorphModal.tsx",
+      "tsxPath": "components/spatial/FluidMorphModal.tsx",
+      "jsxPath": "components/spatial/FluidMorphModal.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/fluid-morph-modal.json",
+      "previewUrl": "https://agentuimix.dev/#/item/fluid-morph-modal"
+    },
+    {
+      "id": "magnetic-dock",
+      "name": "Magnetic Dock",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Pointer-proximity spring magnification dock bar with Radix tooltips and active indicator.",
+      "fileName": "MagneticDock.tsx",
+      "tsxPath": "components/spatial/MagneticDock.tsx",
+      "jsxPath": "components/spatial/MagneticDock.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/magnetic-dock.json",
+      "previewUrl": "https://agentuimix.dev/#/item/magnetic-dock"
+    },
+    {
+      "id": "segmented-flow-stepper",
+      "name": "Segmented Flow Stepper",
+      "category": "spatial",
+      "tier": "free",
+      "description": "4-step deployment flow with directional horizontal slide transitions and live guardrails.",
+      "fileName": "SegmentedFlowStepper.tsx",
+      "tsxPath": "components/spatial/SegmentedFlowStepper.tsx",
+      "jsxPath": "components/spatial/SegmentedFlowStepper.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/segmented-flow-stepper.json",
+      "previewUrl": "https://agentuimix.dev/#/item/segmented-flow-stepper"
+    },
+    {
+      "id": "notification-stack",
+      "name": "Notification Stack",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Layered depth notification deck that fans out smoothly on hover/click with spring spacing.",
+      "fileName": "NotificationStack.tsx",
+      "tsxPath": "components/spatial/NotificationStack.tsx",
+      "jsxPath": "components/spatial/NotificationStack.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/notification-stack.json",
+      "previewUrl": "https://agentuimix.dev/#/item/notification-stack"
+    },
+    {
+      "id": "inline-editable-table",
+      "name": "Inline Editable Table",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers.",
+      "fileName": "InlineEditableTable.tsx",
+      "tsxPath": "components/workspace/InlineEditableTable.tsx",
+      "jsxPath": "components/workspace/InlineEditableTable.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/inline-editable-table.json",
+      "previewUrl": "https://agentuimix.dev/#/item/inline-editable-table"
+    },
+    {
+      "id": "voice-waveform-bar",
+      "name": "Voice Waveform Bar",
+      "category": "workspace",
+      "tier": "free",
+      "description": "60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.",
+      "fileName": "VoiceWaveformBar.tsx",
+      "tsxPath": "components/workspace/VoiceWaveformBar.tsx",
+      "jsxPath": "components/workspace/VoiceWaveformBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/voice-waveform-bar.json",
+      "previewUrl": "https://agentuimix.dev/#/item/voice-waveform-bar"
+    },
+    {
+      "id": "file-drop-upload-flow",
+      "name": "File Drop Upload Flow",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Multi-file ingestion dropzone with simulated chunked progress and automatic token estimation.",
+      "fileName": "FileDropUploadFlow.tsx",
+      "tsxPath": "components/workspace/FileDropUploadFlow.tsx",
+      "jsxPath": "components/workspace/FileDropUploadFlow.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/file-drop-upload-flow.json",
+      "previewUrl": "https://agentuimix.dev/#/item/file-drop-upload-flow"
+    },
+    {
+      "id": "canvas-node-inspector",
+      "name": "Canvas Node Inspector",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Figma-style inspector with horizontal pointer-scrubbable numeric labels and live card preview.",
+      "fileName": "CanvasNodeInspector.tsx",
+      "tsxPath": "components/workspace/CanvasNodeInspector.tsx",
+      "jsxPath": "components/workspace/CanvasNodeInspector.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/canvas-node-inspector.json",
+      "previewUrl": "https://agentuimix.dev/#/item/canvas-node-inspector"
+    },
+    {
+      "id": "ambient-command-rail",
+      "name": "Ambient Command Rail",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Multi-select run list lifting a floating contextual bulk action pill with Kbd shortcuts and undo.",
+      "fileName": "AmbientCommandRail.tsx",
+      "tsxPath": "components/workspace/AmbientCommandRail.tsx",
+      "jsxPath": "components/workspace/AmbientCommandRail.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/ambient-command-rail.json",
+      "previewUrl": "https://agentuimix.dev/#/item/ambient-command-rail"
+    },
+    {
+      "id": "agent-swarm-grid",
+      "name": "Agent Swarm Grid",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "12 micro-worker swarm tiles with live load waves, pool scaling, and inline telemetry bar.",
+      "fileName": "AgentSwarmGrid.tsx",
+      "tsxPath": "components/orchestration/AgentSwarmGrid.tsx",
+      "jsxPath": "components/orchestration/AgentSwarmGrid.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-swarm-grid.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-swarm-grid"
+    },
+    {
+      "id": "agent-router-flow",
+      "name": "Agent Router Flow",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Intent classifier and routing gate with animated confidence bars across 4 specialist routes.",
+      "fileName": "AgentRouterFlow.tsx",
+      "tsxPath": "components/orchestration/AgentRouterFlow.tsx",
+      "jsxPath": "components/orchestration/AgentRouterFlow.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-router-flow.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-router-flow"
+    },
+    {
+      "id": "agent-subtask-queue",
+      "name": "Agent Subtask Queue",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Recursive dynamic subtask list with nested spawning, live rollup counts, and toggle replay.",
+      "fileName": "AgentSubtaskQueue.tsx",
+      "tsxPath": "components/orchestration/AgentSubtaskQueue.tsx",
+      "jsxPath": "components/orchestration/AgentSubtaskQueue.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-subtask-queue.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-subtask-queue"
+    },
+    {
+      "id": "agent-retry-backoff",
+      "name": "Agent Retry Backoff",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "Exponential retry and model fallback waterfall with live backoff countdown and 429 replay.",
+      "fileName": "AgentRetryBackoff.tsx",
+      "tsxPath": "components/orchestration/AgentRetryBackoff.tsx",
+      "jsxPath": "components/orchestration/AgentRetryBackoff.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-retry-backoff.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-retry-backoff"
+    },
+    {
+      "id": "agent-pipeline-stage",
+      "name": "Agent Pipeline Stage",
+      "category": "orchestration",
+      "tier": "free",
+      "description": "5-stage horizontal CI/agent pipeline with sliding active indicator and artifact badges.",
+      "fileName": "AgentPipelineStage.tsx",
+      "tsxPath": "components/orchestration/AgentPipelineStage.tsx",
+      "jsxPath": "components/orchestration/AgentPipelineStage.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-pipeline-stage.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-pipeline-stage"
+    },
+    {
+      "id": "latency-histogram",
+      "name": "Latency Histogram",
+      "category": "observability",
+      "tier": "free",
+      "description": "Interactive P50/P95/P99 latency distribution with scoped metric tabs and exact bucket inspection.",
+      "fileName": "LatencyHistogram.tsx",
+      "tsxPath": "components/observability/LatencyHistogram.tsx",
+      "jsxPath": "components/observability/LatencyHistogram.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/latency-histogram.json",
+      "previewUrl": "https://agentuimix.dev/#/item/latency-histogram"
+    },
+    {
+      "id": "error-rate-heatmap",
+      "name": "Error Rate Heatmap",
+      "category": "observability",
+      "tier": "free",
+      "description": "7-day by 12-slot hourly reliability matrix with calm luminance cells, window toggle, and hover readout.",
+      "fileName": "ErrorRateHeatmap.tsx",
+      "tsxPath": "components/observability/ErrorRateHeatmap.tsx",
+      "jsxPath": "components/observability/ErrorRateHeatmap.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/error-rate-heatmap.json",
+      "previewUrl": "https://agentuimix.dev/#/item/error-rate-heatmap"
+    },
+    {
+      "id": "agent-throughput-gauge",
+      "name": "Agent Throughput Gauge",
+      "category": "observability",
+      "tier": "free",
+      "description": "Semi-circular SVG arc gauge tracking live tok/s and concurrent streams with Steady/Burst mode.",
+      "fileName": "AgentThroughputGauge.tsx",
+      "tsxPath": "components/observability/AgentThroughputGauge.tsx",
+      "jsxPath": "components/observability/AgentThroughputGauge.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-throughput-gauge.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-throughput-gauge"
+    },
+    {
+      "id": "guardrail-policy-panel",
+      "name": "Guardrail Policy Panel",
+      "category": "control",
+      "tier": "free",
+      "description": "Interactive safety policy toggles with a live prompt evaluator showing instant Allowed or Blocked diagnostics.",
+      "fileName": "GuardrailPolicyPanel.tsx",
+      "tsxPath": "components/control/GuardrailPolicyPanel.tsx",
+      "jsxPath": "components/control/GuardrailPolicyPanel.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/guardrail-policy-panel.json",
+      "previewUrl": "https://agentuimix.dev/#/item/guardrail-policy-panel"
+    },
+    {
+      "id": "kill-switch-banner",
+      "name": "Kill Switch Banner",
+      "category": "control",
+      "tier": "free",
+      "description": "Safeguarded press-and-hold emergency fleet halt bar with smooth pointer progress fill and clean resume transition.",
+      "fileName": "KillSwitchBanner.tsx",
+      "tsxPath": "components/control/KillSwitchBanner.tsx",
+      "jsxPath": "components/control/KillSwitchBanner.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/kill-switch-banner.json",
+      "previewUrl": "https://agentuimix.dev/#/item/kill-switch-banner"
+    },
+    {
+      "id": "scope-permission-matrix",
+      "name": "Scope Permission Matrix",
+      "category": "control",
+      "tier": "free",
+      "description": "Interactive resource-by-capability permission grid that smoothly recalculates aggregate risk posture in real time.",
+      "fileName": "ScopePermissionMatrix.tsx",
+      "tsxPath": "components/control/ScopePermissionMatrix.tsx",
+      "jsxPath": "components/control/ScopePermissionMatrix.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/scope-permission-matrix.json",
+      "previewUrl": "https://agentuimix.dev/#/item/scope-permission-matrix"
+    },
+    {
+      "id": "mcp-server-status",
+      "name": "MCP Server Status",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Connected MCP servers monitor with live latency, exposed tool schemas, SpringSwitch toggles, and reconnect flow.",
+      "fileName": "McpServerStatus.tsx",
+      "tsxPath": "components/runtime/McpServerStatus.tsx",
+      "jsxPath": "components/runtime/McpServerStatus.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/mcp-server-status.json",
+      "previewUrl": "https://agentuimix.dev/#/item/mcp-server-status"
+    },
+    {
+      "id": "context-cache-inspector",
+      "name": "Context Cache Inspector",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Prompt prefix KV cache visualizer with clickable breakpoints, hit-rate bar, rolling cost savings, and warm/invalidate controls.",
+      "fileName": "ContextCacheInspector.tsx",
+      "tsxPath": "components/runtime/ContextCacheInspector.tsx",
+      "jsxPath": "components/runtime/ContextCacheInspector.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/context-cache-inspector.json",
+      "previewUrl": "https://agentuimix.dev/#/item/context-cache-inspector"
+    },
+    {
+      "id": "model-fallback-chain",
+      "name": "Model Fallback Chain",
+      "category": "runtime",
+      "tier": "free",
+      "description": "Priority model failover ladder with distortion-free up/down reordering and live primary outage rerouting.",
+      "fileName": "ModelFallbackChain.tsx",
+      "tsxPath": "components/runtime/ModelFallbackChain.tsx",
+      "jsxPath": "components/runtime/ModelFallbackChain.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/model-fallback-chain.json",
+      "previewUrl": "https://agentuimix.dev/#/item/model-fallback-chain"
+    },
+    {
+      "id": "agent-presence-avatars",
+      "name": "Agent Presence Avatars",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Overlapping human and agent presence stack with Radix inspection popovers and live cursor-follow toggle.",
+      "fileName": "AgentPresenceAvatars.tsx",
+      "tsxPath": "components/collaboration/AgentPresenceAvatars.tsx",
+      "jsxPath": "components/collaboration/AgentPresenceAvatars.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/agent-presence-avatars.json",
+      "previewUrl": "https://agentuimix.dev/#/item/agent-presence-avatars"
+    },
+    {
+      "id": "comment-thread-inline",
+      "name": "Comment Thread Inline",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Inline PR review thread anchored to an agent diff with live agent replies and smooth resolve/reopen collapse.",
+      "fileName": "CommentThreadInline.tsx",
+      "tsxPath": "components/collaboration/CommentThreadInline.tsx",
+      "jsxPath": "components/collaboration/CommentThreadInline.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/comment-thread-inline.json",
+      "previewUrl": "https://agentuimix.dev/#/item/comment-thread-inline"
+    },
+    {
+      "id": "handoff-inbox-queue",
+      "name": "Handoff Inbox Queue",
+      "category": "collaboration",
+      "tier": "free",
+      "description": "Human triage inbox of waiting agent handoffs with urgency pills, one-click Approve/Snooze, and inline Undo.",
+      "fileName": "HandoffInboxQueue.tsx",
+      "tsxPath": "components/collaboration/HandoffInboxQueue.tsx",
+      "jsxPath": "components/collaboration/HandoffInboxQueue.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/handoff-inbox-queue.json",
+      "previewUrl": "https://agentuimix.dev/#/item/handoff-inbox-queue"
+    },
+    {
+      "id": "structured-output-viewer",
+      "name": "Structured Output Viewer",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Toggle smoothly between formatted schema fields and syntax-tinted JSON with validation status and one-click copy.",
+      "fileName": "StructuredOutputViewer.tsx",
+      "tsxPath": "components/prompts/StructuredOutputViewer.tsx",
+      "jsxPath": "components/prompts/StructuredOutputViewer.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/structured-output-viewer.json",
+      "previewUrl": "https://agentuimix.dev/#/item/structured-output-viewer"
+    },
+    {
+      "id": "prompt-template-gallery",
+      "name": "Prompt Template Builder",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Interactive variable-chip prompt composer where clicking inline chips cycles realistic values and live-compiles the prompt.",
+      "fileName": "PromptTemplateGallery.tsx",
+      "tsxPath": "components/prompts/PromptTemplateGallery.tsx",
+      "jsxPath": "components/prompts/PromptTemplateGallery.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/prompt-template-gallery.json",
+      "previewUrl": "https://agentuimix.dev/#/item/prompt-template-gallery"
+    },
+    {
+      "id": "token-probability-bar",
+      "name": "Token Probability Bar",
+      "category": "prompts",
+      "tier": "free",
+      "description": "Click any confidence-tinted token in a generated sentence to inspect its top-4 candidate probabilities and test overrides.",
+      "fileName": "TokenProbabilityBar.tsx",
+      "tsxPath": "components/prompts/TokenProbabilityBar.tsx",
+      "jsxPath": "components/prompts/TokenProbabilityBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/token-probability-bar.json",
+      "previewUrl": "https://agentuimix.dev/#/item/token-probability-bar"
+    },
+    {
+      "id": "radial-context-menu",
+      "name": "Radial Context Menu",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Tactile radial quick-action wheel blooming 6 circular action pills with critically-damped springs and a live chosen-action receipt.",
+      "fileName": "RadialContextMenu.tsx",
+      "tsxPath": "components/spatial/RadialContextMenu.tsx",
+      "jsxPath": "components/spatial/RadialContextMenu.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/radial-context-menu.json",
+      "previewUrl": "https://agentuimix.dev/#/item/radial-context-menu"
+    },
+    {
+      "id": "stacked-card-carousel",
+      "name": "Stacked Card Carousel",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Spring-physics layered agent digest deck where the front card glides cleanly to the back on click or Prev/Next controls.",
+      "fileName": "StackedCardCarousel.tsx",
+      "tsxPath": "components/spatial/StackedCardCarousel.tsx",
+      "jsxPath": "components/spatial/StackedCardCarousel.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/stacked-card-carousel.json",
+      "previewUrl": "https://agentuimix.dev/#/item/stacked-card-carousel"
+    },
+    {
+      "id": "elastic-accordion-list",
+      "name": "Elastic Accordion List",
+      "category": "spatial",
+      "tier": "free",
+      "description": "Agent runbook disclosure list with Single/Multi mode toggle, smooth zero-shadow-clipping height reveal, and crisp chevron rotation.",
+      "fileName": "ElasticAccordionList.tsx",
+      "tsxPath": "components/spatial/ElasticAccordionList.tsx",
+      "jsxPath": "components/spatial/ElasticAccordionList.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/elastic-accordion-list.json",
+      "previewUrl": "https://agentuimix.dev/#/item/elastic-accordion-list"
+    },
+    {
+      "id": "split-pane-resizer",
+      "name": "Split Pane Resizer",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Interactive horizontal Prompt Spec and Live Output split pane with pointer-capture hairline divider, live ratio pill, and double-click 50/50 snap.",
+      "fileName": "SplitPaneResizer.tsx",
+      "tsxPath": "components/workspace/SplitPaneResizer.tsx",
+      "jsxPath": "components/workspace/SplitPaneResizer.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/split-pane-resizer.json",
+      "previewUrl": "https://agentuimix.dev/#/item/split-pane-resizer"
+    },
+    {
+      "id": "filter-facet-bar",
+      "name": "Filter Facet Bar",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Linear-style composable filter bar with removable facet pills, a + Filter popover for toggling constraints, and a smoothly reflowing run list.",
+      "fileName": "FilterFacetBar.tsx",
+      "tsxPath": "components/workspace/FilterFacetBar.tsx",
+      "jsxPath": "components/workspace/FilterFacetBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/filter-facet-bar.json",
+      "previewUrl": "https://agentuimix.dev/#/item/filter-facet-bar"
+    },
+    {
+      "id": "keyboard-shortcut-sheet",
+      "name": "Keyboard Shortcut Sheet",
+      "category": "workspace",
+      "tier": "free",
+      "description": "Categorized shortcut reference for Navigation, Agent Control, and Review with interactive click and live keydown keycap illumination.",
+      "fileName": "KeyboardShortcutSheet.tsx",
+      "tsxPath": "components/workspace/KeyboardShortcutSheet.tsx",
+      "jsxPath": "components/workspace/KeyboardShortcutSheet.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/keyboard-shortcut-sheet.json",
+      "previewUrl": "https://agentuimix.dev/#/item/keyboard-shortcut-sheet"
+    },
+    {
+      "id": "animated-bar-chart",
+      "name": "Animated Bar Chart",
+      "category": "data",
+      "tier": "free",
+      "description": "Spring-animated vertical bar chart comparing autonomous runs vs. human approvals across 7d/14d/30d with hover readouts.",
+      "fileName": "AnimatedBarChart.tsx",
+      "tsxPath": "components/data/AnimatedBarChart.tsx",
+      "jsxPath": "components/data/AnimatedBarChart.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/animated-bar-chart.json",
+      "previewUrl": "https://agentuimix.dev/#/item/animated-bar-chart"
+    },
+    {
+      "id": "funnel-conversion-flow",
+      "name": "Funnel Conversion Flow",
+      "category": "data",
+      "tier": "free",
+      "description": "Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights.",
+      "fileName": "FunnelConversionFlow.tsx",
+      "tsxPath": "components/data/FunnelConversionFlow.tsx",
+      "jsxPath": "components/data/FunnelConversionFlow.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/funnel-conversion-flow.json",
+      "previewUrl": "https://agentuimix.dev/#/item/funnel-conversion-flow"
+    },
+    {
+      "id": "cohort-retention-grid",
+      "name": "Cohort Retention Grid",
+      "category": "data",
+      "tier": "free",
+      "description": "Color-stepped eval pass-rate matrix across prompt versions and test suites with crosshair highlighting and cell detail readout.",
+      "fileName": "CohortRetentionGrid.tsx",
+      "tsxPath": "components/data/CohortRetentionGrid.tsx",
+      "jsxPath": "components/data/CohortRetentionGrid.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/cohort-retention-grid.json",
+      "previewUrl": "https://agentuimix.dev/#/item/cohort-retention-grid"
+    },
+    {
+      "id": "live-leaderboard-card",
+      "name": "Live Leaderboard Card",
+      "category": "data",
+      "tier": "free",
+      "description": "Ranked agent efficiency leaderboard with scoped metric tabs that smoothly reorder model rows via layout position transitions.",
+      "fileName": "LiveLeaderboardCard.tsx",
+      "tsxPath": "components/data/LiveLeaderboardCard.tsx",
+      "jsxPath": "components/data/LiveLeaderboardCard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/live-leaderboard-card.json",
+      "previewUrl": "https://agentuimix.dev/#/item/live-leaderboard-card"
+    },
+    {
+      "id": "distribution-donut-card",
+      "name": "Distribution Donut Card",
+      "category": "data",
+      "tier": "free",
+      "description": "SVG donut chart of tool invocation share with animated strokeDashoffset segments, slice highlighting, and centered rolling readout.",
+      "fileName": "DistributionDonutCard.tsx",
+      "tsxPath": "components/data/DistributionDonutCard.tsx",
+      "jsxPath": "components/data/DistributionDonutCard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/distribution-donut-card.json",
+      "previewUrl": "https://agentuimix.dev/#/item/distribution-donut-card"
+    },
+    {
+      "id": "comparison-delta-cards",
+      "name": "Comparison Delta Cards",
+      "category": "data",
+      "tier": "free",
+      "description": "2x2 period-over-period KPI grid with scoped 7d/30d switcher, rolling count/cost numbers, and semantic delta pills.",
+      "fileName": "ComparisonDeltaCards.tsx",
+      "tsxPath": "components/data/ComparisonDeltaCards.tsx",
+      "jsxPath": "components/data/ComparisonDeltaCards.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/comparison-delta-cards.json",
+      "previewUrl": "https://agentuimix.dev/#/item/comparison-delta-cards"
+    },
+    {
+      "id": "timeline-milestone-rail",
+      "name": "Timeline Milestone Rail",
+      "category": "data",
+      "tier": "free",
+      "description": "Horizontal 4-stage agent sprint rail with animated completion spine, clickable milestone nodes, and deliverable summary panel.",
+      "fileName": "TimelineMilestoneRail.tsx",
+      "tsxPath": "components/data/TimelineMilestoneRail.tsx",
+      "jsxPath": "components/data/TimelineMilestoneRail.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/timeline-milestone-rail.json",
+      "previewUrl": "https://agentuimix.dev/#/item/timeline-milestone-rail"
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "name": "Hold To Confirm Button",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset.",
+      "fileName": "HoldToConfirmButton.tsx",
+      "tsxPath": "components/interaction/HoldToConfirmButton.tsx",
+      "jsxPath": "components/interaction/HoldToConfirmButton.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/hold-to-confirm-button.json",
+      "previewUrl": "https://agentuimix.dev/#/item/hold-to-confirm-button"
+    },
+    {
+      "id": "copyable-code-block",
+      "name": "Copyable Code Block",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Multi-runner CLI snippet (npm, pnpm, bun, curl) with layoutId tab pill, line gutter, and morphing copy check.",
+      "fileName": "CopyableCodeBlock.tsx",
+      "tsxPath": "components/interaction/CopyableCodeBlock.tsx",
+      "jsxPath": "components/interaction/CopyableCodeBlock.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/copyable-code-block.json",
+      "previewUrl": "https://agentuimix.dev/#/item/copyable-code-block"
+    },
+    {
+      "id": "smart-tag-input",
+      "name": "Smart Tag Input",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Capability chip input with autocomplete suggestion pills, backspace highlight-then-delete, and smooth wrapping.",
+      "fileName": "SmartTagInput.tsx",
+      "tsxPath": "components/interaction/SmartTagInput.tsx",
+      "jsxPath": "components/interaction/SmartTagInput.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/smart-tag-input.json",
+      "previewUrl": "https://agentuimix.dev/#/item/smart-tag-input"
+    },
+    {
+      "id": "stepped-range-slider",
+      "name": "Stepped Range Slider",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Tactile model temperature slider with snapped detent ticks, floating readout pill, drag support, and presets.",
+      "fileName": "SteppedRangeSlider.tsx",
+      "tsxPath": "components/interaction/SteppedRangeSlider.tsx",
+      "jsxPath": "components/interaction/SteppedRangeSlider.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/stepped-range-slider.json",
+      "previewUrl": "https://agentuimix.dev/#/item/stepped-range-slider"
+    },
+    {
+      "id": "otp-verification-input",
+      "name": "OTP Verification Input",
+      "category": "interaction",
+      "tier": "free",
+      "description": "6-slot agent device pairing code input with auto-advance, paste, invalid shake, and verified check morph.",
+      "fileName": "OtpVerificationInput.tsx",
+      "tsxPath": "components/interaction/OtpVerificationInput.tsx",
+      "jsxPath": "components/interaction/OtpVerificationInput.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/otp-verification-input.json",
+      "previewUrl": "https://agentuimix.dev/#/item/otp-verification-input"
+    },
+    {
+      "id": "undoable-action-toast-bar",
+      "name": "Undoable Action Toast Bar",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery.",
+      "fileName": "UndoableActionToastBar.tsx",
+      "tsxPath": "components/interaction/UndoableActionToastBar.tsx",
+      "jsxPath": "components/interaction/UndoableActionToastBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/undoable-action-toast-bar.json",
+      "previewUrl": "https://agentuimix.dev/#/item/undoable-action-toast-bar"
+    },
+    {
+      "id": "clean-area-trend-card",
+      "name": "Clean Area Trend Card",
+      "category": "data",
+      "tier": "free",
+      "description": "Minimalist monotone-spline area trend with 7D/30D switch, pointer crosshair scrub, keyboard stepping, and live tabular readout.",
+      "fileName": "CleanAreaTrendCard.tsx",
+      "tsxPath": "components/data/CleanAreaTrendCard.tsx",
+      "jsxPath": "components/data/CleanAreaTrendCard.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/clean-area-trend-card.json",
+      "previewUrl": "https://agentuimix.dev/#/item/clean-area-trend-card"
+    },
+    {
+      "id": "install-command-bar",
+      "name": "Install Command Bar",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
+      "fileName": "InstallCommandBar.tsx",
+      "tsxPath": "components/interaction/InstallCommandBar.tsx",
+      "jsxPath": "components/interaction/InstallCommandBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/install-command-bar.json",
+      "previewUrl": "https://agentuimix.dev/#/item/install-command-bar"
+    }
+  ]
+}

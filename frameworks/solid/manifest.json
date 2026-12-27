@@ -1,0 +1,78 @@
+{
+  "framework": "solid",
+  "label": "SolidJS",
+  "extension": ".tsx",
+  "dependencies": [
+    "solid-js"
+  ],
+  "foundationFiles": [
+    "foundation/tokens.css",
+    "foundation/motion.ts"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.tsx",
+      "title": "Agent Plan",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.tsx",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "clean-area-trend-card",
+      "file": "components/clean-area-trend-card.tsx",
+      "title": "Clean Area Trend Card",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "install-command-bar",
+      "file": "components/install-command-bar.tsx",
+      "title": "Install Command Bar",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.tsx",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.tsx",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.tsx",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "solid-js"
+      ]
+    },
+    {
+      "id": "mcp-server-status",
+      "file": "components/mcp-server-status.tsx",
+      "title": "MCP Server Status",
+      "dependencies": [
+        "solid-js"
+      ]
+    }
+  ]
+}

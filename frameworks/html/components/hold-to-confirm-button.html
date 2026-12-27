@@ -1,0 +1,184 @@
+<!-- Hold To Confirm Button — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-hold {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    padding: 20px;
+  }
+  .aui-hold *, .aui-hold *::before, .aui-hold *::after { box-sizing: border-box; }
+  .aui-hold__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .aui-hold__title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-strong, #0c1220); }
+  .aui-hold__pill { font-variant-numeric: tabular-nums; border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 500; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); color: var(--fg-muted, rgba(15, 23, 42, 0.62)); transition: background-color 200ms ease, color 200ms ease; }
+  .aui-hold__pill[data-purged="true"] { background: rgba(30, 158, 104, 0.11); color: #15803d; }
+  .dark .aui-hold__pill[data-purged="true"], [data-theme="dark"] .aui-hold__pill[data-purged="true"] { color: #4ade80; }
+  .aui-hold__strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 10px; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); overflow: hidden; margin-bottom: 14px; }
+  .aui-hold__bucket { padding: 8px 12px; }
+  .aui-hold__bucket + .aui-hold__bucket { border-left: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); }
+  .aui-hold__bucket-name { font-size: 10.5px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aui-hold__bucket-val { margin-top: 2px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-strong, #0c1220); }
+  .aui-hold__trigger { position: relative; width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: inherit; text-align: left; user-select: none; cursor: pointer; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: 0 0 0 0.5px var(--hairline-strong, rgba(15, 23, 42, 0.14)); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, box-shadow 150ms ease; }
+  .aui-hold__trigger:hover { background: rgba(229, 72, 77, 0.04); box-shadow: 0 0 0 1px rgba(229, 72, 77, 0.28); }
+  .aui-hold__trigger[data-holding="true"] { transform: scale(0.975); background: rgba(229, 72, 77, 0.065); box-shadow: 0 0 0 1px rgba(229, 72, 77, 0.38); }
+  .aui-hold__fill { pointer-events: none; position: absolute; inset: 0; transform-origin: left; background: rgba(229, 72, 77, 0.16); transform: scaleX(0); will-change: transform; }
+  .aui-hold__edge { pointer-events: none; position: absolute; inset: 0; border-right: 1.5px solid rgba(229, 72, 77, 0.78); transform: translateX(-100%); opacity: 0; will-change: transform; transition: opacity 100ms ease; }
+  .aui-hold__left { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: #be123c; }
+  .aui-hold__right { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; color: #e11d48; }
+  .dark .aui-hold__left, .dark .aui-hold__right, [data-theme="dark"] .aui-hold__left, [data-theme="dark"] .aui-hold__right { color: #fda4af; }
+  .aui-hold__kbd { font-family: var(--aui-font-mono, ui-monospace, monospace); height: 18px; padding: 0 6px; border-radius: 4px; background: var(--surface, #ffffff); box-shadow: 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); display: inline-flex; align-items: center; font-size: 10px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-hold__foot { margin-top: 10px; min-height: 16px; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-hold__foot[data-warn="true"] { font-weight: 500; color: #b45309; }
+  .dark .aui-hold__foot[data-warn="true"], [data-theme="dark"] .aui-hold__foot[data-warn="true"] { color: #fcd34d; }
+  .aui-hold__done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 12px; padding: 8px 8px 8px 14px; background: rgba(30, 158, 104, 0.08); box-shadow: inset 0 0 0 0.5px rgba(30, 158, 104, 0.28); }
+  .aui-hold__done-left { display: flex; align-items: center; gap: 10px; }
+  .aui-hold__done-check { width: 20px; height: 20px; border-radius: 9999px; background: var(--aui-green, #1e9e68); display: grid; place-items: center; flex-shrink: 0; }
+  .aui-hold__reset { height: 26px; padding: 0 9px; border: 0; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; background: var(--surface, #ffffff); color: var(--fg, rgba(15, 23, 42, 0.89)); box-shadow: var(--shadow-hairline, 0 0 0 0.5px rgba(15, 23, 42, 0.088)); }
+  .aui-hold__reset:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); }
+</style>
+
+<section class="aui-hold surface-frame" data-aui-component="hold-to-confirm-button" aria-label="Agent Runtime Cache">
+  <header class="aui-hold__head">
+    <span class="aui-hold__title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted, rgba(15,23,42,0.62))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+      Agent Runtime Cache
+    </span>
+    <span class="aui-hold__pill" data-slot="total-mb" data-purged="false">418 MB</span>
+  </header>
+
+  <div class="aui-hold__strip">
+    <div class="aui-hold__bucket"><div class="aui-hold__bucket-name">KV Embeddings</div><div class="aui-hold__bucket-val" data-bucket="kv">248 MB</div></div>
+    <div class="aui-hold__bucket"><div class="aui-hold__bucket-name">Tool Outputs</div><div class="aui-hold__bucket-val" data-bucket="tools">112 MB</div></div>
+    <div class="aui-hold__bucket"><div class="aui-hold__bucket-name">Prompt Prefix</div><div class="aui-hold__bucket-val" data-bucket="prompts">58 MB</div></div>
+  </div>
+
+  <div data-slot="armed">
+    <button type="button" class="aui-hold__trigger" data-action="hold" data-holding="false" aria-label="Hold 1 second to purge agent cache">
+      <div class="aui-hold__fill" data-slot="fill" aria-hidden="true"></div>
+      <div class="aui-hold__edge" data-slot="edge" aria-hidden="true"></div>
+      <span class="aui-hold__left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span data-slot="hold-label">Hold 1s to purge agent cache</span>
+      </span>
+      <span class="aui-hold__right" data-slot="hold-right"><kbd class="aui-hold__kbd">Space</kbd></span>
+    </button>
+    <div class="aui-hold__foot" data-slot="foot" data-warn="false">Clears 1,420 cached items · Release anytime to cancel</div>
+  </div>
+
+  <div class="aui-hold__done" data-slot="purged" hidden>
+    <div class="aui-hold__done-left">
+      <span class="aui-hold__done-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5 10 16.5 18 8.5"/></svg></span>
+      <div>
+        <div style="font-size:12.5px;font-weight:500;color:#166534">Agent cache purged</div>
+        <div class="font-mono-num" style="font-size:11px;color:rgba(21,128,61,0.8)">418 MB reclaimed · 1,420 entries evicted</div>
+      </div>
+    </div>
+    <button type="button" class="aui-hold__reset" data-action="reset">↺ Reset</button>
+  </div>
+</section>
+
+<script type="module">
+  const HOLD_MS = 1000;
+  const BUCKETS = { kv: 248, tools: 112, prompts: 58 };
+
+  document.querySelectorAll('[data-aui-component="hold-to-confirm-button"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const q = (s) => root.querySelector(`[data-slot="${s}"]`);
+    const trigger = root.querySelector('[data-action="hold"]');
+    let holding = false, purged = false, startTs = 0, progress = 0;
+    let vis = 0, vel = 0, raf = 0, lastTs = 0, warnTimer = 0;
+
+    const paintFill = (v) => {
+      const clamped = Math.max(0, Math.min(1, v));
+      q('fill').style.transform = `scaleX(${clamped})`;
+      q('edge').style.transform = `translateX(${(clamped - 1) * 100}%)`;
+      q('edge').style.opacity = clamped > 0.01 ? '1' : '0';
+    };
+
+    const syncBuckets = () => {
+      const pill = q('total-mb');
+      pill.textContent = purged ? '0 MB' : '418 MB';
+      pill.dataset.purged = String(purged);
+      Object.entries(BUCKETS).forEach(([k, mb]) => {
+        root.querySelector(`[data-bucket="${k}"]`).textContent = purged ? '0 MB' : `${mb} MB`;
+      });
+      q('armed').hidden = purged;
+      q('purged').hidden = !purged;
+    };
+
+    const tick = (ts) => {
+      const dt = Math.min(0.08, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (holding) {
+        progress = Math.min(1, (ts - startTs) / HOLD_MS);
+        q('hold-right').textContent = `${Math.round(progress * 100)}% · ${Math.max(0, (1 - progress)).toFixed(1)}s`;
+        if (progress >= 1) {
+          holding = false; purged = true; vis = 1; vel = 0; raf = 0;
+          trigger.dataset.holding = 'false';
+          paintFill(1);
+          return syncBuckets();
+        }
+      }
+      const goal = holding ? progress : 0;
+      const y = (4 * Math.LN2) / (holding ? 0.016 : 0.055);
+      const decay = Math.exp(-y * dt);
+      const j0 = vis - goal, j1 = vel + j0 * y;
+      vis = decay * (j0 + j1 * dt) + goal;
+      vel = decay * (vel - j1 * y * dt);
+      paintFill(vis);
+
+      if (!holding && Math.abs(vis) < 0.002 && Math.abs(vel) < 0.02) { vis = 0; vel = 0; paintFill(0); raf = 0; return; }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const begin = () => {
+      if (purged || holding) return;
+      clearTimeout(warnTimer);
+      holding = true; startTs = performance.now(); lastTs = startTs;
+      trigger.dataset.holding = 'true';
+      q('hold-label').textContent = 'Purging cache… keep holding';
+      q('foot').dataset.warn = 'false';
+      q('foot').textContent = 'Clears 1,420 cached items · Release anytime to cancel';
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const cancel = () => {
+      if (!holding) return;
+      const elapsed = performance.now() - startTs;
+      holding = false; progress = 0;
+      trigger.dataset.holding = 'false';
+      q('hold-label').textContent = 'Hold 1s to purge agent cache';
+      q('hold-right').innerHTML = `<kbd class="aui-hold__kbd">Space</kbd>`;
+      if (elapsed > 30 && elapsed < HOLD_MS) {
+        q('foot').dataset.warn = 'true';
+        q('foot').textContent = 'Released early — hold continuously for 1.0s to confirm';
+        clearTimeout(warnTimer);
+        warnTimer = setTimeout(() => {
+          q('foot').dataset.warn = 'false';
+          q('foot').textContent = 'Clears 1,420 cached items · Release anytime to cancel';
+        }, 2000);
+      }
+      if (!raf) { lastTs = performance.now(); raf = requestAnimationFrame(tick); }
+    };
+
+    trigger.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; try { trigger.setPointerCapture(e.pointerId); } catch {} begin(); });
+    trigger.addEventListener('pointerup', (e) => { try { if (trigger.hasPointerCapture(e.pointerId)) trigger.releasePointerCapture(e.pointerId); } catch {} cancel(); });
+    trigger.addEventListener('pointercancel', cancel);
+    trigger.addEventListener('blur', cancel);
+    trigger.addEventListener('keydown', (e) => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); begin(); } });
+    trigger.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cancel(); } });
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => {
+      clearTimeout(warnTimer); cancelAnimationFrame(raf); raf = 0;
+      holding = false; purged = false; progress = 0; vis = 0; vel = 0;
+      paintFill(0);
+      q('hold-label').textContent = 'Hold 1s to purge agent cache';
+      q('hold-right').innerHTML = `<kbd class="aui-hold__kbd">Space</kbd>`;
+      q('foot').dataset.warn = 'false';
+      q('foot').textContent = 'Clears 1,420 cached items · Release anytime to cancel';
+      syncBuckets();
+    });
+  });
+</script>

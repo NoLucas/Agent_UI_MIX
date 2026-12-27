@@ -1,0 +1,79 @@
+{
+  "framework": "angular",
+  "label": "Angular 19",
+  "extension": ".component.ts",
+  "dependencies": [
+    "@angular/core",
+    "@angular/common"
+  ],
+  "foundationFiles": [
+    "foundation/tokens.css",
+    "foundation/motion.ts"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.component.ts",
+      "title": "Agent Plan",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.component.ts",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "clean-area-trend-card",
+      "file": "components/clean-area-trend-card.component.ts",
+      "title": "Clean Area Trend Card",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "install-command-bar",
+      "file": "components/install-command-bar.component.ts",
+      "title": "Install Command Bar",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.component.ts",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.component.ts",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.component.ts",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "@angular/core"
+      ]
+    },
+    {
+      "id": "mcp-server-status",
+      "file": "components/mcp-server-status.component.ts",
+      "title": "MCP Server Status",
+      "dependencies": [
+        "@angular/core"
+      ]
+    }
+  ]
+}

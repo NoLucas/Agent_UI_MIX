@@ -1,0 +1,660 @@
+@import "tailwindcss";
+@source not "../public";
+@source not "../frameworks";
+@source not "../mcp";
+@source not "../scripts";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================================
+ * Quiet Studio Design System — Fluid Naturalness & Optical Craft Edition
+ * - Subtly cool-tinted neutral greys (never sterile flat RGB greys)
+ * - Dark-mode luminance elevation ladder (#0e0f12 -> #16171b -> #1e2026)
+ * - Concentric border-radius tokens (Outer = Inner + Padding)
+ * - 0.5px spread-ring card elevation & affectUI showcase stage (.affect-stage)
+ * - Zero-measure shadow-safe folding (.ui-fold), fixed viewport shimmer,
+ *   8-ray optical spinner, blur-roll transitions & soft reduced-motion fades
+ * ========================================================================== */
+
+:root {
+  /* Softly tinted neutral light palette (avoids harsh #000/#fff glare) */
+  --canvas: #f8f9fb;
+  --stage: #f3f4f7;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.028);
+  --surface-muted: rgba(15, 23, 42, 0.052);
+  --surface-hover: rgba(15, 23, 42, 0.044);
+
+  /* 3-tier optical text hierarchy (primary / secondary / tertiary — WCAG-tuned) */
+  --fg: rgba(15, 23, 42, 0.89);
+  --fg-strong: #0c1220;
+  --fg-muted: rgba(15, 23, 42, 0.62);
+  --fg-subtle: rgba(15, 23, 42, 0.49);
+
+  --hairline: rgba(15, 23, 42, 0.076);
+  --hairline-strong: rgba(15, 23, 42, 0.14);
+
+  /* affectUI shared design tokens (--aui-*) */
+  --aui-font: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --aui-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --aui-radius: 8px;
+  --aui-radius-sm: 5px;
+  --aui-radius-lg: 14px;
+  --aui-ink: var(--fg);
+  --aui-muted: var(--fg-muted);
+  --aui-placeholder: rgba(15, 23, 42, 0.3);
+  --aui-surface: var(--surface);
+  --aui-subtle: var(--surface-subtle);
+  --aui-overlay: var(--surface-elevated);
+  --aui-border: var(--hairline);
+  --aui-border-strong: var(--hairline-strong);
+  --aui-primary: #111318;
+  --aui-on-primary: #ffffff;
+  --aui-focus: rgba(0, 96, 226, 0.65);
+  --aui-blue: #0190fe;
+  --aui-green: #1e9e68;
+  --aui-amber: #d97706;
+  --aui-red: #e5484d;
+  --aui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Connectors & chart palette */
+  --ui-agtc-link: #82bcff;
+  --ui-agtc-link-failed: rgba(240, 68, 56, 0.42);
+
+  --chart-grid: rgba(15, 23, 42, 0.065);
+  --chart-axis-zero: rgba(15, 23, 42, 0.14);
+  --chart-baseline: rgba(15, 23, 42, 0.28);
+  --chart-blue: #0190fe;
+  --chart-green: #5fc88a;
+  --chart-amber: #e8b000;
+  --chart-red: #f04438;
+  --chart-violet: #6b5bc6;
+  --chart-slate-line: #5b5585;
+  --chart-magenta: #dd0674;
+  --chart-tile: rgba(15, 23, 42, 0.03);
+
+  /* Shimmer tokens */
+  --shimmer-base: rgba(15, 23, 42, 0.055);
+  --shimmer-sheen: rgba(255, 255, 255, 0.85);
+  --shimmer-text-base: rgba(15, 23, 42, 0.46);
+  --shimmer-text-peak: rgba(15, 23, 42, 0.92);
+
+  /* Concentric radius scale (Outer Radius = Inner Radius + Padding) */
+  --radius-stage: 18px;
+  --radius-frame: 14px;
+  --radius-panel: 10px;
+  --radius-card: 11px;
+  --radius-inner: 8px;
+  --radius-control: 7px;
+  --radius-chip: 5px;
+
+  /* Light elevation: top-lit highlight + 0.5px optical spread hairline ring */
+  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.088);
+  --shadow-frame:
+    0 0 0 0.5px rgba(15, 23, 42, 0.075),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px -1px rgba(15, 23, 42, 0.08),
+    0 3px 8px -3px rgba(15, 23, 42, 0.045);
+  --shadow-card:
+    0 0 0 0.5px rgba(15, 23, 42, 0.078),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px -1px rgba(15, 23, 42, 0.09),
+    0 3px 6px -2px rgba(15, 23, 42, 0.048);
+  --shadow-card-hover:
+    0 0 0 0.5px rgba(15, 23, 42, 0.13),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95),
+    0 4px 10px -3px rgba(15, 23, 42, 0.075),
+    0 10px 22px -8px rgba(15, 23, 42, 0.065);
+  --shadow-floating:
+    0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 10px 26px -8px rgba(15, 23, 42, 0.14),
+    0 3px 8px -2px rgba(15, 23, 42, 0.06);
+  --shadow-tooltip:
+    0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 12px 28px -10px rgba(15, 23, 42, 0.16),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-drag:
+    0 0 0 0.5px rgba(15, 23, 42, 0.11),
+    0 16px 34px -8px rgba(15, 23, 42, 0.16),
+    0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  --aui-shadow-card: var(--shadow-card);
+  --aui-shadow-popover: var(--shadow-floating);
+
+  /* Canonical silky motion curves */
+  --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-chart: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --ease-text: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Native dark luminance ladder: floor (#0d0e11) -> stage (#121318) -> surface (#17181d) -> elevated (#1f2128) */
+  --canvas: #0d0e11;
+  --stage: #121318;
+  --surface: #17181d;
+  --surface-elevated: #1f2128;
+  --surface-subtle: rgba(255, 255, 255, 0.036);
+  --surface-muted: rgba(255, 255, 255, 0.068);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+
+  --fg: rgba(248, 250, 252, 0.9);
+  --fg-strong: #f8fafc;
+  --fg-muted: rgba(248, 250, 252, 0.6);
+  --fg-subtle: rgba(248, 250, 252, 0.42);
+
+  --hairline: rgba(255, 255, 255, 0.075);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --aui-placeholder: rgba(248, 250, 252, 0.3);
+  --aui-primary: #f4f4f5;
+  --aui-on-primary: #0d0e11;
+  --aui-focus: rgba(77, 141, 255, 0.78);
+  --aui-blue: #4fb0fe;
+  --aui-green: #4ade80;
+  --aui-amber: #f5c142;
+  --aui-red: #f87171;
+
+  --ui-agtc-link: #60a5fa;
+  --ui-agtc-link-failed: rgba(248, 113, 113, 0.45);
+
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-axis-zero: rgba(255, 255, 255, 0.18);
+  --chart-baseline: rgba(255, 255, 255, 0.3);
+  --chart-blue: #38a3ff;
+  --chart-green: #5fc88a;
+  --chart-amber: #f5c142;
+  --chart-red: #f87171;
+  --chart-violet: #a78bfa;
+  --chart-slate-line: #c4c1f0;
+  --chart-magenta: #f472b6;
+  --chart-tile: rgba(255, 255, 255, 0.042);
+
+  --shimmer-base: rgba(255, 255, 255, 0.065);
+  --shimmer-sheen: rgba(255, 255, 255, 0.13);
+  --shimmer-text-base: rgba(248, 250, 252, 0.46);
+  --shimmer-text-peak: rgba(248, 250, 252, 0.95);
+
+  --shadow-hairline: 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+  --shadow-frame:
+    0 0 0 0.5px rgba(255, 255, 255, 0.085),
+    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  --shadow-card:
+    0 0 0 0.5px rgba(255, 255, 255, 0.09),
+    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover:
+    0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.085),
+    0 6px 16px rgba(0, 0, 0, 0.36);
+  --shadow-floating:
+    0 0 0 0.5px rgba(255, 255, 255, 0.11),
+    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.08),
+    0 14px 32px -4px rgba(0, 0, 0, 0.58);
+  --shadow-tooltip:
+    0 0 0 0.5px rgba(255, 255, 255, 0.11),
+    0 14px 32px -8px rgba(0, 0, 0, 0.62);
+  --shadow-drag:
+    0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 18px 38px -6px rgba(0, 0, 0, 0.68);
+  --aui-shadow-card: var(--shadow-card);
+  --aui-shadow-popover: var(--shadow-floating);
+}
+
+body {
+  font-family: var(--aui-font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--canvas);
+  color: var(--fg);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(1, 144, 254, 0.42);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.font-mono-code {
+  font-family: var(--aui-font-mono);
+}
+
+.font-mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * affectUI Stage Frame & Concentric Surface Primitives
+ * ========================================================================== */
+
+/** Quiet recessed stage framing live interactive components (affectUI signature) */
+.affect-stage {
+  background: var(--stage);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-radius: var(--radius-stage);
+  box-shadow: inset 0 0 0 0.5px var(--hairline-strong);
+}
+
+.surface-frame {
+  container-type: inline-size;
+  background: var(--surface);
+  box-shadow: var(--shadow-frame);
+  border-radius: var(--radius-frame);
+  transition: box-shadow 220ms var(--ease-silky);
+}
+
+.surface-frame:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+@keyframes uiStageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-stage-reveal {
+  animation: uiStageReveal 240ms var(--ease-silky) both;
+}
+
+.surface-card {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+
+.surface-card-quiet {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+  transition: box-shadow 180ms var(--ease-silky), background-color 140ms ease;
+}
+
+.surface-card-quiet:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/** Flat interior region — crisp 0.5px hairline inset replacing nested cards */
+.surface-inset {
+  background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 0.5px var(--hairline);
+  border-radius: var(--radius-inner);
+}
+
+.surface-hairline-row {
+  border-top: 0.5px solid var(--hairline);
+}
+
+/* ============================================================================
+ * affectUI Zero-Measure Shadow-Safe Fold (grid-template-rows: 0fr -> 1fr)
+ * ========================================================================== */
+
+.ui-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms var(--ease-silky),
+    opacity 240ms ease;
+}
+
+.ui-fold-calm {
+  transition:
+    grid-template-rows 560ms var(--ease-silky),
+    opacity 380ms ease;
+}
+
+.ui-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ui-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+  margin: -4px;
+  padding: 4px;
+}
+
+/* ============================================================================
+ * affectUI Viewport-Synchronized Shimmer Skeleton (background-attachment: fixed)
+ * ========================================================================== */
+
+@keyframes uiShimmerFixed {
+  0% {
+    background-position: 100vw 0;
+  }
+  100% {
+    background-position: -50vw 0;
+  }
+}
+
+.ui-shimmer-fixed {
+  background-color: var(--shimmer-base);
+  background-image: linear-gradient(
+    90deg,
+    transparent 24%,
+    var(--shimmer-sheen) 50%,
+    transparent 76%
+  );
+  background-size: 150vw 100%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  animation: uiShimmerFixed 1.85s var(--ease-silky) infinite;
+}
+
+/* ============================================================================
+ * affectUI Text-Clipped Shimmer (Thinking / Running Phase Labels)
+ * ========================================================================== */
+
+@keyframes uiShimmerText {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.ui-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--shimmer-text-base) 32%,
+    var(--shimmer-text-peak) 50%,
+    var(--shimmer-text-base) 68%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: uiShimmerText 2.1s linear infinite;
+}
+
+/* ============================================================================
+ * affectUI 8-Ray Optical Spinner
+ * ========================================================================== */
+
+@keyframes uiRayFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.16;
+  }
+}
+
+.ui-ray-spinner line {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  animation: uiRayFade 800ms linear infinite;
+}
+
+/* ============================================================================
+ * affectUI Blur-Roll Phase Text Transitions
+ * ========================================================================== */
+
+@keyframes uiBlurRollIn {
+  from {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: translateY(58%);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes uiBlurRollOut {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: translateY(-58%);
+  }
+}
+
+.ui-blur-roll-in {
+  animation: uiBlurRollIn 280ms var(--ease-silky) both;
+}
+
+.ui-blur-roll-out {
+  animation: uiBlurRollOut 200ms var(--ease-silky) both;
+}
+
+/* ============================================================================
+ * affectUI Copy-Morph Micro-Interaction (scale 0.6 + blur 2px crossfade)
+ * ========================================================================== */
+
+.ui-copy-icon {
+  transition:
+    opacity 180ms var(--ease-silky),
+    transform 220ms var(--ease-silky),
+    filter 180ms ease;
+}
+
+.ui-copy-icon[data-hidden="true"] {
+  opacity: 0;
+  transform: scale(0.6);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.ui-copy-icon[data-hidden="false"] {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+/* ============================================================================
+ * affectUI Progress Bar Traveling Shine, Check Draw & Animated Strikethrough
+ * ========================================================================== */
+
+@keyframes uiBarShine {
+  from {
+    background-position: 120% 0;
+    opacity: 0.9;
+  }
+  to {
+    background-position: -20% 0;
+    opacity: 0;
+  }
+}
+
+.ui-bar-shine {
+  background: linear-gradient(
+    90deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.78) 50%,
+    transparent 70%
+  ) 0 0 / 220% 100% no-repeat;
+  animation: uiBarShine 1200ms ease-out both;
+}
+
+@keyframes uiCheckPop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ui-check-circle[data-checked="true"] {
+  animation: uiCheckPop 380ms var(--ease-silky);
+}
+
+.ui-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 110ms ease-in;
+}
+
+.ui-check-circle[data-checked="true"] .ui-check-path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 340ms var(--ease-silky) 110ms;
+}
+
+.ui-strike-line {
+  background: linear-gradient(var(--fg-subtle), var(--fg-subtle)) 0 58% / 0% 1px no-repeat;
+  transition: background-size 340ms var(--ease-silky), color 220ms ease;
+}
+
+.ui-strike-line[data-done="true"] {
+  background-size: 100% 1px;
+  transition: background-size 480ms var(--ease-silky) 140ms, color 220ms ease;
+}
+
+/* Smooth 90ms pointer scrub interpolation */
+.chart-scrub-smooth {
+  transition: left 90ms ease-out, top 90ms ease-out, transform 90ms ease-out, opacity 130ms ease;
+}
+
+.chart-tooltip-popover {
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-tooltip);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm semantic status hairlines */
+.card-state-needs-you {
+  box-shadow:
+    0 0 0 0.75px rgba(232, 176, 0, 0.48),
+    0 2px 10px -2px rgba(232, 176, 0, 0.1);
+}
+
+.dark .card-state-needs-you {
+  box-shadow:
+    0 0 0 0.75px rgba(245, 193, 66, 0.42),
+    inset 0 0.5px 0 0 rgba(245, 193, 66, 0.09),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.card-state-failed {
+  box-shadow:
+    0 0 0 0.75px rgba(240, 68, 56, 0.42),
+    0 2px 10px -2px rgba(240, 68, 56, 0.08);
+}
+
+.dark .card-state-failed {
+  box-shadow:
+    0 0 0 0.75px rgba(248, 113, 113, 0.42),
+    inset 0 0.5px 0 0 rgba(248, 113, 113, 0.08),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes calmSheen {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+.animate-calm-sheen {
+  animation: calmSheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes chartEndPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-chart-end-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chartEndPulse 2.4s ease-out infinite;
+}
+
+/* Coarse pointer touch ergonomics */
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+/* cmdk styling */
+[cmdk-group-heading] {
+  padding: 6px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.26);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* Soft reduced-motion fallback: removes spatial motion, keeps gentle 120ms opacity ease */
+@media (prefers-reduced-motion: reduce) {
+  .animate-calm-sheen,
+  .animate-chart-end-pulse,
+  .ui-shimmer-fixed,
+  .ui-shimmer-text,
+  .ui-ray-spinner line,
+  .ui-blur-roll-in,
+  .ui-blur-roll-out,
+  .ui-bar-shine,
+  .ui-check-circle,
+  .ui-stage-reveal {
+    animation: none !important;
+  }
+  .ui-fold,
+  .ui-copy-icon,
+  .chart-scrub-smooth {
+    transition: opacity 120ms ease !important;
+  }
+  .ui-shimmer-text {
+    color: var(--fg-muted);
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+}

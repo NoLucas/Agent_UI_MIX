@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+/**
+ * Agent UI Mix (Free Open-Source Edition) — Local 10-Framework MCP Stdio Server
+ *
+ * Serves all 79 Free MIT components (React TS, lossless React JS, plus 70 native ports
+ * & 17 foundation files across Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native,
+ * Flutter, and SwiftUI) directly from this repository with zero API keys.
+ *
+ * Need all 2,202 components (2,123 Pro)? Connect to our hosted Remote MCP:
+ *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/#/pricing)
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const REGISTRY_DIR = path.join(ROOT, 'registry');
+const FRAMEWORKS_DIR = path.join(ROOT, 'frameworks');
+
+const INDEX = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'index.json'), 'utf8'));
+const ITEMS_BY_ID = new Map(INDEX.items.map((item) => [item.id, item]));
+
+const FRAMEWORKS = {
+  'react-tsx': { id: 'react-tsx', label: 'React (TypeScript)', extension: '.tsx', installHint: 'npm install motion lucide-react clsx tailwind-merge' },
+  'react-jsx': { id: 'react-jsx', label: 'React (JavaScript)', extension: '.jsx', installHint: 'npm install motion lucide-react clsx tailwind-merge' },
+  vue: { id: 'vue', label: 'Vue 3', extension: '.vue', installHint: 'Vue 3.5+ <script setup lang="ts"> + tokens.css' },
+  svelte: { id: 'svelte', label: 'Svelte 5', extension: '.svelte', installHint: 'Svelte 5 Runes ($state, $derived) + tokens.css' },
+  html: { id: 'html', label: 'HTML / Vanilla JS', extension: '.html', installHint: 'Zero build step — drop-in HTML/CSS/ESM' },
+  angular: { id: 'angular', label: 'Angular 19+', extension: '.component.ts', installHint: 'Angular 19+ standalone component' },
+  solid: { id: 'solid', label: 'SolidJS', extension: '.tsx', installHint: 'SolidJS 1.9+ signals' },
+  'react-native': { id: 'react-native', label: 'React Native', extension: '.tsx', installHint: 'React Native / Expo (theme.ts)' },
+  flutter: { id: 'flutter', label: 'Flutter (Dart 3)', extension: '.dart', installHint: 'Flutter 3.24+ / Dart 3 (tokens.dart)' },
+  swiftui: { id: 'swiftui', label: 'SwiftUI (Swift)', extension: '.swift', installHint: 'iOS 17+ / macOS 14+ SwiftUI (StudioTokens.swift)' },
+};
+
+const ALIASES = {
+  react: 'react-tsx', tsx: 'react-tsx', ts: 'react-tsx',
+  jsx: 'react-jsx', js: 'react-jsx',
+  vue3: 'vue', nuxt: 'vue', svelte5: 'svelte', vanilla: 'html',
+  ng: 'angular', solidjs: 'solid', rn: 'react-native', expo: 'react-native',
+  dart: 'flutter', swift: 'swiftui', ios: 'swiftui',
+};
+
+function normFw(raw) {
+  if (!raw) return 'react-tsx';
+  const k = String(raw).trim().toLowerCase();
+  return FRAMEWORKS[k] ? k : (ALIASES[k] || 'react-tsx');
+}
+
+const TOOLS = [
+  {
+    name: 'list_frameworks',
+    description: 'List all 10 supported languages & frameworks in Agent UI Mix Free.',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'list_components',
+    description: 'List the 79 Free MIT components, optionally filtered by category or framework.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: { type: 'string' },
+        framework: { type: 'string' },
+      },
+    },
+  },
+  {
+    name: 'search_components',
+    description: 'Search the 79 Free MIT components by keyword.',
+    inputSchema: {
+      type: 'object',
+      required: ['query'],
+      properties: { query: { type: 'string' } },
+    },
+  },
+  {
+    name: 'get_foundation_files',
+    description: 'Get native Quiet Studio design tokens & motion foundation files for any of the 10 frameworks.',
+    inputSchema: {
+      type: 'object',
+      properties: { framework: { type: 'string' } },
+    },
+  },
+  {
+    name: 'get_component_code',
+    description: 'Get complete source code for any of the 79 Free MIT components across all 10 frameworks.',
+    inputSchema: {
+      type: 'object',
+      required: ['id'],
+      properties: {
+        id: { type: 'string' },
+        framework: { type: 'string' },
+      },
+    },
+  },
+];
+
+function toolRes(payload, isError = false) {
+  return {
+    content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+    ...(isError ? { isError: true } : {}),
+  };
+}
+
+function handleTool(name, args = {}) {
+  if (name === 'list_frameworks') {
+    return toolRes({
+      edition: 'free-mit',
+      freeComponents: INDEX.freeComponents,
+      remoteProMcp: INDEX.remoteMcpEndpoint,
+      frameworks: INDEX.frameworks,
+    });
+  }
+
+  if (name === 'list_components') {
+    const cat = typeof args.category === 'string' ? args.category.trim().toLowerCase() : '';
+    const fw = typeof args.framework === 'string' ? normFw(args.framework) : '';
+    let items = INDEX.items;
+    if (cat) items = items.filter((i) => i.category === cat);
+    if (fw && fw !== 'react-tsx' && fw !== 'react-jsx') {
+      items = items.filter((i) => i.nativeFrameworks.includes(fw));
+    }
+    return toolRes({ count: items.length, items });
+  }
+
+  if (name === 'search_components') {
+    const q = String(args.query || '').trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matches = INDEX.items.filter((i) => {
+      const hay = `${i.id} ${i.name} ${i.category} ${i.description}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    return toolRes({ query: q, count: matches.length, results: matches });
+  }
+
+  if (name === 'get_foundation_files') {
+    const fw = normFw(args.framework);
+    if (fw === 'react-tsx' || fw === 'react-jsx') {
+      const files = ['tokens.json', 'motion-engine.json', 'use-viewport-autoplay.json', 'utils.json', 'primitives.json', 'tool-icons.json']
+        .map((f) => JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, f), 'utf8')))
+        .flatMap((j) => j.files || []);
+      return toolRes({ framework: fw, meta: FRAMEWORKS[fw], files });
+    }
+    const fdnPath = path.join(REGISTRY_DIR, 'frameworks', fw, 'foundations.json');
+    if (!fs.existsSync(fdnPath)) {
+      return toolRes({ error: 'FOUNDATION_NOT_FOUND', framework: fw }, true);
+    }
+    return toolRes(JSON.parse(fs.readFileSync(fdnPath, 'utf8')));
+  }
+
+  if (name === 'get_component_code') {
+    const id = String(args.id || '').trim();
+    const fw = normFw(args.framework);
+    const item = ITEMS_BY_ID.get(id);
+    if (!item) {
+      return toolRes(
+        {
+          error: 'NOT_IN_FREE_REPO',
+          id,
+          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,202 components (2,123 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/#/pricing.`,
+        },
+        true
+      );
+    }
+
+    const regItem = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, `${id}.json`), 'utf8'));
+    if (fw === 'react-tsx') {
+      return toolRes({
+        id,
+        name: item.name,
+        framework: fw,
+        mode: 'native',
+        fileName: item.fileName,
+        dependencies: regItem.dependencies,
+        usage: regItem.usage,
+        content: regItem.files[0].content,
+      });
+    }
+    if (fw === 'react-jsx') {
+      return toolRes({
+        id,
+        name: item.name,
+        framework: fw,
+        mode: 'native',
+        fileName: regItem.jsxFileName,
+        dependencies: regItem.dependencies,
+        usage: regItem.usage,
+        content: regItem.jsxCode,
+      });
+    }
+
+    const nativePath = path.join(REGISTRY_DIR, 'frameworks', fw, `${id}.json`);
+    if (fs.existsSync(nativePath)) {
+      return toolRes(JSON.parse(fs.readFileSync(nativePath, 'utf8')));
+    }
+
+    const fdnPath = path.join(REGISTRY_DIR, 'frameworks', fw, 'foundations.json');
+    const foundation = fs.existsSync(fdnPath) ? JSON.parse(fs.readFileSync(fdnPath, 'utf8')) : null;
+    return toolRes({
+      id,
+      name: item.name,
+      framework: fw,
+      mode: 'mcp_port_blueprint',
+      meta: FRAMEWORKS[fw],
+      foundationFiles: foundation?.files || [],
+      canonicalSourceTsx: regItem.files[0].content,
+      note: `Port canonically to ${FRAMEWORKS[fw].label} (${FRAMEWORKS[fw].extension}) using the included native foundation tokens.`,
+    });
+  }
+
+  return toolRes({ error: 'UNKNOWN_TOOL', name }, true);
+}
+
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+function send(msg) {
+  process.stdout.write(JSON.stringify(msg) + '\n');
+}
+
+rl.on('line', (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  let req;
+  try {
+    req = JSON.parse(trimmed);
+  } catch {
+    return;
+  }
+  const { id, method, params } = req;
+  if (method === 'initialize') {
+    send({
+      jsonrpc: '2.0',
+      id,
+      result: {
+        protocolVersion: params?.protocolVersion || '2025-03-26',
+        capabilities: { tools: {} },
+        serverInfo: { name: 'agent-ui-mix-free', version: '3.0.0' },
+      },
+    });
+  } else if (method === 'notifications/initialized') {
+    // no-op
+  } else if (method === 'ping') {
+    send({ jsonrpc: '2.0', id, result: {} });
+  } else if (method === 'tools/list') {
+    send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+  } else if (method === 'tools/call') {
+    send({ jsonrpc: '2.0', id, result: handleTool(params?.name, params?.arguments) });
+  } else if (id !== undefined) {
+    send({ jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } });
+  }
+});

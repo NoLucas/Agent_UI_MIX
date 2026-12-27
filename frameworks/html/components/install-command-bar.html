@@ -1,0 +1,136 @@
+<!-- Install Command Bar — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-install {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    padding: 20px;
+  }
+  .aui-install *, .aui-install *::before, .aui-install *::after { box-sizing: border-box; }
+  .aui-install__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .aui-install__title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-strong, #0c1220); }
+  .aui-install__tabs { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); }
+  .aui-install__tab { border: 0; background: transparent; border-radius: 5px; padding: 3px 10px; font-family: var(--aui-font-mono, ui-monospace, monospace); font-size: 11px; font-weight: 500; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); cursor: pointer; transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
+  .aui-install__tab:hover { color: var(--fg, rgba(15, 23, 42, 0.89)); }
+  .aui-install__tab[aria-selected="true"] { background: var(--surface, #ffffff); color: var(--fg-strong, #0c1220); box-shadow: var(--shadow-card, 0 0 0 0.5px rgba(15, 23, 42, 0.078), 0 1px 2px rgba(15, 23, 42, 0.06)); }
+  .aui-install__bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); }
+  .aui-install__cmd-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; font-family: var(--aui-font-mono, ui-monospace, monospace); font-size: 12px; }
+  .aui-install__prompt { user-select: none; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-install__cmd { color: var(--fg-strong, #0c1220); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aui-install__swap { display: inline-block; animation: auiInstallSwap 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-install__copy { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; height: 28px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 11.5px; font-weight: 500; color: var(--fg, rgba(15, 23, 42, 0.89)); cursor: pointer; transition: background-color 140ms ease, transform 120ms ease; }
+  .aui-install__copy:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); }
+  .aui-install__copy:active { transform: scale(0.97); }
+  .aui-install__icons { position: relative; width: 14px; height: 14px; display: grid; place-items: center; }
+  .aui-install__icons svg { position: absolute; transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease; }
+  .aui-install__icons [data-hidden="true"] { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .aui-install__foot { margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .aui-install__hint { font-size: 11.5px; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-install__flag { font-family: var(--aui-font-mono, ui-monospace, monospace); font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 6px; border: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); color: var(--fg-muted, rgba(15, 23, 42, 0.62)); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+  .aui-install__flag:hover { color: var(--fg, rgba(15, 23, 42, 0.89)); }
+  .aui-install__flag[aria-checked="true"] { border-color: var(--hairline-strong, rgba(15, 23, 42, 0.14)); background: var(--surface, #ffffff); color: var(--fg-strong, #0c1220); box-shadow: var(--shadow-hairline, 0 0 0 0.5px rgba(15, 23, 42, 0.088)); }
+  @keyframes auiInstallSwap { from { opacity: 0; filter: blur(2px); transform: translateY(35%); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .aui-install__swap { animation: none; } }
+</style>
+
+<section class="aui-install surface-frame" data-aui-component="install-command-bar" aria-label="Install CLI">
+  <header class="aui-install__head">
+    <span class="aui-install__title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted, rgba(15,23,42,0.62))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      Install CLI
+    </span>
+    <div class="aui-install__tabs" role="tablist" aria-label="Package runner">
+      <button type="button" role="tab" class="aui-install__tab" data-runner="npx" aria-selected="true">npx</button>
+      <button type="button" role="tab" class="aui-install__tab" data-runner="pnpm" aria-selected="false">pnpm</button>
+      <button type="button" role="tab" class="aui-install__tab" data-runner="bun" aria-selected="false">bun</button>
+    </div>
+  </header>
+
+  <div class="aui-install__bar">
+    <div class="aui-install__cmd-wrap">
+      <span class="aui-install__prompt" aria-hidden="true">$</span>
+      <code class="aui-install__cmd"><span class="aui-install__swap" data-slot="cmd">npx @acme/agent-kit init</span></code>
+    </div>
+    <button type="button" class="aui-install__copy" data-action="copy" aria-label="Copy command">
+      <span class="aui-install__icons">
+        <svg data-icon="copy" data-hidden="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <svg data-icon="check" data-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--aui-green,#1e9e68)" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <span data-slot="copy-label">Copy</span>
+    </button>
+  </div>
+
+  <footer class="aui-install__foot">
+    <span class="aui-install__hint"><span class="aui-install__swap" data-slot="hint">Node 20+ · Zero global install</span></span>
+    <button type="button" role="switch" aria-checked="false" class="aui-install__flag" data-action="toggle-yes">--yes</button>
+  </footer>
+</section>
+
+<script type="module">
+  const RUNNERS = {
+    npx: { cmd: 'npx @acme/agent-kit init', hint: 'Node 20+ · Zero global install' },
+    pnpm: { cmd: 'pnpm dlx @acme/agent-kit init', hint: 'Content-addressable store cache' },
+    bun: { cmd: 'bunx @acme/agent-kit init', hint: 'Fastest local cold start' },
+  };
+
+  const swapText = (el, text) => {
+    el.textContent = text;
+    el.classList.remove('aui-install__swap');
+    void el.offsetWidth;
+    el.classList.add('aui-install__swap');
+  };
+
+  document.querySelectorAll('[data-aui-component="install-command-bar"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const cmdEl = root.querySelector('[data-slot="cmd"]');
+    const hintEl = root.querySelector('[data-slot="hint"]');
+    const copyBtn = root.querySelector('[data-action="copy"]');
+    const yesBtn = root.querySelector('[data-action="toggle-yes"]');
+    let runner = 'npx';
+    let skipPrompts = false;
+    let copyTimer = 0;
+
+    const getCommand = () => (skipPrompts ? `${RUNNERS[runner].cmd} --yes` : RUNNERS[runner].cmd);
+
+    const update = (hintChanged = false) => {
+      swapText(cmdEl, getCommand());
+      if (hintChanged) swapText(hintEl, RUNNERS[runner].hint);
+      yesBtn.setAttribute('aria-checked', String(skipPrompts));
+      root.querySelectorAll('[data-runner]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.runner === runner)));
+    };
+
+    root.querySelectorAll('[data-runner]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (runner === btn.dataset.runner) return;
+        runner = btn.dataset.runner;
+        update(true);
+      });
+    });
+
+    yesBtn.addEventListener('click', () => {
+      skipPrompts = !skipPrompts;
+      update(false);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = getCommand();
+      try { await navigator.clipboard?.writeText(text); } catch {
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      copyBtn.querySelector('[data-icon="copy"]').dataset.hidden = 'true';
+      copyBtn.querySelector('[data-icon="check"]').dataset.hidden = 'false';
+      root.querySelector('[data-slot="copy-label"]').textContent = 'Copied';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.querySelector('[data-icon="copy"]').dataset.hidden = 'false';
+        copyBtn.querySelector('[data-icon="check"]').dataset.hidden = 'true';
+        root.querySelector('[data-slot="copy-label"]').textContent = 'Copy';
+      }, 1600);
+    });
+  });
+</script>

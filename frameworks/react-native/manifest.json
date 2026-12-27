@@ -1,0 +1,69 @@
+{
+  "framework": "react-native",
+  "label": "React Native",
+  "extension": ".tsx",
+  "dependencies": [
+    "react",
+    "react-native"
+  ],
+  "foundationFiles": [
+    "foundation/tokens.ts",
+    "foundation/SurfaceFrame.tsx"
+  ],
+  "components": [
+    {
+      "id": "agent-plan",
+      "file": "components/agent-plan.tsx",
+      "title": "Agent Plan",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    },
+    {
+      "id": "reasoning-accordion",
+      "file": "components/reasoning-accordion.tsx",
+      "title": "Reasoning Accordion",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    },
+    {
+      "id": "tool-approval-gate",
+      "file": "components/tool-approval-gate.tsx",
+      "title": "Tool Approval Gate",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    },
+    {
+      "id": "token-cost-meter",
+      "file": "components/token-cost-meter.tsx",
+      "title": "Token & Cost Meter",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    },
+    {
+      "id": "dynamic-status-island",
+      "file": "components/dynamic-status-island.tsx",
+      "title": "Dynamic Status Island",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "file": "components/hold-to-confirm-button.tsx",
+      "title": "Hold To Confirm Button",
+      "dependencies": [
+        "react",
+        "react-native"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+<!-- Reasoning Accordion — Zero-Dependency Vanilla HTML + CSS + ES Module -->
+<!-- Optional shared tokens: <link rel="stylesheet" href="../foundation/agent-ui-tokens.css"> -->
+<style>
+  .aui-reason {
+    background: var(--surface, #ffffff);
+    color: var(--fg, rgba(15, 23, 42, 0.89));
+    border-radius: var(--radius-frame, 14px);
+    box-shadow: var(--shadow-frame, 0 0 0 0.5px rgba(15, 23, 42, 0.075), inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px -1px rgba(15, 23, 42, 0.08), 0 3px 8px -3px rgba(15, 23, 42, 0.045));
+    font-family: var(--aui-font, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    padding: 20px;
+  }
+  .aui-reason *, .aui-reason *::before, .aui-reason *::after { box-sizing: border-box; }
+  .aui-reason__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .aui-reason__title-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg-strong, #0c1220); }
+  .aui-reason__actions { display: inline-flex; align-items: center; gap: 4px; }
+  .aui-reason__btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 11px; font-weight: 500; color: var(--fg-muted, rgba(15, 23, 42, 0.62)); cursor: pointer; transition: background-color 140ms ease, color 140ms ease, transform 120ms ease; }
+  .aui-reason__btn:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.044)); color: var(--fg, rgba(15, 23, 42, 0.89)); }
+  .aui-reason__btn:active { transform: scale(0.97); }
+  .aui-reason__copy-icons { position: relative; width: 13px; height: 13px; display: grid; place-items: center; }
+  .aui-reason__copy-icons svg { position: absolute; transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease; }
+  .aui-reason__copy-icons [data-hidden="true"] { opacity: 0; transform: scale(0.6); filter: blur(2px); }
+  .aui-reason__box { background: var(--surface-subtle, rgba(15, 23, 42, 0.028)); box-shadow: inset 0 0 0 0.5px var(--hairline, rgba(15, 23, 42, 0.076)); border-radius: 8px; padding: 10px 14px; }
+  .aui-reason__toggle { width: 100%; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; font: inherit; font-size: 12px; cursor: pointer; color: inherit; }
+  .aui-reason__toggle-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 500; }
+  .aui-reason__chev { display: inline-flex; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-reason__chev[data-open="true"] { transform: rotate(90deg); }
+  .aui-reason__label { display: inline-block; animation: auiReasonSwap 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-reason__shimmer { background: linear-gradient(110deg, var(--shimmer-text-base, rgba(15, 23, 42, 0.46)) 32%, var(--shimmer-text-peak, rgba(15, 23, 42, 0.92)) 50%, var(--shimmer-text-base, rgba(15, 23, 42, 0.46)) 68%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: auiReasonShimmer 2.1s linear infinite; }
+  .aui-reason__chip { font-variant-numeric: tabular-nums; border-radius: 5px; background: var(--surface-muted, rgba(15, 23, 42, 0.052)); padding: 1px 6px; font-size: 10.5px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-reason__toggle-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 11px; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); }
+  .aui-reason__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease; }
+  .aui-reason__fold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .aui-reason__fold-inner { min-height: 0; overflow: hidden; }
+  .aui-reason__trace { margin-top: 10px; border-left: 1px solid var(--hairline-strong, rgba(15, 23, 42, 0.14)); padding: 0 0 2px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; line-height: 1.55; }
+  .aui-reason__trace p { margin: 0; color: var(--fg-subtle, rgba(15, 23, 42, 0.49)); animation: auiReasonLine 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aui-reason__trace p[data-latest="true"] { color: var(--fg-muted, rgba(15, 23, 42, 0.62)); }
+  .aui-reason__answer { margin-top: 14px; min-height: 64px; border-top: 0.5px solid var(--hairline, rgba(15, 23, 42, 0.076)); padding-top: 14px; font-size: 13px; line-height: 1.6; color: var(--fg-strong, #0c1220); }
+  .aui-reason__answer p { margin: 0; }
+  .aui-reason__caret { display: inline-block; width: 1.5px; height: 13px; margin-left: 2px; vertical-align: -2px; background: var(--aui-blue, #0190fe); }
+  .aui-reason__ray line { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; animation: auiReasonRay 800ms linear infinite; }
+  @keyframes auiReasonSwap { from { opacity: 0; filter: blur(2px); transform: translateY(40%); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+  @keyframes auiReasonLine { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes auiReasonShimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+  @keyframes auiReasonRay { 0% { opacity: 1; } 100% { opacity: 0.16; } }
+  @media (prefers-reduced-motion: reduce) { .aui-reason__shimmer, .aui-reason__ray line, .aui-reason__label { animation: none; } .aui-reason__shimmer { color: var(--fg-muted, rgba(15, 23, 42, 0.62)); background: none; } }
+</style>
+
+<section class="aui-reason surface-frame" data-aui-component="reasoning-accordion" aria-label="Reasoning Accordion">
+  <header class="aui-reason__head">
+    <span class="aui-reason__title-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle, rgba(15,23,42,0.49))" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+      Reasoning Accordion
+    </span>
+    <div class="aui-reason__actions">
+      <button type="button" class="aui-reason__btn" data-action="copy" hidden>
+        <span class="aui-reason__copy-icons">
+          <svg data-icon="copy" data-hidden="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg data-icon="check" data-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--aui-green,#1e9e68)" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span data-slot="copy-label">Copy</span>
+      </button>
+      <button type="button" class="aui-reason__btn" data-action="replay">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Replay
+      </button>
+    </div>
+  </header>
+
+  <div class="aui-reason__box">
+    <button type="button" class="aui-reason__toggle" data-action="toggle" aria-expanded="true">
+      <span class="aui-reason__toggle-left">
+        <span data-slot="icon"></span>
+        <span data-slot="label" class="aui-reason__label"></span>
+        <span data-slot="chip" class="aui-reason__chip"></span>
+      </span>
+      <span class="aui-reason__toggle-right">
+        <span data-slot="done-badge"></span>
+        <span data-slot="toggle-text">Hide</span>
+      </span>
+    </button>
+    <div class="aui-reason__fold" data-slot="fold" data-open="true">
+      <div class="aui-reason__fold-inner">
+        <div class="aui-reason__trace" data-slot="trace"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aui-reason__answer" data-slot="answer"></div>
+</section>
+
+<script type="module">
+  const THOUGHTS = [
+    { phase: 'Comparing 5 competitor tiers', detail: 'Comparing annual vs. monthly conversion rates across the 5 competitor tiers…', elapsed: 0.6 },
+    { phase: 'Checking Stripe proration rules', detail: 'Checking Stripe proration rules when WELCOME20 stacks with annual billing…', elapsed: 1.9 },
+    { phase: 'Drafting tier positioning', detail: 'Drafting concise tier positioning that keeps enterprise custom-quoted.', elapsed: 3.2 },
+  ];
+  const ANSWER = 'Lead with annual savings (20% off) in the billing toggle while keeping monthly pricing transparent below. Apply WELCOME20 after annual proration so checkout totals match the quoted $79/mo.';
+  const raySvg = `<svg class="aui-reason__ray" width="13" height="13" viewBox="0 0 16 16" fill="none" style="color:var(--fg-muted,rgba(15,23,42,0.62))" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<line x1="8" y1="2.2" x2="8" y2="5.1" transform="rotate(${i * 45} 8 8)" style="animation-delay:${(i - 8) * 100}ms"/>`).join('')}</svg>`;
+  const checkDot = `<span style="width:12px;height:12px;border-radius:9999px;background:var(--aui-green,#1e9e68);display:inline-grid;place-items:center"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>`;
+
+  document.querySelectorAll('[data-aui-component="reasoning-accordion"]:not([data-aui-init])').forEach((root) => {
+    root.dataset.auiInit = '1';
+    const q = (s) => root.querySelector(`[data-slot="${s}"]`);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const copyBtn = root.querySelector('[data-action="copy"]');
+    const toggleBtn = root.querySelector('[data-action="toggle"]');
+
+    let phase = reduced ? 'done' : 'thinking';
+    let thoughtCount = reduced ? THOUGHTS.length : 1;
+    let expanded = !reduced;
+    let answerChars = reduced ? ANSWER.length : 0;
+    let thoughtSec = reduced ? 3.8 : THOUGHTS[0].elapsed;
+    let userYielded = false;
+    let inView = false;
+    let stepTimer = 0;
+    let streamTimer = 0;
+    let copyTimer = 0;
+    let lastLabel = '';
+
+    const clearAll = () => { clearTimeout(stepTimer); clearInterval(streamTimer); stepTimer = 0; streamTimer = 0; };
+
+    const render = () => {
+      const thinking = phase === 'thinking';
+      const done = phase === 'done';
+      const labelText = thinking ? THOUGHTS[Math.min(thoughtCount - 1, THOUGHTS.length - 1)].phase : `Thought for ${thoughtSec.toFixed(1)}s`;
+
+      q('icon').innerHTML = thinking
+        ? raySvg
+        : `<span class="aui-reason__chev" data-open="${expanded}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>`;
+
+      if (labelText !== lastLabel) {
+        lastLabel = labelText;
+        const lbl = q('label');
+        lbl.classList.remove('aui-reason__label');
+        void lbl.offsetWidth;
+        lbl.classList.add('aui-reason__label');
+        lbl.classList.toggle('aui-reason__shimmer', thinking);
+        lbl.textContent = labelText;
+      }
+
+      const chip = q('chip');
+      chip.hidden = !thinking;
+      chip.textContent = `${thoughtSec.toFixed(1)}s`;
+      q('done-badge').innerHTML = done ? checkDot : '';
+      q('toggle-text').textContent = expanded ? 'Hide' : 'Show trace';
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      q('fold').dataset.open = String(expanded);
+      copyBtn.hidden = !done;
+
+      q('trace').innerHTML = THOUGHTS.slice(0, thoughtCount)
+        .map((t, i) => `<p data-latest="${thinking && i === thoughtCount - 1}">${t.detail}</p>`).join('');
+
+      q('answer').innerHTML = answerChars > 0
+        ? `<p>${ANSWER.slice(0, answerChars)}${phase === 'answering' ? '<span class="aui-reason__caret" aria-hidden="true"></span>' : ''}</p>`
+        : `<span class="${thinking ? 'aui-reason__shimmer' : ''}" style="font-size:12px;color:var(--fg-subtle,rgba(15,23,42,0.49))">Synthesizing final recommendation…</span>`;
+    };
+
+    const startStream = () => {
+      clearInterval(streamTimer);
+      streamTimer = setInterval(() => {
+        if (!inView) return;
+        answerChars = Math.min(ANSWER.length, answerChars + 2);
+        if (answerChars >= ANSWER.length) {
+          clearInterval(streamTimer);
+          phase = 'done';
+          render();
+          schedule();
+          return;
+        }
+        render();
+      }, 34);
+    };
+
+    const schedule = () => {
+      clearTimeout(stepTimer);
+      if (userYielded || !inView || reduced) return;
+      if (phase === 'thinking') {
+        stepTimer = setTimeout(() => {
+          if (thoughtCount < THOUGHTS.length) {
+            thoughtCount += 1;
+            thoughtSec = THOUGHTS[thoughtCount - 1].elapsed;
+            render();
+            schedule();
+          } else {
+            thoughtSec = 3.8;
+            phase = 'answering';
+            expanded = false;
+            render();
+            startStream();
+          }
+        }, 2200);
+      } else if (phase === 'done') {
+        stepTimer = setTimeout(() => {
+          phase = 'thinking';
+          thoughtCount = 1;
+          thoughtSec = THOUGHTS[0].elapsed;
+          expanded = true;
+          answerChars = 0;
+          render();
+          schedule();
+        }, 3600);
+      }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      userYielded = true;
+      clearTimeout(stepTimer);
+      expanded = !expanded;
+      render();
+    });
+
+    root.querySelector('[data-action="replay"]').addEventListener('click', () => {
+      clearAll();
+      userYielded = false;
+      phase = 'thinking';
+      thoughtCount = 1;
+      thoughtSec = THOUGHTS[0].elapsed;
+      expanded = true;
+      answerChars = 0;
+      render();
+      schedule();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard?.writeText(ANSWER); } catch {}
+      copyBtn.querySelector('[data-icon="copy"]').dataset.hidden = 'true';
+      copyBtn.querySelector('[data-icon="check"]').dataset.hidden = 'false';
+      q('copy-label').textContent = 'Copied';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.querySelector('[data-icon="copy"]').dataset.hidden = 'false';
+        copyBtn.querySelector('[data-icon="check"]').dataset.hidden = 'true';
+        q('copy-label').textContent = 'Copy';
+      }, 1600);
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        if (inView) { if (phase === 'answering') startStream(); else schedule(); }
+        else clearTimeout(stepTimer);
+      }, { threshold: 0.22 }).observe(root);
+    } else { inView = true; schedule(); }
+
+    render();
+  });
+</script>
