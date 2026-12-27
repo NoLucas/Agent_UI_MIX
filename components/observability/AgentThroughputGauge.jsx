@@ -108,6 +108,8 @@ export const AgentThroughputGauge = ({ className }) => {
         if (!live)
             return;
         const timer = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setSampleIdx((prev) => (prev + 1) % MODE_SAMPLES[mode].length);
         }, 2200);
         return () => window.clearInterval(timer);

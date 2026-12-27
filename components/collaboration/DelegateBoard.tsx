@@ -29,6 +29,109 @@ import { AnimatedCost, AnimatedCount, FoldPanel, SpringSwitch } from '../../foun
 
 const UNASSIGNED_ZONE_ID = '__unassigned__';
 
+export interface StandaloneDelegateBoardProps extends Partial<DelegateBoardProps> {
+  unassigned?: DelegateTask[];
+  agents?: DelegateAgent[];
+  autoAssign?: boolean;
+  onAutoAssignChange?: (enabled: boolean) => void;
+  onAssignTask?: (taskId: string, agentId: string) => void;
+  onUnassignTask?: (taskId: string, agentId: string) => void;
+  onAddTask?: (title: string) => void;
+  now?: number;
+  formatCost?: (amount: number) => string;
+  className?: string;
+}
+
+const DEFAULT_UNASSIGNED: DelegateTask[] = [
+  {
+    id: 'u1',
+    title: 'Fix flaky checkout test',
+    estimatedMin: 6,
+    estimatedCost: 0.24,
+    tools: ['github', 'terminal'],
+  },
+  {
+    id: 'u2',
+    title: 'Summarize churn calls',
+    estimatedMin: 8,
+    estimatedCost: 0.32,
+    tools: ['doc', 'chart'],
+  },
+  {
+    id: 'u3',
+    title: 'Update pricing page',
+    estimatedMin: 10,
+    estimatedCost: 0.45,
+    tools: ['code', 'stripe'],
+  },
+  {
+    id: 'u4',
+    title: 'Clean up CRM duplicates',
+    estimatedMin: 5,
+    estimatedCost: 0.14,
+    tools: ['crm'],
+  },
+];
+
+const DEFAULT_DELEGATE_AGENTS: DelegateAgent[] = [
+  {
+    id: 'researcher',
+    name: 'Researcher',
+    model: 'Opus 5.5',
+    activeTask: {
+      id: 'a1',
+      title: 'Competitor scan',
+      estimatedMin: 9,
+      estimatedCost: 0.62,
+      tools: ['search'],
+    },
+    activeRemainingMin: 9,
+    queuedTasks: [],
+  },
+  {
+    id: 'writer',
+    name: 'Writer',
+    model: 'Sonnet 5.5',
+    activeTask: {
+      id: 'a2',
+      title: 'Write release notes',
+      estimatedMin: 15,
+      estimatedCost: 0.48,
+      tools: ['doc'],
+    },
+    activeRemainingMin: 15,
+    queuedTasks: [],
+  },
+  {
+    id: 'coder',
+    name: 'Coder',
+    model: 'GPT-6 Sui',
+    activeTask: {
+      id: 'a3',
+      title: 'Refactor auth',
+      estimatedMin: 12,
+      estimatedCost: 0.74,
+      tools: ['code'],
+    },
+    activeRemainingMin: 12,
+    queuedTasks: [
+      {
+        id: 'a4',
+        title: 'Upgrade Stripe SDK',
+        estimatedMin: 14,
+        estimatedCost: 0.52,
+        tools: ['stripe'],
+      },
+    ],
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    model: 'Gemini 3.8 Flash',
+    queuedTasks: [],
+  },
+];
+
 function formatFinishClock(baseNowMs: number, addMinutes: number): string {
   const d = new Date(baseNowMs + addMinutes * 60_000);
   const hh = d.getHours().toString().padStart(2, '0');
@@ -312,10 +415,10 @@ const DroppableAgentCard: React.FC<{
   );
 };
 
-export const DelegateBoard: React.FC<DelegateBoardProps> = ({
-  unassigned,
-  agents,
-  autoAssign,
+export const DelegateBoard: React.FC<StandaloneDelegateBoardProps> = ({
+  unassigned: controlledUnassigned = undefined,
+  agents: controlledAgents = undefined,
+  autoAssign: controlledAutoAssign = undefined,
   onAutoAssignChange,
   onAssignTask,
   onUnassignTask,
@@ -323,7 +426,16 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
   now = Date.now(),
   formatCost = defaultFormatCost,
   className,
-}) => {
+} = {}) => {
+  const isUncontrolled = controlledUnassigned === undefined && controlledAgents === undefined;
+  const [internalUnassigned, setInternalUnassigned] = useState<DelegateTask[]>(DEFAULT_UNASSIGNED);
+  const [internalAgents, setInternalAgents] = useState<DelegateAgent[]>(DEFAULT_DELEGATE_AGENTS);
+  const [internalAutoAssign, setInternalAutoAssign] = useState<boolean>(false);
+
+  const unassigned = controlledUnassigned ?? internalUnassigned;
+  const agents = controlledAgents ?? internalAgents;
+  const autoAssign = controlledAutoAssign ?? internalAutoAssign;
+
   const [activeDrag, setActiveDrag] = useState<{
     task: DelegateTask;
     sourceAgentId: string | null;
@@ -331,6 +443,111 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
   const [overZoneId, setOverZoneId] = useState<string | null>(null);
   const [quickAssignTaskId, setQuickAssignTaskId] = useState<string | null>(null);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+
+  const effectiveAssignTask = (taskId: string, targetAgentId: string) => {
+    if (isUncontrolled) {
+      let foundTask = internalUnassigned.find((t) => t.id === taskId);
+      let sourceAgentId: string | null = null;
+      if (!foundTask) {
+        for (const ag of internalAgents) {
+          const queued = ag.queuedTasks.find((t) => t.id === taskId);
+          if (queued) {
+            foundTask = queued;
+            sourceAgentId = ag.id;
+            break;
+          }
+        }
+      }
+      if (foundTask) {
+        const task = foundTask;
+        if (!sourceAgentId) {
+          setInternalUnassigned((prev) => prev.filter((t) => t.id !== taskId));
+        }
+        setInternalAgents((prev) =>
+          prev.map((a) => {
+            let nextQueued = a.queuedTasks;
+            if (sourceAgentId && a.id === sourceAgentId) {
+              nextQueued = nextQueued.filter((t) => t.id !== taskId);
+            }
+            if (a.id === targetAgentId) {
+              if (!a.activeTask) {
+                return {
+                  ...a,
+                  activeTask: task,
+                  activeRemainingMin: task.estimatedMin,
+                  queuedTasks: nextQueued,
+                };
+              }
+              return { ...a, queuedTasks: [...nextQueued.filter((t) => t.id !== taskId), task] };
+            }
+            return nextQueued !== a.queuedTasks ? { ...a, queuedTasks: nextQueued } : a;
+          })
+        );
+      }
+    }
+    onAssignTask?.(taskId, targetAgentId);
+  };
+
+  const effectiveUnassignTask =
+    isUncontrolled || onUnassignTask
+      ? (taskId: string, agentId: string) => {
+          if (isUncontrolled) {
+            const agent = internalAgents.find((a) => a.id === agentId);
+            const task = agent?.queuedTasks.find((t) => t.id === taskId);
+            if (task) {
+              setInternalAgents((prev) =>
+                prev.map((a) =>
+                  a.id === agentId
+                    ? { ...a, queuedTasks: a.queuedTasks.filter((t) => t.id !== taskId) }
+                    : a
+                )
+              );
+              setInternalUnassigned((prev) => [task, ...prev.filter((t) => t.id !== taskId)]);
+            }
+          }
+          onUnassignTask?.(taskId, agentId);
+        }
+      : undefined;
+
+  const effectiveAddTask =
+    isUncontrolled || onAddTask
+      ? (taskTitle: string) => {
+          if (isUncontrolled) {
+            const task: DelegateTask = {
+              id: `custom-${Date.now()}`,
+              title: taskTitle,
+              estimatedMin: 7,
+              estimatedCost: 0.25,
+              tools: ['sparkle'],
+            };
+            if (autoAssign && internalAgents.length > 0) {
+              const sorted = [...internalAgents].sort(
+                (a, b) => getAgentBusyMinutes(a) - getAgentBusyMinutes(b)
+              );
+              const target = sorted[0];
+              setInternalAgents((prev) =>
+                prev.map((a) =>
+                  a.id !== target.id
+                    ? a
+                    : !a.activeTask
+                      ? { ...a, activeTask: task, activeRemainingMin: task.estimatedMin }
+                      : { ...a, queuedTasks: [...a.queuedTasks, task] }
+                )
+              );
+            } else {
+              setInternalUnassigned((prev) => [...prev, task]);
+            }
+          }
+          onAddTask?.(taskTitle);
+        }
+      : undefined;
+
+  const effectiveAutoAssignChange = (enabled: boolean) => {
+    if (controlledAutoAssign === undefined) {
+      setInternalAutoAssign(enabled);
+    }
+    onAutoAssignChange?.(enabled);
+  };
 
   const { setNodeRef: setUnassignedDropRef, isOver: isOverUnassigned } = useDroppable({
     id: UNASSIGNED_ZONE_ID,
@@ -365,14 +582,14 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
     if (over && activeDrag) {
       const targetId = String(over.id);
       if (targetId === UNASSIGNED_ZONE_ID) {
-        if (activeDrag.sourceAgentId && onUnassignTask) {
-          onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+        if (activeDrag.sourceAgentId && effectiveUnassignTask) {
+          effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
         }
       } else if (targetId !== activeDrag.sourceAgentId) {
-        if (activeDrag.sourceAgentId && onUnassignTask) {
-          onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+        if (activeDrag.sourceAgentId && effectiveUnassignTask && !isUncontrolled) {
+          effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
         }
-        onAssignTask(activeDrag.task.id, targetId);
+        effectiveAssignTask(activeDrag.task.id, targetId);
       }
     }
     setActiveDrag(null);
@@ -383,7 +600,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
     e.preventDefault();
     const trimmed = newTaskTitle.trim();
     if (!trimmed) return;
-    onAddTask?.(trimmed);
+    effectiveAddTask?.(trimmed);
     setNewTaskTitle('');
   };
 
@@ -423,7 +640,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
               <span className="text-[12px] text-[var(--fg-muted)]">Auto</span>
               <SpringSwitch
                 checked={autoAssign}
-                onCheckedChange={onAutoAssignChange}
+                onCheckedChange={effectiveAutoAssignChange}
                 aria-label="Auto assign tasks"
               />
             </div>
@@ -475,7 +692,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                           setQuickAssignTaskId((prev) => (prev === task.id ? null : task.id))
                         }
                         onQuickAssign={(agentId) => {
-                          onAssignTask(task.id, agentId);
+                          effectiveAssignTask(task.id, agentId);
                           setQuickAssignTaskId(null);
                         }}
                       />
@@ -484,7 +701,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                 </AnimatePresence>
               </div>
 
-              {onAddTask && (
+              {effectiveAddTask && (
                 <form onSubmit={handleAddSubmit} className="mt-2.5 flex items-center gap-1.5">
                   <input
                     type="text"
@@ -525,7 +742,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                     isActiveDropTarget={overZoneId === agent.id}
                     now={now}
                     formatCost={formatCost}
-                    onUnassignTask={onUnassignTask}
+                    onUnassignTask={effectiveUnassignTask}
                   />
                 ))}
               </div>

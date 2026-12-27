@@ -6,7 +6,7 @@
  * & 17 foundation files across Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native,
  * Flutter, and SwiftUI) directly from this repository with zero API keys.
  *
- * Need all 2,202 components (2,123 Pro)? Connect to our hosted Remote MCP:
+ * Need all 2,802 components (2,723 Pro)? Connect to our hosted Remote MCP:
  *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/#/pricing)
  */
 
@@ -189,7 +189,7 @@ function handleTool(name, args = {}) {
         {
           error: 'NOT_IN_FREE_REPO',
           id,
-          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,202 components (2,123 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
+          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,802 components (2,723 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
         },
         true
       );

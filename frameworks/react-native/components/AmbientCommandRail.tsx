@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -904,6 +1037,92 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 function __resolveLucideProps(
   sizeProp: number | string | undefined,
   colorProp: string | undefined,
@@ -1036,7 +1255,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_ZERO_BOUNCE = { type: "spring" as const, ...tokens.springs.zeroBounce };
 const TRANSITION_EXIT = { duration: 0.14 };
@@ -1103,7 +1321,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1129,11 +1347,36 @@ const Button: React.FC<{
   );
 };
 
-const AnimatedCount: React.FC<{ value: number; suffix?: string; className?: string }> = ({ value, suffix = '', className }) => {
+const AnimatedCount: React.FC<{
+  value: number;
+  suffix?: string;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, suffix = '', className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value) ? Number(value).toLocaleString('en-US') : String(value);
+  const fracDigits = (() => {
+    if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+    const parts = String(value).split('.');
+    return parts[1] ? Math.min(4, parts[1].length) : 0;
+  })();
+  const sample = fracDigits === 0 ? Math.round(rolling) : Number(rolling.toFixed(fracDigits));
+  const formatted = Number.isFinite(sample)
+    ? sample.toLocaleString('en-US', {
+        minimumFractionDigits: fracDigits,
+        maximumFractionDigits: fracDigits,
+      })
+    : String(value);
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}{suffix}
     </Text>
   );
@@ -1586,7 +1829,10 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
       ), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
             Agent Runs &amp; Ambient Rail
           </Text>
-<View style={__tw("font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)]").viewStyle}><AnimatedCount value={runs.length} />
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)]").viewStyle]}><AnimatedCount value={runs.length} __inheritCls={[cn(
+        'surface-frame relative flex flex-col p-5 pb-6 outline-none',
+        className
+      ), "font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)]"]} />
 <Text style={__twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
@@ -1610,24 +1856,24 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "mb-3 flex items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]"])}>Z</Text></Kbd></Button>
-<Pressable accessibilityLabel={"Dismiss notice"} accessibilityRole="button" onPress={() => __callRnHandler(() => setUndoState(null), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[5px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn(
+<Pressable accessibilityLabel={"Dismiss notice"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setUndoState(null), __synthRnEvent(e))} style={__tw("inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[5px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "mb-3 flex items-center justify-between gap-2 rounded-[8px] bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]", "inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-[5px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View></View></FoldPanel>
 <LayoutGroup id="ambient-command-rail-list"><View style={__tw("overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("divide-y divide-[var(--hairline)]").viewStyle}><AnimatePresence initial={false}>{runs.map((run, idx) => {
                 const checked = selectedSet.has(run.id);
                 return (
-                  <Pressable key={run.id} accessibilityRole="checkbox" onPress={() => __callRnHandler((e) => toggleRow(run.id, idx, e.shiftKey), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                  <Pressable key={run.id} accessibilityRole="checkbox" onPress={(e) => __callRnHandler((e) => toggleRow(run.id, idx, e.shiftKey), __synthRnEvent(e))} style={__tw(cn(
                       'group flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 transition-colors duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35',
                       checked
                         ? 'bg-sky-500/[0.06] dark:bg-sky-400/[0.08]'
                         : 'hover:bg-[var(--surface-hover)]'
-                    ), undefined, { opacity: 1, y: 0 }).viewStyle}><View style={__tw("flex min-w-0 items-center gap-2.5").viewStyle}><View style={__tw(cn(
+                    ), undefined, { opacity: 1, y: 0 }).viewStyle}><View style={__tw("flex min-w-0 items-center gap-2.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                           'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150',
                           checked
                             ? 'bg-zinc-900 text-white shadow-none dark:bg-zinc-100 dark:text-zinc-950'
                             : 'bg-[var(--surface)] shadow-[0_0_0_1px_var(--hairline-strong)] group-hover:shadow-[0_0_0_1px_rgba(113,113,122,0.5)]'
-                        )).viewStyle}>{(Boolean(checked) && <AnimatedCheck className="h-2.5 w-2.5" />)}</View>
+                        )).viewStyle]}>{(Boolean(checked) && <AnimatedCheck className="h-2.5 w-2.5" />)}</View>
 <View style={__tw("min-w-0").viewStyle}><View style={__tw("flex flex-wrap items-center gap-1.5").viewStyle}><Text numberOfLines={1} style={__twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
@@ -1636,12 +1882,12 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
                           </Text>
 <ToolBadgeCluster tools={run.tools} size="xs" withTooltips={false} />
 {run.tags.map((tag) => (
-                            <View key={tag} style={__tw(cn(
+                            <View key={tag} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                                 'rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium',
                                 tag === 'priority'
                                   ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300'
                                   : 'bg-[var(--surface-muted)] text-[var(--fg-muted)]'
-                              )).viewStyle}>{__rnTextWrap(tag, __twText([cn(
+                              )).viewStyle]}>{__rnTextWrap(tag, __twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), cn(
@@ -1687,13 +1933,16 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "flex items-center gap-1.5 pl-2 pr-1 text-[12px] font-medium text-[var(--fg)]", "font-mono-num"])}>
-                  <AnimatedCount value={selectedCount} />
+                  <AnimatedCount value={selectedCount} __inheritCls={[cn(
+        'surface-frame relative flex flex-col p-5 pb-6 outline-none',
+        className
+      ), "flex items-center gap-1.5 pl-2 pr-1 text-[12px] font-medium text-[var(--fg)]", "font-mono-num"]} />
                 </Text>
 <Text style={__twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "flex items-center gap-1.5 pl-2 pr-1 text-[12px] font-medium text-[var(--fg)]", "text-[var(--fg-muted)]"])}>selected</Text>
-<Pressable accessibilityLabel={"Clear selection"} accessibilityRole="button" onPress={() => __callRnHandler(() => setSelectedIds([]), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn(
+<Pressable accessibilityLabel={"Clear selection"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setSelectedIds([]), __synthRnEvent(e))} style={__tw("inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "flex items-center gap-1.5 pl-2 pr-1 text-[12px] font-medium text-[var(--fg)]", "inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View>
@@ -1738,7 +1987,7 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
 <View style={__tw("flex flex-col gap-1").viewStyle}>{AVAILABLE_TAGS.map((tag) => {
                         const applied = selectedRuns.every((r) => r.tags.includes(tag));
                         return (
-                          <Pressable key={tag} accessibilityRole="button" onPress={() => __callRnHandler(() => handleApplyTag(tag), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("flex w-full cursor-pointer items-center justify-between rounded-[7px] px-2.5 py-1.5 text-left text-[12px] text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--surface-hover)]").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><View style={__tw(cn(
+                          <Pressable key={tag} accessibilityRole="button" onPress={(e) => __callRnHandler(() => handleApplyTag(tag), __synthRnEvent(e))} style={__tw("flex w-full cursor-pointer items-center justify-between rounded-[7px] px-2.5 py-1.5 text-left text-[12px] text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--surface-hover)]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-2").viewStyle]}><View style={__tw(cn(
                                   'h-1.5 w-1.5 rounded-full',
                                   tag === 'priority'
                                     ? 'bg-amber-500'
@@ -1764,7 +2013,7 @@ export const AmbientCommandRail: React.FC<{ className?: string }> = ({ className
 <Kbd><Text style={__twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
-      ), "rounded-full px-2.5 text-[var(--fg)] hover:text-rose-600 dark:hover:text-rose-400"])}>E</Text></Kbd></Button></View> : <View key={"empty-hint"} style={__tw("text-[11.5px] text-[var(--fg-subtle)]", undefined, { opacity: 1 }).viewStyle}><Text style={__twText([cn(
+      ), "rounded-full px-2.5 text-[var(--fg)] hover:text-rose-600 dark:hover:text-rose-400"])}>E</Text></Kbd></Button></View> : <View key={"empty-hint"} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("text-[11.5px] text-[var(--fg-subtle)]", undefined, { opacity: 1 }).viewStyle]}><Text style={__twText([cn(
         'surface-frame relative flex flex-col p-5 pb-6 outline-none',
         className
       ), "text-[11.5px] text-[var(--fg-subtle)]"])}>Select one or more runs (Shift+click for range) to lift the contextual command rail.</Text></View>)}</AnimatePresence></View></View>

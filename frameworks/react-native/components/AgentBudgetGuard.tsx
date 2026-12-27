@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -744,6 +877,121 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+interface __RnSpringDamperState {
+  x: number;
+  v: number;
+}
+
+const __RN_LN2_4 = 4 * Math.LN2;
+
+function __stepCriticallyDampedSpring(
+  state: __RnSpringDamperState,
+  goal: number,
+  halfLife: number,
+  dt: number
+): __RnSpringDamperState {
+  if (!Number.isFinite(goal)) return state;
+  if (!Number.isFinite(state.x) || halfLife < 1e-4 || dt <= 0) {
+    return { x: goal, v: 0 };
+  }
+  const y = __RN_LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return {
+    x: decay * (j0 + j1 * dt) + goal,
+    v: decay * (state.v - j1 * y * dt),
+  };
+}
+
+const stepCriticallyDampedSpring = __stepCriticallyDampedSpring;
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 function __resolveLucideProps(
   sizeProp: number | string | undefined,
   colorProp: string | undefined,
@@ -838,20 +1086,59 @@ function cn(...inputs: any[]): string {
 
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 
-function useCriticallyDampedValue(target: number, _halfLifeSec = 0.085, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
+function __useRnCriticallyDampedValue(
+  target: number,
+  halfLifeSec = 0.085,
+  precision = 0.002
+): number {
+  const stateRef = useRef<__RnSpringDamperState>({ x: target, v: 0 });
+  const [val, setVal] = useState<number>(target);
+
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      stateRef.current = { x: target, v: 0 };
+      setVal(target);
+      return undefined;
+    }
+    const eps = Math.max(1e-6, precision);
+    if (
+      Math.abs(stateRef.current.x - target) <= eps &&
+      Math.abs(stateRef.current.v) <= eps * 10
+    ) {
+      stateRef.current = { x: target, v: 0 };
+      setVal((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    let raf = 0;
+    let lastTs = __rnNow();
+    const tick = () => {
+      const now = __rnNow();
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const next = __stepCriticallyDampedSpring(stateRef.current, target, halfLifeSec, dt);
+      stateRef.current = next;
+      if (Math.abs(next.x - target) <= eps && Math.abs(next.v) <= eps * 10) {
+        stateRef.current = { x: target, v: 0 };
+        setVal(target);
+        return;
+      }
+      setVal(next.x);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, halfLifeSec, precision]);
+
   return val;
 }
-function useOlaValue(target: number, _durationMs = 220, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
-  return val;
-}
-function useOlaPoint(x: number, y: number, _durationMs = 200): { x: number; y: number } {
-  const [pt, setPt] = useState({ x, y });
-  useEffect(() => { setPt({ x, y }); }, [x, y]);
-  return pt;
+
+function useOlaValue(
+  target: number,
+  durationMs = 220,
+  precision = 0.002
+): number {
+  const halfLifeSec = Math.max(0.018, (durationMs / 1000) * 0.36);
+  return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
 }
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -914,7 +1201,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -940,27 +1227,116 @@ const Button: React.FC<{
   );
 };
 
-const AnimatedCost: React.FC<{ value: number; decimals?: number; className?: string }> = ({ value, decimals = 2, className }) => {
+const AnimatedCost: React.FC<{
+  value: number;
+  decimals?: number;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, decimals = 2, className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value)
-    ? '$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  const formatted = Number.isFinite(rolling)
+    ? '$' +
+      Number(rolling).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })
     : '$0.00';
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}
     </Text>
   );
 };
 
-const BlurSwapLabel: React.FC<{ text: string; shimmer?: boolean; className?: string }> = ({ text, shimmer, className }) => {
+const BlurSwapLabel: React.FC<{
+  text: string;
+  shimmer?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ text, shimmer = false, className, __inheritCls }) => {
+  const ctxColor = React.useContext(__RnColorCtx);
+  const [current, setCurrent] = useState<string>(text);
+  const [prev, setPrev] = useState<string | null>(null);
+  const swapProgress = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (text === current) return undefined;
+    setPrev(current);
+    setCurrent(text);
+    swapProgress.setValue(0);
+    const anim = Animated.timing(swapProgress, {
+      toValue: 1,
+      duration: 240,
+      easing: tokens.easings.silky,
+      useNativeDriver: true,
+    });
+    anim.start(({ finished }) => {
+      if (finished) setPrev(null);
+    });
+    return () => anim.stop();
+  }, [text, current, swapProgress]);
+
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const enterTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [5, 0],
+  });
+  const exitOpacity = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
+  });
+  const exitTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  });
+  const baseColor =
+    shimmer
+      ? tokens.colors.blueText
+      : ctxColor && ctxColor !== tokens.colors.fg
+        ? ctxColor
+        : tokens.colors.fgMuted;
+  const resolvedTextStyle: StyleProp<TextStyle> = [
+    { fontSize: 11.5, color: baseColor },
+    inhTw ? inhTw.textStyle : null,
+    tw.textStyle,
+    shimmer ? { color: tokens.colors.blueText } : null,
+  ];
+
   return (
-    <Text
-      numberOfLines={1}
-      style={[{ fontSize: 11.5, color: shimmer ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}
-    >
-      {text}
-    </Text>
+    <View style={[{ position: 'relative', overflow: 'hidden', justifyContent: 'center' }, tw.viewStyle]}>
+      <Animated.View style={{ opacity: swapProgress, transform: [{ translateY: enterTranslateY }] }}>
+        <Text numberOfLines={1} style={resolvedTextStyle}>
+          {current}
+        </Text>
+      </Animated.View>
+      {prev !== null ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              justifyContent: 'center',
+              opacity: exitOpacity,
+              transform: [{ translateY: exitTranslateY }],
+            },
+          ]}
+        >
+          <Text numberOfLines={1} style={resolvedTextStyle}>
+            {prev}
+          </Text>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 };
 
@@ -1014,6 +1390,7 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
   useEffect(() => {
     if (isFrozen) return;
     const interval = setInterval(() => {
+      if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setSpend((prev) => Math.min(cap, Number((prev + 0.14).toFixed(2))));
     }, 2100);
     return () => clearInterval(interval);
@@ -1072,18 +1449,18 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Budget Guard
             </Text>
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                 'rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150',
                 isFrozen
                   ? 'bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300'
                   : isWarning
                     ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300'
                     : 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
-              )).viewStyle}><BlurSwapLabel text={statusLabel} /></View></View>
+              )).viewStyle]}><BlurSwapLabel text={statusLabel} __inheritCls={cn('surface-frame flex flex-col p-5', className)} /></View></View>
 {(Boolean((spend !== INITIAL_SPEND || breakerFrozen || cap !== 10)) && <Button size="xs" variant="ghost" onClick={handleReset}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText("text-[12px] font-medium")}>Reset</Text></Button>)}</View>
 <View style={__tw("mb-3.5 flex items-baseline justify-between gap-3").viewStyle}><View><View style={__tw("flex items-baseline gap-1.5").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"])}>
-                <AnimatedCost value={spend} />
+                <AnimatedCost value={spend} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "text-[22px] font-medium tracking-[-0.03em] text-[var(--fg)]"]} />
               </Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[12px] text-[var(--fg-subtle)]"])}>
                 / ${cap.toFixed(0)} cap ({usedPctDisplay}%)
@@ -1105,10 +1482,10 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
                   'h-3 w-3 transition-colors duration-150',
                   isFrozen ? 'text-[var(--fg-subtle)]' : 'text-amber-500'
                 )} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "text-right", "inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--fg)]"]} />
-<AnimatedCost value={burnRatePerHour} />
+<AnimatedCost value={burnRatePerHour} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "text-right", "inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--fg)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-right", "inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--fg)]", "text-[11px] font-normal text-[var(--fg-subtle)]"])}>/hr</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-right", "font-mono-num text-[11px] text-[var(--fg-subtle)]"])}>
-              <AnimatedCost value={remainingUsd} /> left
+              <AnimatedCost value={remainingUsd} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "text-right", "font-mono-num text-[11px] text-[var(--fg-subtle)]"]} /> left
             </Text></View></View>
 <View style={__tw("relative pt-1 pb-4").viewStyle}><View style={__tw("relative h-[10px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1.5px]").viewStyle}><View style={__tw(cn('h-full rounded-full transition-colors duration-200', barTone), { width: `${smoothBarPct.toFixed(2)}%` }).viewStyle} /></View>
 <View pointerEvents="none" style={__tw("pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center", { left: `${WARNING_THRESHOLD * 100}%` }).viewStyle}><View style={__tw("h-[14px] w-[1.5px] rounded-full bg-amber-500/75 dark:bg-amber-400/75").viewStyle} />
@@ -1119,13 +1496,13 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
 <View accessibilityLabel={"Session budget cap"} accessibilityRole="radiogroup" style={__tw("inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-muted)] p-[2.5px]").viewStyle}>{BUDGET_CAPS.map((option) => {
               const active = cap === option;
               return (
-                <Pressable key={option} accessibilityRole="radio" onPress={() => __callRnHandler(() => handleSelectCap(option), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                <Pressable key={option} accessibilityRole="radio" onPress={(e) => __callRnHandler(() => handleSelectCap(option), __synthRnEvent(e))} style={__tw(cn(
                     'font-mono-num relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                     active
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )).viewStyle}>{(Boolean(active) && <View style={__tw("absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]").viewStyle} />)}
-<View style={__tw("relative z-10").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"])}>$</Text>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"])}>$</Text>
 {__rnTextWrap(option, __twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"]))}</View></Pressable>
               );
             })}</View></View>
@@ -1140,10 +1517,10 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
                 ? 'Engaged · Toggle off to resume spend'
                 : 'Standby · Flip to freeze all agent spend'}
             </Text></View>
-<View style={__tw("flex shrink-0 items-center gap-2").viewStyle}><View style={__tw(cn(
+<View style={__tw("flex shrink-0 items-center gap-2").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                 'text-[11px] font-medium',
                 isFrozen ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--fg-subtle)]'
-              )).viewStyle}>{(isFrozen ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
+              )).viewStyle]}>{(isFrozen ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
                 'text-[11px] font-medium',
                 isFrozen ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--fg-subtle)]'
               )])}>{'Frozen'}</Text> : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(

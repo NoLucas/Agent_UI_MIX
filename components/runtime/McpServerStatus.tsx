@@ -104,6 +104,7 @@ export const McpServerStatus: React.FC<{ className?: string }> = ({ className })
 
   useEffect(() => {
     const interval = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       tickRef.current += 1;
       const tick = tickRef.current;
       setServers((prev) =>

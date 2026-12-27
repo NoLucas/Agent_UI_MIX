@@ -73,6 +73,8 @@ export const McpServerStatus = ({ className }) => {
     }, []);
     useEffect(() => {
         const interval = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             tickRef.current += 1;
             const tick = tickRef.current;
             setServers((prev) => prev.map((srv, idx) => {

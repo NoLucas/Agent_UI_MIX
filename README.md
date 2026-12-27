@@ -22,14 +22,14 @@
   &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
-  <a href="https://agentuimix.dev/#/pricing"><b>Pro (2,202 UIs)</b></a>
+  <a href="https://agentuimix.dev/#/pricing"><b>Pro (2,802 UIs)</b></a>
 </p>
 
 **Calm, fluid UI components built for AI products.** Agent UI Mix is a multi-framework UI library for what AI agents actually do — orchestration topologies, swimlane traces, tool approvals, checkpoints, sandboxes, reasoning states, prompt diffs and token telemetry — plus tactile micro-interactions for the rest of your app. This repository ships **79 free MIT components** in both **React TypeScript (`.tsx`)** and **lossless React JavaScript (`.jsx`)**, alongside **70 native ports and 17 foundation files** across **Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native, Flutter, and SwiftUI**. Install with the shadcn CLI, connect our hosted Remote MCP server (`https://mcp.agentuimix.dev/mcp`), or copy the files straight into your codebase.
 
 ## Showcase
 
-Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview below is a real animated recording of the component in motion. Items marked <sup>Pro</sup> are part of [Agent UI Mix Pro](https://agentuimix.dev/#/pricing) (2,123 additional components) and are not in this repository; everything else installs directly from here for free under the MIT license.
+Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview below is a real animated recording of the component in motion. Items marked <sup>Pro</sup> are part of [Agent UI Mix Pro](https://agentuimix.dev/#/pricing) (2,723 additional components) and are not in this repository; everything else installs directly from here for free under the MIT license.
 
 <table>
 <tr>
@@ -345,7 +345,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ## Agent UI Mix Pro
 
-**2,123 more components** (**2,202 total**) — including Agent Tree, Token Forecast Chart, Aperture Blur Card, Ink Bleed Switch, Detent Dial, Shift Reveal Card, Trace Waterfall Monitor, Warm Pool Matrix, and 200+ curated UI packs — are available in [Agent UI Mix Pro](https://agentuimix.dev/#/pricing): a one-time lifetime license ($79 Pro / $249 Team) with full 10-framework Remote MCP access at `https://mcp.agentuimix.dev/mcp`. Pro source code is **not** included in this repository.
+**2,723 more components** (**2,802 total**) — including Agent Tree, Token Forecast Chart, Aperture Blur Card, Ink Bleed Switch, Detent Dial, Shift Reveal Card, Trace Waterfall Monitor, Warm Pool Matrix, and 200+ curated UI packs — are available in [Agent UI Mix Pro](https://agentuimix.dev/#/pricing): a one-time lifetime license ($79 Pro / $249 Team) with full 10-framework Remote MCP access at `https://mcp.agentuimix.dev/mcp`. Pro source code is **not** included in this repository.
 
 ## Contributing
 

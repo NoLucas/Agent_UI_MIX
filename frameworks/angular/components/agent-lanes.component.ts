@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Input, computed, effect, inject, signal, type OnChanges } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 
-declare namespace React { type ReactNode = any; type ReactElement = any; type CSSProperties = Record<string, any>; type FC<P = any> = (props: P) => any; type ComponentType<P = any> = any; type PointerEvent<T = any> = any; type MouseEvent<T = any> = any; type KeyboardEvent<T = any> = any; type ChangeEvent<T = any> = any; type FormEvent<T = any> = any; type FocusEvent<T = any> = any; type DragEvent<T = any> = any; type WheelEvent<T = any> = any; type TouchEvent<T = any> = any; type SyntheticEvent<T = any> = any; type RefObject<T = any> = { current: T | null }; type MutableRefObject<T = any> = { current: T }; type HTMLAttributes<T = any> = Record<string, any>; type ButtonHTMLAttributes<T = any> = Record<string, any>; type SVGProps<T = any> = Record<string, any>; }
+declare namespace React { type ReactNode = any; type ReactElement = any; type ReactPortal = any; type ElementType<P = any> = any; type CSSProperties = Record<string, any>; type FC<P = any> = (props: P) => any; type ComponentType<P = any> = any; type ComponentProps<T = any> = any; type ComponentPropsWithoutRef<T = any> = any; type ComponentRef<T = any> = any; type Dispatch<A = any> = (value: A) => void; type SetStateAction<S = any> = S | ((prevState: S) => S); type PointerEvent<T = any> = any; type MouseEvent<T = any> = any; type KeyboardEvent<T = any> = any; type ChangeEvent<T = any> = any; type FormEvent<T = any> = any; type FocusEvent<T = any> = any; type DragEvent<T = any> = any; type WheelEvent<T = any> = any; type TouchEvent<T = any> = any; type ClipboardEvent<T = any> = any; type UIEvent<T = any> = any; type AnimationEvent<T = any> = any; type TransitionEvent<T = any> = any; type SyntheticEvent<T = any> = any; type RefObject<T = any> = { current: T | null }; type MutableRefObject<T = any> = { current: T }; type HTMLAttributes<T = any> = Record<string, any>; type ButtonHTMLAttributes<T = any> = Record<string, any>; type SVGProps<T = any> = Record<string, any>; }
 type ToolKind = 'github' | 'terminal' | 'search' | 'browser' | 'code' | 'doc' | 'sheet' | 'slides' | 'database' | 'slack' | 'mail' | 'stripe' | 'crm' | 'shield' | 'chart' | 'sparkle';
 interface AgentTraceStep { id: string; kind: 'thought' | 'tool' | 'output'; label: string; detail?: string; tool?: ToolKind; durationMs?: number; }
 type AgentNodeStatus = 'running' | 'done' | 'needs-you' | 'failed' | 'queued' | 'stopped';
@@ -23,7 +23,7 @@ type SteeringNoteState = 'queued' | 'picked-up' | 'interrupted';
 interface SteeringNote { id: string; text: string; state: SteeringNoteState; attachedStepId?: string; createdAt?: number; }
 interface SteeringStep { id: string; title: string; adaptedTitle?: string; status: 'done' | 'running' | 'pending'; durationSec?: number; }
 interface AgentSteeringProps { title: string; model: string; status: 'running' | 'done' | 'paused'; elapsedSec: number; steps: SteeringStep[]; notes: SteeringNote[]; onQueueNote: (text: string) => void; onInterruptNote: (text: string) => void; onPromoteQueuedNote: (noteId: string) => void; onRemoveQueuedNote: (noteId: string) => void; onReset?: () => void; className?: string; }
-function cn(...inputs: any[]): string {
+function __cn(...inputs: any[]): string {
   const out: string[] = [];
   const push = (v: any) => {
     if (!v) return;
@@ -34,94 +34,373 @@ function cn(...inputs: any[]): string {
   inputs.forEach(push);
   return out.join(' ');
 }
-const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const EASE_AFFECTUI = EASE_OUT_FAST;
-const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
-const EASE_AFFECTUI_SWEEP: [number, number, number, number] = [0.19, 1, 0.22, 1];
-const EASE_CHART: [number, number, number, number] = [0.32, 0.72, 0.24, 1];
-const EASE_CHART_GLIDE = EASE_CHART;
-const EASE_IN_OUT_SMOOTH: [number, number, number, number] = [0.4, 0, 0.2, 1];
-const EXIT_RATIO = 0.72;
+function __clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
+const __EASE_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const __EASE_TEXT: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
+const __EASE_SWEEP: [number, number, number, number] = [0.19, 1, 0.22, 1];
+const __EASE_CHART: [number, number, number, number] = [0.32, 0.72, 0.24, 1];
+const __EASE_SMOOTH: [number, number, number, number] = [0.4, 0, 0.2, 1];
+function __perceptualSpring(duration = 0.36, bounce = 0) {
+  const d = Math.max(0.08, duration);
+  const b = Math.max(-0.9, Math.min(0.9, bounce));
+  const omega = (2 * Math.PI) / d;
+  const stiffness = Number((omega * omega).toFixed(2));
+  const damping = Number((b >= 0 ? (4 * Math.PI * (1 - b)) / d : (4 * Math.PI) / (d * (1 + b))).toFixed(2));
+  return { type: 'spring' as const, duration: d, bounce: b, mass: 1, stiffness, damping };
+}
+function __prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+function __createCubicBezier(p1x: number, p1y: number, p2x: number, p2y: number): (t: number) => number {
+  const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+  const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0, t1 = 1; t2 = x;
+    for (let i = 0; i < 12 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2; else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+const __LN2_4 = 4 * Math.LN2;
+function __stepSpring(state: { x: number; v: number }, goal: number, halfLife: number, dt: number): { x: number; v: number } {
+  if (halfLife < 1e-4 || dt <= 0 || !Number.isFinite(goal)) return { x: goal, v: 0 };
+  const y = __LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return { x: decay * (j0 + j1 * dt) + goal, v: decay * (state.v - j1 * y * dt) };
+}
+function __springHalfLifeFromCfg(cfg: any, fallback = 0.095): number {
+  if (typeof cfg === 'number' && cfg > 0) return cfg;
+  if (cfg && typeof cfg === 'object') {
+    if (typeof cfg.stiffness === 'number' && cfg.stiffness > 0) {
+      const omega = Math.sqrt(cfg.stiffness / Math.max(0.05, Number(cfg.mass ?? 1)));
+      return Math.max(0.025, Math.min(0.32, __LN2_4 / (omega || 16)));
+    }
+    if (typeof cfg.duration === 'number' && cfg.duration > 0) return Math.max(0.025, cfg.duration * 0.32);
+  }
+  return fallback;
+}
+function __unwrapMV(v: any): any {
+  return v && typeof v === 'object' && typeof v.get === 'function' ? v.get() : v;
+}
+function __interpVal(t: number, a: any, b: any): any {
+  if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t;
+  const ma = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(a).trim());
+  const mb = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(b).trim());
+  if (ma && mb && ma[2] === mb[2]) {
+    const na = Number(ma[1]), nb = Number(mb[1]);
+    return `${Number((na + (nb - na) * t).toFixed(3))}${ma[2]}`;
+  }
+  return t < 0.5 ? a : b;
+}
+function __mapRange(v: number, inArr: number[], outArr: any[]): any {
+  if (!Array.isArray(inArr) || !Array.isArray(outArr) || inArr.length === 0 || outArr.length === 0) return v;
+  if (inArr.length === 1 || outArr.length === 1 || v <= inArr[0]) return outArr[0];
+  const last = Math.min(inArr.length, outArr.length) - 1;
+  if (v >= inArr[last]) return outArr[last];
+  for (let i = 0; i < last; i++) {
+    if (v >= inArr[i] && v <= inArr[i + 1]) {
+      const span = inArr[i + 1] - inArr[i];
+      const t = span === 0 ? 0 : __clamp01((v - inArr[i]) / span);
+      return __interpVal(t, outArr[i], outArr[i + 1]);
+    }
+  }
+  return outArr[last];
+}
+function __bindMotionValue<T = any>(init: T, readSig: () => T, writeSig: (v: T) => void) {
+  let cur: T = init;
+  const subs = new Set<(v: T) => void>();
+  const mv: any = {
+    __isMV: true,
+    __animStop: null as (() => void) | null,
+    get(): T { void readSig(); return cur; },
+    set(next: T): void { cur = next; writeSig(next); subs.forEach((cb) => cb(next)); },
+    on(ev: string, cb: (v: T) => void): () => void {
+      if (ev === 'change' && typeof cb === 'function') { subs.add(cb); return () => { subs.delete(cb); }; }
+      return () => {};
+    },
+    onChange(cb: (v: T) => void): () => void { return mv.on('change', cb); },
+    stop(): void { if (typeof mv.__animStop === 'function') mv.__animStop(); },
+    toString(): string { return String(mv.get()); },
+    valueOf(): any { return mv.get(); },
+  };
+  return mv;
+}
+function __createDerivedMotionValue<T = any>(sources: any[], computeFn: () => T) {
+  const subs = new Set<(v: T) => void>();
+  let unsubs: Array<() => void> = [];
+  const sync = () => {
+    if (subs.size > 0 && unsubs.length === 0) {
+      for (const s of sources) {
+        if (s && typeof s.on === 'function') {
+          unsubs.push(s.on('change', () => { const next = computeFn(); subs.forEach((cb) => cb(next)); }));
+        }
+      }
+    } else if (subs.size === 0 && unsubs.length > 0) {
+      unsubs.forEach((u) => u()); unsubs = [];
+    }
+  };
+  const mv: any = {
+    __isMV: true,
+    get(): T { return computeFn(); },
+    set(_v: T): void {},
+    on(ev: string, cb: (v: T) => void): () => void {
+      if (ev === 'change' && typeof cb === 'function') { subs.add(cb); sync(); return () => { subs.delete(cb); sync(); }; }
+      return () => {};
+    },
+    onChange(cb: (v: T) => void): () => void { return mv.on('change', cb); },
+    toString(): string { return String(mv.get()); },
+    valueOf(): any { return mv.get(); },
+  };
+  return mv;
+}
+function __makeSpringMV(source: any, cfg: any, makeMV: (init: any) => any, onDispose?: (fn: () => void) => void) {
+  const isSrcMV = source && typeof source === 'object' && typeof source.get === 'function' && typeof source.on === 'function';
+  const init = Number(isSrcMV ? source.get() : (source ?? 0));
+  const out = makeMV(init);
+  if (!isSrcMV) return out;
+  const hl = __springHalfLifeFromCfg(cfg, 0.095);
+  const st = { x: init, v: 0 };
+  let goal = init;
+  let raf = 0;
+  let lastTs = 0;
+  const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+  const unsub = source.on('change', (nextVal: any) => {
+    goal = Number(nextVal ?? 0);
+    if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+      stop(); st.x = goal; st.v = 0; out.set(goal); return;
+    }
+    if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) { out.set(goal); return; }
+    if (!raf) {
+      lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const tick = (ts: number) => {
+        const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const next = __stepSpring(st, goal, hl, dt);
+        st.x = next.x; st.v = next.v;
+        if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) {
+          st.x = goal; st.v = 0; raf = 0; out.set(goal); return;
+        }
+        out.set(st.x);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+  });
+  onDispose?.(() => { unsub(); stop(); });
+  return out;
+}
+function __makeTransformMV(source: any, inRangeOrFn: any, outRange?: any) {
+  const srcs = Array.isArray(source) ? source : [source];
+  return __createDerivedMotionValue(srcs, () => {
+    if (typeof inRangeOrFn === 'function') {
+      return Array.isArray(source) ? inRangeOrFn(source.map((s) => __unwrapMV(s))) : inRangeOrFn(__unwrapMV(source));
+    }
+    return __mapRange(Number(__unwrapMV(source) ?? 0), inRangeOrFn, outRange);
+  });
+}
+function __useMotionTemplate(strings: TemplateStringsArray | string[], ...vals: any[]) {
+  return __createDerivedMotionValue(vals, () => {
+    let out = '';
+    for (let i = 0; i < strings.length; i++) {
+      out += strings[i];
+      if (i < vals.length) out += String(__unwrapMV(vals[i]) ?? '');
+    }
+    return out;
+  });
+}
+function __animate(target: any, to: any, opts?: any) {
+  const isMV = target && typeof target === 'object' && typeof target.get === 'function' && typeof target.set === 'function';
+  if (isMV && typeof target.__animStop === 'function') target.__animStop();
+  let stopped = false;
+  let rafId = 0;
+  let resolveDone: (() => void) | null = null;
+  const donePromise = new Promise<void>((res) => { resolveDone = res; });
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+    if (isMV && target.__animStop === stop) target.__animStop = null;
+    resolveDone?.();
+  };
+  if (!isMV || typeof to !== 'number') {
+    if (isMV) target.set(to);
+    opts?.onComplete?.();
+    resolveDone?.();
+    return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+  }
+  const from = Number(target.get() ?? 0);
+  const durMs = Math.max(0, Number(opts?.duration ?? 0.32) * 1000);
+  if (__prefersReducedMotion() || durMs === 0 || Math.abs(to - from) < 1e-5 || typeof requestAnimationFrame !== 'function') {
+    target.set(to);
+    opts?.onUpdate?.(to);
+    opts?.onComplete?.();
+    resolveDone?.();
+    return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+  }
+  target.__animStop = stop;
+  const easeArr = Array.isArray(opts?.ease) && opts.ease.length === 4 ? opts.ease : null;
+  const easeFn = easeArr ? __createCubicBezier(easeArr[0], easeArr[1], easeArr[2], easeArr[3]) : __easeSilky;
+  const startTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const tick = (now: number) => {
+    if (stopped) return;
+    const t = __clamp01(Math.max(0, now - startTs) / durMs);
+    const cur = t >= 1 ? to : from + (to - from) * easeFn(t);
+    target.set(cur);
+    opts?.onUpdate?.(cur);
+    if (t >= 1) {
+      if (target.__animStop === stop) target.__animStop = null;
+      stopped = true;
+      opts?.onComplete?.();
+      resolveDone?.();
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+  rafId = requestAnimationFrame(tick);
+  return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+}
+function __fmtCountNum(n: number, target: number): string {
+  const dec = Number.isFinite(target) && !Number.isInteger(target) ? Math.min(4, (String(target).split('.')[1] || '').length) : 0;
+  return dec > 0 ? Number(n.toFixed(dec)).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : Math.round(n).toLocaleString('en-US');
+}
+const cn = __cn;
+const clamp01 = __clamp01;
+const EASE_OUT_FAST: [number, number, number, number] = __EASE_FAST;
+const EASE_AFFECTUI: [number, number, number, number] = __EASE_FAST;
+const EASE_AFFECTUI_TEXT: [number, number, number, number] = __EASE_TEXT;
+const EASE_AFFECTUI_SWEEP: [number, number, number, number] = __EASE_SWEEP;
+const EASE_CHART: [number, number, number, number] = __EASE_CHART;
+const EASE_CHART_GLIDE: [number, number, number, number] = __EASE_CHART;
+const EASE_IN_OUT_SMOOTH: [number, number, number, number] = __EASE_SMOOTH;
+const EXIT_RATIO = 0.68;
 const DECELERATION_NORMAL = 0.998;
-const DECELERATION_FAST = 0.992;
-function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring' as const, duration, bounce }; }
-const SPRING_CRISP = perceptualSpring(0.28, 0.04);
-const SPRING_SNAPPY = SPRING_CRISP;
-const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
-const SPRING_SHEET = perceptualSpring(0.36, 0);
-const SPRING_ZERO_BOUNCE = SPRING_SHEET;
-const SPRING_SOFT = perceptualSpring(0.42, 0.04);
-const SPRING_GENTLE = perceptualSpring(0.56, 0);
-const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
-const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
-function clamp01(v: number) { return Math.max(0, Math.min(1, v)); }
-function interpolateRange(v: number, inMin: number, inMax: number, outMin: number, outMax: number) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
-function perceptualScale(t: number) { return 0.96 + 0.04 * clamp01(t); }
-function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
-function opticalDuration(px: number) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
-function projectVelocity(v: number, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
-function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55) {
-  if (v >= min && v <= max) return v;
-  const over = v < min ? min - v : v - max;
-  const safeDim = Math.max(1e-3, dim);
-  const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
-  return v < min ? min - damped : max + damped;
-}
-function laggedStagger(i: number, total: number, opts?: any) {
-  const dur = opts?.itemDuration ?? 0.28;
-  const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
-  return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
-}
-function staggerFrom(i: number, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+const DECELERATION_FAST = 0.99;
+const perceptualSpring = __perceptualSpring;
+const SPRING_CRISP = __perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = __perceptualSpring(0.28, 0.04);
+const SPRING_MICRO_POP = __perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = __perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = __perceptualSpring(0.36, 0);
+const SPRING_SOFT = __perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = __perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: __EASE_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: __EASE_FAST };
+const prefersReducedMotion = __prefersReducedMotion;
+const createCubicBezier = __createCubicBezier;
+const easeAffectUI = __easeSilky;
+const stepCriticallyDampedSpring = __stepSpring;
+const useMotionTemplate = __useMotionTemplate;
+const animate = __animate;
+function interpolateRange(v: number, a: any, b: any, c?: any, d?: any): number { if (Array.isArray(a) && Array.isArray(b)) { const [inMin, inMax] = a, [outMin, outMax] = b; if (inMax === inMin) return outMin; let t = (v - inMin) / (inMax - inMin); if (c?.clamp !== false) t = __clamp01(t); const e = c?.easing ? c.easing(t) : t; return outMin + (outMax - outMin) * e; } const t = __clamp01((v - Number(a)) / ((Number(b) - Number(a)) || 1)); return Number(c) + t * (Number(d) - Number(c)); }
+function perceptualScale(t: number, from?: number, to?: number): number { const u = __clamp01(t); if (from === undefined || to === undefined) return 0.96 + 0.04 * u; return from > 0 && to > 0 ? from * Math.pow(to / from, u) : from + (to - from) * u; }
+function opticalDuration(distancePx: number, areaFraction = 0.15): number { const distTerm = Math.min(1, Math.max(0, Math.abs(distancePx)) / 480) * 140; const areaTerm = Math.min(1, Math.max(0, areaFraction)) * 90; return Math.round(Math.min(340, Math.max(110, 120 + distTerm + areaTerm))); }
+function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) * decel) / (1 - decel); }
+function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
+function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
+function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
+const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
+const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
+const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
 function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
-  const merged: Record<string, any> = { ...(base || {}) };
-  const tf: string[] = [];
-  if (merged.transform) tf.push(String(merged.transform));
-  if (anim && typeof anim === 'object') {
-    for (const [k, raw] of Object.entries(anim)) {
-      const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+  const merged: Record<string, any> = {};
+  const tfMap: Record<string, any> = {};
+  const tfBase: string[] = [];
+  const ingest = (src: Record<string, any> | null | undefined) => {
+    if (!src || typeof src !== 'object') return;
+    for (const [k, rawIn] of Object.entries(src)) {
+      const raw = __unwrapMV(rawIn);
+      const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
-      if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
-      else if (k === 'y') tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
-      else if (k === 'scale') tf.push(`scale(${v})`);
-      else if (k === 'scaleX') tf.push(`scaleX(${v})`);
-      else if (k === 'scaleY') tf.push(`scaleY(${v})`);
-      else if (k === 'rotate' || k === 'rotateZ') tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
-      else if (k === 'rotateX') tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
-      else if (k === 'rotateY') tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+      if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
+      else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
       else merged[k] = v;
     }
-    if (!merged.transition) merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+  };
+  ingest(base);
+  ingest(anim);
+  const tf: string[] = [...tfBase];
+  for (const [k, v] of Object.entries(tfMap)) {
+    if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'y') tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'z') tf.push(`translateZ(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'scale') tf.push(`scale(${v})`);
+    else if (k === 'scaleX') tf.push(`scaleX(${v})`);
+    else if (k === 'scaleY') tf.push(`scaleY(${v})`);
+    else if (k === 'rotate' || k === 'rotateZ') tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'rotateX') tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'rotateY') tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'skewX') tf.push(`skewX(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'skewY') tf.push(`skewY(${typeof v === 'number' ? v + 'deg' : v})`);
+  }
+  if (anim && typeof anim === 'object' && !merged.transition) {
+    merged.transition = __prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION;
   }
   if (tf.length > 0) merged.transform = tf.join(' ');
   const parts: string[] = [];
   for (const [k, raw] of Object.entries(merged)) {
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
-    const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+    const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
 }
-function formatDuration(sec?: number): string {
-  if (sec === undefined || sec === null) return '0s';
-  const s = Math.max(0, Math.floor(sec));
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}m ${rem.toString().padStart(2, '0')}s`;
-}
+function formatDuration(sec?: number): string { if (sec === undefined || sec === null) return '0s'; const s = Math.max(0, Math.floor(sec)); if (s < 60) return `${s}s`; const m = Math.floor(s / 60), rem = s % 60; return `${m}m ${rem.toString().padStart(2, '0')}s`; }
 function defaultFormatCost(usd?: number): string { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
 function __statusPillMeta(status?: string) {
   const s = status ?? 'queued';
   const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
   const label = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
-  return { cls: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
+  return { cls: __cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
 }
+function createAgMotionValue<T = any>(init: T) {
+  const sig = signal<T>(init);
+  return __bindMotionValue<T>(init, () => sig(), (v) => sig.set(v));
+}
+const useMotionValue = createAgMotionValue;
+function useSpring(src: any, cfg?: any) { return __makeSpringMV(src, cfg, createAgMotionValue); }
+const useTransform = __makeTransformMV;
+const React: any = {
+  Fragment: '#frag',
+  memo: (fn: any) => fn,
+  forwardRef: (fn: any) => fn,
+  useRef: <T = any>(init: T = null as any) => ({ current: init }),
+  useId: () => 'ag-' + Math.random().toString(36).slice(2, 8),
+  useState: <T = any>(init?: T | (() => T)): [T, (v: any) => void] => {
+    const s = signal<any>(typeof init === 'function' ? (init as any)() : init);
+    return [s(), (n: any) => { if (typeof n === 'function') s.update(n); else s.set(n); }];
+  },
+  useMemo: <T = any>(fn: () => T, _deps?: any[]) => fn(),
+  useCallback: <T = any>(fn: T, _deps?: any[]) => fn,
+  useEffect: (cb: () => any, _deps?: any[]) => { effect((onCleanup) => { const c = cb(); if (typeof c === 'function') onCleanup(c); }, { allowSignalWrites: true }); },
+  useLayoutEffect: (cb: () => any, _deps?: any[]) => { effect((onCleanup) => { const c = cb(); if (typeof c === 'function') onCleanup(c); }, { allowSignalWrites: true }); },
+};
 const __LUCIDE_ICONS: Record<string, Array<[string, Record<string, string>]>> = {
   "Activity": [["circle",{"cx":"12","cy":"12","r":"8"}]],
   "Bell": [["circle",{"cx":"12","cy":"12","r":"8"}]],
@@ -136,8 +415,107 @@ const Check = "Check";
 const Clock = "Clock";
 const X = "X";
 const AlertTriangle = "AlertTriangle";
+export interface StandaloneAgentLanesProps extends Partial<AgentLanesProps> {
+  lanes?: AgentLane[];
+  windowMinutes?: number;
+  onWindowChange?: (minutes: number) => void;
+  onSelectTask?: (lane: AgentLane, task: LaneTask) => void;
+  onResolveTask?: (lane: AgentLane, task: LaneTask, action: 'approve' | 'dismiss') => void;
+  title?: string;
+  className?: string;
+}
 const WINDOWS = [15, 30, 60];
 const LABEL_COL_W = 144;
+const DEFAULT_LANES: AgentLane[] = [
+  {
+    id: 'researcher',
+    name: 'Researcher',
+    model: 'Opus 5.5',
+    tasks: [
+      {
+        id: 't1',
+        title: 'Competitor pricing',
+        startMin: -25,
+        endMin: -14,
+        status: 'done',
+        tools: ['search', 'browser'],
+        cost: 0.24,
+        summary: 'Compared 5 SaaS competitors across 3 tiers.',
+      },
+      {
+        id: 't2',
+        title: 'Customer interviews',
+        startMin: -9,
+        endMin: 0,
+        status: 'running',
+        tools: ['doc', 'chart'],
+        cost: 0.18,
+        summary: 'Extracting willingness-to-pay quotes from 18 transcripts.',
+      },
+    ],
+  },
+  {
+    id: 'writer',
+    name: 'Writer',
+    model: 'Sonnet 5.5',
+    tasks: [
+      {
+        id: 't3',
+        title: 'Draft pricing page',
+        startMin: -13,
+        endMin: 0,
+        status: 'running',
+        tools: ['doc'],
+        cost: 0.19,
+        summary: 'Writing hero headline, feature matrix, and FAQ.',
+      },
+    ],
+  },
+  {
+    id: 'reviewer',
+    name: 'Reviewer',
+    model: 'GPT-6 Sui',
+    tasks: [
+      {
+        id: 't4',
+        title: 'PR #482 billing',
+        startMin: -26,
+        endMin: -18,
+        status: 'done',
+        tools: ['github', 'code'],
+        cost: 0.11,
+        summary: 'Approved after checking Stripe proration edge cases.',
+      },
+    ],
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    model: 'Gemini 3.8 Flash',
+    tasks: [
+      {
+        id: 't5',
+        title: 'Sync CRM',
+        startMin: -28,
+        endMin: -20,
+        status: 'done',
+        tools: ['crm'],
+        cost: 0.05,
+        summary: 'Synced 1,420 accounts with updated plan metadata.',
+      },
+      {
+        id: 't6',
+        title: 'Rotate API keys',
+        startMin: -11,
+        endMin: -2,
+        status: 'needs-you',
+        tools: ['shield'],
+        cost: 0.02,
+        ask: 'Confirm rotating production Stripe webhook secret in 2 regions.',
+      },
+    ],
+  },
+];
 function formatOffsetLabel(offsetMin: number): string {
   if (Math.abs(offsetMin) < 0.2) return 'Now';
   const absSec = Math.round(Math.abs(offsetMin) * 60);
@@ -150,53 +528,64 @@ function formatOffsetLabel(offsetMin: number): string {
   selector: 'ag-agent-lanes',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: "<div [attr.class]=\"__ng_0()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex flex-wrap items-center gap-2 text-[13px]\"><span class=\"inline-flex items-center gap-1.5 font-medium tracking-[-0.01em] text-[var(--fg)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_1())\" [innerHTML]=\"__lucideSvg(\"Activity\")\"></span>{{ __ng_2() }}</span><span class=\"text-[var(--fg-subtle)]\">·</span><span class=\"font-mono-num text-[12px] text-sky-600 dark:text-sky-400\"><span class=\"font-mono-num\">{{ __ngnum_3() }}</span></span>@if (__ng_4()) { <span class=\"text-[var(--fg-subtle)]\">·</span><span class=\"font-mono-num text-[12px] text-amber-600 dark:text-amber-400\"><span class=\"font-mono-num\">{{ __ngnum_5() }}</span></span> }</div><div class=\"relative inline-flex items-center rounded-[8px] bg-[var(--surface-subtle)] p-0.5 text-[11px] shadow-[var(--shadow-hairline)]\">@for (__r_7 of __nglist_6(); track $index; let __i_7 = $index) { <button type=\"button\" (click)=\"__ngev_7($event, __r_7, __i_7)\" [attr.class]=\"__ng_8(__r_7, __i_7)\">@if (__ng_9(__r_7, __i_7)) { <span class=\"absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }{{ __ng_10(__r_7, __i_7) }}</button> }</div></div><div class=\"overflow-x-auto\"><div (pointermove)=\"__ngev_11($event)\" (pointerleave)=\"__ngev_12($event)\" class=\"min-w-[540px]\"><div class=\"mb-2 flex items-center\"><div class=\"w-[144px] shrink-0 pr-3 text-[11px] text-[var(--fg-subtle)]\">Last {{ __ng_13() }}</div><div class=\"relative h-5 flex-1\">@for (__r_15 of __nglist_14(); track $index; let __i_15 = $index) { <span [attr.class]=\"__ng_15(__r_15, __i_15)\" [attr.style]=\"__ngst_16(__r_15, __i_15)\">{{ __ng_17(__r_15, __i_15) }}</span> }@if (__ng_18()) { <span class=\"font-mono-num pointer-events-none absolute -top-0.5 z-20 -translate-x-1/2 rounded-[5px] bg-zinc-900 px-1.5 py-[1px] text-[10px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-950\" [attr.style]=\"__ngst_19()\">{{ __ng_20() }}</span> }</div></div><div class=\"surface-inset relative divide-y divide-[var(--hairline)] border border-[var(--hairline)]\"><div class=\"pointer-events-none absolute inset-y-0 left-[144px] right-0\">@for (__r_22 of __nglist_21(); track $index; let __i_22 = $index) { <div [attr.class]=\"__ng_22(__r_22, __i_22)\" [attr.style]=\"__ngst_23(__r_22, __i_22)\">@if (__ng_24(__r_22, __i_22)) { <span class=\"absolute -left-[2.75px] -top-[3px] h-[7px] w-[7px] rounded-full bg-sky-500\"></span> }</div> }@if (__ng_25()) { <div class=\"absolute inset-y-0 z-20 w-[1px] bg-zinc-900/20 dark:bg-white/25\" [attr.style]=\"__ngst_26()\"></div> }</div>@for (__r_28 of __nglist_27(); track $index; let __i_28 = $index) { <div class=\"relative flex min-h-[54px] items-center transition-colors duration-150 hover:bg-black/[0.012] dark:hover:bg-white/[0.015]\"><div class=\"w-[144px] shrink-0 border-r border-[var(--hairline)] px-3 py-2\"><div class=\"flex items-center justify-between gap-1.5\"><span class=\"truncate text-[12.5px] font-medium text-[var(--fg)]\">{{ __ng_28(__r_28, __i_28) }}</span>@if (__ng_29(__r_28, __i_28)) { <span class=\"shrink-0 rounded-full bg-amber-500/12 px-1.5 py-[1px] text-[9.5px] font-medium text-amber-700 dark:text-amber-300\">Needs you\n                          </span> } @else { @if (__ng_30(__r_28, __i_28)) { <span class=\"shrink-0 text-[10px] text-[var(--fg-subtle)]\">Idle</span> } }</div><div class=\"mt-0.5 truncate text-[10.5px] text-[var(--fg-subtle)]\">{{ __ng_31(__r_28, __i_28) }}</div></div><div class=\"relative h-[54px] flex-1 overflow-hidden\">@for (__r_33 of __nglist_32(__r_28, __i_28); track $index; let __i_33 = $index) { @if (__r_33.__br === 1) { <span><button type=\"button\" (click)=\"__ngev_33($event, __r_28, __i_28, __r_33, __i_33)\" [attr.class]=\"__ng_34(__r_28, __i_28, __r_33, __i_33)\" [attr.style]=\"__ngst_35(__r_28, __i_28, __r_33, __i_33)\">@if (__ng_36(__r_28, __i_28, __r_33, __i_33)) { <span aria-hidden=\"true\" class=\"animate-calm-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky-400/15 to-transparent\"></span> }@if (__ng_37(__r_28, __i_28, __r_33, __i_33)) { <span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span> } @else { @if (__ng_38(__r_28, __i_28, __r_33, __i_33)) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_39(__r_28, __i_28, __r_33, __i_33))\" [innerHTML]=\"__lucideSvg(\"Bell\")\"></span> } @else { @if (__ng_40(__r_28, __i_28, __r_33, __i_33)) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_41(__r_28, __i_28, __r_33, __i_33))\" [innerHTML]=\"__lucideSvg(\"AlertTriangle\")\"></span> } @else { <span class=\"inline-flex items-center gap-1\">@for (__t of __ngtb_42(__r_28, __i_28, __r_33, __i_33); track $index) { <span class=\"rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]\">{{ __t }}</span> }</span> } } }<span class=\"relative truncate\">{{ __ng_43(__r_28, __i_28, __r_33, __i_33) }}</span></button></span> } }</div></div> }</div></div></div><div class=\"ag-fold-grid\" [attr.data-open]=\"__ngfp_44()\"><div class=\"ag-fold-inner\">@if (__ng_45()) { <div class=\"surface-inset flex flex-wrap items-center justify-between gap-3 border border-[var(--hairline)] px-3.5 py-2.5 text-[12px]\"><div class=\"flex flex-wrap items-center gap-2.5\"><span class=\"inline-flex items-center gap-1\">@for (__t of __ngtb_46(); track $index) { <span class=\"rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]\">{{ __t }}</span> }</span><div><div class=\"flex items-center gap-2\"><span class=\"font-medium text-[var(--fg)]\">{{ __ng_47() }}</span><span class=\"text-[11px] text-[var(--fg-subtle)]\">{{ __ng_48() }}· {{ __ng_49() }}</span></div><div class=\"font-mono-num mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--fg-muted)]\"><span class=\"inline-flex items-center gap-1\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_50())\" [innerHTML]=\"__lucideSvg(\"Clock\")\"></span>{{ __ng_51() }}m\n                    </span>@if (__ng_52()) { <span>·</span><span class=\"font-mono-num\">{{ __ngnum_53() }}</span> }@if (__ng_54()) { <span>·</span><span class=\"text-amber-700 dark:text-amber-300\">{{ __ng_55() }}</span> } @else { @if (__ng_56()) { <span>·</span><span>{{ __ng_57() }}</span> } }</div></div></div><div class=\"flex items-center gap-1.5\">@if (__ng_58()) { <button type=\"button\" [attr.class]=\"__ngb_59()\" (click)=\"__ngev_60($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_61())\" [innerHTML]=\"__lucideSvg(\"Check\")\"></span>Approve &amp;amp; resume\n                  </button> }<button type=\"button\" (click)=\"__ngev_62($event)\" class=\"relative cursor-pointer rounded-md p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]\" aria-label=\"Close detail\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_63())\" [innerHTML]=\"__lucideSvg(\"X\")\"></span></button></div></div> }</div></div></div>",
-  styles: ["\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n"],
+  template: "<div [attr.class]=\"__ng_0()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex flex-wrap items-center gap-2 text-[13px]\"><span class=\"inline-flex items-center gap-1.5 font-medium tracking-[-0.01em] text-[var(--fg)]\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_1())\" [innerHTML]=\"__lucideSvg(\"Activity\")\"></span>{{ __ng_2() }}</span><span class=\"text-[var(--fg-subtle)]\">·</span><span class=\"font-mono-num text-[12px] text-sky-600 dark:text-sky-400\"><span [attr.class]=\"__ngnumc_4()\">{{ __ngnum_3() }}</span></span>@if (__ng_5()) { <span class=\"text-[var(--fg-subtle)]\">·</span><span class=\"font-mono-num text-[12px] text-amber-600 dark:text-amber-400\"><span [attr.class]=\"__ngnumc_7()\">{{ __ngnum_6() }}</span></span> }</div><div class=\"relative inline-flex items-center rounded-[8px] bg-[var(--surface-subtle)] p-0.5 text-[11px] shadow-[var(--shadow-hairline)]\">@for (__r_9 of __nglist_8(); track $index; let __i_9 = $index) { <button type=\"button\" (click)=\"__ngev_9($event, __r_9, __i_9)\" [attr.class]=\"__ng_10(__r_9, __i_9)\">@if (__ng_11(__r_9, __i_9)) { <span class=\"absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }{{ __ng_12(__r_9, __i_9) }}</button> }</div></div><div class=\"overflow-x-auto\"><div (pointermove)=\"__ngev_13($event)\" (pointerleave)=\"__ngev_14($event)\" class=\"min-w-[540px]\"><div class=\"mb-2 flex items-center\"><div class=\"w-[144px] shrink-0 pr-3 text-[11px] text-[var(--fg-subtle)]\">Last {{ __ng_15() }}</div><div class=\"relative h-5 flex-1\">@for (__r_17 of __nglist_16(); track $index; let __i_17 = $index) { <span [attr.class]=\"__ng_17(__r_17, __i_17)\" [attr.style]=\"__ngst_18(__r_17, __i_17)\">{{ __ng_19(__r_17, __i_17) }}</span> }@if (__ng_20()) { <span class=\"font-mono-num pointer-events-none absolute -top-0.5 z-20 -translate-x-1/2 rounded-[5px] bg-zinc-900 px-1.5 py-[1px] text-[10px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-950\" [attr.style]=\"__ngst_21()\">{{ __ng_22() }}</span> }</div></div><div class=\"surface-inset relative divide-y divide-[var(--hairline)] border border-[var(--hairline)]\"><div class=\"pointer-events-none absolute inset-y-0 left-[144px] right-0\">@for (__r_24 of __nglist_23(); track $index; let __i_24 = $index) { <div [attr.class]=\"__ng_24(__r_24, __i_24)\" [attr.style]=\"__ngst_25(__r_24, __i_24)\">@if (__ng_26(__r_24, __i_24)) { <span class=\"absolute -left-[2.75px] -top-[3px] h-[7px] w-[7px] rounded-full bg-sky-500\"></span> }</div> }@if (__ng_27()) { <div class=\"absolute inset-y-0 z-20 w-[1px] bg-zinc-900/20 dark:bg-white/25\" [attr.style]=\"__ngst_28()\"></div> }</div>@for (__r_30 of __nglist_29(); track $index; let __i_30 = $index) { <div class=\"relative flex min-h-[54px] items-center transition-colors duration-150 hover:bg-black/[0.012] dark:hover:bg-white/[0.015]\"><div class=\"w-[144px] shrink-0 border-r border-[var(--hairline)] px-3 py-2\"><div class=\"flex items-center justify-between gap-1.5\"><span class=\"truncate text-[12.5px] font-medium text-[var(--fg)]\">{{ __ng_30(__r_30, __i_30) }}</span>@if (__ng_31(__r_30, __i_30)) { <span class=\"shrink-0 rounded-full bg-amber-500/12 px-1.5 py-[1px] text-[9.5px] font-medium text-amber-700 dark:text-amber-300\">Needs you\n                          </span> } @else { @if (__ng_32(__r_30, __i_30)) { <span class=\"shrink-0 text-[10px] text-[var(--fg-subtle)]\">Idle</span> } }</div><div class=\"mt-0.5 truncate text-[10.5px] text-[var(--fg-subtle)]\">{{ __ng_33(__r_30, __i_30) }}</div></div><div class=\"relative h-[54px] flex-1 overflow-hidden\">@for (__r_35 of __nglist_34(__r_30, __i_30); track $index; let __i_35 = $index) { @if (__r_35.__br === 1) { <span><button type=\"button\" (click)=\"__ngev_35($event, __r_30, __i_30, __r_35, __i_35)\" [attr.class]=\"__ng_36(__r_30, __i_30, __r_35, __i_35)\" [attr.style]=\"__ngst_37(__r_30, __i_30, __r_35, __i_35)\">@if (__ng_38(__r_30, __i_30, __r_35, __i_35)) { <span aria-hidden=\"true\" class=\"animate-calm-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky-400/15 to-transparent\"></span> }@if (__ng_39(__r_30, __i_30, __r_35, __i_35)) { <span class=\"inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/15 text-[10px] text-sky-700\">✓</span> } @else { @if (__ng_40(__r_30, __i_30, __r_35, __i_35)) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_41(__r_30, __i_30, __r_35, __i_35))\" [innerHTML]=\"__lucideSvg(\"Bell\")\"></span> } @else { @if (__ng_42(__r_30, __i_30, __r_35, __i_35)) { <span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_43(__r_30, __i_30, __r_35, __i_35))\" [innerHTML]=\"__lucideSvg(\"AlertTriangle\")\"></span> } @else { <span class=\"inline-flex items-center gap-1\">@for (__t of __ngtb_44(__r_30, __i_30, __r_35, __i_35); track $index) { <span class=\"rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]\">{{ __t }}</span> }</span> } } }<span class=\"relative truncate\">{{ __ng_45(__r_30, __i_30, __r_35, __i_35) }}</span></button></span> } }</div></div> }</div></div></div><div class=\"ag-fold-grid\" [attr.data-open]=\"__ngfp_46()\"><div class=\"ag-fold-inner\">@if (__ng_47()) { <div class=\"surface-inset flex flex-wrap items-center justify-between gap-3 border border-[var(--hairline)] px-3.5 py-2.5 text-[12px]\"><div class=\"flex flex-wrap items-center gap-2.5\"><span class=\"inline-flex items-center gap-1\">@for (__t of __ngtb_48(); track $index) { <span class=\"rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]\">{{ __t }}</span> }</span><div><div class=\"flex items-center gap-2\"><span class=\"font-medium text-[var(--fg)]\">{{ __ng_49() }}</span><span class=\"text-[11px] text-[var(--fg-subtle)]\">{{ __ng_50() }}· {{ __ng_51() }}</span></div><div class=\"font-mono-num mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--fg-muted)]\"><span class=\"inline-flex items-center gap-1\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_52())\" [innerHTML]=\"__lucideSvg(\"Clock\")\"></span>{{ __ng_53() }}m\n                    </span>@if (__ng_54()) { <span>·</span><span [attr.class]=\"__ngnumc_56()\">{{ __ngnum_55() }}</span> }@if (__ng_57()) { <span>·</span><span class=\"text-amber-700 dark:text-amber-300\">{{ __ng_58() }}</span> } @else { @if (__ng_59()) { <span>·</span><span>{{ __ng_60() }}</span> } }</div></div></div><div class=\"flex items-center gap-1.5\">@if (__ng_61()) { <button type=\"button\" [attr.class]=\"__ngb_62()\" (click)=\"__ngev_63($event)\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_64())\" [innerHTML]=\"__lucideSvg(\"Check\")\"></span>Approve &amp;amp; resume\n                    </button> }<button type=\"button\" (click)=\"__ngev_65($event)\" class=\"relative cursor-pointer rounded-md p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]\" aria-label=\"Close detail\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_66())\" [innerHTML]=\"__lucideSvg(\"X\")\"></span></button></div></div> }</div></div></div>",
+  styles: ["\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n\n\n@keyframes uiBlurRollIn {\n  from { opacity: 0; filter: blur(2px); transform: translateY(55%); }\n  to { opacity: 1; filter: blur(0); transform: translateY(0); }\n}\n@keyframes uiBlurRollOut {\n  from { opacity: 1; filter: blur(0); transform: translateY(0); }\n  to { opacity: 0; filter: blur(2px); transform: translateY(-55%); }\n}\n.ui-blur-roll-in { animation: uiBlurRollIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n.ui-blur-roll-out { animation: uiBlurRollOut 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n@keyframes uiShimmerText {\n  0% { background-position: 120% 0; }\n  100% { background-position: -120% 0; }\n}\n.ui-shimmer-text {\n  background: linear-gradient(110deg, rgba(15,23,42,0.46) 32%, rgba(15,23,42,0.92) 50%, rgba(15,23,42,0.46) 68%);\n  background-size: 240% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  animation: uiShimmerText 2.1s linear infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-blur-roll-in, .ui-blur-roll-out, .ui-shimmer-text { animation: none !important; }\n  .ui-shimmer-text { color: var(--fg-muted); background: none; -webkit-background-clip: border-box; background-clip: border-box; }\n}\n"],
 })
-export class AgentLanesComponent {
+export class AgentLanesComponent implements OnChanges {
   @Input() className = '';
   @Input() lanes: any = undefined;
-  @Input() windowMinutes: any = 30;
+  @Input() windowMinutes: any = undefined;
   @Input() onWindowChange: any = undefined;
   @Input() onSelectTask: any = undefined;
   @Input() onResolveTask: any = undefined;
   @Input() title: any = 'Agents';
   private readonly __destroyRef = inject(DestroyRef);
   private readonly __sanitizer = inject(DomSanitizer);
-  readonly cn = cn;
+  private readonly __inVer = signal(0);
+  private readonly __rollStore = new Map<string, { sig: any; cur: number; target: number; raf: number }>();
+  private readonly __swapStore = new Map<string, { sig: any; cur: string; timer: any }>();
+  readonly cn = __cn;
   readonly __copiedKey = signal<string | null>(null);
+  ngOnChanges(): void { this.__inVer.update((n) => n + 1); }
   readonly lastScrubRef: { current: any } = { current: 50 };
   readonly gridRef: { current: any } = { current: null };
+  readonly internalLanes = signal<AgentLane[]>(DEFAULT_LANES);
+  readonly setInternalLanes = (__next: any) => { if (typeof __next === 'function') this.internalLanes.update(__next); else this.internalLanes.set(__next); };
+  readonly internalWindowMinutes = signal<number>(30);
+  readonly setInternalWindowMinutes = (__next: any) => { if (typeof __next === 'function') this.internalWindowMinutes.update(__next); else this.internalWindowMinutes.set(__next); };
   readonly selected = signal<{ lane: AgentLane; task: LaneTask } | null>(null);
   readonly setSelected = (__next: any) => { if (typeof __next === 'function') this.selected.update(__next); else this.selected.set(__next); };
   readonly scrubPct = signal<number | null>(null);
   readonly setScrubPct = (__next: any) => { if (typeof __next === 'function') this.scrubPct.update(__next); else this.scrubPct.set(__next); };
-  readonly summary = computed(() => ((() => {
+  readonly summary = computed(() => (void this.__inVer(), ((() => {
     let running = 0;
     let needsYou = 0;
-    for (const lane of this.lanes) {
+    for (const lane of this.lanes()) {
       for (const task of lane.tasks) {
         if (task.status === 'running') running += 1;
         if (task.status === 'needs-you') needsYou += 1;
       }
     }
     return { running, needsYou };
-  })()));
-  readonly ticks = computed(() => ((() => {
-    const step = this.windowMinutes / 3;
+  })())));
+  readonly ticks = computed(() => (void this.__inVer(), ((() => {
+    const step = this.windowMinutes() / 3;
     return [
-      { label: `-${this.windowMinutes}m`, min: -this.windowMinutes },
+      { label: `-${this.windowMinutes()}m`, min: -this.windowMinutes() },
       { label: `-${Math.round(step * 2)}m`, min: -step * 2 },
       { label: `-${Math.round(step)}m`, min: -step },
       { label: 'Now', min: 0 },
     ];
-  })()));
-  readonly smoothScrubPct = computed(() => (this.scrubPct() ?? this.lastScrubRef.current));
+  })())));
+  private readonly __sp_smoothScrubPct = this.__makeNgSpring(() => (this.scrubPct() ?? this.lastScrubRef.current), () => (Math.max(0.02, (Number(110) || 220) / 1000 * 0.32)), () => (0.02));
+  readonly smoothScrubPct = this.__sp_smoothScrubPct.sig;
+  readonly lanes = computed(() => (void this.__inVer(), (this.lanes ?? this.internalLanes())));
+  readonly windowMinutes = computed(() => (void this.__inVer(), (this.windowMinutes ?? this.internalWindowMinutes())));
   readonly toPct = (min: number) => {
-    const clamped = Math.max(-this.windowMinutes, Math.min(0, min));
-    return 2 + ((clamped + this.windowMinutes) / this.windowMinutes) * 94;
+    const clamped = Math.max(-this.windowMinutes(), Math.min(0, min));
+    return 2 + ((clamped + this.windowMinutes()) / this.windowMinutes()) * 94;
   };
-  readonly nowPct = computed(() => (this.toPct(0)));
+  readonly nowPct = computed(() => (void this.__inVer(), (this.toPct(0))));
   readonly handleGridPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = this.gridRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -209,11 +598,154 @@ export class AgentLanesComponent {
     const pct = (trackX / trackW) * 100;
     this.setScrubPct(Math.max(2, Math.min(96, pct)));
   };
-  readonly scrubOffsetMin = computed(() => (this.scrubPct() !== null ? ((this.smoothScrubPct() - 2) / 94) * this.windowMinutes - this.windowMinutes : null));
+  readonly scrubOffsetMin = computed(() => (void this.__inVer(), (this.scrubPct() !== null ? ((this.smoothScrubPct() - 2) / 94) * this.windowMinutes() - this.windowMinutes() : null)));
   constructor() {
-    effect(() => { if (this.scrubPct() !== null) {
+    this.__destroyRef.onDestroy(() => {
+      this.__rollStore.forEach((e) => { if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf); });
+      this.__swapStore.forEach((e) => { if (e.timer) clearTimeout(e.timer); });
+    });
+    this.__sp_smoothScrubPct.start();
+    effect(() => { void this.__inVer(); if (this.scrubPct() !== null) {
     this.lastScrubRef.current = this.scrubPct();
-  } });
+  } }, { allowSignalWrites: true });
+  }
+  __makeNgSpring(getGoal: () => number, getHl: () => number, getPrec: () => number) {
+    let inited = false, raf = 0, goal = 0, lastTs = 0;
+    const st = { x: 0, v: 0 };
+    const rawSig = signal(0);
+    const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+    const out = computed(() => {
+      void this.__inVer();
+      const tracked = rawSig();
+      if (!inited) { const init = Number(getGoal() ?? 0); st.x = init; goal = init; inited = true; return init; }
+      return tracked;
+    });
+    const start = () => {
+      effect(() => {
+        void this.__inVer();
+        const nextGoal = Number(getGoal() ?? 0);
+        const hl = Math.max(0.015, Number(getHl() ?? 0.085));
+        const prec = Math.max(1e-5, Number(getPrec() ?? 0.002));
+        if (!inited) { st.x = nextGoal; st.v = 0; goal = nextGoal; inited = true; rawSig.set(nextGoal); return; }
+        goal = nextGoal;
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { stop(); st.x = nextGoal; st.v = 0; rawSig.set(nextGoal); return; }
+        if (Math.abs(st.x - nextGoal) <= prec && Math.abs(st.v) <= prec * 10) { if (rawSig() !== nextGoal) rawSig.set(nextGoal); return; }
+        if (!raf) {
+          lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (ts: number) => {
+            const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
+            const next = __stepSpring(st, goal, hl, dt); st.x = next.x; st.v = next.v;
+            if (Math.abs(st.x - goal) <= prec && Math.abs(st.v) <= prec * 10) { st.x = goal; st.v = 0; raf = 0; rawSig.set(goal); return; }
+            rawSig.set(st.x); raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
+        }
+      }, { allowSignalWrites: true });
+      this.__destroyRef.onDestroy(stop);
+    };
+    return { sig: out, start };
+  }
+  __makeNgPoint(getX: () => number, getY: () => number, getHl: () => number) {
+    let inited = false, raf = 0, gx = 0, gy = 0, lastTs = 0;
+    const sx = { x: 0, v: 0 }, sy = { x: 0, v: 0 };
+    const rawSig = signal({ x: 0, y: 0 });
+    const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+    const out = computed(() => {
+      void this.__inVer();
+      const tracked = rawSig();
+      if (!inited) { const ix = Number(getX() ?? 0), iy = Number(getY() ?? 0); sx.x = ix; sy.x = iy; gx = ix; gy = iy; inited = true; return { x: ix, y: iy }; }
+      return tracked;
+    });
+    const start = () => {
+      effect(() => {
+        void this.__inVer();
+        const nx = Number(getX() ?? 0), ny = Number(getY() ?? 0), hl = Math.max(0.015, Number(getHl() ?? 0.065));
+        if (!inited) { sx.x = nx; sy.x = ny; gx = nx; gy = ny; inited = true; rawSig.set({ x: nx, y: ny }); return; }
+        gx = nx; gy = ny;
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { stop(); sx.x = nx; sx.v = 0; sy.x = ny; sy.v = 0; rawSig.set({ x: nx, y: ny }); return; }
+        if (Math.abs(sx.x - nx) <= 0.02 && Math.abs(sy.x - ny) <= 0.02 && Math.abs(sx.v) <= 0.2 && Math.abs(sy.v) <= 0.2) { rawSig.set({ x: nx, y: ny }); return; }
+        if (!raf) {
+          lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (ts: number) => {
+            const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
+            const rx = __stepSpring(sx, gx, hl, dt), ry = __stepSpring(sy, gy, hl, dt);
+            sx.x = rx.x; sx.v = rx.v; sy.x = ry.x; sy.v = ry.v;
+            if (Math.abs(sx.x - gx) <= 0.02 && Math.abs(sy.x - gy) <= 0.02 && Math.abs(sx.v) <= 0.2 && Math.abs(sy.v) <= 0.2) { sx.x = gx; sx.v = 0; sy.x = gy; sy.v = 0; raf = 0; rawSig.set({ x: gx, y: gy }); return; }
+            rawSig.set({ x: sx.x, y: sy.x }); raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
+        }
+      }, { allowSignalWrites: true });
+      this.__destroyRef.onDestroy(stop);
+    };
+    return { sig: out, start };
+  }
+  __ngRollCount(k: string, raw: any, pre = '', suf = ''): string {
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return `${pre}${raw ?? ''}${suf}`;
+    let e = this.__rollStore.get(k);
+    if (!e) { e = { sig: signal(raw), cur: raw, target: raw, raf: 0 }; this.__rollStore.set(k, e); }
+    const disp = e.sig();
+    if (e.target !== raw) {
+      const from = e.cur; e.target = raw;
+      if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf);
+      const ref = e;
+      if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(raw - from) < 1e-6) {
+        e.cur = raw; e.raf = 0; queueMicrotask(() => ref.sig.set(raw));
+      } else {
+        const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (now: number) => {
+          const t = __clamp01((now - sTs) / 320);
+          const c = t >= 1 ? raw : from + (raw - from) * __easeSilky(t);
+          ref.cur = c; ref.sig.set(c);
+          ref.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+        };
+        e.raf = requestAnimationFrame(tick);
+      }
+    }
+    return `${pre}${__fmtCountNum(disp, raw)}${suf}`;
+  }
+  __ngRollCost(k: string, raw: any, dec = 2): string {
+    const next = Number(raw ?? 0);
+    if (!Number.isFinite(next)) return '$0.00';
+    let e = this.__rollStore.get(k);
+    if (!e) { e = { sig: signal(next), cur: next, target: next, raf: 0 }; this.__rollStore.set(k, e); }
+    const disp = e.sig();
+    if (e.target !== next) {
+      const from = e.cur; e.target = next;
+      if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf);
+      const ref = e;
+      if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(next - from) < 1e-6) {
+        e.cur = next; e.raf = 0; queueMicrotask(() => ref.sig.set(next));
+      } else {
+        const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (now: number) => {
+          const t = __clamp01((now - sTs) / 320);
+          const c = t >= 1 ? next : from + (next - from) * __easeSilky(t);
+          ref.cur = c; ref.sig.set(c);
+          ref.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+        };
+        e.raf = requestAnimationFrame(tick);
+      }
+    }
+    return `$${Number(disp).toFixed(dec)}`;
+  }
+  __ngBlurState(k: string, rawTxt: any): { cur: string; prev: string | null; swapping: boolean } {
+    const next = String(rawTxt ?? '');
+    let e = this.__swapStore.get(k);
+    if (!e) { e = { sig: signal({ cur: next, prev: null as string | null, swapping: false }), cur: next, timer: 0 }; this.__swapStore.set(k, e); }
+    const st = e.sig();
+    if (e.cur !== next) {
+      const old = e.cur; e.cur = next;
+      if (e.timer) clearTimeout(e.timer);
+      const ref = e;
+      if (__prefersReducedMotion()) {
+        queueMicrotask(() => ref.sig.set({ cur: next, prev: null, swapping: false }));
+      } else {
+        queueMicrotask(() => ref.sig.set({ cur: next, prev: old, swapping: true }));
+        e.timer = setTimeout(() => { ref.timer = 0; ref.sig.set({ cur: ref.cur, prev: null, swapping: false }); }, 260);
+      }
+    }
+    return st;
   }
   __lucideSvg(name: string): SafeHtml {
     const nodes = __LUCIDE_ICONS[name] || [];
@@ -233,10 +765,10 @@ export class AgentLanesComponent {
   __btnCls(v = 'secondary', sz = 'sm', extra = ''): string {
     const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
     const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
-    return cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, extra);
+    return __cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, extra);
   }
   __ngswCls(checked: boolean): string {
-    return cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start');
+    return __cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start');
   }
   __copyText(txt: string): void {
     navigator?.clipboard?.writeText?.(txt);
@@ -246,58 +778,65 @@ export class AgentLanesComponent {
   __ng_0() { return (cn('surface-frame p-5', this.className)); }
   __ngic_1() { return "h-3.5 w-3.5 text-[var(--fg-muted)]"; }
   __ng_2() { return (this.title); }
-  __ngnum_3() { const v = this.summary().running; return `${""}${typeof v === 'number' ? (v.toLocaleString('en-US')) : v}${" running"}`; }
-  __ng_4() { return (this.summary().needsYou > 0); }
-  __ngnum_5() { const v = this.summary().needsYou; return `${""}${typeof v === 'number' ? (v.toLocaleString('en-US')) : v}${" needs you"}`; }
-  __nglist_6() {
+  __ngnum_3() { return this.__ngRollCount("3", this.summary().running, "", " running"); }
+  __ngnumc_4() { return __cn('font-mono-num tabular-nums', ""); }
+  __ng_5() { return (this.summary().needsYou > 0); }
+  __ngnum_6() { return this.__ngRollCount("6", this.summary().needsYou, "", " needs you"); }
+  __ngnumc_7() { return __cn('font-mono-num tabular-nums', ""); }
+  __nglist_8() {
     return (WINDOWS || []).map((win: any, __idx: number) => {
-              const active = win === this.windowMinutes;
+              const active = win === this.windowMinutes();
               return { __br: 0, win, active, __idx };
             });
   }
-  __ngev_7($event: any, __r_7: any, __i_7: any) { return (() => this.onWindowChange?.(__r_7.win))($event); }
-  __ng_8(__r_7: any, __i_7: any) { return (cn(
+  __ngev_9($event: any, __r_9: any, __i_9: any) { return (() => {
+                    if (this.windowMinutes === undefined) {
+                      this.setInternalWindowMinutes(__r_9.win);
+                    }
+                    this.onWindowChange?.(__r_9.win);
+                  })($event); }
+  __ng_10(__r_9: any, __i_9: any) { return (cn(
                     'font-mono-num relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors',
-                    __r_7.active ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
+                    __r_9.active ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )); }
-  __ng_9(__r_7: any, __i_7: any) { return (__r_7.active); }
-  __ng_10(__r_7: any, __i_7: any) { return (__r_7.win === 60 ? '1h' : `${__r_7.win}m`); }
-  __ngev_11($event: any) { return (this.handleGridPointerMove)($event); }
-  __ngev_12($event: any) { return (() => this.setScrubPct(null))($event); }
-  __ng_13() { return (this.windowMinutes === 60 ? '1h' : `${this.windowMinutes}m`); }
-  __nglist_14() {
+  __ng_11(__r_9: any, __i_9: any) { return (__r_9.active); }
+  __ng_12(__r_9: any, __i_9: any) { return (__r_9.win === 60 ? '1h' : `${__r_9.win}m`); }
+  __ngev_13($event: any) { return (this.handleGridPointerMove)($event); }
+  __ngev_14($event: any) { return (() => this.setScrubPct(null))($event); }
+  __ng_15() { return (this.windowMinutes() === 60 ? '1h' : `${this.windowMinutes()}m`); }
+  __nglist_16() {
     return (this.ticks() || []).map((tick: any, __idx: number) => {
                   const left = this.toPct(tick.min);
                   const isNow = tick.min === 0;
                   return { __br: 0, tick, left, isNow, __idx };
                 });
   }
-  __ng_15(__r_15: any, __i_15: any) { return (cn(
+  __ng_17(__r_17: any, __i_17: any) { return (cn(
                         'font-mono-num absolute top-0 -translate-x-1/2 text-[10.5px] transition-opacity duration-150',
-                        __r_15.isNow ? 'font-medium text-sky-600 dark:text-sky-400' : 'text-[var(--fg-subtle)]',
-                        this.scrubPct() !== null && Math.abs(this.smoothScrubPct() - __r_15.left) < 11 && 'opacity-20'
+                        __r_17.isNow ? 'font-medium text-sky-600 dark:text-sky-400' : 'text-[var(--fg-subtle)]',
+                        this.scrubPct() !== null && Math.abs(this.smoothScrubPct() - __r_17.left) < 11 && 'opacity-20'
                       )); }
-  __ngst_16(__r_15: any, __i_15: any) { return __agStyle({ left: `${__r_15.left}%` }, null); }
-  __ng_17(__r_15: any, __i_15: any) { return (__r_15.tick.label); }
-  __ng_18() { return (this.scrubPct() !== null && this.scrubOffsetMin() !== null); }
-  __ngst_19() { return __agStyle({ left: `${this.smoothScrubPct()}%` }, null); }
-  __ng_20() { return (formatOffsetLabel(this.scrubOffsetMin())); }
-  __nglist_21() {
+  __ngst_18(__r_17: any, __i_17: any) { return __agStyle({ left: `${__r_17.left}%` }, null); }
+  __ng_19(__r_17: any, __i_17: any) { return (__r_17.tick.label); }
+  __ng_20() { return (this.scrubPct() !== null && this.scrubOffsetMin() !== null); }
+  __ngst_21() { return __agStyle({ left: `${this.smoothScrubPct()}%` }, null); }
+  __ng_22() { return (formatOffsetLabel(this.scrubOffsetMin())); }
+  __nglist_23() {
     return (this.ticks() || []).map((tick: any, __idx: number) => {
                   const left = this.toPct(tick.min);
                   const isNow = tick.min === 0;
                   return { __br: 0, tick, left, isNow, __idx };
                 });
   }
-  __ng_22(__r_22: any, __i_22: any) { return (__r_22.isNow
+  __ng_24(__r_24: any, __i_24: any) { return (__r_24.isNow
                           ? 'absolute inset-y-0 z-10 w-[1.5px] bg-sky-400/75'
                           : 'absolute inset-y-0 border-l border-dashed border-[var(--hairline)]'); }
-  __ngst_23(__r_22: any, __i_22: any) { return __agStyle({ left: `${__r_22.left}%` }, null); }
-  __ng_24(__r_22: any, __i_22: any) { return (__r_22.isNow); }
-  __ng_25() { return (this.scrubPct() !== null); }
-  __ngst_26() { return __agStyle({ left: `${this.smoothScrubPct()}%` }, null); }
-  __nglist_27() {
-    return (this.lanes || []).map((lane: any, __idx: number) => {
+  __ngst_25(__r_24: any, __i_24: any) { return __agStyle({ left: `${__r_24.left}%` }, null); }
+  __ng_26(__r_24: any, __i_24: any) { return (__r_24.isNow); }
+  __ng_27() { return (this.scrubPct() !== null); }
+  __ngst_28() { return __agStyle({ left: `${this.smoothScrubPct()}%` }, null); }
+  __nglist_29() {
+    return (this.lanes() || []).map((lane: any, __idx: number) => {
                 const hasRunning = lane.tasks.some((t) => t.status === 'running');
                 const hasNeedsYou = lane.tasks.some((t) => t.status === 'needs-you');
                 const isIdle = !hasRunning && !hasNeedsYou;
@@ -305,13 +844,13 @@ export class AgentLanesComponent {
                 return { __br: 0, lane, hasRunning, hasNeedsYou, isIdle, __idx };
               });
   }
-  __ng_28(__r_28: any, __i_28: any) { return (__r_28.lane.name); }
-  __ng_29(__r_28: any, __i_28: any) { return (__r_28.hasNeedsYou); }
-  __ng_30(__r_28: any, __i_28: any) { return (__r_28.isIdle); }
-  __ng_31(__r_28: any, __i_28: any) { return (__r_28.lane.model); }
-  __nglist_32(__r_28: any, __i_28: any) {
-    return (__r_28.lane.tasks || []).map((task: any, __idx: number) => {
-                        if (task.endMin < -this.windowMinutes) return { __br: -1 };
+  __ng_30(__r_30: any, __i_30: any) { return (__r_30.lane.name); }
+  __ng_31(__r_30: any, __i_30: any) { return (__r_30.hasNeedsYou); }
+  __ng_32(__r_30: any, __i_30: any) { return (__r_30.isIdle); }
+  __ng_33(__r_30: any, __i_30: any) { return (__r_30.lane.model); }
+  __nglist_34(__r_30: any, __i_30: any) {
+    return (__r_30.lane.tasks || []).map((task: any, __idx: number) => {
+                        if (task.endMin < -this.windowMinutes()) return { __br: -1 };
                         const startPct = this.toPct(task.startMin);
                         const endPct = task.status === 'running' ? this.nowPct() : this.toPct(task.endMin);
                         const widthPct = Math.max(8, endPct - startPct);
@@ -330,52 +869,75 @@ export class AgentLanesComponent {
                         return { __br: 1, task, startPct, endPct, widthPct, isSelected, durMin, barCls, __idx };
                       });
   }
-  __ngev_33($event: any, __r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (() => {
+  __ngev_35($event: any, __r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (() => {
                                 this.setSelected((prev) =>
-                                  prev?.task.id === __r_33.task.id ? null : { lane: __r_28.lane, task: __r_33.task }
+                                  prev?.task.id === __r_35.task.id ? null : { lane: __r_30.lane, task: __r_35.task }
                                 );
-                                this.onSelectTask?.(__r_28.lane, __r_33.task);
+                                this.onSelectTask?.(__r_30.lane, __r_35.task);
                               })($event); }
-  __ng_34(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (cn(
+  __ng_36(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (cn(
                                 'group absolute top-1/2 flex h-[30px] -translate-y-1/2 cursor-pointer items-center gap-1.5 overflow-hidden rounded-[6px] border px-2 text-left text-[11.5px] font-medium hover:z-20',
-                                __r_33.barCls,
-                                __r_33.isSelected ? 'z-20 ring-2 ring-sky-500/35' : 'z-[5]'
+                                __r_35.barCls,
+                                __r_35.isSelected ? 'z-20 ring-2 ring-sky-500/35' : 'z-[5]'
                               )); }
-  __ngst_35(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return __agStyle({
-                                left: `${__r_33.startPct}%`,
-                                width: `${__r_33.widthPct}%`,
+  __ngst_37(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return __agStyle({
+                                left: `${__r_35.startPct}%`,
+                                width: `${__r_35.widthPct}%`,
                                 transition:
                                   'left 1s linear, width 1s linear, box-shadow 150ms ease, border-color 150ms ease',
                               }, null); }
-  __ng_36(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.status === 'running'); }
-  __ng_37(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.status === 'running'); }
-  __ng_38(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.status === 'needs-you'); }
-  __ngic_39(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return "h-2.5 w-2.5 shrink-0 text-amber-600 dark:text-amber-400"; }
-  __ng_40(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.status === 'failed'); }
-  __ngic_41(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return "h-2.5 w-2.5 shrink-0 text-rose-500"; }
-  __ngtb_42(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.tools?.slice(0, 1)) || []; }
-  __ng_43(__r_28: any, __i_28: any, __r_33: any, __i_33: any) { return (__r_33.task.title); }
-  __ngfp_44() { return (Boolean(this.selected())) ? 'true' : 'false'; }
-  __ng_45() { return (this.selected()); }
-  __ngtb_46() { return (this.selected().task.tools) || []; }
-  __ng_47() { return (this.selected().task.title); }
-  __ng_48() { return (this.selected().lane.name); }
-  __ng_49() { return (this.selected().lane.model); }
-  __ngic_50() { return "h-3 w-3"; }
-  __ng_51() { return (Math.max(1, Math.round(this.selected().task.endMin - this.selected().task.startMin))); }
-  __ng_52() { return (this.selected().task.cost !== undefined); }
-  __ngnum_53() { const v = this.selected().task.cost; return `${"$"}${typeof v === 'number' ? (v.toFixed(2)) : v}${""}`; }
-  __ng_54() { return (this.selected().task.ask); }
-  __ng_55() { return (this.selected().task.ask); }
-  __ng_56() { return (this.selected().task.summary); }
-  __ng_57() { return (this.selected().task.summary); }
-  __ng_58() { return (this.selected().task.status === 'needs-you' && this.onResolveTask); }
-  __ngb_59() { return this.__btnCls("primary", "xs", ""); }
-  __ngev_60($event: any) { return (() => {
-                      this.onResolveTask(this.selected().lane, this.selected().task, 'approve');
-                      this.setSelected(null);
-                    })($event); }
-  __ngic_61() { return "h-3 w-3"; }
-  __ngev_62($event: any) { return (() => this.setSelected(null))($event); }
-  __ngic_63() { return "h-3.5 w-3.5"; }
+  __ng_38(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.status === 'running'); }
+  __ng_39(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.status === 'running'); }
+  __ng_40(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.status === 'needs-you'); }
+  __ngic_41(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return "h-2.5 w-2.5 shrink-0 text-amber-600 dark:text-amber-400"; }
+  __ng_42(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.status === 'failed'); }
+  __ngic_43(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return "h-2.5 w-2.5 shrink-0 text-rose-500"; }
+  __ngtb_44(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.tools?.slice(0, 1)) || []; }
+  __ng_45(__r_30: any, __i_30: any, __r_35: any, __i_35: any) { return (__r_35.task.title); }
+  __ngfp_46() { return (Boolean(this.selected())) ? 'true' : 'false'; }
+  __ng_47() { return (this.selected()); }
+  __ngtb_48() { return (this.selected().task.tools) || []; }
+  __ng_49() { return (this.selected().task.title); }
+  __ng_50() { return (this.selected().lane.name); }
+  __ng_51() { return (this.selected().lane.model); }
+  __ngic_52() { return "h-3 w-3"; }
+  __ng_53() { return (Math.max(1, Math.round(this.selected().task.endMin - this.selected().task.startMin))); }
+  __ng_54() { return (this.selected().task.cost !== undefined); }
+  __ngnum_55() { return this.__ngRollCost("55", this.selected().task.cost, 2); }
+  __ngnumc_56() { return __cn('font-mono-num tabular-nums', ""); }
+  __ng_57() { return (this.selected().task.ask); }
+  __ng_58() { return (this.selected().task.ask); }
+  __ng_59() { return (this.selected().task.summary); }
+  __ng_60() { return (this.selected().task.summary); }
+  __ng_61() { return (this.selected().task.status === 'needs-you' &&
+                  (Boolean(this.onResolveTask) || this.lanes === undefined)); }
+  __ngb_62() { return this.__btnCls("primary", "xs", ""); }
+  __ngev_63($event: any) { return (() => {
+                        if (this.lanes === undefined) {
+                          this.setInternalLanes((prev) =>
+                            prev.map((l) =>
+                              l.id !== this.selected().lane.id
+                                ? l
+                                : {
+                                    ...l,
+                                    tasks: l.tasks.map((t) =>
+                                      t.id === this.selected().task.id
+                                        ? {
+                                            ...t,
+                                            status: 'done',
+                                            ask: undefined,
+                                            summary: 'Approved and verified with zero downtime.',
+                                          }
+                                        : t
+                                    ),
+                                  }
+                            )
+                          );
+                        }
+                        this.onResolveTask?.(this.selected().lane, this.selected().task, 'approve');
+                        this.setSelected(null);
+                      })($event); }
+  __ngic_64() { return "h-3 w-3"; }
+  __ngev_65($event: any) { return (() => this.setSelected(null))($event); }
+  __ngic_66() { return "h-3.5 w-3.5"; }
 }

@@ -93,7 +93,7 @@ export const AgentPipelineStage = ({ className }) => {
         setActiveIdx(idx);
     };
     const current = PIPELINE_STAGES[activeIdx];
-    const progressRatio = completedAll ? 1 : activeIdx / (PIPELINE_STAGES.length - 1);
+    const progressRatio = completedAll ? 1 : activeIdx / Math.max(1, PIPELINE_STAGES.length - 1);
     const currentStatus = completedAll ? 'done' : 'running';
     return (<LayoutGroup id="agent-pipeline-stage">
       <div className={cn('surface-frame flex flex-col p-5', className)}>

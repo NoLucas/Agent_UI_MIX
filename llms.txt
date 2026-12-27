@@ -1,6 +1,6 @@
 # Agent UI Mix (Free Open-Source Edition) — 79 MIT Components · 10 Languages & Frameworks
 
-> Website & Live Previews (2,202 UIs): https://agentuimix.dev
+> Website & Live Previews (2,802 UIs): https://agentuimix.dev
 > Hosted Remote MCP (Free & Pro): https://mcp.agentuimix.dev/mcp
 > GitHub Free Repo: https://github.com/NoLucas/Agent_UI_MIX
 

@@ -111,7 +111,7 @@ export const AgentCheckpoints = ({ className }) => {
         {/* Interactive Scrubber Rail */}
         <div className="relative mb-4 grid grid-cols-4 gap-2">
           <div aria-hidden="true" className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[13px] h-[1px] bg-[var(--hairline-strong)]">
-            <motion.div animate={{ scaleX: selectedIdx / (CHECKPOINTS.length - 1) }} transition={CALM_SPRING} className="h-full origin-left bg-sky-500/45"/>
+            <motion.div animate={{ scaleX: selectedIdx / Math.max(1, CHECKPOINTS.length - 1) }} transition={CALM_SPRING} className="h-full origin-left bg-sky-500/45"/>
           </div>
           {CHECKPOINTS.map((cp, idx) => {
             const isSelected = idx === selectedIdx;

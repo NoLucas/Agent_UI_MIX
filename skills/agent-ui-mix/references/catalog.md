@@ -1,6 +1,6 @@
 # Agent UI Mix — 79 Free MIT Components Catalog
 
-Live previews for all 2,202 components (79 Free + 2,123 Pro): https://agentuimix.dev
+Live previews for all 2,802 components (79 Free + 2,723 Pro): https://agentuimix.dev
 Hosted Remote MCP (Free & Pro): https://mcp.agentuimix.dev/mcp
 
 ## Orchestration (8 free)

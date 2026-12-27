@@ -29,24 +29,24 @@ dynamic renderJsonLine([dynamic line]) {
       cls: '',
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(indent), cls: '')],
+      children: <Widget>[_AgInlineValue(value: indent, cls: '')],
     ), _AgBox(
       cls: _str('text-zinc-800 dark:text-zinc-200'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(key), cls: _str('text-zinc-800 dark:text-zinc-200'))],
+      children: <Widget>[_AgInlineValue(value: key, cls: _str('text-zinc-800 dark:text-zinc-200'))],
     ), _AgBox(
       cls: _str('text-[var(--fg-subtle)]'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(colon), cls: _str('text-[var(--fg-subtle)]'))],
+      children: <Widget>[_AgInlineValue(value: colon, cls: _str('text-[var(--fg-subtle)]'))],
     ), _callFn(renderJsonValue, <dynamic>[rest])])));
   }
   return _AgBox(
     cls: _str('text-[var(--fg-subtle)]'),
     layout: 'row',
     inline: true,
-    children: <Widget>[_AgStyledText(_str(line), cls: _str('text-[var(--fg-subtle)]'))],
+    children: <Widget>[_AgInlineValue(value: line, cls: _str('text-[var(--fg-subtle)]'))],
   );
 }
 dynamic renderJsonValue([dynamic val]) {
@@ -59,12 +59,12 @@ dynamic renderJsonValue([dynamic val]) {
       cls: _str('text-emerald-700 dark:text-emerald-400'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(core), cls: _str('text-emerald-700 dark:text-emerald-400'))],
+      children: <Widget>[_AgInlineValue(value: core, cls: _str('text-emerald-700 dark:text-emerald-400'))],
     ), _AgBox(
       cls: _str('text-[var(--fg-subtle)]'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(trailing), cls: _str('text-[var(--fg-subtle)]'))],
+      children: <Widget>[_AgInlineValue(value: trailing, cls: _str('text-[var(--fg-subtle)]'))],
     )])));
   }
   if ((((core == 'true') || (core == 'false')) || (core == 'null'))) {
@@ -72,12 +72,12 @@ dynamic renderJsonValue([dynamic val]) {
       cls: _str('text-amber-700 dark:text-amber-400'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(core), cls: _str('text-amber-700 dark:text-amber-400'))],
+      children: <Widget>[_AgInlineValue(value: core, cls: _str('text-amber-700 dark:text-amber-400'))],
     ), _AgBox(
       cls: _str('text-[var(--fg-subtle)]'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(trailing), cls: _str('text-[var(--fg-subtle)]'))],
+      children: <Widget>[_AgInlineValue(value: trailing, cls: _str('text-[var(--fg-subtle)]'))],
     )])));
   }
   if (_bool(_regexTest(_regex('^-?\\d+(\\.\\d+)?\$', ''), core))) {
@@ -85,19 +85,19 @@ dynamic renderJsonValue([dynamic val]) {
       cls: _str('text-sky-700 dark:text-sky-400'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(core), cls: _str('text-sky-700 dark:text-sky-400'))],
+      children: <Widget>[_AgInlineValue(value: core, cls: _str('text-sky-700 dark:text-sky-400'))],
     ), _AgBox(
       cls: _str('text-[var(--fg-subtle)]'),
       layout: 'row',
       inline: true,
-      children: <Widget>[_AgStyledText(_str(trailing), cls: _str('text-[var(--fg-subtle)]'))],
+      children: <Widget>[_AgInlineValue(value: trailing, cls: _str('text-[var(--fg-subtle)]'))],
     )])));
   }
   return _AgBox(
     cls: _str('text-[var(--fg-subtle)]'),
     layout: 'row',
     inline: true,
-    children: <Widget>[_AgStyledText(_str(val), cls: _str('text-[var(--fg-subtle)]'))],
+    children: <Widget>[_AgInlineValue(value: val, cls: _str('text-[var(--fg-subtle)]'))],
   );
 }
 dynamic PAYLOAD = <String, dynamic>{'schema': 'AuditSummaryV2', 'verdict': 'approved_with_notes', 'confidence': 0.94, 'summary': 'Idempotency keys are enforced across checkout routes; two non-blocking retry edge cases noted.', 'issues': <dynamic>[<String, dynamic>{'id': 'ISS-14', 'severity': 'medium', 'file': 'src/billing/webhook.ts', 'line': 84, 'note': 'Add jitter to exponential retry backoff to prevent burst contention.'}, <String, dynamic>{'id': 'ISS-19', 'severity': 'low', 'file': 'src/billing/prorate.ts', 'line': 41, 'note': 'Round intermediate cents explicitly before currency formatting.'}], 'strict_mode': true, 'latency_ms': 412};
@@ -192,7 +192,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                         cls: _str('relative z-10'),
                         layout: 'row',
                         inline: true,
-                        children: <Widget>[_AgStyledText(_str(label), cls: _str('relative z-10'))],
+                        children: <Widget>[_AgInlineValue(value: label, cls: _str('relative z-10'))],
                       ),
                     ]),
                   );
@@ -203,7 +203,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
               cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'),
               layout: 'row',
               inline: true,
-              children: <Widget>[_AgStyledText('${_str(_prop(PAYLOAD, 'schema'))} · ${_str(_prop(PAYLOAD, 'latency_ms'))}ms', cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'))],
+              children: <Widget>[_AgStyledText('${_jsxStr(_prop(PAYLOAD, 'schema'))} · ${_jsxStr(_prop(PAYLOAD, 'latency_ms'))}ms', cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'))],
             ),
           ]),
         ),
@@ -235,7 +235,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                           cls: _str('font-mono-code rounded-[5px] bg-emerald-500/[0.09] px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400'),
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText(_str(_prop(PAYLOAD, 'verdict')), cls: _str('font-mono-code rounded-[5px] bg-emerald-500/[0.09] px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400'))],
+                          children: <Widget>[_AgInlineValue(value: _prop(PAYLOAD, 'verdict'), cls: _str('font-mono-code rounded-[5px] bg-emerald-500/[0.09] px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400'))],
                         ),
                       ]),
                     ),
@@ -269,7 +269,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                               cls: _str('font-mono-num text-[11.5px] font-medium text-[var(--fg)]'),
                               layout: 'row',
                               inline: true,
-                              children: <Widget>[_AgStyledText(_str(_num(_prop(PAYLOAD, 'confidence')).toStringAsFixed(_num(2).toInt().clamp(0, 20))), cls: _str('font-mono-num text-[11.5px] font-medium text-[var(--fg)]'))],
+                              children: <Widget>[_AgInlineValue(value: _num(_prop(PAYLOAD, 'confidence')).toStringAsFixed(_num(2).toInt().clamp(0, 20)), cls: _str('font-mono-num text-[11.5px] font-medium text-[var(--fg)]'))],
                             ),
                           ]),
                         ),
@@ -299,7 +299,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                         ),
                       ]),
                     ),
-                    _AgBox(cls: _str('leading-[1.5] text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgStyledText(_str(_prop(PAYLOAD, 'summary')), cls: _str('leading-[1.5] text-[var(--fg)]'))]),
+                    _AgBox(cls: _str('leading-[1.5] text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: _prop(PAYLOAD, 'summary'), cls: _str('leading-[1.5] text-[var(--fg)]'))]),
                   ]),
                 ),
                 _AgBox(
@@ -320,7 +320,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                           cls: _str('font-mono-code text-[10px] text-[var(--fg-subtle)]'),
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText('Issue[${_str(_len(_prop(PAYLOAD, 'issues')))}]', cls: _str('font-mono-code text-[10px] text-[var(--fg-subtle)]'))],
+                          children: <Widget>[_AgStyledText('Issue[${_jsxStr(_len(_prop(PAYLOAD, 'issues')))}]', cls: _str('font-mono-code text-[10px] text-[var(--fg-subtle)]'))],
                         ),
                       ]),
                     ),
@@ -349,7 +349,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                                         cls: _str(_cn(<dynamic>['rounded-[4px] px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.02em]', ((_prop(issue, 'severity') == 'medium') ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'bg-zinc-500/10 text-zinc-600 dark:bg-zinc-400/12 dark:text-zinc-400')])),
                                         layout: 'row',
                                         inline: true,
-                                        children: <Widget>[_AgStyledText(_str(_prop(issue, 'severity')), cls: _str(_cn(<dynamic>['rounded-[4px] px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.02em]', ((_prop(issue, 'severity') == 'medium') ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'bg-zinc-500/10 text-zinc-600 dark:bg-zinc-400/12 dark:text-zinc-400')])))],
+                                        children: <Widget>[_AgInlineValue(value: _prop(issue, 'severity'), cls: _str(_cn(<dynamic>['rounded-[4px] px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.02em]', ((_prop(issue, 'severity') == 'medium') ? 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300' : 'bg-zinc-500/10 text-zinc-600 dark:bg-zinc-400/12 dark:text-zinc-400')])))],
                                       ),
                                       Flexible(fit: FlexFit.loose, child: _AgBox(
                                         cls: _str('font-mono-code truncate text-[11px] text-[var(--fg)]'),
@@ -361,7 +361,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                                             cls: _str('text-[var(--fg-subtle)]'),
                                             layout: 'row',
                                             inline: true,
-                                            children: <Widget>[_AgStyledText(':${_str(_prop(issue, 'line'))}', cls: _str('text-[var(--fg-subtle)]'))],
+                                            children: <Widget>[_AgStyledText(':${_jsxStr(_prop(issue, 'line'))}', cls: _str('text-[var(--fg-subtle)]'))],
                                           ),
                                         ]),
                                       )),
@@ -371,11 +371,11 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                                     cls: _str('font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]'),
                                     layout: 'row',
                                     inline: true,
-                                    children: <Widget>[_AgStyledText(_str(_prop(issue, 'id')), cls: _str('font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]'))],
+                                    children: <Widget>[_AgInlineValue(value: _prop(issue, 'id'), cls: _str('font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]'))],
                                   ),
                                 ]),
                               ),
-                              AgentFoldPanel(open: _bool(isOpen), child: _toWidget(_AgBox(cls: _str('bg-[var(--surface)]/55 px-3.5 py-2 pl-8 text-[11.5px] leading-[1.5] text-[var(--fg-muted)]'), layout: 'col', children: <Widget>[_AgStyledText(_str(_prop(issue, 'note')), cls: _str('bg-[var(--surface)]/55 px-3.5 py-2 pl-8 text-[11.5px] leading-[1.5] text-[var(--fg-muted)]'))]))),
+                              AgentFoldPanel(open: _bool(isOpen), child: _toWidget(_AgBox(cls: _str('bg-[var(--surface)]/55 px-3.5 py-2 pl-8 text-[11.5px] leading-[1.5] text-[var(--fg-muted)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: _prop(issue, 'note'), cls: _str('bg-[var(--surface)]/55 px-3.5 py-2 pl-8 text-[11.5px] leading-[1.5] text-[var(--fg-muted)]'))]))),
                             ]),
                           );
                         }),
@@ -398,7 +398,7 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                           cls: _str('text-amber-700 dark:text-amber-400'),
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText(_str(_str(_prop(PAYLOAD, 'strict_mode'))), cls: _str('text-amber-700 dark:text-amber-400'))],
+                          children: <Widget>[_AgInlineValue(value: _str(_prop(PAYLOAD, 'strict_mode')), cls: _str('text-amber-700 dark:text-amber-400'))],
                         ),
                       ]),
                     ),
@@ -428,13 +428,15 @@ class _StructuredOutputViewerState extends _AgComponentState<StructuredOutputVie
                           cls: _str('font-mono-num w-5 shrink-0 select-none text-right text-[10px] text-[var(--fg-subtle)] opacity-60'),
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText(_str(_add(i, 1)), cls: _str('font-mono-num w-5 shrink-0 select-none text-right text-[10px] text-[var(--fg-subtle)] opacity-60'))],
+                          children: <Widget>[_AgInlineValue(value: _add(i, 1), cls: _str('font-mono-num w-5 shrink-0 select-none text-right text-[10px] text-[var(--fg-subtle)] opacity-60'))],
                         ),
                         _AgBox(
                           cls: _str('whitespace-pre'),
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText(_str(_callFn(renderJsonLine, <dynamic>[line])), cls: _str('whitespace-pre'))],
+                          children: _buildChildren(<dynamic>[
+                            _callFn(renderJsonLine, <dynamic>[line]),
+                          ]),
                         ),
                       ]),
                     )),
@@ -493,6 +495,16 @@ class _AgRef {
   dynamic _value;
   final String name;
   final GlobalKey key = GlobalKey();
+  ScrollController? _scrollCtrl;
+  double _virtualScrollLeft = 0.0;
+  double _virtualScrollTop = 0.0;
+
+  ScrollController get scrollController => _scrollCtrl ??= ScrollController();
+
+  void dispose() {
+    _scrollCtrl?.dispose();
+    _scrollCtrl = null;
+  }
 
   dynamic get current => _value ?? _AgDomEl(this);
   set current(dynamic next) => _value = next;
@@ -527,18 +539,111 @@ class _AgDomEl {
 
   dynamic prop(String k) {
     final sz = ref.measureSize();
+    final sc = ref._scrollCtrl;
+    final hasSc = sc != null && sc.hasClients;
     switch (k) {
       case 'clientWidth':
       case 'offsetWidth':
-      case 'scrollWidth':
         return sz.width;
+      case 'scrollWidth':
+        return hasSc ? sz.width + sc.position.maxScrollExtent : sz.width;
       case 'clientHeight':
       case 'offsetHeight':
-      case 'scrollHeight':
         return sz.height;
-      case 'scrollTop':
+      case 'scrollHeight':
+        return hasSc ? sz.height + sc.position.maxScrollExtent : sz.height;
       case 'scrollLeft':
-        return 0.0;
+        return hasSc ? sc.offset : ref._virtualScrollLeft;
+      case 'scrollTop':
+        return hasSc ? sc.offset : ref._virtualScrollTop;
+      case 'dataset':
+      case 'style':
+        return <String, dynamic>{};
+      case 'classList':
+        return <String, dynamic>{
+          'add': ([dynamic _]) {},
+          'remove': ([dynamic _]) {},
+          'toggle': ([dynamic _]) => false,
+          'contains': ([dynamic _]) => false,
+        };
+      default:
+        return null;
+    }
+  }
+
+  dynamic invoke(String method, List<dynamic> args) {
+    switch (method) {
+      case 'getBoundingClientRect':
+        return getRect();
+      case 'scrollBy':
+        double dx = 0.0;
+        double dy = 0.0;
+        if (args.isNotEmpty && args[0] is Map) {
+          dx = _num((args[0] as Map)['left']).toDouble();
+          dy = _num((args[0] as Map)['top']).toDouble();
+        } else {
+          if (args.isNotEmpty) dx = _num(args[0]).toDouble();
+          if (args.length > 1) dy = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final delta = dx != 0.0 ? dx : dy;
+          final target = (sc.offset + delta).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          ref._virtualScrollLeft = math.max(0.0, ref._virtualScrollLeft + dx);
+          ref._virtualScrollTop = math.max(0.0, ref._virtualScrollTop + dy);
+        }
+        return null;
+      case 'scrollTo':
+        double? nx;
+        double? ny;
+        if (args.isNotEmpty && args[0] is Map) {
+          final m = args[0] as Map;
+          if (m['left'] != null) nx = _num(m['left']).toDouble();
+          if (m['top'] != null) ny = _num(m['top']).toDouble();
+        } else {
+          if (args.isNotEmpty && args[0] != null) nx = _num(args[0]).toDouble();
+          if (args.length > 1 && args[1] != null) ny = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final target = (nx ?? ny ?? 0.0).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          if (nx != null) ref._virtualScrollLeft = math.max(0.0, nx);
+          if (ny != null) ref._virtualScrollTop = math.max(0.0, ny);
+        }
+        return null;
+      case 'hasPointerCapture':
+        return false;
+      case 'contains':
+        return true;
+      case 'querySelectorAll':
+        return const <dynamic>[];
+      case 'closest':
+      case 'querySelector':
+      case 'getAttribute':
+      case 'setAttribute':
+      case 'removeAttribute':
+      case 'scrollIntoView':
+      case 'focus':
+      case 'blur':
+      case 'click':
+      case 'select':
+      case 'setPointerCapture':
+      case 'releasePointerCapture':
+      case 'addEventListener':
+      case 'removeEventListener':
+        return null;
       default:
         return null;
     }
@@ -547,7 +652,11 @@ class _AgDomEl {
 
 
 
-/// Base StatefulWidget State providing React-equivalent hook slots, intervals, and cleanup.
+
+
+
+
+/// Base StatefulWidget State providing Hook-equivalent state, effect, ref, and spring slots.
 abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _stateSlots = <int, dynamic>{};
   final Set<int> _stateInited = <int>{};
@@ -558,6 +667,7 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _effectCleanups = <int, dynamic>{};
   final Map<int, List<Timer>> _effectTimers = <int, List<Timer>>{};
   final Set<Timer> _allTimers = <Timer>{};
+  
   
   
   bool _effectFlushScheduled = false;
@@ -598,6 +708,8 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   _AgRef _useRefSlot(int slot, dynamic Function() init, String name) {
     return _refSlots.putIfAbsent(slot, () => _AgRef(init(), name));
   }
+
+  
 
   
 
@@ -701,6 +813,8 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
 
   @override
   void dispose() {
+    
+    
     for (final slot in _effectInited.toList()) {
       _cleanupEffectSlot(slot);
     }
@@ -708,6 +822,9 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
       t.cancel();
     }
     _allTimers.clear();
+    for (final r in _refSlots.values) {
+      r.dispose();
+    }
     
     super.dispose();
   }
@@ -745,6 +862,12 @@ String _str(dynamic v) {
     return v.toString();
   }
   return v.toString();
+}
+
+String _jsxStr(dynamic v) {
+  
+  if (v == null || v is bool) return '';
+  return _str(v);
 }
 
 bool _isNaN(dynamic v) {
@@ -1479,6 +1602,27 @@ dynamic _callFn(dynamic fn, List<dynamic> args) {
 dynamic _applyFn(dynamic fn, List<dynamic> args) => _callFn(fn, args);
 
 dynamic _invokeMethod(dynamic target, String method, List<dynamic> args) {
+  if (target == null) return null;
+  if (target is _AgDomEl) {
+    return target.invoke(method, args);
+  }
+  if (target is _AgRef) {
+    return _AgDomEl(target).invoke(method, args);
+  }
+  
+  if (target is Future) {
+    if (method == 'then') {
+      return target.then((dynamic v) => args.isNotEmpty ? _callFn(args[0], <dynamic>[v]) : v);
+    }
+    if (method == 'catch') {
+      return target.catchError((dynamic e) => args.isNotEmpty ? _callFn(args[0], <dynamic>[e]) : null);
+    }
+    if (method == 'finally') {
+      return target.whenComplete(() {
+        if (args.isNotEmpty) _callFn(args[0], const <dynamic>[]);
+      });
+    }
+  }
   if (target is Map && target[method] is Function) {
     return _callFn(target[method], args);
   }
@@ -1603,16 +1747,34 @@ String _formatDuration(dynamic secondsArg) {
 String _defaultFormatCost(dynamic amountArg) => '\$${_num(amountArg).toStringAsFixed(2)}';
 
 Map<String, dynamic> _makePointerEvent(Offset localPos) {
+  final rectMap = <String, dynamic>{
+    'left': 0.0,
+    'top': 0.0,
+    'width': 320.0,
+    'height': 186.0,
+    'right': 320.0,
+    'bottom': 186.0,
+    'x': 0.0,
+    'y': 0.0,
+  };
   final target = <String, dynamic>{
+    'value': '',
+    'checked': false,
+    'dataset': <String, dynamic>{},
+    'closest': ([dynamic _]) => null,
+    'querySelector': ([dynamic _]) => null,
+    'querySelectorAll': ([dynamic _]) => const <dynamic>[],
+    'getAttribute': ([dynamic _]) => null,
+    'contains': ([dynamic _]) => true,
+    'focus': ([dynamic _]) {},
+    'blur': ([dynamic _]) {},
+    'scrollBy': ([dynamic _, dynamic __]) {},
+    'scrollTo': ([dynamic _, dynamic __]) {},
+    'scrollIntoView': ([dynamic _]) {},
     'setPointerCapture': ([dynamic _]) {},
     'releasePointerCapture': ([dynamic _]) {},
     'hasPointerCapture': ([dynamic _]) => false,
-    'getBoundingClientRect': () => <String, dynamic>{
-      'left': 0.0,
-      'top': 0.0,
-      'width': 320.0,
-      'height': 186.0,
-    },
+    'getBoundingClientRect': () => rectMap,
   };
   return <String, dynamic>{
     'clientX': localPos.dx,
@@ -1727,11 +1889,40 @@ Widget _wrapPointerRegion({
   );
 }
 
+Widget _unwrapParentData(Widget w) {
+  if (w is Expanded) return _unwrapParentData(w.child);
+  if (w is Flexible) return _unwrapParentData(w.child);
+  if (w is _AgPositioned) return _unwrapParentData(w.child);
+  if (w is Positioned) return _unwrapParentData(w.child);
+  return w;
+}
+
+List<Widget> _unwrapFlexChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? _unwrapParentData(w.child) : (w is Flexible ? _unwrapParentData(w.child) : (w is _AgPositioned ? _unwrapParentData(w.child) : (w is Positioned ? _unwrapParentData(w.child) : w))),
+  ];
+}
+
+List<Widget> _unwrapPositionedChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is _AgPositioned ? w.child : (w is Positioned ? w.child : w),
+  ];
+}
+
+List<Widget> _unwrapForStack(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? w.child : (w is Flexible ? w.child : w),
+  ];
+}
+
 Widget _toWidget(dynamic v) {
   if (v == null || v is bool) return const SizedBox.shrink();
-  if (v is Widget) return v;
+  if (v is Widget) return _unwrapParentData(v);
   if (v is Iterable) {
-    final kids = _buildChildren(v.toList());
+    final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
     if (kids.isEmpty) return const SizedBox.shrink();
     if (kids.length == 1) return kids.first;
     return Column(
@@ -2035,6 +2226,8 @@ class _AgTwResolved {
   bool hidden = false;
   bool pointerEventsNone = false;
   bool overflowHidden = false;
+  bool overflowXScroll = false;
+  bool overflowYScroll = false;
   bool isMonoNum = false;
   bool isMonoCode = false;
   bool uppercase = false;
@@ -2070,6 +2263,7 @@ class _AgTwResolved {
   Color? gradFrom;
   Color? gradVia;
   Color? gradTo;
+  Gradient? cssGradient;
   Alignment gradBegin = Alignment.centerLeft;
   Alignment gradEnd = Alignment.centerRight;
   Color? textColor;
@@ -2106,6 +2300,8 @@ class _AgTwResolved {
         if (t == 'hidden') { r.hidden = true; continue; }
         if (t == 'pointer-events-none') { r.pointerEventsNone = true; continue; }
         if (t == 'overflow-hidden') { r.overflowHidden = true; continue; }
+        if (t == 'overflow-x-auto' || t == 'overflow-x-scroll') { r.overflowXScroll = true; continue; }
+        if (t == 'overflow-y-auto' || t == 'overflow-y-scroll' || t == 'overflow-auto') { r.overflowYScroll = true; continue; }
         if (t == 'font-mono-num' || t == 'tabular-nums') { r.isMonoNum = true; continue; }
         if (t == 'font-mono-code') { r.isMonoCode = true; continue; }
         if (t == 'uppercase') { r.uppercase = true; continue; }
@@ -2285,8 +2481,14 @@ class _AgTwResolved {
         switch (k) {
           case 'backgroundColor':
           case 'background':
-            final s = _str(v);
-            if (!s.contains('gradient(')) {
+          case 'backgroundImage':
+            final s = _str(v).trim();
+            if (s.contains('gradient(')) {
+              if (rawMap['backgroundSize'] == null) {
+                final g = _parseCssGradient(s);
+                if (g != null) r.cssGradient = g;
+              }
+            } else if (k != 'backgroundImage') {
               final c = _parseCssColor(v);
               if (c != null) r.bgColor = c;
             }
@@ -2389,6 +2591,54 @@ class _AgTwResolved {
     applyMap(animateProps);
     return r;
   }
+}
+
+Gradient? _parseCssGradient(String raw) {
+  final s = raw.trim();
+  final colorMatches = RegExp(
+    r'rgba?\([^)]+\)|var\(--[A-Za-z0-9_-]+\)|#[0-9a-fA-F]{3,8}\b|\b(?:transparent|white|black)\b',
+  ).allMatches(s);
+  final colors = <Color>[];
+  for (final m in colorMatches) {
+    final c = _parseCssColor(m.group(0));
+    if (c != null) colors.add(c);
+  }
+  if (colors.length < 2) return null;
+
+  if (s.startsWith('linear-gradient(')) {
+    Alignment begin = Alignment.topCenter;
+    Alignment end = Alignment.bottomCenter;
+    if (s.contains('to right') || s.contains('90deg')) {
+      begin = Alignment.centerLeft;
+      end = Alignment.centerRight;
+    } else if (s.contains('to left') || s.contains('270deg') || s.contains('-90deg')) {
+      begin = Alignment.centerRight;
+      end = Alignment.centerLeft;
+    } else if (s.contains('to top') || s.contains('0deg')) {
+      begin = Alignment.bottomCenter;
+      end = Alignment.topCenter;
+    } else if (s.contains('to bottom right') || s.contains('135deg')) {
+      begin = Alignment.topLeft;
+      end = Alignment.bottomRight;
+    }
+    return LinearGradient(begin: begin, end: end, colors: colors);
+  }
+
+  if (s.startsWith('radial-gradient(')) {
+    final pxR = RegExp(r'([-+]?(?:\d+\.?\d*|\.\d+))px').firstMatch(s);
+    if (pxR != null && (double.tryParse(pxR.group(1)!) ?? 10.0) <= 3.0) {
+      return null;
+    }
+    Alignment center = Alignment.center;
+    final atM = RegExp(r'at\s+([-+]?(?:\d+\.?\d*|\.\d+))%\s+([-+]?(?:\d+\.?\d*|\.\d+))%').firstMatch(s);
+    if (atM != null) {
+      final px = (double.tryParse(atM.group(1)!) ?? 50.0).clamp(0.0, 100.0);
+      final py = (double.tryParse(atM.group(2)!) ?? 50.0).clamp(0.0, 100.0);
+      center = Alignment((px / 50.0) - 1.0, (py / 50.0) - 1.0);
+    }
+    return RadialGradient(center: center, radius: 0.85, colors: colors);
+  }
+  return null;
 }
 
 double? _parsePxOrNum(dynamic v) {
@@ -2501,9 +2751,33 @@ class _AgStyledText extends StatelessWidget {
   }
 }
 
+class _AgInlineValue extends StatelessWidget {
+  const _AgInlineValue({super.key, required this.value, required this.cls});
+  final dynamic value;
+  final String cls;
+
+  @override
+  Widget build(BuildContext context) {
+    final dynamic v = value;
+    if (v == null || v is bool) return const SizedBox.shrink();
+    if (v is Widget) return _unwrapParentData(v);
+    if (v is Iterable) {
+      final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
+      if (kids.isEmpty) return const SizedBox.shrink();
+      if (kids.length == 1) return kids.first;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: kids,
+      );
+    }
+    return _AgStyledText(_str(v), cls: cls);
+  }
+}
+
 /// CSS-faithful Positioned.fill + CustomSingleChildLayout supporting percentage left/top,
-/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and smooth spring gliding.
-class _AgPositioned extends StatelessWidget {
+/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and silky interpolated spring gliding.
+class _AgPositioned extends StatefulWidget {
   const _AgPositioned({
     super.key,
     required this.cls,
@@ -2518,39 +2792,122 @@ class _AgPositioned extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final r = _AgTwResolved.resolve(cls, style, animate);
-    if (r.hidden) return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+  State<_AgPositioned> createState() => _AgPositionedState();
+}
 
-    Widget inner = child;
-    if (r.pointerEventsNone) {
+class _AgPositionedState extends State<_AgPositioned> with SingleTickerProviderStateMixin {
+  late _AgTwResolved _fromR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+  late _AgTwResolved _toR = _fromR;
+  Curve _curve = AgentUiTokens.silkyCurve;
+  late final AnimationController _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+    value: 1.0,
+  );
+
+  static String _posSig(_AgTwResolved r) =>
+      '${r.posLeft}|${r.posRight}|${r.posTop}|${r.posBottom}|${r.width}|${r.height}|${r.tx}|${r.ty}';
+
+  static double _estDeltaPct(_AgTwResolved a, _AgTwResolved b) {
+    final lA = _evalCssCoord(a.posLeft, 100.0) ?? 0.0;
+    final lB = _evalCssCoord(b.posLeft, 100.0) ?? 0.0;
+    final tA = _evalCssCoord(a.posTop, 100.0) ?? 0.0;
+    final tB = _evalCssCoord(b.posTop, 100.0) ?? 0.0;
+    final wA = _evalCssCoord(a.width, 100.0) ?? 0.0;
+    final wB = _evalCssCoord(b.width, 100.0) ?? 0.0;
+    final dPos = math.sqrt((lB - lA) * (lB - lA) + (tB - tA) * (tB - tA));
+    return math.max(dPos, (wB - wA).abs() * 0.5);
+  }
+
+  @override
+  void didUpdateWidget(covariant _AgPositioned oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nextR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+    if (widget.animate == null) {
+      _fromR = nextR;
+      _toR = nextR;
+      _ctrl.value = 1.0;
+      return;
+    }
+    if (_posSig(_toR) != _posSig(nextR)) {
+      final delta = _estDeltaPct(_toR, nextR);
+      _fromR = _toR;
+      _toR = nextR;
+      _ctrl.duration = Duration(milliseconds: delta < 8.0 ? 90 : 280);
+      _curve = AgentUiTokens.silkyCurve;
+      _ctrl.forward(from: 0.0);
+    } else {
+      _toR = nextR;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_toR.hidden) {
+      return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+    }
+
+    Widget inner = widget.child;
+    if (_toR.pointerEventsNone) {
       inner = IgnorePointer(ignoring: true, child: inner);
     }
 
+    if (widget.animate == null) {
+      return Positioned.fill(
+        child: CustomSingleChildLayout(
+          delegate: _AgCssPosDelegate(_toR, _toR, 1.0),
+          child: inner,
+        ),
+      );
+    }
+
     return Positioned.fill(
-      child: CustomSingleChildLayout(
-        delegate: _AgCssPosDelegate(r),
+      child: AnimatedBuilder(
+        animation: _ctrl,
         child: inner,
+        builder: (BuildContext _, Widget? ch) {
+          final double t = _curve.transform(_ctrl.value);
+          return CustomSingleChildLayout(
+            delegate: _AgCssPosDelegate(_fromR, _toR, t),
+            child: ch,
+          );
+        },
       ),
     );
   }
 }
 
 class _AgCssPosDelegate extends SingleChildLayoutDelegate {
-  _AgCssPosDelegate(this.r);
+  _AgCssPosDelegate(this.fromR, this.r, this.t);
+  final _AgTwResolved fromR;
   final _AgTwResolved r;
+  final double t;
+
+  double? _lerpCoord(dynamic aSpec, dynamic bSpec, double refDim) {
+    final bVal = _evalCssCoord(bSpec, refDim);
+    if (t >= 0.999 || bVal == null) return bVal;
+    final aVal = _evalCssCoord(aSpec, refDim);
+    if (aVal == null) return bVal;
+    return ui.lerpDouble(aVal, bVal, t) ?? bVal;
+  }
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
     final h = constraints.maxHeight.isFinite ? constraints.maxHeight : 186.0;
 
-    final left = _evalCssCoord(r.posLeft, w);
-    final right = _evalCssCoord(r.posRight, w);
-    final top = _evalCssCoord(r.posTop, h);
-    final bottom = _evalCssCoord(r.posBottom, h);
-    final expW = _evalCssCoord(r.width, w);
-    final expH = _evalCssCoord(r.height, h);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, w);
+    final right = _lerpCoord(fromR.posRight, r.posRight, w);
+    final top = _lerpCoord(fromR.posTop, r.posTop, h);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, h);
+    final expW = _lerpCoord(fromR.width, r.width, w);
+    final expH = _lerpCoord(fromR.height, r.height, h);
 
     double minW = r.minWidth ?? 0.0;
     double maxW = r.maxWidth ?? w;
@@ -2582,10 +2939,10 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
-    final left = _evalCssCoord(r.posLeft, size.width);
-    final right = _evalCssCoord(r.posRight, size.width);
-    final top = _evalCssCoord(r.posTop, size.height);
-    final bottom = _evalCssCoord(r.posBottom, size.height);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, size.width);
+    final right = _lerpCoord(fromR.posRight, r.posRight, size.width);
+    final top = _lerpCoord(fromR.posTop, r.posTop, size.height);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, size.height);
 
     double dx = 0.0;
     if (left != null) {
@@ -2604,8 +2961,8 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
     if (r.negHalfX) dx -= childSize.width * 0.5;
     if (r.negFullX) dx -= childSize.width;
     if (r.negHalfY) dy -= childSize.height * 0.5;
-    dx += r.tx;
-    dy += r.ty;
+    dx += ui.lerpDouble(fromR.tx, r.tx, t) ?? r.tx;
+    dy += ui.lerpDouble(fromR.ty, r.ty, t) ?? r.ty;
     return Offset(dx, dy);
   }
 
@@ -2636,6 +2993,7 @@ class _AgBox extends StatelessWidget {
     this.onPointerCancel,
     this.onKeyDown,
     this.onKeyUp,
+    this.onScroll,
     this.isButton = false,
     this.disabled = false,
   });
@@ -2660,6 +3018,7 @@ class _AgBox extends StatelessWidget {
   final dynamic onPointerCancel;
   final dynamic onKeyDown;
   final dynamic onKeyUp;
+  final dynamic onScroll;
   final bool isButton;
   final bool disabled;
 
@@ -2703,7 +3062,7 @@ class _AgBox extends StatelessWidget {
       return _finalizeInteractive(frame, r);
     }
 
-    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && !useBackdropMask) {
+    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && r.cssGradient == null && !useBackdropMask) {
       Widget inset = SurfaceInset(
         padding: pad ?? EdgeInsets.zero,
         radius: r.radius ?? AgentUiTokens.radiusInner,
@@ -2744,15 +3103,16 @@ class _AgBox extends StatelessWidget {
       );
     }
 
-    final hasDecoration = r.bgColor != null || gradient != null || border != null || r.radius != null || r.hairlineShadow;
+    final Gradient? activeGradient = r.cssGradient ?? gradient;
+    final hasDecoration = r.bgColor != null || activeGradient != null || border != null || r.radius != null || r.hairlineShadow;
     final borderRadius = (r.radius != null && (r.borderW > 0 || (r.borderTW == 0 && r.borderBW == 0 && r.borderLW == 0)))
         ? BorderRadius.circular(r.radius!)
         : null;
 
     final decoration = hasDecoration
         ? BoxDecoration(
-            color: gradient == null ? r.bgColor : null,
-            gradient: gradient,
+            color: activeGradient == null ? r.bgColor : null,
+            gradient: activeGradient,
             border: border,
             borderRadius: borderRadius,
             boxShadow: r.hairlineShadow
@@ -2868,11 +3228,12 @@ class _AgBox extends StatelessWidget {
     if (children.isEmpty) return const SizedBox.shrink();
 
     if (layout == 'stack') {
-      final hasNonPos = children.any((w) => w is! _AgPositioned && w is! Positioned);
+      final stackKids = _unwrapForStack(children);
+      final hasNonPos = stackKids.any((w) => w is! _AgPositioned && w is! Positioned);
       Widget st = Stack(
         fit: hasNonPos ? StackFit.passthrough : StackFit.expand,
         clipBehavior: r.overflowHidden ? Clip.hardEdge : Clip.none,
-        children: children,
+        children: stackKids,
       );
       if (!hasNonPos && r.height is! num) {
         st = SizedBox(height: r.minHeight ?? 160.0, child: st);
@@ -2881,7 +3242,12 @@ class _AgBox extends StatelessWidget {
     }
 
     if (layout == 'center') {
-      return Center(child: children.length == 1 ? children.first : Column(mainAxisSize: MainAxisSize.min, children: children));
+      final safeKids = _unwrapFlexChildren(children);
+      return Center(
+        child: safeKids.length == 1
+            ? safeKids.first
+            : Column(mainAxisSize: MainAxisSize.min, children: safeKids),
+      );
     }
 
     if (layout.startsWith('grid:')) {
@@ -2893,16 +3259,61 @@ class _AgBox extends StatelessWidget {
 
     if (layout == 'row') {
       final spacing = r.gapX ?? (r.gap > 0 ? r.gap : r.spaceX);
+      final rowKids = _unwrapPositionedChildren(children);
       if (r.flexWrap) {
         return Wrap(
           spacing: spacing,
           runSpacing: r.gapY ?? (r.gap > 0 ? r.gap : 6.0),
           crossAxisAlignment: _wrapCross(r.alignItems),
           alignment: _wrapMain(r.justifyContent),
-          children: children.map((w) => w is Expanded ? w.child : (w is Flexible ? w.child : w)).toList(),
+          children: _unwrapFlexChildren(rowKids),
         );
       }
-      final spaced = _interleaveGap(children, spacing, true, false);
+      if (r.overflowXScroll) {
+        final spaced = _interleaveGap(_unwrapFlexChildren(rowKids), spacing, true, false);
+        Widget scrollRow = SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          controller: agRef?.scrollController,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: _flexCross(r.alignItems, true),
+            textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+            children: spaced,
+          ),
+        );
+        if (onScroll != null) {
+          scrollRow = NotificationListener<ScrollNotification>(
+            onNotification: (ScrollNotification _) {
+              _callHandler(onScroll);
+              return false;
+            },
+            child: scrollRow,
+          );
+        }
+        return scrollRow;
+      }
+      final bool hasFlexChild = rowKids.any((Widget w) => w is Expanded || w is Flexible);
+      if (hasFlexChild) {
+        return LayoutBuilder(
+          builder: (BuildContext _, BoxConstraints bc) {
+            final bounded = bc.maxWidth.isFinite;
+            final safeKids = bounded ? rowKids : _unwrapFlexChildren(rowKids);
+            final spaced = _interleaveGap(safeKids, spacing, true, false);
+            return Row(
+              mainAxisSize: (!bounded || (inline && r.justifyContent != 'between'))
+                  ? MainAxisSize.min
+                  : MainAxisSize.max,
+              mainAxisAlignment: (!bounded && r.justifyContent == 'between')
+                  ? MainAxisAlignment.start
+                  : _flexMain(r.justifyContent),
+              crossAxisAlignment: _flexCross(r.alignItems, true),
+              textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+              children: spaced,
+            );
+          },
+        );
+      }
+      final spaced = _interleaveGap(rowKids, spacing, true, false);
       return Row(
         mainAxisSize: (inline && r.justifyContent != 'between') ? MainAxisSize.min : MainAxisSize.max,
         mainAxisAlignment: _flexMain(r.justifyContent),
@@ -2914,13 +3325,30 @@ class _AgBox extends StatelessWidget {
 
     // Default: Column (col)
     final spacing = r.gapY ?? (r.gap > 0 ? r.gap : r.spaceY);
-    final spaced = _interleaveGap(children, spacing, false, r.divideY);
-    return Column(
+    final spaced = _interleaveGap(_unwrapFlexChildren(children), spacing, false, r.divideY);
+    Widget col = Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: _flexMain(r.justifyContent),
       crossAxisAlignment: _flexCross(r.alignItems, false),
       children: spaced,
     );
+    if (r.overflowYScroll && (r.maxHeight != null || r.height is num)) {
+      col = SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        controller: agRef?.scrollController,
+        child: col,
+      );
+      if (onScroll != null) {
+        col = NotificationListener<ScrollNotification>(
+          onNotification: (ScrollNotification _) {
+            _callHandler(onScroll);
+            return false;
+          },
+          child: col,
+        );
+      }
+    }
+    return col;
   }
 
   Widget _buildGrid(int cols, double gx, double gy) {

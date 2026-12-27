@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Input, computed, effect, inject, signal, type OnChanges } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 
-declare namespace React { type ReactNode = any; type ReactElement = any; type CSSProperties = Record<string, any>; type FC<P = any> = (props: P) => any; type ComponentType<P = any> = any; type PointerEvent<T = any> = any; type MouseEvent<T = any> = any; type KeyboardEvent<T = any> = any; type ChangeEvent<T = any> = any; type FormEvent<T = any> = any; type FocusEvent<T = any> = any; type DragEvent<T = any> = any; type WheelEvent<T = any> = any; type TouchEvent<T = any> = any; type SyntheticEvent<T = any> = any; type RefObject<T = any> = { current: T | null }; type MutableRefObject<T = any> = { current: T }; type HTMLAttributes<T = any> = Record<string, any>; type ButtonHTMLAttributes<T = any> = Record<string, any>; type SVGProps<T = any> = Record<string, any>; }
-function cn(...inputs: any[]): string {
+declare namespace React { type ReactNode = any; type ReactElement = any; type ReactPortal = any; type ElementType<P = any> = any; type CSSProperties = Record<string, any>; type FC<P = any> = (props: P) => any; type ComponentType<P = any> = any; type ComponentProps<T = any> = any; type ComponentPropsWithoutRef<T = any> = any; type ComponentRef<T = any> = any; type Dispatch<A = any> = (value: A) => void; type SetStateAction<S = any> = S | ((prevState: S) => S); type PointerEvent<T = any> = any; type MouseEvent<T = any> = any; type KeyboardEvent<T = any> = any; type ChangeEvent<T = any> = any; type FormEvent<T = any> = any; type FocusEvent<T = any> = any; type DragEvent<T = any> = any; type WheelEvent<T = any> = any; type TouchEvent<T = any> = any; type ClipboardEvent<T = any> = any; type UIEvent<T = any> = any; type AnimationEvent<T = any> = any; type TransitionEvent<T = any> = any; type SyntheticEvent<T = any> = any; type RefObject<T = any> = { current: T | null }; type MutableRefObject<T = any> = { current: T }; type HTMLAttributes<T = any> = Record<string, any>; type ButtonHTMLAttributes<T = any> = Record<string, any>; type SVGProps<T = any> = Record<string, any>; }
+function __cn(...inputs: any[]): string {
   const out: string[] = [];
   const push = (v: any) => {
     if (!v) return;
@@ -13,45 +13,290 @@ function cn(...inputs: any[]): string {
   inputs.forEach(push);
   return out.join(' ');
 }
-const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const EASE_AFFECTUI = EASE_OUT_FAST;
-const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
-const EASE_AFFECTUI_SWEEP: [number, number, number, number] = [0.19, 1, 0.22, 1];
-const EASE_CHART: [number, number, number, number] = [0.32, 0.72, 0.24, 1];
-const EASE_CHART_GLIDE = EASE_CHART;
-const EASE_IN_OUT_SMOOTH: [number, number, number, number] = [0.4, 0, 0.2, 1];
-const EXIT_RATIO = 0.72;
+function __clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
+const __EASE_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const __EASE_TEXT: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
+const __EASE_SWEEP: [number, number, number, number] = [0.19, 1, 0.22, 1];
+const __EASE_CHART: [number, number, number, number] = [0.32, 0.72, 0.24, 1];
+const __EASE_SMOOTH: [number, number, number, number] = [0.4, 0, 0.2, 1];
+function __perceptualSpring(duration = 0.36, bounce = 0) {
+  const d = Math.max(0.08, duration);
+  const b = Math.max(-0.9, Math.min(0.9, bounce));
+  const omega = (2 * Math.PI) / d;
+  const stiffness = Number((omega * omega).toFixed(2));
+  const damping = Number((b >= 0 ? (4 * Math.PI * (1 - b)) / d : (4 * Math.PI) / (d * (1 + b))).toFixed(2));
+  return { type: 'spring' as const, duration: d, bounce: b, mass: 1, stiffness, damping };
+}
+function __prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+function __createCubicBezier(p1x: number, p1y: number, p2x: number, p2y: number): (t: number) => number {
+  const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+  const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0, t1 = 1; t2 = x;
+    for (let i = 0; i < 12 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2; else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+const __LN2_4 = 4 * Math.LN2;
+function __stepSpring(state: { x: number; v: number }, goal: number, halfLife: number, dt: number): { x: number; v: number } {
+  if (halfLife < 1e-4 || dt <= 0 || !Number.isFinite(goal)) return { x: goal, v: 0 };
+  const y = __LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return { x: decay * (j0 + j1 * dt) + goal, v: decay * (state.v - j1 * y * dt) };
+}
+function __springHalfLifeFromCfg(cfg: any, fallback = 0.095): number {
+  if (typeof cfg === 'number' && cfg > 0) return cfg;
+  if (cfg && typeof cfg === 'object') {
+    if (typeof cfg.stiffness === 'number' && cfg.stiffness > 0) {
+      const omega = Math.sqrt(cfg.stiffness / Math.max(0.05, Number(cfg.mass ?? 1)));
+      return Math.max(0.025, Math.min(0.32, __LN2_4 / (omega || 16)));
+    }
+    if (typeof cfg.duration === 'number' && cfg.duration > 0) return Math.max(0.025, cfg.duration * 0.32);
+  }
+  return fallback;
+}
+function __unwrapMV(v: any): any {
+  return v && typeof v === 'object' && typeof v.get === 'function' ? v.get() : v;
+}
+function __interpVal(t: number, a: any, b: any): any {
+  if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t;
+  const ma = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(a).trim());
+  const mb = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(b).trim());
+  if (ma && mb && ma[2] === mb[2]) {
+    const na = Number(ma[1]), nb = Number(mb[1]);
+    return `${Number((na + (nb - na) * t).toFixed(3))}${ma[2]}`;
+  }
+  return t < 0.5 ? a : b;
+}
+function __mapRange(v: number, inArr: number[], outArr: any[]): any {
+  if (!Array.isArray(inArr) || !Array.isArray(outArr) || inArr.length === 0 || outArr.length === 0) return v;
+  if (inArr.length === 1 || outArr.length === 1 || v <= inArr[0]) return outArr[0];
+  const last = Math.min(inArr.length, outArr.length) - 1;
+  if (v >= inArr[last]) return outArr[last];
+  for (let i = 0; i < last; i++) {
+    if (v >= inArr[i] && v <= inArr[i + 1]) {
+      const span = inArr[i + 1] - inArr[i];
+      const t = span === 0 ? 0 : __clamp01((v - inArr[i]) / span);
+      return __interpVal(t, outArr[i], outArr[i + 1]);
+    }
+  }
+  return outArr[last];
+}
+function __bindMotionValue<T = any>(init: T, readSig: () => T, writeSig: (v: T) => void) {
+  let cur: T = init;
+  const subs = new Set<(v: T) => void>();
+  const mv: any = {
+    __isMV: true,
+    __animStop: null as (() => void) | null,
+    get(): T { void readSig(); return cur; },
+    set(next: T): void { cur = next; writeSig(next); subs.forEach((cb) => cb(next)); },
+    on(ev: string, cb: (v: T) => void): () => void {
+      if (ev === 'change' && typeof cb === 'function') { subs.add(cb); return () => { subs.delete(cb); }; }
+      return () => {};
+    },
+    onChange(cb: (v: T) => void): () => void { return mv.on('change', cb); },
+    stop(): void { if (typeof mv.__animStop === 'function') mv.__animStop(); },
+    toString(): string { return String(mv.get()); },
+    valueOf(): any { return mv.get(); },
+  };
+  return mv;
+}
+function __createDerivedMotionValue<T = any>(sources: any[], computeFn: () => T) {
+  const subs = new Set<(v: T) => void>();
+  let unsubs: Array<() => void> = [];
+  const sync = () => {
+    if (subs.size > 0 && unsubs.length === 0) {
+      for (const s of sources) {
+        if (s && typeof s.on === 'function') {
+          unsubs.push(s.on('change', () => { const next = computeFn(); subs.forEach((cb) => cb(next)); }));
+        }
+      }
+    } else if (subs.size === 0 && unsubs.length > 0) {
+      unsubs.forEach((u) => u()); unsubs = [];
+    }
+  };
+  const mv: any = {
+    __isMV: true,
+    get(): T { return computeFn(); },
+    set(_v: T): void {},
+    on(ev: string, cb: (v: T) => void): () => void {
+      if (ev === 'change' && typeof cb === 'function') { subs.add(cb); sync(); return () => { subs.delete(cb); sync(); }; }
+      return () => {};
+    },
+    onChange(cb: (v: T) => void): () => void { return mv.on('change', cb); },
+    toString(): string { return String(mv.get()); },
+    valueOf(): any { return mv.get(); },
+  };
+  return mv;
+}
+function __makeSpringMV(source: any, cfg: any, makeMV: (init: any) => any, onDispose?: (fn: () => void) => void) {
+  const isSrcMV = source && typeof source === 'object' && typeof source.get === 'function' && typeof source.on === 'function';
+  const init = Number(isSrcMV ? source.get() : (source ?? 0));
+  const out = makeMV(init);
+  if (!isSrcMV) return out;
+  const hl = __springHalfLifeFromCfg(cfg, 0.095);
+  const st = { x: init, v: 0 };
+  let goal = init;
+  let raf = 0;
+  let lastTs = 0;
+  const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+  const unsub = source.on('change', (nextVal: any) => {
+    goal = Number(nextVal ?? 0);
+    if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+      stop(); st.x = goal; st.v = 0; out.set(goal); return;
+    }
+    if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) { out.set(goal); return; }
+    if (!raf) {
+      lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const tick = (ts: number) => {
+        const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const next = __stepSpring(st, goal, hl, dt);
+        st.x = next.x; st.v = next.v;
+        if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) {
+          st.x = goal; st.v = 0; raf = 0; out.set(goal); return;
+        }
+        out.set(st.x);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+  });
+  onDispose?.(() => { unsub(); stop(); });
+  return out;
+}
+function __makeTransformMV(source: any, inRangeOrFn: any, outRange?: any) {
+  const srcs = Array.isArray(source) ? source : [source];
+  return __createDerivedMotionValue(srcs, () => {
+    if (typeof inRangeOrFn === 'function') {
+      return Array.isArray(source) ? inRangeOrFn(source.map((s) => __unwrapMV(s))) : inRangeOrFn(__unwrapMV(source));
+    }
+    return __mapRange(Number(__unwrapMV(source) ?? 0), inRangeOrFn, outRange);
+  });
+}
+function __useMotionTemplate(strings: TemplateStringsArray | string[], ...vals: any[]) {
+  return __createDerivedMotionValue(vals, () => {
+    let out = '';
+    for (let i = 0; i < strings.length; i++) {
+      out += strings[i];
+      if (i < vals.length) out += String(__unwrapMV(vals[i]) ?? '');
+    }
+    return out;
+  });
+}
+function __animate(target: any, to: any, opts?: any) {
+  const isMV = target && typeof target === 'object' && typeof target.get === 'function' && typeof target.set === 'function';
+  if (isMV && typeof target.__animStop === 'function') target.__animStop();
+  let stopped = false;
+  let rafId = 0;
+  let resolveDone: (() => void) | null = null;
+  const donePromise = new Promise<void>((res) => { resolveDone = res; });
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+    if (isMV && target.__animStop === stop) target.__animStop = null;
+    resolveDone?.();
+  };
+  if (!isMV || typeof to !== 'number') {
+    if (isMV) target.set(to);
+    opts?.onComplete?.();
+    resolveDone?.();
+    return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+  }
+  const from = Number(target.get() ?? 0);
+  const durMs = Math.max(0, Number(opts?.duration ?? 0.32) * 1000);
+  if (__prefersReducedMotion() || durMs === 0 || Math.abs(to - from) < 1e-5 || typeof requestAnimationFrame !== 'function') {
+    target.set(to);
+    opts?.onUpdate?.(to);
+    opts?.onComplete?.();
+    resolveDone?.();
+    return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+  }
+  target.__animStop = stop;
+  const easeArr = Array.isArray(opts?.ease) && opts.ease.length === 4 ? opts.ease : null;
+  const easeFn = easeArr ? __createCubicBezier(easeArr[0], easeArr[1], easeArr[2], easeArr[3]) : __easeSilky;
+  const startTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const tick = (now: number) => {
+    if (stopped) return;
+    const t = __clamp01(Math.max(0, now - startTs) / durMs);
+    const cur = t >= 1 ? to : from + (to - from) * easeFn(t);
+    target.set(cur);
+    opts?.onUpdate?.(cur);
+    if (t >= 1) {
+      if (target.__animStop === stop) target.__animStop = null;
+      stopped = true;
+      opts?.onComplete?.();
+      resolveDone?.();
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+  rafId = requestAnimationFrame(tick);
+  return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+}
+function __fmtCountNum(n: number, target: number): string {
+  const dec = Number.isFinite(target) && !Number.isInteger(target) ? Math.min(4, (String(target).split('.')[1] || '').length) : 0;
+  return dec > 0 ? Number(n.toFixed(dec)).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : Math.round(n).toLocaleString('en-US');
+}
+const cn = __cn;
+const clamp01 = __clamp01;
+const EASE_OUT_FAST: [number, number, number, number] = __EASE_FAST;
+const EASE_AFFECTUI: [number, number, number, number] = __EASE_FAST;
+const EASE_AFFECTUI_TEXT: [number, number, number, number] = __EASE_TEXT;
+const EASE_AFFECTUI_SWEEP: [number, number, number, number] = __EASE_SWEEP;
+const EASE_CHART: [number, number, number, number] = __EASE_CHART;
+const EASE_CHART_GLIDE: [number, number, number, number] = __EASE_CHART;
+const EASE_IN_OUT_SMOOTH: [number, number, number, number] = __EASE_SMOOTH;
+const EXIT_RATIO = 0.68;
 const DECELERATION_NORMAL = 0.998;
-const DECELERATION_FAST = 0.992;
-function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring' as const, duration, bounce }; }
-const SPRING_CRISP = perceptualSpring(0.28, 0.04);
-const SPRING_SNAPPY = SPRING_CRISP;
-const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
-const SPRING_SHEET = perceptualSpring(0.36, 0);
-const SPRING_ZERO_BOUNCE = SPRING_SHEET;
-const SPRING_SOFT = perceptualSpring(0.42, 0.04);
-const SPRING_GENTLE = perceptualSpring(0.56, 0);
-const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
-const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
-function clamp01(v: number) { return Math.max(0, Math.min(1, v)); }
-function interpolateRange(v: number, inMin: number, inMax: number, outMin: number, outMax: number) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
-function perceptualScale(t: number) { return 0.96 + 0.04 * clamp01(t); }
-function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
-function opticalDuration(px: number) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
-function projectVelocity(v: number, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
-function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55) {
-  if (v >= min && v <= max) return v;
-  const over = v < min ? min - v : v - max;
-  const safeDim = Math.max(1e-3, dim);
-  const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
-  return v < min ? min - damped : max + damped;
-}
-function laggedStagger(i: number, total: number, opts?: any) {
-  const dur = opts?.itemDuration ?? 0.28;
-  const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
-  return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
-}
-function staggerFrom(i: number, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+const DECELERATION_FAST = 0.99;
+const perceptualSpring = __perceptualSpring;
+const SPRING_CRISP = __perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = __perceptualSpring(0.28, 0.04);
+const SPRING_MICRO_POP = __perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = __perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = __perceptualSpring(0.36, 0);
+const SPRING_SOFT = __perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = __perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: __EASE_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: __EASE_FAST };
+const prefersReducedMotion = __prefersReducedMotion;
+const createCubicBezier = __createCubicBezier;
+const easeAffectUI = __easeSilky;
+const stepCriticallyDampedSpring = __stepSpring;
+const useMotionTemplate = __useMotionTemplate;
+const animate = __animate;
+function interpolateRange(v: number, a: any, b: any, c?: any, d?: any): number { if (Array.isArray(a) && Array.isArray(b)) { const [inMin, inMax] = a, [outMin, outMax] = b; if (inMax === inMin) return outMin; let t = (v - inMin) / (inMax - inMin); if (c?.clamp !== false) t = __clamp01(t); const e = c?.easing ? c.easing(t) : t; return outMin + (outMax - outMin) * e; } const t = __clamp01((v - Number(a)) / ((Number(b) - Number(a)) || 1)); return Number(c) + t * (Number(d) - Number(c)); }
+function perceptualScale(t: number, from?: number, to?: number): number { const u = __clamp01(t); if (from === undefined || to === undefined) return 0.96 + 0.04 * u; return from > 0 && to > 0 ? from * Math.pow(to / from, u) : from + (to - from) * u; }
+function opticalDuration(distancePx: number, areaFraction = 0.15): number { const distTerm = Math.min(1, Math.max(0, Math.abs(distancePx)) / 480) * 140; const areaTerm = Math.min(1, Math.max(0, areaFraction)) * 90; return Math.round(Math.min(340, Math.max(110, 120 + distTerm + areaTerm))); }
+function projectVelocity(v: number, decel = 0.998): number { return ((v / 1000) * decel) / (1 - decel); }
+function rubberBandClamp(v: number, min: number, max: number, dim = 180, coeff = 0.55): number { if (v >= min && v <= max) return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
+function laggedStagger(i: number, total: number, opts?: any) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
+function staggerFrom(index: number, total = 1, opts?: any): number { if (typeof opts === 'number') return Math.abs(index - total) * opts; if (total <= 1) return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
 function buildSmoothPath(points: { x: number; y: number }[]): string {
   if (!points || points.length === 0) return '';
   if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
@@ -78,39 +323,80 @@ function buildSmoothPath(points: { x: number; y: number }[]): string {
   return d;
 }
 const __UNITLESS = new Set(['opacity','zIndex','fontWeight','lineHeight','flex','flexGrow','flexShrink','order','scale','scaleX','scaleY','pathLength','fillOpacity','strokeOpacity','stopOpacity','columnCount','gridRow','gridColumn']);
+const __TF_SHORTHANDS = new Set(['x','y','z','scale','scaleX','scaleY','rotate','rotateZ','rotateX','rotateY','skewX','skewY']);
+const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
+const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
 function __agStyle(base?: Record<string, any> | null, anim?: Record<string, any> | null): string {
-  const merged: Record<string, any> = { ...(base || {}) };
-  const tf: string[] = [];
-  if (merged.transform) tf.push(String(merged.transform));
-  if (anim && typeof anim === 'object') {
-    for (const [k, raw] of Object.entries(anim)) {
-      const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+  const merged: Record<string, any> = {};
+  const tfMap: Record<string, any> = {};
+  const tfBase: string[] = [];
+  const ingest = (src: Record<string, any> | null | undefined) => {
+    if (!src || typeof src !== 'object') return;
+    for (const [k, rawIn] of Object.entries(src)) {
+      const raw = __unwrapMV(rawIn);
+      const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
       if (v === undefined || v === null) continue;
-      if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
-      else if (k === 'y') tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
-      else if (k === 'scale') tf.push(`scale(${v})`);
-      else if (k === 'scaleX') tf.push(`scaleX(${v})`);
-      else if (k === 'scaleY') tf.push(`scaleY(${v})`);
-      else if (k === 'rotate' || k === 'rotateZ') tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
-      else if (k === 'rotateX') tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
-      else if (k === 'rotateY') tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+      if (typeof v === 'number' && Number.isNaN(v)) continue;
+      if (k === 'transform') { tfBase.length = 0; tfBase.push(String(v)); }
+      else if (__TF_SHORTHANDS.has(k)) tfMap[k] = v;
       else if (k === 'pathLength') { merged.strokeDasharray = '1 1'; merged.strokeDashoffset = String(1 - Number(v)); }
       else merged[k] = v;
     }
-    if (!merged.transition) merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+  };
+  ingest(base);
+  ingest(anim);
+  const tf: string[] = [...tfBase];
+  for (const [k, v] of Object.entries(tfMap)) {
+    if (k === 'x') tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'y') tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'z') tf.push(`translateZ(${typeof v === 'number' ? v + 'px' : v})`);
+    else if (k === 'scale') tf.push(`scale(${v})`);
+    else if (k === 'scaleX') tf.push(`scaleX(${v})`);
+    else if (k === 'scaleY') tf.push(`scaleY(${v})`);
+    else if (k === 'rotate' || k === 'rotateZ') tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'rotateX') tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'rotateY') tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'skewX') tf.push(`skewX(${typeof v === 'number' ? v + 'deg' : v})`);
+    else if (k === 'skewY') tf.push(`skewY(${typeof v === 'number' ? v + 'deg' : v})`);
+  }
+  if (anim && typeof anim === 'object' && !merged.transition) {
+    merged.transition = __prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION;
   }
   if (tf.length > 0) merged.transform = tf.join(' ');
   const parts: string[] = [];
   for (const [k, raw] of Object.entries(merged)) {
     if (raw === undefined || raw === null || raw === false) continue;
     if (k === 'cssText') { parts.push(String(raw)); continue; }
-    const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+    const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+    if (typeof val === 'number' && Number.isNaN(val)) continue;
     const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
     const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
     parts.push(`${cssKey}:${cssVal}`);
   }
   return parts.join(';');
 }
+function createAgMotionValue<T = any>(init: T) {
+  const sig = signal<T>(init);
+  return __bindMotionValue<T>(init, () => sig(), (v) => sig.set(v));
+}
+const useMotionValue = createAgMotionValue;
+function useSpring(src: any, cfg?: any) { return __makeSpringMV(src, cfg, createAgMotionValue); }
+const useTransform = __makeTransformMV;
+const React: any = {
+  Fragment: '#frag',
+  memo: (fn: any) => fn,
+  forwardRef: (fn: any) => fn,
+  useRef: <T = any>(init: T = null as any) => ({ current: init }),
+  useId: () => 'ag-' + Math.random().toString(36).slice(2, 8),
+  useState: <T = any>(init?: T | (() => T)): [T, (v: any) => void] => {
+    const s = signal<any>(typeof init === 'function' ? (init as any)() : init);
+    return [s(), (n: any) => { if (typeof n === 'function') s.update(n); else s.set(n); }];
+  },
+  useMemo: <T = any>(fn: () => T, _deps?: any[]) => fn(),
+  useCallback: <T = any>(fn: T, _deps?: any[]) => fn,
+  useEffect: (cb: () => any, _deps?: any[]) => { effect((onCleanup) => { const c = cb(); if (typeof c === 'function') onCleanup(c); }, { allowSignalWrites: true }); },
+  useLayoutEffect: (cb: () => any, _deps?: any[]) => { effect((onCleanup) => { const c = cb(); if (typeof c === 'function') onCleanup(c); }, { allowSignalWrites: true }); },
+};
 const __LUCIDE_ICONS: Record<string, Array<[string, Record<string, string>]>> = {
   "Activity": [["circle",{"cx":"12","cy":"12","r":"8"}]]
 };
@@ -213,7 +499,7 @@ function buildPoints(values: number[]): Point[] {
   const innerW = SVG_W - PAD_X * 2;
 
   return values.map((v, idx) => ({
-    x: PAD_X + (idx / (values.length - 1)) * innerW,
+    x: PAD_X + (idx / Math.max(1, values.length - 1)) * innerW,
     y: PAD_TOP + INNER_H - ((v - paddedMin) / paddedSpan) * INNER_H,
   }));
 }
@@ -239,15 +525,19 @@ function samplePointAt(pts: Point[], fractionalIdx: number): Point {
   selector: 'ag-live-metric-spark-cards',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: "<div [attr.class]=\"__ng_0()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex items-center gap-2\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_1())\" [innerHTML]=\"__lucideSvg(\"Activity\")\"></span><span class=\"text-[13.5px] font-medium tracking-[-0.012em] text-[var(--fg-strong)]\">Synchronized Telemetry\n            </span><span class=\"rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]\">{{ __ng_2() }}</span></div><div role=\"tablist\" aria-label=\"Telemetry timeframe\" class=\"inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--chart-tile)] p-0.5 text-[11.5px]\">@for (__r_4 of __nglist_3(); track $index; let __i_4 = $index) { <button type=\"button\" role=\"tab\" [attr.aria-selected]=\"__ng_4(__r_4, __i_4)\" (click)=\"__ngev_5($event, __r_4, __i_4)\" [attr.class]=\"__ng_6(__r_4, __i_4)\">@if (__ng_7(__r_4, __i_4)) { <span class=\"absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }<span>{{ __ng_8(__r_4, __i_4) }}</span></button> }</div></div><div class=\"grid grid-cols-1 overflow-hidden rounded-[10px] shadow-[var(--shadow-hairline)] sm:grid-cols-2\" (pointerleave)=\"__ngev_9($event)\">@for (__r_11 of __nglist_10(); track $index; let cellIdx = $index) { <div [attr.class]=\"__ng_11(__r_11, cellIdx)\"><div class=\"flex items-start justify-between gap-2\"><div><div class=\"flex items-center gap-1.5 text-[11.5px] text-[var(--fg-subtle)]\"><span class=\"h-1.5 w-1.5 rounded-full\" [attr.style]=\"__ngst_12(__r_11, cellIdx)\"></span><span>{{ __ng_13(__r_11, cellIdx) }}</span></div><div class=\"mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]\">@if (__ng_14(__r_11, cellIdx)) { <span class=\"font-mono-num\">{{ __ngnum_15(__r_11, cellIdx) }}</span> } @else { <span class=\"font-mono-num\">{{ __ngnum_16(__r_11, cellIdx) }}</span> }</div></div><div class=\"flex flex-col items-end\"><span [attr.class]=\"__ng_17(__r_11, cellIdx)\">{{ __ng_18(__r_11, cellIdx) }}</span><div class=\"mt-1 text-[10px] text-[var(--fg-subtle)]\">{{ __ng_19(__r_11, cellIdx) }}</div></div></div><div (pointermove)=\"__ngev_20($event, __r_11, cellIdx)\" (pointerdown)=\"__ngev_21($event, __r_11, cellIdx)\" (pointerleave)=\"__ngev_22($event, __r_11, cellIdx)\" class=\"relative mt-2.5 h-[62px] w-full cursor-crosshair touch-none select-none\"><svg [attr.viewBox]=\"__ng_23(__r_11, cellIdx)\" preserveAspectRatio=\"none\" class=\"block h-full w-full overflow-visible\" role=\"img\" [attr.aria-label]=\"__ng_24(__r_11, cellIdx)\"><defs><linearGradient [attr.id]=\"__ng_25(__r_11, cellIdx)\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" [attr.stopColor]=\"__ng_26(__r_11, cellIdx)\" stopOpacity=\"0.16\" /><stop offset=\"100%\" [attr.stopColor]=\"__ng_27(__r_11, cellIdx)\" stopOpacity=\"0\" /></linearGradient></defs>@for (__r_29 of __nglist_28(__r_11, cellIdx); track $index; let __i_29 = $index) { <line [attr.x1]=\"__ng_29(__r_11, cellIdx, __r_29, __i_29)\" [attr.x2]=\"__ng_30(__r_11, cellIdx, __r_29, __i_29)\" [attr.y1]=\"__ng_31(__r_11, cellIdx, __r_29, __i_29)\" [attr.y2]=\"__ng_32(__r_11, cellIdx, __r_29, __i_29)\" [attr.stroke]=\"__ng_33(__r_11, cellIdx, __r_29, __i_29)\" strokeWidth=\"1\" shapeRendering=\"crispEdges\" /> }<path [attr.d]=\"__ng_34(__r_11, cellIdx)\" [attr.fill]=\"__ng_35(__r_11, cellIdx)\" [attr.style]=\"__ngst_36(__r_11, cellIdx)\" /><path [attr.d]=\"__ng_37(__r_11, cellIdx)\" fill=\"none\" stroke=\"var(--surface)\" strokeWidth=\"4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" [attr.style]=\"__ngst_38(__r_11, cellIdx)\" /><path [attr.d]=\"__ng_39(__r_11, cellIdx)\" fill=\"none\" [attr.stroke]=\"__ng_40(__r_11, cellIdx)\" strokeWidth=\"1.75\" strokeLinecap=\"round\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" [attr.style]=\"__ngst_41(__r_11, cellIdx)\" /></svg>@if (__ng_42(__r_11, cellIdx)) { <div aria-hidden=\"true\" class=\"pointer-events-none absolute z-10 w-[1px] border-l border-dashed border-zinc-500/45 dark:border-zinc-400/45\" [attr.style]=\"__ngst_43(__r_11, cellIdx)\"></div> }<div aria-hidden=\"true\" class=\"pointer-events-none absolute z-20 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-[var(--surface)] shadow-[0_0_0_2px_var(--surface)]\" [attr.style]=\"__ngst_44(__r_11, cellIdx)\"></div>@if (__ng_45(__r_11, cellIdx)) { <div class=\"chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]\" [attr.style]=\"__ngst_46(__r_11, cellIdx)\"><div class=\"text-[10px] text-[var(--fg-subtle)]\">{{ __ng_47(__r_11, cellIdx) }}</div><div class=\"mt-1 flex items-center justify-between gap-2.5\"><span class=\"inline-flex items-center gap-1.5 text-[var(--fg-muted)]\"><span class=\"h-1.5 w-1.5 rounded-full\" [attr.style]=\"__ngst_48(__r_11, cellIdx)\"></span>{{ __ng_49(__r_11, cellIdx) }}</span><span [attr.class]=\"__ng_50(__r_11, cellIdx)\">{{ __ng_51(__r_11, cellIdx) }}</span></div></div> }</div><div class=\"mt-2.5 grid grid-cols-3 gap-1 border-t border-[var(--hairline)] pt-2 text-[10.5px]\"><div class=\"flex items-center justify-between sm:block\"><span class=\"text-[var(--fg-subtle)]\">Low </span><span class=\"font-medium text-[var(--fg-muted)]\">{{ __ng_52(__r_11, cellIdx) }}</span></div><div class=\"flex items-center justify-between sm:block sm:text-center\"><span class=\"text-[var(--fg-subtle)]\">Avg </span><span class=\"font-medium text-[var(--fg-muted)]\">{{ __ng_53(__r_11, cellIdx) }}</span></div><div class=\"flex items-center justify-between sm:block sm:text-right\"><span class=\"text-[var(--fg-subtle)]\">Peak </span><span class=\"font-medium text-[var(--fg)]\">{{ __ng_54(__r_11, cellIdx) }}</span></div></div></div> }</div></div>",
-  styles: ["\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n"],
+  template: "<div [attr.class]=\"__ng_0()\"><div class=\"mb-4 flex flex-wrap items-center justify-between gap-2\"><div class=\"flex items-center gap-2\"><span [attr.class]=\"cn('inline-flex items-center justify-center shrink-0', __ngic_1())\" [innerHTML]=\"__lucideSvg(\"Activity\")\"></span><span class=\"text-[13.5px] font-medium tracking-[-0.012em] text-[var(--fg-strong)]\">Synchronized Telemetry\n            </span><span class=\"rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]\">{{ __ng_2() }}</span></div><div role=\"tablist\" aria-label=\"Telemetry timeframe\" class=\"inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--chart-tile)] p-0.5 text-[11.5px]\">@for (__r_4 of __nglist_3(); track $index; let __i_4 = $index) { <button type=\"button\" role=\"tab\" [attr.aria-selected]=\"__ng_4(__r_4, __i_4)\" (click)=\"__ngev_5($event, __r_4, __i_4)\" [attr.class]=\"__ng_6(__r_4, __i_4)\">@if (__ng_7(__r_4, __i_4)) { <span class=\"absolute inset-0 -z-10 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]\"></span> }<span>{{ __ng_8(__r_4, __i_4) }}</span></button> }</div></div><div class=\"grid grid-cols-1 overflow-hidden rounded-[10px] shadow-[var(--shadow-hairline)] sm:grid-cols-2\" (pointerleave)=\"__ngev_9($event)\">@for (__r_11 of __nglist_10(); track $index; let cellIdx = $index) { <div [attr.class]=\"__ng_11(__r_11, cellIdx)\"><div class=\"flex items-start justify-between gap-2\"><div><div class=\"flex items-center gap-1.5 text-[11.5px] text-[var(--fg-subtle)]\"><span class=\"h-1.5 w-1.5 rounded-full\" [attr.style]=\"__ngst_12(__r_11, cellIdx)\"></span><span>{{ __ng_13(__r_11, cellIdx) }}</span></div><div class=\"mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]\">@if (__ng_14(__r_11, cellIdx)) { <span [attr.class]=\"__ngnumc_16(__r_11, cellIdx)\">{{ __ngnum_15(__r_11, cellIdx) }}</span> } @else { <span [attr.class]=\"__ngnumc_18(__r_11, cellIdx)\">{{ __ngnum_17(__r_11, cellIdx) }}</span> }</div></div><div class=\"flex flex-col items-end\"><span [attr.class]=\"__ng_19(__r_11, cellIdx)\">{{ __ng_20(__r_11, cellIdx) }}</span><div class=\"mt-1 text-[10px] text-[var(--fg-subtle)]\">{{ __ng_21(__r_11, cellIdx) }}</div></div></div><div (pointermove)=\"__ngev_22($event, __r_11, cellIdx)\" (pointerdown)=\"__ngev_23($event, __r_11, cellIdx)\" (pointerleave)=\"__ngev_24($event, __r_11, cellIdx)\" class=\"relative mt-2.5 h-[62px] w-full cursor-crosshair touch-none select-none\"><svg [attr.viewBox]=\"__ng_25(__r_11, cellIdx)\" preserveAspectRatio=\"none\" class=\"block h-full w-full overflow-visible\" role=\"img\" [attr.aria-label]=\"__ng_26(__r_11, cellIdx)\"><defs><linearGradient [attr.id]=\"__ng_27(__r_11, cellIdx)\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" [attr.stopColor]=\"__ng_28(__r_11, cellIdx)\" stopOpacity=\"0.16\" /><stop offset=\"100%\" [attr.stopColor]=\"__ng_29(__r_11, cellIdx)\" stopOpacity=\"0\" /></linearGradient></defs>@for (__r_31 of __nglist_30(__r_11, cellIdx); track $index; let __i_31 = $index) { <line [attr.x1]=\"__ng_31(__r_11, cellIdx, __r_31, __i_31)\" [attr.x2]=\"__ng_32(__r_11, cellIdx, __r_31, __i_31)\" [attr.y1]=\"__ng_33(__r_11, cellIdx, __r_31, __i_31)\" [attr.y2]=\"__ng_34(__r_11, cellIdx, __r_31, __i_31)\" [attr.stroke]=\"__ng_35(__r_11, cellIdx, __r_31, __i_31)\" strokeWidth=\"1\" shapeRendering=\"crispEdges\" /> }<path [attr.d]=\"__ng_36(__r_11, cellIdx)\" [attr.fill]=\"__ng_37(__r_11, cellIdx)\" [attr.style]=\"__ngst_38(__r_11, cellIdx)\" /><path [attr.d]=\"__ng_39(__r_11, cellIdx)\" fill=\"none\" stroke=\"var(--surface)\" strokeWidth=\"4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" [attr.style]=\"__ngst_40(__r_11, cellIdx)\" /><path [attr.d]=\"__ng_41(__r_11, cellIdx)\" fill=\"none\" [attr.stroke]=\"__ng_42(__r_11, cellIdx)\" strokeWidth=\"1.75\" strokeLinecap=\"round\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" [attr.style]=\"__ngst_43(__r_11, cellIdx)\" /></svg>@if (__ng_44(__r_11, cellIdx)) { <div aria-hidden=\"true\" class=\"pointer-events-none absolute z-10 w-[1px] border-l border-dashed border-zinc-500/45 dark:border-zinc-400/45\" [attr.style]=\"__ngst_45(__r_11, cellIdx)\"></div> }<div aria-hidden=\"true\" class=\"pointer-events-none absolute z-20 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-[var(--surface)] shadow-[0_0_0_2px_var(--surface)]\" [attr.style]=\"__ngst_46(__r_11, cellIdx)\"></div>@if (__ng_47(__r_11, cellIdx)) { <div class=\"chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]\" [attr.style]=\"__ngst_48(__r_11, cellIdx)\"><div class=\"text-[10px] text-[var(--fg-subtle)]\">{{ __ng_49(__r_11, cellIdx) }}</div><div class=\"mt-1 flex items-center justify-between gap-2.5\"><span class=\"inline-flex items-center gap-1.5 text-[var(--fg-muted)]\"><span class=\"h-1.5 w-1.5 rounded-full\" [attr.style]=\"__ngst_50(__r_11, cellIdx)\"></span>{{ __ng_51(__r_11, cellIdx) }}</span><span [attr.class]=\"__ng_52(__r_11, cellIdx)\">{{ __ng_53(__r_11, cellIdx) }}</span></div></div> }</div><div class=\"mt-2.5 grid grid-cols-3 gap-1 border-t border-[var(--hairline)] pt-2 text-[10.5px]\"><div class=\"flex items-center justify-between sm:block\"><span class=\"text-[var(--fg-subtle)]\">Low </span><span class=\"font-medium text-[var(--fg-muted)]\">{{ __ng_54(__r_11, cellIdx) }}</span></div><div class=\"flex items-center justify-between sm:block sm:text-center\"><span class=\"text-[var(--fg-subtle)]\">Avg </span><span class=\"font-medium text-[var(--fg-muted)]\">{{ __ng_55(__r_11, cellIdx) }}</span></div><div class=\"flex items-center justify-between sm:block sm:text-right\"><span class=\"text-[var(--fg-subtle)]\">Peak </span><span class=\"font-medium text-[var(--fg)]\">{{ __ng_56(__r_11, cellIdx) }}</span></div></div></div> }</div></div>",
+  styles: ["\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n\n\n@keyframes uiBlurRollIn {\n  from { opacity: 0; filter: blur(2px); transform: translateY(55%); }\n  to { opacity: 1; filter: blur(0); transform: translateY(0); }\n}\n@keyframes uiBlurRollOut {\n  from { opacity: 1; filter: blur(0); transform: translateY(0); }\n  to { opacity: 0; filter: blur(2px); transform: translateY(-55%); }\n}\n.ui-blur-roll-in { animation: uiBlurRollIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n.ui-blur-roll-out { animation: uiBlurRollOut 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n@keyframes uiShimmerText {\n  0% { background-position: 120% 0; }\n  100% { background-position: -120% 0; }\n}\n.ui-shimmer-text {\n  background: linear-gradient(110deg, rgba(15,23,42,0.46) 32%, rgba(15,23,42,0.92) 50%, rgba(15,23,42,0.46) 68%);\n  background-size: 240% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  animation: uiShimmerText 2.1s linear infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-blur-roll-in, .ui-blur-roll-out, .ui-shimmer-text { animation: none !important; }\n  .ui-shimmer-text { color: var(--fg-muted); background: none; -webkit-background-clip: border-box; background-clip: border-box; }\n}\n"],
 })
-export class LiveMetricSparkCardsComponent {
+export class LiveMetricSparkCardsComponent implements OnChanges {
   @Input() className = '';
   private readonly __destroyRef = inject(DestroyRef);
   private readonly __sanitizer = inject(DomSanitizer);
-  readonly cn = cn;
+  private readonly __inVer = signal(0);
+  private readonly __rollStore = new Map<string, { sig: any; cur: number; target: number; raf: number }>();
+  private readonly __swapStore = new Map<string, { sig: any; cur: string; timer: any }>();
+  readonly cn = __cn;
   readonly __copiedKey = signal<string | null>(null);
+  ngOnChanges(): void { this.__inVer.update((n) => n + 1); }
   readonly uid = 'ag-' + Math.random().toString(36).slice(2, 8);
   readonly range = signal<TimeRange>('1h');
   readonly setRange = (__next: any) => { if (typeof __next === 'function') this.range.update(__next); else this.range.set(__next); };
@@ -255,7 +545,7 @@ export class LiveMetricSparkCardsComponent {
   readonly setHoverIndex = (__next: any) => { if (typeof __next === 'function') this.hoverIndex.update(__next); else this.hoverIndex.set(__next); };
   readonly activeCardId = signal<SparkMetricConfig['id'] | null>(null);
   readonly setActiveCardId = (__next: any) => { if (typeof __next === 'function') this.activeCardId.update(__next); else this.activeCardId.set(__next); };
-  readonly computedMetrics = computed(() => ((() => {
+  readonly computedMetrics = computed(() => (void this.__inVer(), ((() => {
     return METRICS.map((metric) => {
       const data = metric.series[this.range()];
       const pts = buildPoints(data);
@@ -266,11 +556,12 @@ export class LiveMetricSparkCardsComponent {
       const avg = data.reduce((s, n) => s + n, 0) / data.length;
       return { metric, data, pts, linePath, areaPath, min, max, avg };
     });
-  })()));
-  readonly smoothIdx = computed(() => (this.activeIdx()));
-  readonly activeIdx = computed(() => (this.hoverIndex() ?? POINT_COUNT - 1));
-  readonly activeTimestamp = computed(() => (TIMESTAMPS[this.range()][this.activeIdx()]));
-  readonly isScrubbing = computed(() => (this.hoverIndex() !== null));
+  })())));
+  private readonly __sp_smoothIdx = this.__makeNgSpring(() => (this.activeIdx()), () => (Math.max(0.02, (Number(140) || 220) / 1000 * 0.32)), () => (0.01));
+  readonly smoothIdx = this.__sp_smoothIdx.sig;
+  readonly activeIdx = computed(() => (void this.__inVer(), (this.hoverIndex() ?? POINT_COUNT - 1)));
+  readonly activeTimestamp = computed(() => (void this.__inVer(), (TIMESTAMPS[this.range()][this.activeIdx()])));
+  readonly isScrubbing = computed(() => (void this.__inVer(), (this.hoverIndex() !== null)));
   readonly handlePointerMove = (
     cardId: SparkMetricConfig['id'],
     e: React.PointerEvent<HTMLDivElement>
@@ -292,6 +583,149 @@ export class LiveMetricSparkCardsComponent {
     this.setActiveCardId(null);
   };
   constructor() {
+    this.__destroyRef.onDestroy(() => {
+      this.__rollStore.forEach((e) => { if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf); });
+      this.__swapStore.forEach((e) => { if (e.timer) clearTimeout(e.timer); });
+    });
+    this.__sp_smoothIdx.start();
+  }
+  __makeNgSpring(getGoal: () => number, getHl: () => number, getPrec: () => number) {
+    let inited = false, raf = 0, goal = 0, lastTs = 0;
+    const st = { x: 0, v: 0 };
+    const rawSig = signal(0);
+    const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+    const out = computed(() => {
+      void this.__inVer();
+      const tracked = rawSig();
+      if (!inited) { const init = Number(getGoal() ?? 0); st.x = init; goal = init; inited = true; return init; }
+      return tracked;
+    });
+    const start = () => {
+      effect(() => {
+        void this.__inVer();
+        const nextGoal = Number(getGoal() ?? 0);
+        const hl = Math.max(0.015, Number(getHl() ?? 0.085));
+        const prec = Math.max(1e-5, Number(getPrec() ?? 0.002));
+        if (!inited) { st.x = nextGoal; st.v = 0; goal = nextGoal; inited = true; rawSig.set(nextGoal); return; }
+        goal = nextGoal;
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { stop(); st.x = nextGoal; st.v = 0; rawSig.set(nextGoal); return; }
+        if (Math.abs(st.x - nextGoal) <= prec && Math.abs(st.v) <= prec * 10) { if (rawSig() !== nextGoal) rawSig.set(nextGoal); return; }
+        if (!raf) {
+          lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (ts: number) => {
+            const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
+            const next = __stepSpring(st, goal, hl, dt); st.x = next.x; st.v = next.v;
+            if (Math.abs(st.x - goal) <= prec && Math.abs(st.v) <= prec * 10) { st.x = goal; st.v = 0; raf = 0; rawSig.set(goal); return; }
+            rawSig.set(st.x); raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
+        }
+      }, { allowSignalWrites: true });
+      this.__destroyRef.onDestroy(stop);
+    };
+    return { sig: out, start };
+  }
+  __makeNgPoint(getX: () => number, getY: () => number, getHl: () => number) {
+    let inited = false, raf = 0, gx = 0, gy = 0, lastTs = 0;
+    const sx = { x: 0, v: 0 }, sy = { x: 0, v: 0 };
+    const rawSig = signal({ x: 0, y: 0 });
+    const stop = () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); raf = 0; };
+    const out = computed(() => {
+      void this.__inVer();
+      const tracked = rawSig();
+      if (!inited) { const ix = Number(getX() ?? 0), iy = Number(getY() ?? 0); sx.x = ix; sy.x = iy; gx = ix; gy = iy; inited = true; return { x: ix, y: iy }; }
+      return tracked;
+    });
+    const start = () => {
+      effect(() => {
+        void this.__inVer();
+        const nx = Number(getX() ?? 0), ny = Number(getY() ?? 0), hl = Math.max(0.015, Number(getHl() ?? 0.065));
+        if (!inited) { sx.x = nx; sy.x = ny; gx = nx; gy = ny; inited = true; rawSig.set({ x: nx, y: ny }); return; }
+        gx = nx; gy = ny;
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') { stop(); sx.x = nx; sx.v = 0; sy.x = ny; sy.v = 0; rawSig.set({ x: nx, y: ny }); return; }
+        if (Math.abs(sx.x - nx) <= 0.02 && Math.abs(sy.x - ny) <= 0.02 && Math.abs(sx.v) <= 0.2 && Math.abs(sy.v) <= 0.2) { rawSig.set({ x: nx, y: ny }); return; }
+        if (!raf) {
+          lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (ts: number) => {
+            const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
+            const rx = __stepSpring(sx, gx, hl, dt), ry = __stepSpring(sy, gy, hl, dt);
+            sx.x = rx.x; sx.v = rx.v; sy.x = ry.x; sy.v = ry.v;
+            if (Math.abs(sx.x - gx) <= 0.02 && Math.abs(sy.x - gy) <= 0.02 && Math.abs(sx.v) <= 0.2 && Math.abs(sy.v) <= 0.2) { sx.x = gx; sx.v = 0; sy.x = gy; sy.v = 0; raf = 0; rawSig.set({ x: gx, y: gy }); return; }
+            rawSig.set({ x: sx.x, y: sy.x }); raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
+        }
+      }, { allowSignalWrites: true });
+      this.__destroyRef.onDestroy(stop);
+    };
+    return { sig: out, start };
+  }
+  __ngRollCount(k: string, raw: any, pre = '', suf = ''): string {
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return `${pre}${raw ?? ''}${suf}`;
+    let e = this.__rollStore.get(k);
+    if (!e) { e = { sig: signal(raw), cur: raw, target: raw, raf: 0 }; this.__rollStore.set(k, e); }
+    const disp = e.sig();
+    if (e.target !== raw) {
+      const from = e.cur; e.target = raw;
+      if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf);
+      const ref = e;
+      if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(raw - from) < 1e-6) {
+        e.cur = raw; e.raf = 0; queueMicrotask(() => ref.sig.set(raw));
+      } else {
+        const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (now: number) => {
+          const t = __clamp01((now - sTs) / 320);
+          const c = t >= 1 ? raw : from + (raw - from) * __easeSilky(t);
+          ref.cur = c; ref.sig.set(c);
+          ref.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+        };
+        e.raf = requestAnimationFrame(tick);
+      }
+    }
+    return `${pre}${__fmtCountNum(disp, raw)}${suf}`;
+  }
+  __ngRollCost(k: string, raw: any, dec = 2): string {
+    const next = Number(raw ?? 0);
+    if (!Number.isFinite(next)) return '$0.00';
+    let e = this.__rollStore.get(k);
+    if (!e) { e = { sig: signal(next), cur: next, target: next, raf: 0 }; this.__rollStore.set(k, e); }
+    const disp = e.sig();
+    if (e.target !== next) {
+      const from = e.cur; e.target = next;
+      if (e.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(e.raf);
+      const ref = e;
+      if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(next - from) < 1e-6) {
+        e.cur = next; e.raf = 0; queueMicrotask(() => ref.sig.set(next));
+      } else {
+        const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (now: number) => {
+          const t = __clamp01((now - sTs) / 320);
+          const c = t >= 1 ? next : from + (next - from) * __easeSilky(t);
+          ref.cur = c; ref.sig.set(c);
+          ref.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+        };
+        e.raf = requestAnimationFrame(tick);
+      }
+    }
+    return `$${Number(disp).toFixed(dec)}`;
+  }
+  __ngBlurState(k: string, rawTxt: any): { cur: string; prev: string | null; swapping: boolean } {
+    const next = String(rawTxt ?? '');
+    let e = this.__swapStore.get(k);
+    if (!e) { e = { sig: signal({ cur: next, prev: null as string | null, swapping: false }), cur: next, timer: 0 }; this.__swapStore.set(k, e); }
+    const st = e.sig();
+    if (e.cur !== next) {
+      const old = e.cur; e.cur = next;
+      if (e.timer) clearTimeout(e.timer);
+      const ref = e;
+      if (__prefersReducedMotion()) {
+        queueMicrotask(() => ref.sig.set({ cur: next, prev: null, swapping: false }));
+      } else {
+        queueMicrotask(() => ref.sig.set({ cur: next, prev: old, swapping: true }));
+        e.timer = setTimeout(() => { ref.timer = 0; ref.sig.set({ cur: ref.cur, prev: null, swapping: false }); }, 260);
+      }
+    }
+    return st;
   }
   __lucideSvg(name: string): SafeHtml {
     const nodes = __LUCIDE_ICONS[name] || [];
@@ -311,10 +745,10 @@ export class LiveMetricSparkCardsComponent {
   __btnCls(v = 'secondary', sz = 'sm', extra = ''): string {
     const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
     const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
-    return cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, extra);
+    return __cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, extra);
   }
   __ngswCls(checked: boolean): string {
-    return cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start');
+    return __cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start');
   }
   __copyText(txt: string): void {
     navigator?.clipboard?.writeText?.(txt);
@@ -376,56 +810,58 @@ export class LiveMetricSparkCardsComponent {
   __ngst_12(__r_11: any, cellIdx: any) { return __agStyle({ backgroundColor: __r_11.metric.stroke }, null); }
   __ng_13(__r_11: any, cellIdx: any) { return (__r_11.metric.label); }
   __ng_14(__r_11: any, cellIdx: any) { return (__r_11.metric.kind === 'cost'); }
-  __ngnum_15(__r_11: any, cellIdx: any) { const v = __r_11.value; return `${"$"}${typeof v === 'number' ? (v.toFixed(2)) : v}${""}`; }
-  __ngnum_16(__r_11: any, cellIdx: any) { const v = __r_11.value; return `${""}${typeof v === 'number' ? (v.toLocaleString('en-US')) : v}${__r_11.metric.suffix}`; }
-  __ng_17(__r_11: any, cellIdx: any) { return (cn(
+  __ngnum_15(__r_11: any, cellIdx: any) { return this.__ngRollCost("15:" + [(typeof __r_11 === 'number' || typeof __r_11 === 'string' ? __r_11 : ''), (typeof cellIdx === 'number' || typeof cellIdx === 'string' ? cellIdx : '')].join(':'), __r_11.value, 2); }
+  __ngnumc_16(__r_11: any, cellIdx: any) { return __cn('font-mono-num tabular-nums', ""); }
+  __ngnum_17(__r_11: any, cellIdx: any) { return this.__ngRollCount("17:" + [(typeof __r_11 === 'number' || typeof __r_11 === 'string' ? __r_11 : ''), (typeof cellIdx === 'number' || typeof cellIdx === 'string' ? cellIdx : '')].join(':'), __r_11.value, "", __r_11.metric.suffix); }
+  __ngnumc_18(__r_11: any, cellIdx: any) { return __cn('font-mono-num tabular-nums', ""); }
+  __ng_19(__r_11: any, cellIdx: any) { return (cn(
                           'rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium',
                           __r_11.deltaTone
                         )); }
-  __ng_18(__r_11: any, cellIdx: any) { return (__r_11.deltaPct > 0 ? `+${__r_11.deltaPct}%` : `${__r_11.deltaPct}%`); }
-  __ng_19(__r_11: any, cellIdx: any) { return (this.isScrubbing() ? this.activeTimestamp() : 'vs avg'); }
-  __ngev_20($event: any, __r_11: any, cellIdx: any) { return ((e) => this.handlePointerMove(__r_11.metric.id, e))($event); }
-  __ngev_21($event: any, __r_11: any, cellIdx: any) { return ((e) => this.handlePointerMove(__r_11.metric.id, e))($event); }
-  __ngev_22($event: any, __r_11: any, cellIdx: any) { return (() => this.setActiveCardId(null))($event); }
-  __ng_23(__r_11: any, cellIdx: any) { return (`0 0 ${SVG_W} ${SVG_H}`); }
-  __ng_24(__r_11: any, cellIdx: any) { return (`${__r_11.metric.label} sparkline`); }
-  __ng_25(__r_11: any, cellIdx: any) { return (__r_11.gradId); }
-  __ng_26(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
-  __ng_27(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
-  __nglist_28(__r_11: any, cellIdx: any) {
+  __ng_20(__r_11: any, cellIdx: any) { return (__r_11.deltaPct > 0 ? `+${__r_11.deltaPct}%` : `${__r_11.deltaPct}%`); }
+  __ng_21(__r_11: any, cellIdx: any) { return (this.isScrubbing() ? this.activeTimestamp() : 'vs avg'); }
+  __ngev_22($event: any, __r_11: any, cellIdx: any) { return ((e) => this.handlePointerMove(__r_11.metric.id, e))($event); }
+  __ngev_23($event: any, __r_11: any, cellIdx: any) { return ((e) => this.handlePointerMove(__r_11.metric.id, e))($event); }
+  __ngev_24($event: any, __r_11: any, cellIdx: any) { return (() => this.setActiveCardId(null))($event); }
+  __ng_25(__r_11: any, cellIdx: any) { return (`0 0 ${SVG_W} ${SVG_H}`); }
+  __ng_26(__r_11: any, cellIdx: any) { return (`${__r_11.metric.label} sparkline`); }
+  __ng_27(__r_11: any, cellIdx: any) { return (__r_11.gradId); }
+  __ng_28(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
+  __ng_29(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
+  __nglist_30(__r_11: any, cellIdx: any) {
     return (GRID_FRACTIONS || []).map((fraction: any, __idx: number) => {
                         const y = PAD_TOP + INNER_H * fraction;
                         const isZero = fraction === 1;
                         return { __br: 0, fraction, y, isZero, __idx };
                       });
   }
-  __ng_29(__r_11: any, cellIdx: any, __r_29: any, __i_29: any) { return (PAD_X); }
-  __ng_30(__r_11: any, cellIdx: any, __r_29: any, __i_29: any) { return (SVG_W - PAD_X); }
-  __ng_31(__r_11: any, cellIdx: any, __r_29: any, __i_29: any) { return (__r_29.y); }
-  __ng_32(__r_11: any, cellIdx: any, __r_29: any, __i_29: any) { return (__r_29.y); }
-  __ng_33(__r_11: any, cellIdx: any, __r_29: any, __i_29: any) { return (__r_29.isZero ? 'var(--chart-axis-zero)' : 'var(--chart-grid)'); }
-  __ng_34(__r_11: any, cellIdx: any) { return (__r_11.areaPath); }
-  __ng_35(__r_11: any, cellIdx: any) { return (`url(#${__r_11.gradId})`); }
-  __ngst_36(__r_11: any, cellIdx: any) { return __agStyle(null, { opacity: 1 }); }
-  __ng_37(__r_11: any, cellIdx: any) { return (__r_11.linePath); }
-  __ngst_38(__r_11: any, cellIdx: any) { return __agStyle(null, { pathLength: 1 }); }
+  __ng_31(__r_11: any, cellIdx: any, __r_31: any, __i_31: any) { return (PAD_X); }
+  __ng_32(__r_11: any, cellIdx: any, __r_31: any, __i_31: any) { return (SVG_W - PAD_X); }
+  __ng_33(__r_11: any, cellIdx: any, __r_31: any, __i_31: any) { return (__r_31.y); }
+  __ng_34(__r_11: any, cellIdx: any, __r_31: any, __i_31: any) { return (__r_31.y); }
+  __ng_35(__r_11: any, cellIdx: any, __r_31: any, __i_31: any) { return (__r_31.isZero ? 'var(--chart-axis-zero)' : 'var(--chart-grid)'); }
+  __ng_36(__r_11: any, cellIdx: any) { return (__r_11.areaPath); }
+  __ng_37(__r_11: any, cellIdx: any) { return (`url(#${__r_11.gradId})`); }
+  __ngst_38(__r_11: any, cellIdx: any) { return __agStyle(null, { opacity: 1 }); }
   __ng_39(__r_11: any, cellIdx: any) { return (__r_11.linePath); }
-  __ng_40(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
-  __ngst_41(__r_11: any, cellIdx: any) { return __agStyle(null, { pathLength: 1 }); }
-  __ng_42(__r_11: any, cellIdx: any) { return (this.isScrubbing()); }
-  __ngst_43(__r_11: any, cellIdx: any) { return __agStyle({
+  __ngst_40(__r_11: any, cellIdx: any) { return __agStyle(null, { pathLength: 1 }); }
+  __ng_41(__r_11: any, cellIdx: any) { return (__r_11.linePath); }
+  __ng_42(__r_11: any, cellIdx: any) { return (__r_11.metric.stroke); }
+  __ngst_43(__r_11: any, cellIdx: any) { return __agStyle(null, { pathLength: 1 }); }
+  __ng_44(__r_11: any, cellIdx: any) { return (this.isScrubbing()); }
+  __ngst_45(__r_11: any, cellIdx: any) { return __agStyle({
                           left: `${__r_11.leftPct}%`,
                           top: `${(PAD_TOP / SVG_H) * 100}%`,
                           bottom: `${(PAD_BOTTOM / SVG_H) * 100}%`,
                         }, null); }
-  __ngst_44(__r_11: any, cellIdx: any) { return __agStyle({
+  __ngst_46(__r_11: any, cellIdx: any) { return __agStyle({
                         left: `${__r_11.leftPct}%`,
                         top: `${__r_11.topPct}%`,
                         borderColor: __r_11.metric.stroke,
                         opacity: this.isScrubbing() ? 1 : 0.9,
                       }, null); }
-  __ng_45(__r_11: any, cellIdx: any) { return (__r_11.showPopover); }
-  __ngst_46(__r_11: any, cellIdx: any) { return __agStyle({
+  __ng_47(__r_11: any, cellIdx: any) { return (__r_11.showPopover); }
+  __ngst_48(__r_11: any, cellIdx: any) { return __agStyle({
                           left:
                             __r_11.tooltipSide === 'left'
                               ? `calc(${__r_11.leftPct}% - 12px)`
@@ -434,10 +870,10 @@ export class LiveMetricSparkCardsComponent {
                           transform:
                             __r_11.tooltipSide === 'left' ? 'translateX(-100%)' : 'translateX(0)',
                         }, null); }
-  __ng_47(__r_11: any, cellIdx: any) { return (this.activeTimestamp()); }
-  __ngst_48(__r_11: any, cellIdx: any) { return __agStyle({ backgroundColor: __r_11.metric.stroke }, null); }
-  __ng_49(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.value)); }
-  __ng_50(__r_11: any, cellIdx: any) { return (cn(
+  __ng_49(__r_11: any, cellIdx: any) { return (this.activeTimestamp()); }
+  __ngst_50(__r_11: any, cellIdx: any) { return __agStyle({ backgroundColor: __r_11.metric.stroke }, null); }
+  __ng_51(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.value)); }
+  __ng_52(__r_11: any, cellIdx: any) { return (cn(
                               'text-[10px] font-medium',
                               __r_11.deltaPct === 0
                                 ? 'text-[var(--fg-subtle)]'
@@ -445,8 +881,8 @@ export class LiveMetricSparkCardsComponent {
                                   ? 'text-emerald-600 dark:text-emerald-400'
                                   : 'text-amber-600 dark:text-amber-300'
                             )); }
-  __ng_51(__r_11: any, cellIdx: any) { return (__r_11.deltaPct > 0 ? `+${__r_11.deltaPct}%` : `${__r_11.deltaPct}%`); }
-  __ng_52(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.min)); }
-  __ng_53(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.avg)); }
-  __ng_54(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.max)); }
+  __ng_53(__r_11: any, cellIdx: any) { return (__r_11.deltaPct > 0 ? `+${__r_11.deltaPct}%` : `${__r_11.deltaPct}%`); }
+  __ng_54(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.min)); }
+  __ng_55(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.avg)); }
+  __ng_56(__r_11: any, cellIdx: any) { return (__r_11.metric.formatCompact(__r_11.max)); }
 }

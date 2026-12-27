@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ListChecks,
@@ -9,7 +9,7 @@ import {
   Trash2,
   FastForward,
 } from 'lucide-react';
-import type { AgentPlanProps } from '../../foundations/types/agent';
+import type { AgentPlanProps, PlanPhase, PlanStep } from '../../foundations/types/agent';
 import { cn, EASE_OUT_FAST, perceptualSpring } from '../../foundations/lib/utils';
 import { SpinnerRing, ToolBadgeCluster } from '../../foundations/components/ToolIcons';
 import {
@@ -20,12 +20,39 @@ import {
   ShimmerText,
 } from '../../foundations/components/ui/primitives';
 
-export const AgentPlan: React.FC<AgentPlanProps> = ({
-  title,
+export interface StandaloneAgentPlanProps extends Partial<AgentPlanProps> {
+  title?: string;
+  estimatedTime?: string;
+  steps?: PlanStep[];
+  phase?: PlanPhase;
+  elapsedSec?: number;
+  onRun?: () => void;
+  onCancel?: () => void;
+  onRetryStep?: (stepId: string) => void;
+  onSkipStep?: (stepId: string) => void;
+  onRunAgain?: () => void;
+  onEditStep?: (stepId: string, title: string) => void;
+  onRemoveStep?: (stepId: string) => void;
+  onAddStep?: (title: string) => void;
+  className?: string;
+}
+
+const DEFAULT_PLAN_STEPS: PlanStep[] = [
+  { id: 's1', title: 'Pull Q3 revenue and ARR', status: 'pending', tools: ['sheet', 'stripe'] },
+  { id: 's2', title: 'Summarize product launches', status: 'pending', tools: ['doc'] },
+  { id: 's3', title: 'Draft the board memo', status: 'pending', tools: ['doc'] },
+  { id: 's4', title: 'Build the KPI slides', status: 'pending', tools: ['slides', 'chart'] },
+  { id: 's5', title: 'Send the draft to Maya for review', status: 'pending', tools: ['mail'] },
+];
+
+const DEFAULT_STEP_DURATIONS = [1.4, 1.8, 1.6, 1.7, 1.3];
+
+export const AgentPlan: React.FC<StandaloneAgentPlanProps> = ({
+  title = 'Prepare the Q3 board update',
   estimatedTime = '~2 min',
-  steps,
-  phase,
-  elapsedSec = 0,
+  steps: controlledSteps = undefined,
+  phase: controlledPhase = undefined,
+  elapsedSec: controlledElapsedSec = undefined,
   onRun,
   onCancel,
   onRetryStep,
@@ -35,9 +62,143 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
   onRemoveStep,
   onAddStep,
   className,
-}) => {
+} = {}) => {
+  const isUncontrolled = controlledSteps === undefined && controlledPhase === undefined;
+  const [internalSteps, setInternalSteps] = useState<PlanStep[]>(DEFAULT_PLAN_STEPS);
+  const [internalPhase, setInternalPhase] = useState<PlanPhase>('review');
+  const [internalElapsedSec, setInternalElapsedSec] = useState<number>(0);
+  const runStartMsRef = useRef<number>(0);
+  const stepStartMsRef = useRef<number>(0);
+
+  const steps = controlledSteps ?? internalSteps;
+  const phase = controlledPhase ?? internalPhase;
+  const elapsedSec = controlledElapsedSec ?? internalElapsedSec;
+
   const [newStepText, setNewStepText] = useState('');
   const [adding, setAdding] = useState(false);
+
+  useEffect(() => {
+    if (!isUncontrolled || internalPhase !== 'running') return;
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const now = performance.now();
+      setInternalElapsedSec((now - runStartMsRef.current) / 1000);
+      setInternalSteps((prev) => {
+        const idx = prev.findIndex((s) => s.status === 'running');
+        if (idx === -1) return prev;
+        const target = DEFAULT_STEP_DURATIONS[idx] ?? 1.5;
+        const stepElapsed = (now - stepStartMsRef.current) / 1000;
+        if (stepElapsed < target) {
+          return prev.map((s, i) =>
+            i === idx ? { ...s, durationSec: Number(stepElapsed.toFixed(1)) } : s
+          );
+        }
+        const nextIdx = prev.findIndex((s, i) => i > idx && s.status === 'pending');
+        stepStartMsRef.current = now;
+        if (nextIdx === -1) {
+          setInternalPhase('done');
+          return prev.map((s, i) => (i === idx ? { ...s, status: 'done', durationSec: target } : s));
+        }
+        return prev.map((s, i) => {
+          if (i === idx) return { ...s, status: 'done', durationSec: target };
+          if (i === nextIdx) return { ...s, status: 'running', durationSec: 0.0 };
+          return s;
+        });
+      });
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [isUncontrolled, internalPhase]);
+
+  const effectiveOnEditStep = isUncontrolled
+    ? (stepId: string, nextTitle: string) => {
+        setInternalSteps((prev) => prev.map((s) => (s.id === stepId ? { ...s, title: nextTitle } : s)));
+        onEditStep?.(stepId, nextTitle);
+      }
+    : onEditStep;
+
+  const effectiveOnRemoveStep = isUncontrolled
+    ? (stepId: string) => {
+        setInternalSteps((prev) => prev.filter((s) => s.id !== stepId));
+        onRemoveStep?.(stepId);
+      }
+    : onRemoveStep;
+
+  const effectiveOnAddStep = isUncontrolled
+    ? (stepTitle: string) => {
+        setInternalSteps((prev) => [
+          ...prev,
+          { id: `step-${Date.now()}`, title: stepTitle, status: 'pending', tools: ['sparkle'] },
+        ]);
+        onAddStep?.(stepTitle);
+      }
+    : onAddStep;
+
+  const effectiveOnRun = () => {
+    if (isUncontrolled) {
+      const now = performance.now();
+      runStartMsRef.current = now;
+      stepStartMsRef.current = now;
+      setInternalElapsedSec(0);
+      setInternalPhase('running');
+      setInternalSteps((prev) =>
+        prev.map((s, i) => ({
+          ...s,
+          status: i === 0 ? 'running' : 'pending',
+          durationSec: i === 0 ? 0.0 : undefined,
+          error: undefined,
+        }))
+      );
+    }
+    onRun?.();
+  };
+
+  const effectiveOnCancel = () => {
+    if (isUncontrolled) {
+      setInternalPhase('cancelled');
+    }
+    onCancel?.();
+  };
+
+  const effectiveOnRunAgain = () => {
+    if (isUncontrolled) {
+      setInternalSteps((prev) =>
+        prev.map((s) => ({ ...s, status: 'pending', durationSec: undefined, error: undefined }))
+      );
+      setInternalPhase('review');
+      setInternalElapsedSec(0);
+    }
+    onRunAgain?.();
+  };
+
+  const effectiveOnRetryStep = isUncontrolled
+    ? (stepId: string) => {
+        stepStartMsRef.current = performance.now();
+        setInternalSteps((prev) =>
+          prev.map((s) =>
+            s.id === stepId ? { ...s, status: 'running', durationSec: 0.0, error: undefined } : s
+          )
+        );
+        setInternalPhase('running');
+        onRetryStep?.(stepId);
+      }
+    : onRetryStep;
+
+  const effectiveOnSkipStep = isUncontrolled
+    ? (stepId: string) => {
+        stepStartMsRef.current = performance.now();
+        setInternalSteps((prev) => {
+          const idx = prev.findIndex((s) => s.id === stepId);
+          const nextPending = prev.findIndex((s, i) => i > idx && s.status === 'pending');
+          setInternalPhase(nextPending === -1 ? 'done' : 'running');
+          return prev.map((s, i) => {
+            if (i === idx) return { ...s, status: 'skipped', error: undefined };
+            if (i === nextPending) return { ...s, status: 'running', durationSec: 0.0 };
+            return s;
+          });
+        });
+        onSkipStep?.(stepId);
+      }
+    : onSkipStep;
 
   const runningIdx = steps.findIndex((s) => s.status === 'running');
   const failedIdx = steps.findIndex((s) => s.status === 'failed');
@@ -51,7 +212,7 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
     e.preventDefault();
     const trimmed = newStepText.trim();
     if (!trimmed) return;
-    onAddStep?.(trimmed);
+    effectiveOnAddStep?.(trimmed);
     setNewStepText('');
     setAdding(false);
   };
@@ -144,11 +305,11 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
                   {/* Step Content */}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      {phase === 'review' && onEditStep ? (
+                      {phase === 'review' && effectiveOnEditStep ? (
                         <input
                           type="text"
                           value={step.title}
-                          onChange={(e) => onEditStep(step.id, e.target.value)}
+                          onChange={(e) => effectiveOnEditStep(step.id, e.target.value)}
                           aria-label={`Step ${index + 1}`}
                           className="w-full bg-transparent text-[13px] text-[var(--fg)] outline-none focus:text-sky-700 dark:focus:text-sky-300"
                         />
@@ -176,10 +337,10 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
                         {phase === 'review' && step.tools && (
                           <ToolBadgeCluster tools={step.tools} size="xs" />
                         )}
-                        {phase === 'review' && onRemoveStep && steps.length > 1 && (
+                        {phase === 'review' && effectiveOnRemoveStep && steps.length > 1 && (
                           <button
                             type="button"
-                            onClick={() => onRemoveStep(step.id)}
+                            onClick={() => effectiveOnRemoveStep(step.id)}
                             aria-label="Remove step"
                             className="relative cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] opacity-0 transition-opacity after:absolute after:-inset-1 hover:text-rose-500 group-hover:opacity-100"
                           >
@@ -209,7 +370,7 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
           </AnimatePresence>
         </ol>
 
-        <FoldPanel open={phase === 'review' && Boolean(onAddStep)}>
+        <FoldPanel open={phase === 'review' && Boolean(effectiveOnAddStep)}>
           <div className="mt-1.5 pl-1.5">
             {adding ? (
               <form onSubmit={handleAddSubmit} className="flex items-center gap-1.5">
@@ -254,10 +415,10 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
               Ready · {estimatedTime}
             </span>
             <div className="flex items-center gap-1.5">
-              <Button variant="ghost" size="sm" onClick={onCancel}>
+              <Button variant="ghost" size="sm" onClick={effectiveOnCancel}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={onRun}>
+              <Button variant="primary" size="sm" onClick={effectiveOnRun}>
                 Run plan
                 <Play className="h-2.5 w-2.5 translate-x-[0.5px] fill-current" />
               </Button>
@@ -286,14 +447,14 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
               Stopped · step {failedIdx + 1} failed
             </span>
             <div className="flex items-center gap-1.5">
-              {onSkipStep && (
-                <Button size="xs" variant="ghost" onClick={() => onSkipStep(steps[failedIdx].id)}>
+              {effectiveOnSkipStep && (
+                <Button size="xs" variant="ghost" onClick={() => effectiveOnSkipStep(steps[failedIdx].id)}>
                   <FastForward className="h-3 w-3" />
                   Skip
                 </Button>
               )}
-              {onRetryStep && (
-                <Button size="xs" variant="primary" onClick={() => onRetryStep(steps[failedIdx].id)}>
+              {effectiveOnRetryStep && (
+                <Button size="xs" variant="primary" onClick={() => effectiveOnRetryStep(steps[failedIdx].id)}>
                   <RotateCcw className="h-3 w-3" />
                   Retry step
                 </Button>
@@ -308,7 +469,7 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
               <DrawCheckCircle checked size={15} />
               Done in <AnimatedCount value={Math.max(1, Math.round(elapsedSec))} suffix="s" />
             </span>
-            <Button size="xs" variant="secondary" onClick={onRunAgain}>
+            <Button size="xs" variant="secondary" onClick={effectiveOnRunAgain}>
               <RotateCcw className="h-3 w-3" />
               Run again
             </Button>
@@ -318,7 +479,7 @@ export const AgentPlan: React.FC<AgentPlanProps> = ({
         {phase === 'cancelled' && (
           <>
             <span className="text-[12px] text-[var(--fg-subtle)]">Plan cancelled</span>
-            <Button size="xs" variant="secondary" onClick={onRunAgain}>
+            <Button size="xs" variant="secondary" onClick={effectiveOnRunAgain}>
               Restore
             </Button>
           </>

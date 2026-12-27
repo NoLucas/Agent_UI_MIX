@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -904,6 +1037,41 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+interface __RnSpringDamperState {
+  x: number;
+  v: number;
+}
+
+const __RN_LN2_4 = 4 * Math.LN2;
+
+function __stepCriticallyDampedSpring(
+  state: __RnSpringDamperState,
+  goal: number,
+  halfLife: number,
+  dt: number
+): __RnSpringDamperState {
+  if (!Number.isFinite(goal)) return state;
+  if (!Number.isFinite(state.x) || halfLife < 1e-4 || dt <= 0) {
+    return { x: goal, v: 0 };
+  }
+  const y = __RN_LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return {
+    x: decay * (j0 + j1 * dt) + goal,
+    v: decay * (state.v - j1 * y * dt),
+  };
+}
+
+const stepCriticallyDampedSpring = __stepCriticallyDampedSpring;
+
 function __resolveLucideProps(
   sizeProp: number | string | undefined,
   colorProp: string | undefined,
@@ -996,23 +1164,61 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function useCriticallyDampedValue(target: number, _halfLifeSec = 0.085, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
+function __useRnCriticallyDampedValue(
+  target: number,
+  halfLifeSec = 0.085,
+  precision = 0.002
+): number {
+  const stateRef = useRef<__RnSpringDamperState>({ x: target, v: 0 });
+  const [val, setVal] = useState<number>(target);
+
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      stateRef.current = { x: target, v: 0 };
+      setVal(target);
+      return undefined;
+    }
+    const eps = Math.max(1e-6, precision);
+    if (
+      Math.abs(stateRef.current.x - target) <= eps &&
+      Math.abs(stateRef.current.v) <= eps * 10
+    ) {
+      stateRef.current = { x: target, v: 0 };
+      setVal((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    let raf = 0;
+    let lastTs = __rnNow();
+    const tick = () => {
+      const now = __rnNow();
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const next = __stepCriticallyDampedSpring(stateRef.current, target, halfLifeSec, dt);
+      stateRef.current = next;
+      if (Math.abs(next.x - target) <= eps && Math.abs(next.v) <= eps * 10) {
+        stateRef.current = { x: target, v: 0 };
+        setVal(target);
+        return;
+      }
+      setVal(next.x);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, halfLifeSec, precision]);
+
   return val;
 }
-function useOlaValue(target: number, _durationMs = 220, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
-  return val;
-}
-function useOlaPoint(x: number, y: number, _durationMs = 200): { x: number; y: number } {
-  const [pt, setPt] = useState({ x, y });
-  useEffect(() => { setPt({ x, y }); }, [x, y]);
-  return pt;
+
+function useOlaValue(
+  target: number,
+  durationMs = 220,
+  precision = 0.002
+): number {
+  const halfLifeSec = Math.max(0.018, (durationMs / 1000) * 0.36);
+  return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
 }
 
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1075,7 +1281,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1368,12 +1574,12 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11.5px] text-[var(--fg-subtle)]"])}>
             · Drag divider or double-click to snap 50/50
           </Text></View>
-<View style={__tw("flex items-center gap-1.5").viewStyle}><View style={__tw(cn(
+<View style={__tw("flex items-center gap-1.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
               'font-mono-num inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-150',
               isDragging
                 ? 'bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300'
                 : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'
-            )).viewStyle}><Text style={__twText(cn('surface-frame flex flex-col p-5', className))}>{leftPct}%</Text>
+            )).viewStyle]}><Text style={__twText(cn('surface-frame flex flex-col p-5', className))}>{leftPct}%</Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[var(--fg-subtle)]"])}>/</Text>
 <Text style={__twText(cn('surface-frame flex flex-col p-5', className))}>{rightPct}%</Text></View>
 {(Boolean(!isDefault) && <Button size="xs" variant="ghost" onClick={snapToDefault}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
@@ -1391,11 +1597,11 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
         ), "truncate text-[11.5px] font-medium text-[var(--fg)]"])}>
                 Prompt Spec
               </Text>
-<View style={__tw("font-mono-code hidden rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[10px] text-[var(--fg-subtle)] sm:inline").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-code hidden rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[10px] text-[var(--fg-subtle)] sm:inline").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "font-mono-code hidden rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[10px] text-[var(--fg-subtle)] sm:inline"])}>v2.4</Text></View></View>
-<View style={__tw("font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]"])}>318 tok</Text></View></View>
@@ -1423,7 +1629,7 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
                 Guardrails
               </Text>
 <View style={__tw("divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]").viewStyle}>{SPEC_CONSTRAINTS.map((item) => (
-                  <View key={item.key} style={__tw("flex items-baseline justify-between gap-2 py-1.5").viewStyle}><View style={__tw("font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle}>{__rnTextWrap(item.key, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+                  <View key={item.key} style={__tw("flex items-baseline justify-between gap-2 py-1.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle]}>{__rnTextWrap(item.key, __twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "font-mono-code shrink-0 text-[10.5px] text-[var(--fg-subtle)]"]))}</View>
@@ -1434,7 +1640,7 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
                       {item.value}
                     </Text></View>
                 ))}</View></View></View></View>
-<Tooltip content="Drag to resize · Double-click for 50/50"><Pressable accessibilityLabel={"Resize Prompt Spec and Live Output panes"} onPress={() => __callRnHandler(snapToDefault, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} onPressIn={() => __callRnHandler(handlePointerDown, { preventDefault: () => {}, stopPropagation: () => {} })} onPressOut={() => __callRnHandler(finishDrag, { preventDefault: () => {}, stopPropagation: () => {} })} style={__tw("group relative z-20 -mx-[7px] flex w-[15px] shrink-0 cursor-col-resize touch-none items-center justify-center outline-none select-none focus-visible:ring-0").viewStyle}><View style={__tw(cn(
+<Tooltip content="Drag to resize · Double-click for 50/50"><Pressable accessibilityLabel={"Resize Prompt Spec and Live Output panes"} onPress={(e) => __callRnHandler(snapToDefault, __synthRnEvent(e))} onPressIn={(e) => __callRnHandler(handlePointerDown, __synthRnEvent(e))} onPressOut={(e) => __callRnHandler(finishDrag, __synthRnEvent(e))} style={__tw("group relative z-20 -mx-[7px] flex w-[15px] shrink-0 cursor-col-resize touch-none items-center justify-center outline-none select-none focus-visible:ring-0").viewStyle}><View style={__tw(cn(
                 'h-full w-px transition-colors duration-150',
                 isDragging
                   ? 'bg-sky-500/80'
@@ -1477,7 +1683,7 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
         ), "font-mono-code truncate text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400"])}>
                     rollout_readiness: &quot;approved&quot;
                   </Text>
-<View style={__tw("font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]"])}>conf 0.96</Text></View></View>
@@ -1493,7 +1699,7 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "flex items-center justify-between gap-2 text-[11.5px]", "truncate text-[var(--fg)]"])}>{check.label}</Text></View>
-<View style={__tw("font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle}>{__rnTextWrap(check.meta, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]").viewStyle]}>{__rnTextWrap(check.meta, __twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "flex items-center justify-between gap-2 text-[11.5px]", "font-mono-num shrink-0 text-[10.5px] text-[var(--fg-subtle)]"]))}</View></View>
@@ -1502,7 +1708,7 @@ export const SplitPaneResizer: React.FC<{ className?: string }> = ({ className }
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "flex items-center justify-between border-t border-[var(--hairline)] pt-2 text-[10.5px] text-[var(--fg-subtle)]", "font-mono-code truncate"])}>Opus 4.5 · strict_json</Text>
-<View style={__tw("font-mono-num shrink-0").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(
           'relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]',
           isDragging && 'select-none'
         ), "flex items-center justify-between border-t border-[var(--hairline)] pt-2 text-[10.5px] text-[var(--fg-subtle)]", "font-mono-num shrink-0"])}>1.4s · $0.03</Text></View></View></View></View></View></SurfaceFrame>

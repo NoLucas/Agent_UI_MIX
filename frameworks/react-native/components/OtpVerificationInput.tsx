@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -1001,7 +1134,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const TRANSITION_ENTER = { duration: 0.22 };
 const TRANSITION_EXIT = { duration: 0.14 };
@@ -1068,7 +1200,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1094,12 +1226,30 @@ const Button: React.FC<{
   );
 };
 
-const ShimmerText: React.FC<{ children?: React.ReactNode; active?: boolean; className?: string }> = ({ children, active = true, className }) => {
+const ShimmerText: React.FC<{
+  children?: React.ReactNode;
+  active?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ children, active = true, className, __inheritCls }) => {
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const col = active ? tokens.colors.blueText : tokens.colors.fgMuted;
+  const arr = React.Children.toArray(children);
+  const isScalarOnly = arr.every((c) => typeof c === 'string' || typeof c === 'number');
+  if (isScalarOnly) {
+    return (
+      <Text style={[{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle]}>
+        {children}
+      </Text>
+    );
+  }
   return (
-    <Text style={[{ color: active ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}>
-      {children}
-    </Text>
+    <__RnColorCtx.Provider value={col}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center' }, tw.viewStyle]}>
+        {__rnTextWrap(children, [{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle])}
+      </View>
+    </__RnColorCtx.Provider>
   );
 };
 
@@ -1311,7 +1461,7 @@ export const OtpVerificationInput: React.FC<{ className?: string }> = ({ classNa
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Device Pairing Code
             </Text></View>
-<View style={__tw("font-mono-code rounded-full bg-[var(--surface-muted)] px-2 py-[2px] text-[10.5px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code rounded-full bg-[var(--surface-muted)] px-2 py-[2px] text-[10.5px] text-[var(--fg-subtle)]"])}>runner-studio-01</Text></View></View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-code rounded-full bg-[var(--surface-muted)] px-2 py-[2px] text-[10.5px] text-[var(--fg-subtle)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code rounded-full bg-[var(--surface-muted)] px-2 py-[2px] text-[10.5px] text-[var(--fg-subtle)]"])}>runner-studio-01</Text></View></View>
 <AnimatePresence mode="wait" initial={false}>{(status !== 'verified' ? <View key={"entry"} style={__tw("space-y-3", undefined, { opacity: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] leading-[1.45] text-[var(--fg-muted)]"])}>
                 Enter the 6-digit pairing code shown on your local agent daemon to authorize this device.
               </Text>
@@ -1330,15 +1480,15 @@ export const OtpVerificationInput: React.FC<{ className?: string }> = ({ classNa
                             : 'bg-[var(--surface-subtle)] text-[var(--fg)] shadow-[0_0_0_0.5px_var(--hairline)] focus:bg-[var(--surface)] focus:shadow-[0_0_0_1.5px_rgba(14,165,233,0.6),0_0_0_3px_rgba(14,165,233,0.14)]'
                       )} /></__RnDynamicIcon>
                 ))}</View>
-<View style={__tw("flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]").viewStyle}><AnimatePresence mode="wait" initial={false}>{(status === 'verifying' ? <View key={"verifying"} style={__tw("inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400", undefined, { opacity: 1, transition: { duration: 0.14 } }).viewStyle}><RaySpinner size={12} />
-<ShimmerText active>Verifying handshake…</ShimmerText></View> : (status === 'error' ? <View key={"error"} style={__tw("font-medium text-rose-600 dark:text-rose-400", undefined, {
+<View style={__tw("flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]").viewStyle}><AnimatePresence mode="wait" initial={false}>{(status === 'verifying' ? <View key={"verifying"} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400", undefined, { opacity: 1, transition: { duration: 0.14 } }).viewStyle]}><RaySpinner size={12} />
+<ShimmerText active __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400"]}>Verifying handshake…</ShimmerText></View> : (status === 'error' ? <View key={"error"} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-medium text-rose-600 dark:text-rose-400", undefined, {
                         opacity: 1,
                         y: 0,
                         transition: { duration: 0.14, ease: EASE_OUT_FAST },
-                      }).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "font-medium text-rose-600 dark:text-rose-400"])}>Invalid code — expected{' '}</Text>
-<Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "font-medium text-rose-600 dark:text-rose-400", "font-mono-num"])}>{VALID_CODE}</Text></View> : <View key={"hint"} style={__tw("text-[var(--fg-subtle)]", undefined, { opacity: 1, transition: { duration: 0.14 } }).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "text-[var(--fg-subtle)]"])}>Demo code:{' '}</Text>
-<Pressable accessibilityRole="button" onPress={() => __callRnHandler(handleDemoFill, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("font-mono-num cursor-pointer rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35").viewStyle}>{__rnTextWrap(VALID_CODE, __twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "text-[var(--fg-subtle)]", "font-mono-num cursor-pointer rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"]))}</Pressable></View>))}</AnimatePresence>
-{(Boolean(hasAnyDigit && status !== 'verifying') && <Pressable accessibilityRole="button" onPress={() => __callRnHandler(handleClear, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer text-[11px] font-medium text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 rounded-[4px]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "cursor-pointer text-[11px] font-medium text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 rounded-[4px]"])}>Clear</Text></Pressable>)}</View></View> : <View key={"verified"} style={__tw("relative flex flex-col items-center overflow-hidden rounded-[9px] bg-emerald-500/[0.06] px-4 py-5 text-center ring-[0.5px] ring-emerald-500/25 dark:bg-emerald-500/[0.1]", undefined, { opacity: 1, scale: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}><View pointerEvents="none" style={__tw("ui-bar-shine pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-emerald-500/40").viewStyle} />
+                      }).viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "font-medium text-rose-600 dark:text-rose-400"])}>Invalid code — expected{' '}</Text>
+<Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "font-medium text-rose-600 dark:text-rose-400", "font-mono-num"])}>{VALID_CODE}</Text></View> : <View key={"hint"} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("text-[var(--fg-subtle)]", undefined, { opacity: 1, transition: { duration: 0.14 } }).viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "text-[var(--fg-subtle)]"])}>Demo code:{' '}</Text>
+<Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(handleDemoFill, __synthRnEvent(e))} style={__tw("font-mono-num cursor-pointer rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35").viewStyle}>{__rnTextWrap(VALID_CODE, __twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "text-[var(--fg-subtle)]", "font-mono-num cursor-pointer rounded-[4px] bg-[var(--surface-muted)] px-1.5 py-[1px] text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"]))}</Pressable></View>))}</AnimatePresence>
+{(Boolean(hasAnyDigit && status !== 'verifying') && <Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(handleClear, __synthRnEvent(e))} style={__tw("cursor-pointer text-[11px] font-medium text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 rounded-[4px]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex min-h-[22px] items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2.5 text-[11px]", "cursor-pointer text-[11px] font-medium text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 rounded-[4px]"])}>Clear</Text></Pressable>)}</View></View> : <View key={"verified"} style={__tw("relative flex flex-col items-center overflow-hidden rounded-[9px] bg-emerald-500/[0.06] px-4 py-5 text-center ring-[0.5px] ring-emerald-500/25 dark:bg-emerald-500/[0.1]", undefined, { opacity: 1, scale: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}><View pointerEvents="none" style={__tw("ui-bar-shine pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-emerald-500/40").viewStyle} />
 <DrawCheckCircle checked size={34} className="mb-2.5 !bg-emerald-600 dark:!bg-emerald-500" />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "relative flex flex-col items-center overflow-hidden rounded-[9px] bg-emerald-500/[0.06] px-4 py-5 text-center ring-[0.5px] ring-emerald-500/25 dark:bg-emerald-500/[0.1]", "text-[13px] font-medium text-emerald-800 dark:text-emerald-200"])}>
                 Device paired securely

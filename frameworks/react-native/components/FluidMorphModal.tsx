@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -904,6 +1037,121 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+interface __RnSpringDamperState {
+  x: number;
+  v: number;
+}
+
+const __RN_LN2_4 = 4 * Math.LN2;
+
+function __stepCriticallyDampedSpring(
+  state: __RnSpringDamperState,
+  goal: number,
+  halfLife: number,
+  dt: number
+): __RnSpringDamperState {
+  if (!Number.isFinite(goal)) return state;
+  if (!Number.isFinite(state.x) || halfLife < 1e-4 || dt <= 0) {
+    return { x: goal, v: 0 };
+  }
+  const y = __RN_LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return {
+    x: decay * (j0 + j1 * dt) + goal,
+    v: decay * (state.v - j1 * y * dt),
+  };
+}
+
+const stepCriticallyDampedSpring = __stepCriticallyDampedSpring;
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 const __RnMaskBlurOverlay: React.FC<{
   classStr?: string;
   styleObj?: Record<string, any>;
@@ -923,6 +1171,89 @@ const __RnMaskBlurOverlay: React.FC<{
   );
   const linMatch = !radMatch ? mask.match(/linear-gradient\(([^)]+)\)/i) : null;
 
+  const hasRad = Boolean(radMatch);
+  const rawR = radMatch ? Number(radMatch[1]) || 64 : 64;
+  const rUnit = radMatch ? radMatch[2] || 'px' : 'px';
+  const targetR = rUnit === '%' ? (rawR / 100) * Math.max(size.w, size.h) : rawR;
+  const rawCx = radMatch ? Number(radMatch[3]) || 50 : 50;
+  const targetCx = (radMatch?.[4] || '%') === '%' ? (rawCx / 100) * size.w : rawCx;
+  const rawCy = radMatch ? Number(radMatch[5]) || 50 : 50;
+  const targetCy = (radMatch?.[6] || '%') === '%' ? (rawCy / 100) * size.h : rawCy;
+
+  const springRef = useRef<{
+    cx: __RnSpringDamperState;
+    cy: __RnSpringDamperState;
+    r: __RnSpringDamperState;
+    ready: boolean;
+  }>({
+    cx: { x: targetCx, v: 0 },
+    cy: { x: targetCy, v: 0 },
+    r: { x: targetR, v: 0 },
+    ready: hasRad,
+  });
+  const [iris, setIris] = useState({ cx: targetCx, cy: targetCy, r: targetR });
+
+  useEffect(() => {
+    if (!hasRad) return undefined;
+    const sp = springRef.current;
+    if (!sp.ready) {
+      sp.cx = { x: targetCx, v: 0 };
+      sp.cy = { x: targetCy, v: 0 };
+      sp.r = { x: targetR, v: 0 };
+      sp.ready = true;
+      setIris({ cx: targetCx, cy: targetCy, r: targetR });
+      return undefined;
+    }
+    const eps = 0.15;
+    if (
+      Math.abs(sp.cx.x - targetCx) <= eps &&
+      Math.abs(sp.cx.v) <= eps * 10 &&
+      Math.abs(sp.cy.x - targetCy) <= eps &&
+      Math.abs(sp.cy.v) <= eps * 10 &&
+      Math.abs(sp.r.x - targetR) <= eps &&
+      Math.abs(sp.r.v) <= eps * 10
+    ) {
+      sp.cx = { x: targetCx, v: 0 };
+      sp.cy = { x: targetCy, v: 0 };
+      sp.r = { x: targetR, v: 0 };
+      setIris((prev) =>
+        prev.cx === targetCx && prev.cy === targetCy && prev.r === targetR
+          ? prev
+          : { cx: targetCx, cy: targetCy, r: targetR }
+      );
+      return undefined;
+    }
+    const halfLife = 0.072;
+    let raf = 0;
+    let lastTs = __rnNow();
+    const tick = () => {
+      const now = __rnNow();
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      sp.cx = __stepCriticallyDampedSpring(sp.cx, targetCx, halfLife, dt);
+      sp.cy = __stepCriticallyDampedSpring(sp.cy, targetCy, halfLife, dt);
+      sp.r = __stepCriticallyDampedSpring(sp.r, targetR, halfLife, dt);
+      const settled =
+        Math.abs(sp.cx.x - targetCx) <= eps &&
+        Math.abs(sp.cx.v) <= eps * 10 &&
+        Math.abs(sp.cy.x - targetCy) <= eps &&
+        Math.abs(sp.cy.v) <= eps * 10 &&
+        Math.abs(sp.r.x - targetR) <= eps &&
+        Math.abs(sp.r.v) <= eps * 10;
+      if (settled) {
+        sp.cx = { x: targetCx, v: 0 };
+        sp.cy = { x: targetCy, v: 0 };
+        sp.r = { x: targetR, v: 0 };
+        setIris({ cx: targetCx, cy: targetCy, r: targetR });
+        return;
+      }
+      setIris({ cx: sp.cx.x, cy: sp.cy.x, r: sp.r.x });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [hasRad, targetCx, targetCy, targetR]);
+
   const boxStyle: ViewStyle = { ...parsed.viewStyle };
   if (radMatch || linMatch) {
     delete (boxStyle as any).backgroundColor;
@@ -930,13 +1261,9 @@ const __RnMaskBlurOverlay: React.FC<{
 
   let svgOverlay: React.ReactNode = null;
   if (radMatch) {
-    const rawR = Number(radMatch[1]) || 64;
-    const rUnit = radMatch[2] || 'px';
-    const rPx = rUnit === '%' ? (rawR / 100) * Math.max(size.w, size.h) : rawR;
-    const rawCx = Number(radMatch[3]) || 50;
-    const cxPx = (radMatch[4] || '%') === '%' ? (rawCx / 100) * size.w : rawCx;
-    const rawCy = Number(radMatch[5]) || 50;
-    const cyPx = (radMatch[6] || '%') === '%' ? (rawCy / 100) * size.h : rawCy;
+    const rPx = iris.r;
+    const cxPx = iris.cx;
+    const cyPx = iris.cy;
     const innerStopColor = radMatch[7].trim();
     const innerStopPct = Number(radMatch[8]) || 50;
     const isIrisCutout = innerStopColor.includes('transparent') || innerStopColor.includes(', 0)') || innerStopColor.includes(',0)');
@@ -1164,7 +1491,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EXIT_RATIO = 0.68;
 function perceptualSpring(durationSec = 0.36, bounce = 0) {
@@ -1241,7 +1567,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1267,13 +1593,31 @@ const Button: React.FC<{
   );
 };
 
-const AnimatedCost: React.FC<{ value: number; decimals?: number; className?: string }> = ({ value, decimals = 2, className }) => {
+const AnimatedCost: React.FC<{
+  value: number;
+  decimals?: number;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, decimals = 2, className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value)
-    ? '$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  const formatted = Number.isFinite(rolling)
+    ? '$' +
+      Number(rolling).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })
     : '$0.00';
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}
     </Text>
   );
@@ -1550,7 +1894,7 @@ export const FluidMorphModal: React.FC<{ className?: string }> = ({ className })
                   setSelectedId(null);
                 }}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText("text-[12px] font-medium")}>Reset</Text></Button>)}
-<View style={__tw("inline-flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]").viewStyle}>{(selectedCard ? <><Text>Press </Text>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]").viewStyle]}>{(selectedCard ? <><Text>Press </Text>
 <Kbd><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"])}>Esc</Text></Kbd>
 <Text> to close</Text></> : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]"])}>{'Select a workspace to expand'}</Text>)}</View></View></View>
 <View style={__tw("relative flex min-h-[276px] flex-col justify-center overflow-hidden rounded-[8px] bg-[var(--surface-subtle)] p-3.5 shadow-[var(--shadow-hairline)]").viewStyle}><__RnGrid cols={3} classStr={"grid grid-cols-1 gap-3 sm:grid-cols-3"}>{cards.map((card) => {
@@ -1567,7 +1911,7 @@ export const FluidMorphModal: React.FC<{ className?: string }> = ({ className })
               }
 
               return (
-                <Pressable key={card.id} accessibilityRole="button" onPress={() => __callRnHandler(() => setSelectedId(card.id), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("group relative flex cursor-pointer flex-col justify-between bg-[var(--surface)] p-3.5 text-left shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 outline-none hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-sky-500/35", { borderRadius: 8 }).viewStyle}><View><View style={__tw("flex items-center justify-between gap-2").viewStyle}><View style={__tw("flex h-5 w-5 items-center justify-center text-[var(--fg-muted)]").viewStyle}><Icon className="h-3.5 w-3.5" /></View>
+                <Pressable key={card.id} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setSelectedId(card.id), __synthRnEvent(e))} style={__tw("group relative flex cursor-pointer flex-col justify-between bg-[var(--surface)] p-3.5 text-left shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 outline-none hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-sky-500/35", { borderRadius: 8 }).viewStyle}><View><View style={__tw("flex items-center justify-between gap-2").viewStyle}><View style={__tw("flex h-5 w-5 items-center justify-center text-[var(--fg-muted)]").viewStyle}><Icon className="h-3.5 w-3.5" /></View>
 <View><StatusPill status={card.status} /></View></View>
 <View style={__tw("mt-3").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "group relative flex cursor-pointer flex-col justify-between bg-[var(--surface)] p-3.5 text-left shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 outline-none hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-sky-500/35", "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"], undefined, "strong")}>
                         {card.title}
@@ -1576,7 +1920,7 @@ export const FluidMorphModal: React.FC<{ className?: string }> = ({ className })
                         {card.subtitle}
                       </Text></View></View>
 <View style={__tw("mt-4 flex items-center justify-between border-t border-[var(--hairline)] pt-2.5").viewStyle}><ToolBadgeCluster tools={card.tools} size="xs" withTooltips={false} />
-<View style={__tw("flex items-center gap-1 text-[11px] text-[var(--fg-muted)]").viewStyle}><AnimatedCost value={card.cost} className="text-[11px]" />
+<View style={__tw("flex items-center gap-1 text-[11px] text-[var(--fg-muted)]").viewStyle}><AnimatedCost value={card.cost} className="text-[11px]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "group relative flex cursor-pointer flex-col justify-between bg-[var(--surface)] p-3.5 text-left shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 outline-none hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-sky-500/35", "flex items-center gap-1 text-[11px] text-[var(--fg-muted)]"]} />
 <ArrowUpRight className="h-3 w-3 text-[var(--fg-subtle)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "group relative flex cursor-pointer flex-col justify-between bg-[var(--surface)] p-3.5 text-left shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 outline-none hover:shadow-[var(--shadow-card-hover)] focus-visible:ring-2 focus-visible:ring-sky-500/35", "flex items-center gap-1 text-[11px] text-[var(--fg-muted)]"]} /></View></View></Pressable>
               );
             })}</__RnGrid>
@@ -1606,7 +1950,7 @@ export const FluidMorphModal: React.FC<{ className?: string }> = ({ className })
                         ))}</View>
 <View style={__tw("flex items-center justify-between pt-0.5").viewStyle}><View style={__tw("flex items-center gap-2.5").viewStyle}><ToolBadgeCluster tools={selectedCard.tools} size="sm" />
 <View style={__tw("h-3 w-px bg-[var(--hairline-strong)]").viewStyle} />
-<AnimatedCost value={selectedCard.cost} className="text-[12px] font-medium text-[var(--fg)]" /></View>
+<AnimatedCost value={selectedCard.cost} className="text-[12px] font-medium text-[var(--fg)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} /></View>
 <View style={__tw("flex items-center gap-1.5").viewStyle}><Button size="xs" variant="ghost" onClick={() => setSelectedId(null)}><Text style={__twText("text-[12px] font-medium")}>Close</Text></Button>
 {(Boolean(selectedCard.actionLabel) && <Button size="xs" variant={selectedCard.status === 'needs-you' ? 'amber' : 'primary'} onClick={() => handleCardAction(selectedCard.id)}><Check className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 {__rnTextWrap(selectedCard.actionLabel, __twText("text-[12px] font-medium"))}</Button>)}</View></View></View></View></View></>)}</AnimatePresence></View></SurfaceFrame></LayoutGroup>

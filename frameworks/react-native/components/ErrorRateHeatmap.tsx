@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -842,35 +975,9 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 
-function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
-function prefersReducedMotion(): boolean { return false; }
-function opticalDuration(distancePx: number, areaFraction = 0.15): number {
-  const distTerm = Math.min(1, Math.max(0, distancePx) / 480) * 140;
-  const areaTerm = Math.min(1, Math.max(0, areaFraction)) * 90;
-  return Math.round(Math.min(340, Math.max(110, 120 + distTerm + areaTerm)));
-}
-function projectVelocity(velocityPxPerSec: number, decelerationRate = 0.998): number {
-  return ((velocityPxPerSec / 1000) * decelerationRate) / (1 - decelerationRate);
-}
-function rubberBandClamp(value: number, min: number, max: number, dimension: number, resistance = 0.55): number {
-  if (value >= min && value <= max) return value;
-  const d = Math.max(1, dimension);
-  const over = value < min ? min - value : value - max;
-  const damp = (over * d * resistance) / (d + resistance * over);
-  return value < min ? min - damp : max + damp;
-}
-function laggedStagger(index: number, total: number, options?: { lagRatio?: number; itemDuration?: number; maxTotalDelay?: number }) {
-  const lagRatio = options?.lagRatio ?? 0.14;
-  const itemDuration = options?.itemDuration ?? 0.28;
-  const maxTotalDelay = options?.maxTotalDelay ?? 0.36;
-  if (total <= 1) return { delay: 0, duration: itemDuration };
-  const step = Math.min(itemDuration * lagRatio, maxTotalDelay / Math.max(1, total - 1));
-  return { delay: Number((index * step).toFixed(4)), duration: itemDuration };
-}
 function staggerFrom(index: number, total: number, options?: { from?: 'first' | 'last' | 'center' | 'edges'; step?: number; maxDelay?: number }): number {
   const from = options?.from ?? 'first';
   const step = options?.step ?? 0.035;
@@ -1053,7 +1160,7 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
             Reliability Heatmap
           </Text>
-<View style={__tw("font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-[1.5px] text-[10.5px] font-medium text-[var(--fg-muted)]").viewStyle}>{__rnTextWrap(overallSuccess, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-[1.5px] text-[10.5px] font-medium text-[var(--fg-muted)]"]))}
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-[1.5px] text-[10.5px] font-medium text-[var(--fg-muted)]").viewStyle]}>{__rnTextWrap(overallSuccess, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-[1.5px] text-[10.5px] font-medium text-[var(--fg-muted)]"]))}
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num rounded-[5px] bg-[var(--surface-subtle)] px-1.5 py-[1.5px] text-[10.5px] font-medium text-[var(--fg-muted)]"])}>% ok</Text></View></View>
 <LayoutGroup id="error-heatmap-window"><View style={__tw("inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--surface-subtle)] p-0.5").viewStyle}>{(
               [
@@ -1063,24 +1170,24 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
             ).map((opt) => {
               const active = windowKey === opt.id;
               return (
-                <Pressable key={opt.id} accessibilityRole="button" onPress={() => __callRnHandler(() => {
+                <Pressable key={opt.id} accessibilityRole="button" onPress={(e) => __callRnHandler(() => {
                     setWindowKey(opt.id);
                     setPinnedKey(null);
-                  }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                  }, __synthRnEvent(e))} style={__tw(cn(
                     'relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150',
                     active
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                   )).viewStyle}>{(Boolean(active) && <View style={__tw("absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]").viewStyle} />)}
-<View style={__tw("relative z-10").viewStyle}>{__rnTextWrap(opt.label, __twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"]))}</View></Pressable>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10").viewStyle]}>{__rnTextWrap(opt.label, __twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"]))}</View></Pressable>
               );
             })}</View></LayoutGroup></View>
 <View style={__tw("border-y border-[var(--hairline)] py-3").viewStyle}><View style={__tw("mb-1.5 flex items-center").viewStyle}><View style={__tw("w-8 shrink-0").viewStyle} />
 <__RnGrid cols={12} classStr={"font-mono-num grid flex-1 grid-cols-12 gap-[4px] text-[9.5px] text-[var(--fg-subtle)]"}>{SLOTS.map((_, slotIdx) => (
-              <View key={slotIdx} style={__tw(cn(
+              <View key={slotIdx} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                   'text-center transition-colors duration-150',
                   activeCell?.slotIndex === slotIdx && 'font-medium text-[var(--fg)]'
-                )).viewStyle}>{(slotIdx % 2 === 0 ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num grid flex-1 grid-cols-12 gap-[4px] text-[9.5px] text-[var(--fg-subtle)]", cn(
+                )).viewStyle]}>{(slotIdx % 2 === 0 ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num grid flex-1 grid-cols-12 gap-[4px] text-[9.5px] text-[var(--fg-subtle)]", cn(
                   'text-center transition-colors duration-150',
                   activeCell?.slotIndex === slotIdx && 'font-medium text-[var(--fg)]'
                 )])}>{`${String(slotIdx * 2).padStart(2, '0')}h`}</Text> : null)}</View>
@@ -1088,10 +1195,10 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
 <View style={__tw("space-y-[4px]").viewStyle}>{rows.map((row, dayIdx) => {
             const isRowActive = activeCell?.dayIndex === dayIdx;
             return (
-              <View key={DAYS[dayIdx]} style={__tw("flex items-center").viewStyle}><View style={__tw(cn(
+              <View key={DAYS[dayIdx]} style={__tw("flex items-center").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                     'w-8 shrink-0 text-[10.5px] transition-colors duration-150',
                     isRowActive ? 'font-medium text-[var(--fg)]' : 'text-[var(--fg-subtle)]'
-                  )).viewStyle}>{__rnTextWrap(DAYS[dayIdx], __twText([cn('surface-frame flex flex-col p-5', className), cn(
+                  )).viewStyle]}>{__rnTextWrap(DAYS[dayIdx], __twText([cn('surface-frame flex flex-col p-5', className), cn(
                     'w-8 shrink-0 text-[10.5px] transition-colors duration-150',
                     isRowActive ? 'font-medium text-[var(--fg)]' : 'text-[var(--fg-subtle)]'
                   )]))}</View>
@@ -1103,7 +1210,7 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
                       hoveredLegendTier !== null && hoveredLegendTier !== cell.tier;
 
                     return (
-                      <Pressable key={`${windowKey}-${key}`} accessibilityLabel={`${cell.dayLabel} ${cell.windowLabel} UTC: ${cell.successPct.toFixed(2)}% success, ${cell.retries} retries`} accessibilityRole="button" onPress={() => __callRnHandler(() => setPinnedKey((prev) => (prev === key ? null : key)), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} onPressIn={() => __callRnHandler(() => setHoveredKey(key), { preventDefault: () => {}, stopPropagation: () => {} })} style={__tw(cn(
+                      <Pressable key={`${windowKey}-${key}`} accessibilityLabel={`${cell.dayLabel} ${cell.windowLabel} UTC: ${cell.successPct.toFixed(2)}% success, ${cell.retries} retries`} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setPinnedKey((prev) => (prev === key ? null : key)), __synthRnEvent(e))} onPressIn={(e) => __callRnHandler(() => setHoveredKey(key), __synthRnEvent(e))} style={__tw(cn(
                           'h-[19px] w-full cursor-pointer rounded-[3px] outline-none transition-colors duration-200',
                           TIER_CELL_CLASS[cell.tier],
                           isSelected &&
@@ -1120,11 +1227,11 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
           })}</View>
 <View style={__tw("mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--fg-subtle)]", "font-mono-num"])}>2h UTC</Text>
 <View style={__tw("flex items-center gap-1.5").viewStyle}>{LEGEND_ITEMS.map((item) => (
-              <Pressable key={item.tier} accessibilityRole="button" onPressIn={() => __callRnHandler(() => setHoveredLegendTier(item.tier), { preventDefault: () => {}, stopPropagation: () => {} })} style={__tw(cn(
+              <Pressable key={item.tier} accessibilityRole="button" onPressIn={(e) => __callRnHandler(() => setHoveredLegendTier(item.tier), __synthRnEvent(e))} style={__tw(cn(
                   'inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-1 py-0.5 transition-opacity duration-150',
                   hoveredLegendTier && hoveredLegendTier !== item.tier && 'opacity-40'
                 )).viewStyle}><View style={__tw(cn('h-2.5 w-2.5 rounded-[3px]', TIER_CELL_CLASS[item.tier])).viewStyle} />
-<View style={__tw("font-mono-num hidden sm:inline").viewStyle}>{__rnTextWrap(item.label, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--fg-subtle)]", cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num hidden sm:inline").viewStyle]}>{__rnTextWrap(item.label, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-[var(--fg-subtle)]", cn(
                   'inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-1 py-0.5 transition-opacity duration-150',
                   hoveredLegendTier && hoveredLegendTier !== item.tier && 'opacity-40'
                 ), "font-mono-num hidden sm:inline"]))}</View></Pressable>
@@ -1132,17 +1239,17 @@ export const ErrorRateHeatmap: React.FC<{ className?: string }> = ({ className }
 <View style={__tw("mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]").viewStyle}>{(activeCell ? <><View style={__tw("flex min-w-0 flex-wrap items-center gap-1.5").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-medium text-[var(--fg)]"])}>
                 {activeCell.dayLabel} · {activeCell.windowLabel}
               </Text>
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                   'font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium',
                   TIER_BADGE_CLASS[activeCell.tier]
-                )).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", cn(
+                )).viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", cn(
                   'font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium',
                   TIER_BADGE_CLASS[activeCell.tier]
                 )])}>{activeCell.successPct.toFixed(2)}%</Text></View>
 <Text numberOfLines={1} style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "truncate text-[var(--fg-muted)]"])}>{activeCell.note}</Text></View>
-<View style={__tw("font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]").viewStyle}>{__rnTextWrap(activeCell.retries, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]"]))}
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]").viewStyle]}>{__rnTextWrap(activeCell.retries, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]"]))}
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]"])}> retries</Text></View></> : <><View style={__tw("flex items-center gap-1.5 text-[var(--fg-muted)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "flex items-center gap-1.5 text-[var(--fg-muted)]"])}>Lowest:</Text>
-<Pressable accessibilityRole="button" onPress={() => __callRnHandler(() => setPinnedKey(`${worstCell.dayIndex}-${worstCell.slotIndex}`), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]").viewStyle}>{__rnTextWrap(worstCell.dayLabel, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "flex items-center gap-1.5 text-[var(--fg-muted)]", "font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]"]))}
+<Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(() => setPinnedKey(`${worstCell.dayIndex}-${worstCell.slotIndex}`), __synthRnEvent(e))} style={__tw("font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]").viewStyle}>{__rnTextWrap(worstCell.dayLabel, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "flex items-center gap-1.5 text-[var(--fg-muted)]", "font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]"]))}
 {__rnTextWrap(worstCell.windowLabel, __twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "flex items-center gap-1.5 text-[var(--fg-muted)]", "font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]"]))}
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "flex items-center gap-1.5 text-[var(--fg-muted)]", "font-mono-num cursor-pointer font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-2 hover:decoration-[var(--fg)]"])}> ({worstCell.successPct.toFixed(2)}%)</Text></Pressable></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-3 flex min-h-[26px] flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num text-[11px] text-[var(--fg-subtle)]"])}>

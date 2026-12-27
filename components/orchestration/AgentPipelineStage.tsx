@@ -120,7 +120,7 @@ export const AgentPipelineStage: React.FC<{ className?: string }> = ({ className
   };
 
   const current = PIPELINE_STAGES[activeIdx];
-  const progressRatio = completedAll ? 1 : activeIdx / (PIPELINE_STAGES.length - 1);
+  const progressRatio = completedAll ? 1 : activeIdx / Math.max(1, PIPELINE_STAGES.length - 1);
   const currentStatus: AgentNodeStatus = completedAll ? 'done' : 'running';
 
   return (

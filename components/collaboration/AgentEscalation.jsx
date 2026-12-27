@@ -37,6 +37,8 @@ export const AgentEscalation = ({ className }) => {
         if (resolution !== null)
             return;
         const timer = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setSlaSeconds((prev) => (prev > 0 ? prev - 1 : 0));
         }, 1000);
         return () => window.clearInterval(timer);

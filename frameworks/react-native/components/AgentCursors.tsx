@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -757,6 +890,41 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+interface __RnSpringDamperState {
+  x: number;
+  v: number;
+}
+
+const __RN_LN2_4 = 4 * Math.LN2;
+
+function __stepCriticallyDampedSpring(
+  state: __RnSpringDamperState,
+  goal: number,
+  halfLife: number,
+  dt: number
+): __RnSpringDamperState {
+  if (!Number.isFinite(goal)) return state;
+  if (!Number.isFinite(state.x) || halfLife < 1e-4 || dt <= 0) {
+    return { x: goal, v: 0 };
+  }
+  const y = __RN_LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return {
+    x: decay * (j0 + j1 * dt) + goal,
+    v: decay * (state.v - j1 * y * dt),
+  };
+}
+
+const stepCriticallyDampedSpring = __stepCriticallyDampedSpring;
+
 const __RnGrid: React.FC<{
   cols: number;
   classStr?: string;
@@ -875,25 +1043,58 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-function useCriticallyDampedValue(target: number, _halfLifeSec = 0.085, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
-  return val;
-}
-function useOlaValue(target: number, _durationMs = 220, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
-  return val;
-}
-function useOlaPoint(x: number, y: number, _durationMs = 200): { x: number; y: number } {
-  const [pt, setPt] = useState({ x, y });
-  useEffect(() => { setPt({ x, y }); }, [x, y]);
+function useOlaPoint(
+  x: number,
+  y: number,
+  durationMs = 200,
+  precision = 0.02
+): { x: number; y: number } {
+  const halfLifeSec = Math.max(0.018, (durationMs / 1000) * 0.36);
+  const sxRef = useRef<__RnSpringDamperState>({ x, v: 0 });
+  const syRef = useRef<__RnSpringDamperState>({ x: y, v: 0 });
+  const [pt, setPt] = useState<{ x: number; y: number }>({ x, y });
+
+  useEffect(() => {
+    const eps = Math.max(1e-5, precision);
+    if (
+      Math.abs(sxRef.current.x - x) <= eps &&
+      Math.abs(sxRef.current.v) <= eps * 10 &&
+      Math.abs(syRef.current.x - y) <= eps &&
+      Math.abs(syRef.current.v) <= eps * 10
+    ) {
+      sxRef.current = { x, v: 0 };
+      syRef.current = { x: y, v: 0 };
+      setPt((prev) => (prev.x === x && prev.y === y ? prev : { x, y }));
+      return undefined;
+    }
+    let raf = 0;
+    let lastTs = __rnNow();
+    const tick = () => {
+      const now = __rnNow();
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const nx = __stepCriticallyDampedSpring(sxRef.current, x, halfLifeSec, dt);
+      const ny = __stepCriticallyDampedSpring(syRef.current, y, halfLifeSec, dt);
+      sxRef.current = nx;
+      syRef.current = ny;
+      const doneX = Math.abs(nx.x - x) <= eps && Math.abs(nx.v) <= eps * 10;
+      const doneY = Math.abs(ny.x - y) <= eps && Math.abs(ny.v) <= eps * 10;
+      if (doneX && doneY) {
+        sxRef.current = { x, v: 0 };
+        syRef.current = { x: y, v: 0 };
+        setPt({ x, y });
+        return;
+      }
+      setPt({ x: nx.x, y: ny.x });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [x, y, halfLifeSec, precision]);
+
   return pt;
 }
 
-function useInViewport(_ref: any, _threshold = 0.25) {
-  return { inView: true, hasEntered: true };
-}
 function useAutoPlayState(_ref: any, options?: { threshold?: number; defaultPlaying?: boolean }) {
   const [userStopped, setUserStopped] = useState(false);
   const [playing, setPlaying] = useState(options?.defaultPlaying ?? true);
@@ -975,7 +1176,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1086,10 +1287,10 @@ const OlaCursor: React.FC<{
     <View pointerEvents="none" style={__tw("pointer-events-none absolute top-0 left-0 z-20 will-change-transform", {
         transform: `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`,
       }).viewStyle}><Svg {...__svgRootProps("0 0 18 18", "15", "15", "-translate-x-1 -translate-y-1", undefined)} fill={__svgColor("none", "-translate-x-1 -translate-y-1")}><Path d={"M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z"} fill={__svgColor(agent.color, "-translate-x-1 -translate-y-1")} stroke={__svgColor("white", "-translate-x-1 -translate-y-1")} strokeWidth={"1.4"} strokeLinejoin={"round"} /></Svg>
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
           'ml-2.5 -mt-1 inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[2px] text-[10px] font-medium text-white whitespace-nowrap',
           agent.pillBg
-        )).viewStyle}><Text style={__twText(cn(
+        )).viewStyle]}><Text style={__twText(cn(
           'ml-2.5 -mt-1 inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[2px] text-[10px] font-medium text-white whitespace-nowrap',
           agent.pillBg
         ))}>{agent.name}</Text>
@@ -1172,7 +1373,7 @@ export const AgentCursors: React.FC<{ className?: string }> = ({ className }) =>
   }
 
   return (
-    <View ref={(el) => wrapRef.__bindHost?.(el)} onLayout={(e) => { wrapRef.__w = e.nativeEvent.layout.width; wrapRef.__h = e.nativeEvent.layout.height; wrapRef.__onLayout?.(e); }} onStartShouldSetResponder={() => true} onResponderGrant={(e) => __callRnHandler(yieldToUser, { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any)} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><MousePointer2 className="h-3.5 w-3.5 text-[var(--fg-subtle)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
+    <View ref={(el) => wrapRef.__bindHost?.(el)} onLayout={(e) => { wrapRef.__w = e.nativeEvent.layout.width; wrapRef.__h = e.nativeEvent.layout.height; wrapRef.__onLayout?.(e); }} onStartShouldSetResponder={() => true} onResponderGrant={(e) => __callRnHandler(yieldToUser, __synthRnEvent(e, wrapRef.current))} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-3.5 flex items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><MousePointer2 className="h-3.5 w-3.5 text-[var(--fg-subtle)]" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
             Agent Cursors
           </Text>
@@ -1184,7 +1385,7 @@ export const AgentCursors: React.FC<{ className?: string }> = ({ className }) =>
 <View ref={(el) => canvasRef.__bindHost?.(el)} onLayout={(e) => { canvasRef.__w = e.nativeEvent.layout.width; canvasRef.__h = e.nativeEvent.layout.height; canvasRef.__onLayout?.(e); }} style={__tw("surface-inset relative h-[212px] overflow-hidden rounded-[10px] p-3.5").viewStyle}><__RnGrid cols={3} classStr={"grid h-full grid-cols-3 gap-2"}>{BLOCKS.map((b) => {
             const editor = activeBlockByAgent[b.id];
             return (
-              <Pressable key={b.id} accessibilityRole="button" onPress={() => __callRnHandler((e) => handleBlockClick(b.id, e), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+              <Pressable key={b.id} accessibilityRole="button" onPress={(e) => __callRnHandler((e) => handleBlockClick(b.id, e), __synthRnEvent(e))} style={__tw(cn(
                   'flex cursor-pointer flex-col justify-center rounded-[8px] border px-3 py-2.5 text-left transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                   b.span,
                   editor

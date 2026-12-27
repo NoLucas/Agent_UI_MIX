@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -1048,7 +1181,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 
@@ -1149,22 +1281,22 @@ export const PromptComposer: React.FC<{ className?: string }> = ({ className }) 
                 Sent to <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "surface-inset flex items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-[12px]", "truncate text-[var(--fg-muted)]", "font-medium text-[var(--fg)]"], undefined, "strong")}>{MODELS[modelIdx]}</Text>
                 : {lastSent}
               </Text>
-<Pressable accessibilityLabel={"Clear"} accessibilityRole="button" onPress={() => __callRnHandler(() => setLastSent(null), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer rounded-[5px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "surface-inset flex items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-[12px]", "cursor-pointer rounded-[5px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]"]} /></Pressable></SurfaceInset></View></FoldPanel>
+<Pressable accessibilityLabel={"Clear"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setLastSent(null), __synthRnEvent(e))} style={__tw("cursor-pointer rounded-[5px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "surface-inset flex items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-[12px]", "cursor-pointer rounded-[5px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]"]} /></Pressable></SurfaceInset></View></FoldPanel>
 <SurfaceInset style={__tw("surface-inset relative rounded-[10px] p-3 transition-[background-color,box-shadow] duration-150 focus-within:bg-[var(--surface)] focus-within:shadow-[0_0_0_1px_var(--aui-focus)]").viewStyle}><AnimatePresence>{(Boolean(showMentions) && <View style={__tw("absolute bottom-[calc(100%+8px)] left-0 z-20 w-[260px] rounded-[10px] bg-[var(--surface)] p-1.5", { boxShadow: 'var(--shadow-floating)' }, {
                   opacity: 1,
                   y: 0,
                   scale: 1,
                   transition: { duration: 0.14, ease: EASE_OUT_FAST },
                 }).viewStyle}>{MENTIONS.map((m) => (
-                  <Pressable key={m.token} accessibilityRole="button" onPress={() => __callRnHandler(() => insertToken(m.token), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] transition-colors duration-150 hover:bg-[var(--surface-hover)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] transition-colors duration-150 hover:bg-[var(--surface-hover)]", "font-mono-code font-medium text-sky-600 dark:text-sky-400"])}>
+                  <Pressable key={m.token} accessibilityRole="button" onPress={(e) => __callRnHandler(() => insertToken(m.token), __synthRnEvent(e))} style={__tw("flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] transition-colors duration-150 hover:bg-[var(--surface-hover)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] transition-colors duration-150 hover:bg-[var(--surface-hover)]", "font-mono-code font-medium text-sky-600 dark:text-sky-400"])}>
                       {m.token}
                     </Text>
 <Text numberOfLines={1} style={__twText([cn('surface-frame flex flex-col p-5', className), "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] transition-colors duration-150 hover:bg-[var(--surface-hover)]", "truncate text-[11px] text-[var(--fg-subtle)]"])}>{m.desc}</Text></Pressable>
                 ))}</View>)}</AnimatePresence>
 {(Boolean(attachments.length > 0) && <View style={__tw("mb-2 flex flex-wrap gap-1.5").viewStyle}><AnimatePresence initial={false}>{attachments.map((file) => (
-                  <View key={file} style={__tw("inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]", undefined, { opacity: 1, scale: 1 }).viewStyle}><FileText className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]"]} />
+                  <View key={file} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]", undefined, { opacity: 1, scale: 1 }).viewStyle]}><FileText className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]", "font-mono-code"])}>{file}</Text>
-<Pressable accessibilityLabel={`Remove ${file}`} accessibilityRole="button" onPress={() => __callRnHandler(() => setAttachments((a) => a.filter((x) => x !== file)), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer rounded-[4px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}><X className="h-2.5 w-2.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]", "cursor-pointer rounded-[4px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]"]} /></Pressable></View>
+<Pressable accessibilityLabel={`Remove ${file}`} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setAttachments((a) => a.filter((x) => x !== file)), __synthRnEvent(e))} style={__tw("cursor-pointer rounded-[4px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}><X className="h-2.5 w-2.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]", "cursor-pointer rounded-[4px] p-0.5 text-[var(--fg-subtle)] transition-colors duration-150 hover:text-[var(--fg)]"]} /></Pressable></View>
                 ))}</AnimatePresence></View>)}
 <__RnInput multiline value={value} placeholder={"Ask an agent, @mention a specialist, or /run a workflow..."} rows={2} onChange={(e) => handleChange(e.target.value)} onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -1172,14 +1304,14 @@ export const PromptComposer: React.FC<{ className?: string }> = ({ className }) 
                 handleSend();
               }
             }} classStr={"w-full resize-none bg-transparent text-[13px] leading-relaxed text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none"} />
-<View style={__tw("mt-2 flex items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2").viewStyle}><View style={__tw("flex items-center gap-1").viewStyle}><Pressable accessibilityLabel={"Mention agent"} accessibilityRole="button" onPress={() => __callRnHandler(() => setShowMentions((s) => !s), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><AtSign className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>
-<Pressable accessibilityLabel={"Attach file"} accessibilityRole="button" onPress={() => __callRnHandler(() => {
+<View style={__tw("mt-2 flex items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2").viewStyle}><View style={__tw("flex items-center gap-1").viewStyle}><Pressable accessibilityLabel={"Mention agent"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setShowMentions((s) => !s), __synthRnEvent(e))} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><AtSign className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>
+<Pressable accessibilityLabel={"Attach file"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => {
                   const name = `context-${attachments.length + 1}.ts`;
                   setAttachments((a) => [...a, name]);
-                }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Paperclip className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>
-<Pressable accessibilityLabel={"Insert slash command"} accessibilityRole="button" onPress={() => __callRnHandler(() => insertToken('/audit'), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Slash className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View>
-<View style={__tw("flex items-center gap-2").viewStyle}><Pressable accessibilityRole="button" onPress={() => __callRnHandler(() => setModelIdx((i) => (i + 1) % MODELS.length), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer rounded-[7px] border border-[var(--hairline)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}>{__rnTextWrap(MODELS[modelIdx], __twText([cn('surface-frame flex flex-col p-5', className), "cursor-pointer rounded-[7px] border border-[var(--hairline)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] transition-colors duration-150 hover:text-[var(--fg)]"]))}</Pressable>
-<Pressable accessibilityLabel={"Send prompt"} accessibilityRole="button" disabled={Boolean(!value.trim() || sending)} onPress={() => __callRnHandler(handleSend, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] bg-zinc-900 text-white transition-[opacity,transform,background-color] duration-150 hover:bg-zinc-800 active:scale-[0.96] disabled:opacity-35 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white").viewStyle}>{(sending ? <RaySpinner size={13} /> : <ArrowUp className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] bg-zinc-900 text-white transition-[opacity,transform,background-color] duration-150 hover:bg-zinc-800 active:scale-[0.96] disabled:opacity-35 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"]} />)}</Pressable></View></View></SurfaceInset></SurfaceFrame></LayoutGroup>
+                }, __synthRnEvent(e))} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Paperclip className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>
+<Pressable accessibilityLabel={"Insert slash command"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => insertToken('/audit'), __synthRnEvent(e))} style={__tw("inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Slash className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-[var(--fg-subtle)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View>
+<View style={__tw("flex items-center gap-2").viewStyle}><Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(() => setModelIdx((i) => (i + 1) % MODELS.length), __synthRnEvent(e))} style={__tw("cursor-pointer rounded-[7px] border border-[var(--hairline)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] transition-colors duration-150 hover:text-[var(--fg)]").viewStyle}>{__rnTextWrap(MODELS[modelIdx], __twText([cn('surface-frame flex flex-col p-5', className), "cursor-pointer rounded-[7px] border border-[var(--hairline)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] transition-colors duration-150 hover:text-[var(--fg)]"]))}</Pressable>
+<Pressable accessibilityLabel={"Send prompt"} accessibilityRole="button" disabled={Boolean(!value.trim() || sending)} onPress={(e) => __callRnHandler(handleSend, __synthRnEvent(e))} style={__tw("flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] bg-zinc-900 text-white transition-[opacity,transform,background-color] duration-150 hover:bg-zinc-800 active:scale-[0.96] disabled:opacity-35 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white").viewStyle}>{(sending ? <RaySpinner size={13} /> : <ArrowUp className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] bg-zinc-900 text-white transition-[opacity,transform,background-color] duration-150 hover:bg-zinc-800 active:scale-[0.96] disabled:opacity-35 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"]} />)}</Pressable></View></View></SurfaceInset></SurfaceFrame></LayoutGroup>
   );
 };
 

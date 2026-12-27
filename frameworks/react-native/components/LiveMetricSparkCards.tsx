@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -744,6 +877,121 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+interface __RnSpringDamperState {
+  x: number;
+  v: number;
+}
+
+const __RN_LN2_4 = 4 * Math.LN2;
+
+function __stepCriticallyDampedSpring(
+  state: __RnSpringDamperState,
+  goal: number,
+  halfLife: number,
+  dt: number
+): __RnSpringDamperState {
+  if (!Number.isFinite(goal)) return state;
+  if (!Number.isFinite(state.x) || halfLife < 1e-4 || dt <= 0) {
+    return { x: goal, v: 0 };
+  }
+  const y = __RN_LN2_4 / halfLife;
+  const j0 = state.x - goal;
+  const j1 = state.v + j0 * y;
+  const decay = Math.exp(-y * dt);
+  return {
+    x: decay * (j0 + j1 * dt) + goal,
+    v: decay * (state.v - j1 * y * dt),
+  };
+}
+
+const stepCriticallyDampedSpring = __stepCriticallyDampedSpring;
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 const __RnGrid: React.FC<{
   cols: number;
   classStr?: string;
@@ -842,7 +1090,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_CHART: [number, number, number, number] = [0.32, 0.72, 0.24, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
@@ -891,41 +1138,123 @@ function buildSmoothPath(points: { x: number; y: number }[]): string {
   return d;
 }
 
-function useCriticallyDampedValue(target: number, _halfLifeSec = 0.085, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
+function __useRnCriticallyDampedValue(
+  target: number,
+  halfLifeSec = 0.085,
+  precision = 0.002
+): number {
+  const stateRef = useRef<__RnSpringDamperState>({ x: target, v: 0 });
+  const [val, setVal] = useState<number>(target);
+
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      stateRef.current = { x: target, v: 0 };
+      setVal(target);
+      return undefined;
+    }
+    const eps = Math.max(1e-6, precision);
+    if (
+      Math.abs(stateRef.current.x - target) <= eps &&
+      Math.abs(stateRef.current.v) <= eps * 10
+    ) {
+      stateRef.current = { x: target, v: 0 };
+      setVal((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    let raf = 0;
+    let lastTs = __rnNow();
+    const tick = () => {
+      const now = __rnNow();
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const next = __stepCriticallyDampedSpring(stateRef.current, target, halfLifeSec, dt);
+      stateRef.current = next;
+      if (Math.abs(next.x - target) <= eps && Math.abs(next.v) <= eps * 10) {
+        stateRef.current = { x: target, v: 0 };
+        setVal(target);
+        return;
+      }
+      setVal(next.x);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, halfLifeSec, precision]);
+
   return val;
 }
-function useOlaValue(target: number, _durationMs = 220, _precision = 0.002): number {
-  const [val, setVal] = useState(target);
-  useEffect(() => { setVal(target); }, [target]);
-  return val;
-}
-function useOlaPoint(x: number, y: number, _durationMs = 200): { x: number; y: number } {
-  const [pt, setPt] = useState({ x, y });
-  useEffect(() => { setPt({ x, y }); }, [x, y]);
-  return pt;
+
+function useOlaValue(
+  target: number,
+  durationMs = 220,
+  precision = 0.002
+): number {
+  const halfLifeSec = Math.max(0.018, (durationMs / 1000) * 0.36);
+  return __useRnCriticallyDampedValue(target, halfLifeSec, precision);
 }
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
-const AnimatedCount: React.FC<{ value: number; suffix?: string; className?: string }> = ({ value, suffix = '', className }) => {
+const AnimatedCount: React.FC<{
+  value: number;
+  suffix?: string;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, suffix = '', className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value) ? Number(value).toLocaleString('en-US') : String(value);
+  const fracDigits = (() => {
+    if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+    const parts = String(value).split('.');
+    return parts[1] ? Math.min(4, parts[1].length) : 0;
+  })();
+  const sample = fracDigits === 0 ? Math.round(rolling) : Number(rolling.toFixed(fracDigits));
+  const formatted = Number.isFinite(sample)
+    ? sample.toLocaleString('en-US', {
+        minimumFractionDigits: fracDigits,
+        maximumFractionDigits: fracDigits,
+      })
+    : String(value);
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}{suffix}
     </Text>
   );
 };
 
-const AnimatedCost: React.FC<{ value: number; decimals?: number; className?: string }> = ({ value, decimals = 2, className }) => {
+const AnimatedCost: React.FC<{
+  value: number;
+  decimals?: number;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, decimals = 2, className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value)
-    ? '$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  const formatted = Number.isFinite(rolling)
+    ? '$' +
+      Number(rolling).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })
     : '$0.00';
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}
     </Text>
   );
@@ -1047,7 +1376,7 @@ function buildPoints(values: number[]): Point[] {
   const innerW = SVG_W - PAD_X * 2;
 
   return values.map((v, idx) => ({
-    x: PAD_X + (idx / (values.length - 1)) * innerW,
+    x: PAD_X + (idx / Math.max(1, values.length - 1)) * innerW,
     y: PAD_TOP + INNER_H - ((v - paddedMin) / paddedSpan) * INNER_H,
   }));
 }
@@ -1122,14 +1451,14 @@ export const LiveMetricSparkCards: React.FC<{ className?: string }> = ({ classNa
 <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "text-[13.5px] font-medium tracking-[-0.012em] text-[var(--fg-strong)]"])}>
               Synchronized Telemetry
             </Text>
-<View style={__tw("rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]").viewStyle}>{(isScrubbing ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]"])}>{`Scrubbing · ${activeTimestamp}`}</Text> : <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]"])}>{`Live · ${activeTimestamp}`}</Text>)}</View></View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]").viewStyle]}>{(isScrubbing ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]"])}>{`Scrubbing · ${activeTimestamp}`}</Text> : <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "rounded-[5px] bg-[var(--chart-tile)] px-1.5 py-0.5 text-[10.5px] text-[var(--fg-muted)]"])}>{`Live · ${activeTimestamp}`}</Text>)}</View></View>
 <View accessibilityLabel={"Telemetry timeframe"} accessibilityRole="tablist" style={__tw("inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--chart-tile)] p-0.5 text-[11.5px]").viewStyle}>{(['1h', '6h', '24h'] as TimeRange[]).map((r) => {
               const active = range === r;
               return (
-                <Pressable key={r} accessibilityRole="tab" onPress={() => __callRnHandler(() => {
+                <Pressable key={r} accessibilityRole="tab" onPress={(e) => __callRnHandler(() => {
                     setRange(r);
                     clearHover();
-                  }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                  }, __synthRnEvent(e))} style={__tw(cn(
                     'relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150',
                     active
                       ? 'text-[var(--fg-strong)]'
@@ -1166,11 +1495,11 @@ export const LiveMetricSparkCards: React.FC<{ className?: string }> = ({ classNa
                     cellIdx % 2 === 1 && 'sm:border-l sm:border-[var(--hairline)]'
                   )).viewStyle}><View style={__tw("flex items-start justify-between gap-2").viewStyle}><View><View style={__tw("flex items-center gap-1.5 text-[11.5px] text-[var(--fg-subtle)]").viewStyle}><View style={__tw("h-1.5 w-1.5 rounded-full", { backgroundColor: metric.stroke }).viewStyle} />
 <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] text-[var(--fg-subtle)]"])}>{metric.label}</Text></View>
-<View style={__tw("mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]").viewStyle}>{(metric.kind === 'cost' ? <AnimatedCost value={value} /> : <AnimatedCount value={value} suffix={metric.suffix} />)}</View></View>
-<View style={__tw("flex flex-col items-end").viewStyle}><View style={__tw(cn(
+<View style={__tw("mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]").viewStyle}>{(metric.kind === 'cost' ? <AnimatedCost value={value} __inheritCls={[cn('surface-frame font-mono-num flex flex-col p-5', className), "mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]"]} /> : <AnimatedCount value={value} suffix={metric.suffix} __inheritCls={[cn('surface-frame font-mono-num flex flex-col p-5', className), "mt-1 text-[20px] leading-none font-medium tracking-[-0.025em] text-[var(--fg-strong)]"]} />)}</View></View>
+<View style={__tw("flex flex-col items-end").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                           'rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium',
                           deltaTone
-                        )).viewStyle}>{(deltaPct > 0 ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), cn(
+                        )).viewStyle]}>{(deltaPct > 0 ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), cn(
                           'rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium',
                           deltaTone
                         )])}>{`+${deltaPct}%`}</Text> : <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), cn(
@@ -1180,7 +1509,7 @@ export const LiveMetricSparkCards: React.FC<{ className?: string }> = ({ classNa
 <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "mt-1 text-[10px] text-[var(--fg-subtle)]"])}>
                         {isScrubbing ? activeTimestamp : 'vs avg'}
                       </Text></View></View>
-<View onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true} onResponderGrant={(e) => { __callRnHandler((e) => handlePointerMove(metric.id, e), { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any); __callRnHandler((e) => handlePointerMove(metric.id, e), { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any); }} onResponderMove={(e) => __callRnHandler((e) => handlePointerMove(metric.id, e), { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any)} onResponderRelease={(e) => { __callRnHandler(() => setActiveCardId(null), { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any); }} onResponderTerminate={(e) => { __callRnHandler(() => setActiveCardId(null), { clientX: e.nativeEvent.locationX, clientY: e.nativeEvent.locationY, pageX: e.nativeEvent.pageX, pageY: e.nativeEvent.pageY, preventDefault: () => {}, stopPropagation: () => {} } as any); }} style={__tw("relative mt-2.5 h-[62px] w-full cursor-crosshair touch-none select-none").viewStyle}><Svg key={`${metric.id}-${range}`} {...__svgRootProps(`0 0 ${SVG_W} ${SVG_H}`, undefined, undefined, "block h-full w-full overflow-visible", undefined)}><Defs><LinearGradient id={gradId} x1={"0"} y1={"0"} x2={"0"} y2={"1"}><Stop offset={"0%"} stopColor={__svgColor(metric.stroke, "block h-full w-full overflow-visible")} stopOpacity={"0.16"} /><Stop offset={"100%"} stopColor={__svgColor(metric.stroke, "block h-full w-full overflow-visible")} stopOpacity={"0"} /></LinearGradient></Defs>{GRID_FRACTIONS.map((fraction) => {
+<View onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true} onResponderGrant={(e) => { __callRnHandler((e) => handlePointerMove(metric.id, e), __synthRnEvent(e)); __callRnHandler((e) => handlePointerMove(metric.id, e), __synthRnEvent(e)); }} onResponderMove={(e) => __callRnHandler((e) => handlePointerMove(metric.id, e), __synthRnEvent(e))} onResponderRelease={(e) => { __callRnHandler(() => setActiveCardId(null), __synthRnEvent(e)); }} onResponderTerminate={(e) => { __callRnHandler(() => setActiveCardId(null), __synthRnEvent(e)); }} style={__tw("relative mt-2.5 h-[62px] w-full cursor-crosshair touch-none select-none").viewStyle}><Svg key={`${metric.id}-${range}`} {...__svgRootProps(`0 0 ${SVG_W} ${SVG_H}`, undefined, undefined, "block h-full w-full overflow-visible", undefined)}><Defs><LinearGradient id={gradId} x1={"0"} y1={"0"} x2={"0"} y2={"1"}><Stop offset={"0%"} stopColor={__svgColor(metric.stroke, "block h-full w-full overflow-visible")} stopOpacity={"0.16"} /><Stop offset={"100%"} stopColor={__svgColor(metric.stroke, "block h-full w-full overflow-visible")} stopOpacity={"0"} /></LinearGradient></Defs>{GRID_FRACTIONS.map((fraction) => {
                         const y = PAD_TOP + INNER_H * fraction;
                         const isZero = fraction === 1;
                         return (
@@ -1207,16 +1536,16 @@ export const LiveMetricSparkCards: React.FC<{ className?: string }> = ({ classNa
                           transform:
                             tooltipSide === 'left' ? 'translateX(-100%)' : 'translateX(0)',
                         }).viewStyle}><Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]", "text-[10px] text-[var(--fg-subtle)]"])}>{activeTimestamp}</Text>
-<View style={__tw("mt-1 flex items-center justify-between gap-2.5").viewStyle}><View style={__tw("inline-flex items-center gap-1.5 text-[var(--fg-muted)]").viewStyle}><View style={__tw("h-1.5 w-1.5 rounded-full", { backgroundColor: metric.stroke }).viewStyle} />
+<View style={__tw("mt-1 flex items-center justify-between gap-2.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 text-[var(--fg-muted)]").viewStyle]}><View style={__tw("h-1.5 w-1.5 rounded-full", { backgroundColor: metric.stroke }).viewStyle} />
 {__rnTextWrap(metric.formatCompact(value), __twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]", "inline-flex items-center gap-1.5 text-[var(--fg-muted)]"]))}</View>
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                               'text-[10px] font-medium',
                               deltaPct === 0
                                 ? 'text-[var(--fg-subtle)]'
                                 : (deltaPct > 0) === deltaPositiveIsGood
                                   ? 'text-emerald-600 dark:text-emerald-400'
                                   : 'text-amber-600 dark:text-amber-300'
-                            )).viewStyle}>{(deltaPct > 0 ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]", cn(
+                            )).viewStyle]}>{(deltaPct > 0 ? <Text style={__twText([cn('surface-frame font-mono-num flex flex-col p-5', className), "chart-tooltip-popover pointer-events-none absolute z-30 min-w-[132px] px-2.5 py-2 text-[11px]", cn(
                               'text-[10px] font-medium',
                               deltaPct === 0
                                 ? 'text-[var(--fg-subtle)]'

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -872,7 +1005,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 const TRANSITION_ENTER = { duration: 0.22 };
@@ -1106,24 +1238,24 @@ export const KeyboardShortcutSheet: React.FC<{ className?: string }> = ({ classN
                     litId === lastTriggered.id
                       ? 'bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300'
                       : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'
-                  ), undefined, { opacity: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}><View style={__tw("max-w-[140px] truncate font-medium").viewStyle}>{__rnTextWrap(lastTriggered.label, __twText([cn('surface-frame flex flex-col p-5', className), "max-w-[140px] truncate font-medium"]))}</View>
-<View style={__tw("inline-flex items-center gap-0.5").viewStyle}>{lastTriggered.keys.map((k) => (
+                  ), undefined, { opacity: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("max-w-[140px] truncate font-medium").viewStyle]}>{__rnTextWrap(lastTriggered.label, __twText([cn('surface-frame flex flex-col p-5', className), "max-w-[140px] truncate font-medium"]))}</View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-0.5").viewStyle]}>{lastTriggered.keys.map((k) => (
                       <Kbd key={k} className={cn(
                           'h-[16px] min-w-[16px] text-[9.5px]',
                           litId === lastTriggered.id &&
                             'bg-sky-500/15 text-sky-700 shadow-[0_0_0_0.5px_rgba(14,165,233,0.4)] dark:text-sky-300'
                         )}>{__rnTextWrap(k, __twText(cn('surface-frame flex flex-col p-5', className)))}</Kbd>
-                    ))}</View></View> : <View key={"hint"} style={__tw("font-mono-code text-[10.5px] text-[var(--fg-subtle)]", undefined, { opacity: 1 }).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code text-[10.5px] text-[var(--fg-subtle)]"])}>Try P · A · J · /</Text></View>)}</AnimatePresence></View></View>
+                    ))}</View></View> : <View key={"hint"} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-code text-[10.5px] text-[var(--fg-subtle)]", undefined, { opacity: 1 }).viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code text-[10.5px] text-[var(--fg-subtle)]"])}>Try P · A · J · /</Text></View>)}</AnimatePresence></View></View>
 <View style={__tw("mb-3.5 inline-flex w-fit flex-wrap items-center gap-0.5 rounded-[9px] bg-[var(--surface-subtle)] p-0.5 shadow-[var(--shadow-hairline)]").viewStyle}>{FILTER_TABS.map((tab) => {
             const active = filter === tab;
             return (
-              <Pressable key={tab} accessibilityRole="button" onPress={() => __callRnHandler(() => setFilter(tab), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+              <Pressable key={tab} accessibilityRole="button" onPress={(e) => __callRnHandler(() => setFilter(tab), __synthRnEvent(e))} style={__tw(cn(
                   'relative cursor-pointer rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                   active
                     ? 'text-[var(--fg)]'
                     : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                 )).viewStyle}>{(Boolean(active) && <View pointerEvents="none" style={__tw("pointer-events-none absolute inset-0 rounded-[7px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]").viewStyle} />)}
-<View style={__tw("relative z-10").viewStyle}>{__rnTextWrap(tab, __twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"]))}</View></Pressable>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10").viewStyle]}>{__rnTextWrap(tab, __twText([cn('surface-frame flex flex-col p-5', className), "relative z-10"]))}</View></Pressable>
             );
           })}</View>
 <__RnGrid cols={3} classStr={cn(
@@ -1145,22 +1277,22 @@ export const KeyboardShortcutSheet: React.FC<{ className?: string }> = ({ classN
 <View style={__tw("space-y-0.5").viewStyle}>{items.map((item) => {
                     const isLit = litId === item.id;
                     return (
-                      <Pressable key={item.id} accessibilityRole="button" onPress={() => __callRnHandler(() => illuminate(item), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                      <Pressable key={item.id} accessibilityRole="button" onPress={(e) => __callRnHandler(() => illuminate(item), __synthRnEvent(e))} style={__tw(cn(
                           'flex w-full cursor-pointer items-center justify-between gap-2 rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                           isLit
                             ? 'bg-sky-500/[0.08] text-[var(--fg)] dark:bg-sky-400/[0.11]'
                             : 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]'
-                        )).viewStyle}><View style={__tw(cn(
+                        )).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                             'truncate text-[11.5px] transition-colors duration-150',
                             isLit ? 'font-medium text-[var(--fg)]' : ''
-                          )).viewStyle}>{__rnTextWrap(item.label, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+                          )).viewStyle]}>{__rnTextWrap(item.label, __twText([cn('surface-frame flex flex-col p-5', className), cn(
                             'truncate text-[11.5px] transition-colors duration-150',
                             isLit ? 'font-medium text-[var(--fg)]' : ''
                           )]))}</View>
-<View style={__tw("inline-flex shrink-0 items-center gap-1").viewStyle}>{item.keys.map((keycap) => (
-                            <View key={`${item.id}-${keycap}`} style={__tw("inline-flex", undefined, isLit
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex shrink-0 items-center gap-1").viewStyle]}>{item.keys.map((keycap) => (
+                            <View key={`${item.id}-${keycap}`} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex", undefined, isLit
                                   ? { scale: [1, 0.92, 1.05, 1] }
-                                  : { scale: 1 }).viewStyle}><Kbd className={cn(
+                                  : { scale: 1 }).viewStyle]}><Kbd className={cn(
                                   'h-[20px] min-w-[20px] px-1.5 text-[10.5px] transition-[background-color,color,box-shadow] duration-150',
                                   isLit
                                     ? 'bg-sky-500/16 text-sky-700 shadow-[0_0_0_1px_rgba(14,165,233,0.45),0_2px_8px_-2px_rgba(14,165,233,0.28)] dark:bg-sky-400/20 dark:text-sky-200 dark:shadow-[0_0_0_1px_rgba(56,189,248,0.48),0_2px_10px_-2px_rgba(56,189,248,0.24)]'

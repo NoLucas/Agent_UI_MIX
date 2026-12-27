@@ -86,7 +86,7 @@ function buildPoints(values) {
     const paddedSpan = span * 1.16;
     const innerW = SVG_W - PAD_X * 2;
     return values.map((v, idx) => ({
-        x: PAD_X + (idx / (values.length - 1)) * innerW,
+        x: PAD_X + (idx / Math.max(1, values.length - 1)) * innerW,
         y: PAD_TOP + INNER_H - ((v - paddedMin) / paddedSpan) * INNER_H,
     }));
 }

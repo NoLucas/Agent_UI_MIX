@@ -62,6 +62,8 @@ dynamic initialsOf([dynamic name]) {
   return _str(_slice(name, 0, 2)).toUpperCase();
 }
 dynamic UNASSIGNED_ZONE_ID = '__unassigned__';
+dynamic DEFAULT_UNASSIGNED = <dynamic>[<String, dynamic>{'id': 'u1', 'title': 'Fix flaky checkout test', 'estimatedMin': 6, 'estimatedCost': 0.24, 'tools': <dynamic>['github', 'terminal']}, <String, dynamic>{'id': 'u2', 'title': 'Summarize churn calls', 'estimatedMin': 8, 'estimatedCost': 0.32, 'tools': <dynamic>['doc', 'chart']}, <String, dynamic>{'id': 'u3', 'title': 'Update pricing page', 'estimatedMin': 10, 'estimatedCost': 0.45, 'tools': <dynamic>['code', 'stripe']}, <String, dynamic>{'id': 'u4', 'title': 'Clean up CRM duplicates', 'estimatedMin': 5, 'estimatedCost': 0.14, 'tools': <dynamic>['crm']}];
+dynamic DEFAULT_DELEGATE_AGENTS = <dynamic>[<String, dynamic>{'id': 'researcher', 'name': 'Researcher', 'model': 'Opus 5.5', 'activeTask': <String, dynamic>{'id': 'a1', 'title': 'Competitor scan', 'estimatedMin': 9, 'estimatedCost': 0.62, 'tools': <dynamic>['search']}, 'activeRemainingMin': 9, 'queuedTasks': <dynamic>[]}, <String, dynamic>{'id': 'writer', 'name': 'Writer', 'model': 'Sonnet 5.5', 'activeTask': <String, dynamic>{'id': 'a2', 'title': 'Write release notes', 'estimatedMin': 15, 'estimatedCost': 0.48, 'tools': <dynamic>['doc']}, 'activeRemainingMin': 15, 'queuedTasks': <dynamic>[]}, <String, dynamic>{'id': 'coder', 'name': 'Coder', 'model': 'GPT-6 Sui', 'activeTask': <String, dynamic>{'id': 'a3', 'title': 'Refactor auth', 'estimatedMin': 12, 'estimatedCost': 0.74, 'tools': <dynamic>['code']}, 'activeRemainingMin': 12, 'queuedTasks': <dynamic>[<String, dynamic>{'id': 'a4', 'title': 'Upgrade Stripe SDK', 'estimatedMin': 14, 'estimatedCost': 0.52, 'tools': <dynamic>['stripe']}]}, <String, dynamic>{'id': 'ops', 'name': 'Ops', 'model': 'Gemini 3.8 Flash', 'queuedTasks': <dynamic>[]}];
 
 /// Bidirectional @dnd-kit task routing with inline ghost landing slots and Auto dispatch.
 class DelegateBoard extends StatefulWidget {
@@ -79,10 +81,10 @@ class DelegateBoard extends StatefulWidget {
 class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
   @override
   Widget build(BuildContext context) {
-    final dynamic _b1 = widget.props;
-    dynamic unassigned = _prop(_b1, 'unassigned');
-    dynamic agents = _prop(_b1, 'agents');
-    dynamic autoAssign = _prop(_b1, 'autoAssign');
+    final dynamic _b1 = (_nonEmptyProps(widget.props) ?? <String, dynamic>{});
+    dynamic controlledUnassigned = (_prop(_b1, 'unassigned') ?? null);
+    dynamic controlledAgents = (_prop(_b1, 'agents') ?? null);
+    dynamic controlledAutoAssign = (_prop(_b1, 'autoAssign') ?? null);
     dynamic onAutoAssignChange = _prop(_b1, 'onAutoAssignChange');
     dynamic onAssignTask = _prop(_b1, 'onAssignTask');
     dynamic onUnassignTask = _prop(_b1, 'onUnassignTask');
@@ -90,55 +92,137 @@ class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
     dynamic now = (_prop(_b1, 'now') ?? DateTime.now().millisecondsSinceEpoch);
     dynamic formatCost = (_prop(_b1, 'formatCost') ?? _defaultFormatCost);
     dynamic clsProp = _prop(_b1, 'cls');
-    final dynamic activeDrag = _useStateVal(0, () => null);
-    final dynamic setActiveDrag = _useStateSetter(0);
-    final dynamic overZoneId = _useStateVal(1, () => null);
-    final dynamic setOverZoneId = _useStateSetter(1);
-    final dynamic quickAssignTaskId = _useStateVal(2, () => null);
-    final dynamic setQuickAssignTaskId = _useStateSetter(2);
-    final dynamic newTaskTitle = _useStateVal(3, () => '');
-    final dynamic setNewTaskTitle = _useStateSetter(3);
+    dynamic isUncontrolled = _and((controlledUnassigned == null), () => (controlledAgents == null));
+    final dynamic internalUnassigned = _useStateVal(0, () => DEFAULT_UNASSIGNED);
+    final dynamic setInternalUnassigned = _useStateSetter(0);
+    final dynamic internalAgents = _useStateVal(1, () => DEFAULT_DELEGATE_AGENTS);
+    final dynamic setInternalAgents = _useStateSetter(1);
+    final dynamic internalAutoAssign = _useStateVal(2, () => false);
+    final dynamic setInternalAutoAssign = _useStateSetter(2);
+    dynamic unassigned = (controlledUnassigned ?? internalUnassigned);
+    dynamic agents = (controlledAgents ?? internalAgents);
+    dynamic autoAssign = (controlledAutoAssign ?? internalAutoAssign);
+    final dynamic activeDrag = _useStateVal(3, () => null);
+    final dynamic setActiveDrag = _useStateSetter(3);
+    final dynamic overZoneId = _useStateVal(4, () => null);
+    final dynamic setOverZoneId = _useStateSetter(4);
+    final dynamic quickAssignTaskId = _useStateVal(5, () => null);
+    final dynamic setQuickAssignTaskId = _useStateSetter(5);
+    final dynamic newTaskTitle = _useStateVal(6, () => '');
+    final dynamic setNewTaskTitle = _useStateSetter(6);
+    dynamic effectiveAssignTask;
+    effectiveAssignTask = ([dynamic taskId, dynamic targetAgentId]) {
+      if (_bool(isUncontrolled)) {
+        dynamic foundTask = _arrFind(internalUnassigned, ([dynamic t]) => (_prop(t, 'id') == taskId));
+        dynamic sourceAgentId = null;
+        if (!_bool(foundTask)) {
+          for (dynamic ag in _asList(internalAgents)) {
+            dynamic queued = _arrFind(_prop(ag, 'queuedTasks'), ([dynamic t]) => (_prop(t, 'id') == taskId));
+            if (_bool(queued)) {
+              (foundTask = queued);
+              (sourceAgentId = _prop(ag, 'id'));
+              break;
+            }
+          }
+        }
+        if (_bool(foundTask)) {
+          dynamic task = foundTask;
+          if (!_bool(sourceAgentId)) {
+            _callFn(setInternalUnassigned, <dynamic>[([dynamic prev]) => _arrFilter(prev, ([dynamic t]) => (_prop(t, 'id') != taskId))]);
+          }
+          _callFn(setInternalAgents, <dynamic>[([dynamic prev]) => _arrMap(prev, ([dynamic a]) {
+            dynamic nextQueued = _prop(a, 'queuedTasks');
+            if ((_bool(sourceAgentId) && (_prop(a, 'id') == sourceAgentId))) {
+              (nextQueued = _arrFilter(nextQueued, ([dynamic t]) => (_prop(t, 'id') != taskId)));
+            }
+            if ((_prop(a, 'id') == targetAgentId)) {
+              if (!_bool(_prop(a, 'activeTask'))) {
+                return <String, dynamic>{..._asMap(a), 'activeTask': task, 'activeRemainingMin': _prop(task, 'estimatedMin'), 'queuedTasks': nextQueued};
+              }
+              return <String, dynamic>{..._asMap(a), 'queuedTasks': <dynamic>[..._asList(_arrFilter(nextQueued, ([dynamic t]) => (_prop(t, 'id') != taskId))), task]};
+            }
+            return ((nextQueued != _prop(a, 'queuedTasks')) ? <String, dynamic>{..._asMap(a), 'queuedTasks': nextQueued} : a);
+          })]);
+        }
+      }
+      _callFn(onAssignTask, <dynamic>[taskId, targetAgentId]);
+    };
+    dynamic effectiveUnassignTask = ((_bool(isUncontrolled) || _bool(onUnassignTask)) ? ([dynamic taskId, dynamic agentId]) {
+      if (_bool(isUncontrolled)) {
+        dynamic agent = _arrFind(internalAgents, ([dynamic a]) => (_prop(a, 'id') == agentId));
+        dynamic task = _arrFind(_prop(agent, 'queuedTasks'), ([dynamic t]) => (_prop(t, 'id') == taskId));
+        if (_bool(task)) {
+          _callFn(setInternalAgents, <dynamic>[([dynamic prev]) => _arrMap(prev, ([dynamic a]) => ((_prop(a, 'id') == agentId) ? <String, dynamic>{..._asMap(a), 'queuedTasks': _arrFilter(_prop(a, 'queuedTasks'), ([dynamic t]) => (_prop(t, 'id') != taskId))} : a))]);
+          _callFn(setInternalUnassigned, <dynamic>[([dynamic prev]) => <dynamic>[task, ..._asList(_arrFilter(prev, ([dynamic t]) => (_prop(t, 'id') != taskId)))]]);
+        }
+      }
+      _callFn(onUnassignTask, <dynamic>[taskId, agentId]);
+    } : null);
+    dynamic effectiveAddTask = ((_bool(isUncontrolled) || _bool(onAddTask)) ? ([dynamic taskTitle]) {
+      if (_bool(isUncontrolled)) {
+        dynamic task = <String, dynamic>{'id': 'custom-${_str(DateTime.now().millisecondsSinceEpoch)}', 'title': taskTitle, 'estimatedMin': 7, 'estimatedCost': 0.25, 'tools': <dynamic>['sparkle']};
+        if ((_bool(autoAssign) && _gt(_len(internalAgents), 0))) {
+          dynamic sorted = _arrSort(<dynamic>[..._asList(internalAgents)], ([dynamic a, dynamic b]) => (_num(_callFn(getAgentBusyMinutes, <dynamic>[a])) - _num(_callFn(getAgentBusyMinutes, <dynamic>[b]))));
+          dynamic target = _idx(sorted, 0);
+          _callFn(setInternalAgents, <dynamic>[([dynamic prev]) => _arrMap(prev, ([dynamic a]) => ((_prop(a, 'id') != _prop(target, 'id')) ? a : (!_bool(_prop(a, 'activeTask')) ? <String, dynamic>{..._asMap(a), 'activeTask': task, 'activeRemainingMin': _prop(task, 'estimatedMin')} : <String, dynamic>{..._asMap(a), 'queuedTasks': <dynamic>[..._asList(_prop(a, 'queuedTasks')), task]})))]);
+        } else {
+          _callFn(setInternalUnassigned, <dynamic>[([dynamic prev]) => <dynamic>[..._asList(prev), task]]);
+        }
+      }
+      _callFn(onAddTask, <dynamic>[taskTitle]);
+    } : null);
+    dynamic effectiveAutoAssignChange;
+    effectiveAutoAssignChange = ([dynamic enabled]) {
+      if ((controlledAutoAssign == null)) {
+        _callFn(setInternalAutoAssign, <dynamic>[enabled]);
+      }
+      _callFn(onAutoAssignChange, <dynamic>[enabled]);
+    };
     final dynamic _b2 = <String, dynamic>{'setNodeRef': ([dynamic _]) {}, 'isOver': false};
     dynamic setUnassignedDropRef = _prop(_b2, 'setNodeRef');
     dynamic isOverUnassigned = _prop(_b2, 'isOver');
     dynamic sensors = null;
     dynamic totalQueueCost = _arrReduce(agents, ([dynamic sum, dynamic a]) => _add(sum, _callFn(getAgentQueueCost, <dynamic>[a])), 0);
-    dynamic handleDragStart = ([dynamic event]) {
+    dynamic handleDragStart;
+    handleDragStart = ([dynamic event]) {
       dynamic data = _refCurrent(_prop(_prop(event, 'active'), 'data'));
       if (_bool(_prop(data, 'task'))) {
         _callFn(setActiveDrag, <dynamic>[data]);
       }
       _callFn(setQuickAssignTaskId, <dynamic>[null]);
     };
-    dynamic handleDragOver = ([dynamic event]) {
+    dynamic handleDragOver;
+    handleDragOver = ([dynamic event]) {
       _callFn(setOverZoneId, <dynamic>[(_bool(_prop(event, 'over')) ? _str(_prop(_prop(event, 'over'), 'id')) : null)]);
     };
-    dynamic handleDragEnd = ([dynamic event]) {
+    dynamic handleDragEnd;
+    handleDragEnd = ([dynamic event]) {
       final dynamic _b3 = event;
       dynamic over = _prop(_b3, 'over');
       if ((_bool(over) && _bool(activeDrag))) {
         dynamic targetId = _str(_prop(over, 'id'));
         if ((targetId == UNASSIGNED_ZONE_ID)) {
-          if ((_bool(_prop(activeDrag, 'sourceAgentId')) && _bool(onUnassignTask))) {
-            _callFn(onUnassignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), _prop(activeDrag, 'sourceAgentId')]);
+          if ((_bool(_prop(activeDrag, 'sourceAgentId')) && _bool(effectiveUnassignTask))) {
+            _callFn(effectiveUnassignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), _prop(activeDrag, 'sourceAgentId')]);
           }
         } else if ((targetId != _prop(activeDrag, 'sourceAgentId'))) {
-          if ((_bool(_prop(activeDrag, 'sourceAgentId')) && _bool(onUnassignTask))) {
-            _callFn(onUnassignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), _prop(activeDrag, 'sourceAgentId')]);
+          if (((_bool(_prop(activeDrag, 'sourceAgentId')) && _bool(effectiveUnassignTask)) && !_bool(isUncontrolled))) {
+            _callFn(effectiveUnassignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), _prop(activeDrag, 'sourceAgentId')]);
           }
-          _callFn(onAssignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), targetId]);
+          _callFn(effectiveAssignTask, <dynamic>[_prop(_prop(activeDrag, 'task'), 'id'), targetId]);
         }
       }
       _callFn(setActiveDrag, <dynamic>[null]);
       _callFn(setOverZoneId, <dynamic>[null]);
     };
-    dynamic handleAddSubmit = ([dynamic e]) {
+    dynamic handleAddSubmit;
+    handleAddSubmit = ([dynamic e]) {
       _invokeMethod(e, 'preventDefault', <dynamic>[]);
       dynamic trimmed = _str(newTaskTitle).trim();
       if (!_bool(trimmed)) {
         return null;
       }
-      _callFn(onAddTask, <dynamic>[trimmed]);
+      _callFn(effectiveAddTask, <dynamic>[trimmed]);
       _callFn(setNewTaskTitle, <dynamic>['']);
     };
     dynamic returningToUnassigned = _bool(_and(_prop(activeDrag, 'sourceAgentId'), () => (_or(isOverUnassigned, () => (overZoneId == UNASSIGNED_ZONE_ID)))));
@@ -168,7 +252,7 @@ class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
                   cls: _str('text-[12px] text-[var(--fg-subtle)]'),
                   layout: 'row',
                   inline: true,
-                  children: <Widget>[_AgStyledText(_str((_bool(autoAssign) ? 'New tasks route to the first free agent' : 'Drag tasks onto or between agents')), cls: _str('text-[12px] text-[var(--fg-subtle)]'))],
+                  children: <Widget>[_AgInlineValue(value: (_bool(autoAssign) ? 'New tasks route to the first free agent' : 'Drag tasks onto or between agents'), cls: _str('text-[12px] text-[var(--fg-subtle)]'))],
                 ),
               ]),
             ),
@@ -183,7 +267,7 @@ class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
                   inline: true,
                   children: <Widget>[_AgStyledText('Auto', cls: _str('text-[12px] text-[var(--fg-muted)]'))],
                 ),
-                _AgSpringSwitch(checked: _bool(autoAssign), onChanged: onAutoAssignChange),
+                _AgSpringSwitch(checked: _bool(autoAssign), onChanged: effectiveAutoAssignChange),
               ]),
             ),
           ]),
@@ -226,15 +310,15 @@ class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
                       animate: <String, dynamic>{'opacity': 1},
                       children: _buildChildren(<dynamic>[
                         _AgLucideIcon(name: 'CheckCircle2', cls: _str('mb-1.5 h-4 w-4 text-emerald-500/80'), sizeProp: null, colorProp: null, strokeWidthProp: null),
-                        _AgBox(cls: _str('text-[12px] text-[var(--fg-subtle)]'), layout: 'col', children: <Widget>[_AgStyledText(_str((_bool(returningToUnassigned) ? 'Drop to unassign' : 'Everything is handed out')), cls: _str('text-[12px] text-[var(--fg-subtle)]'))]),
+                        _AgBox(cls: _str('text-[12px] text-[var(--fg-subtle)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: (_bool(returningToUnassigned) ? 'Drop to unassign' : 'Everything is handed out'), cls: _str('text-[12px] text-[var(--fg-subtle)]'))]),
                       ]),
                     ) : _arrMap(unassigned, ([dynamic task]) => _Sub_DraggableTaskItem(props: <String, dynamic>{'task': task, 'formatCost': formatCost, 'agents': agents, 'quickOpen': (quickAssignTaskId == _prop(task, 'id')), 'onToggleQuick': () => _callFn(setQuickAssignTaskId, <dynamic>[([dynamic prev]) => (((prev == _prop(task, 'id')) ? null : _prop(task, 'id')))]), 'onQuickAssign': ([dynamic agentId]) {
-                      _callFn(onAssignTask, <dynamic>[_prop(task, 'id'), agentId]);
+                      _callFn(effectiveAssignTask, <dynamic>[_prop(task, 'id'), agentId]);
                       _callFn(setQuickAssignTaskId, <dynamic>[null]);
                     }}))),
                   ]),
                 ),
-                (_bool(onAddTask) ? _AgBox(
+                (_bool(effectiveAddTask) ? _AgBox(
                   cls: _str('mt-2.5 flex items-center gap-1.5'),
                   layout: 'row',
                   onClick: handleAddSubmit,
@@ -282,7 +366,7 @@ class _DelegateBoardState extends _AgComponentState<DelegateBoard> {
                   cls: _str('flex flex-1 flex-col gap-2'),
                   layout: 'col',
                   children: _buildChildren(<dynamic>[
-                    _arrMap(agents, ([dynamic agent]) => _Sub_DroppableAgentCard(props: <String, dynamic>{'agent': agent, 'draggingTask': _prop(activeDrag, 'task'), 'draggingSourceAgentId': (_prop(activeDrag, 'sourceAgentId') ?? null), 'isActiveDropTarget': (overZoneId == _prop(agent, 'id')), 'now': now, 'formatCost': formatCost, 'onUnassignTask': onUnassignTask})),
+                    _arrMap(agents, ([dynamic agent]) => _Sub_DroppableAgentCard(props: <String, dynamic>{'agent': agent, 'draggingTask': _prop(activeDrag, 'task'), 'draggingSourceAgentId': (_prop(activeDrag, 'sourceAgentId') ?? null), 'isActiveDropTarget': (overZoneId == _prop(agent, 'id')), 'now': now, 'formatCost': formatCost, 'onUnassignTask': effectiveUnassignTask})),
                   ]),
                 ),
               ]),
@@ -332,7 +416,7 @@ class _Sub_TaskCardViewState extends _AgComponentState<_Sub_TaskCardView> {
               cls: _str('min-w-0 flex-1'),
               layout: 'col',
               children: _buildChildren(<dynamic>[
-                _AgBox(cls: _str('text-[12.5px] font-medium leading-snug text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgStyledText(_str(_prop(task, 'title')), cls: _str('text-[12.5px] font-medium leading-snug text-[var(--fg)]'))]),
+                _AgBox(cls: _str('text-[12.5px] font-medium leading-snug text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: _prop(task, 'title'), cls: _str('text-[12.5px] font-medium leading-snug text-[var(--fg)]'))]),
                 _AgBox(
                   cls: _str('mt-1.5 flex items-center justify-between gap-2'),
                   layout: 'row',
@@ -346,7 +430,7 @@ class _Sub_TaskCardViewState extends _AgComponentState<_Sub_TaskCardView> {
                           cls: '',
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText('~${_str(_prop(task, 'estimatedMin'))}m', cls: '')],
+                          children: <Widget>[_AgStyledText('~${_jsxStr(_prop(task, 'estimatedMin'))}m', cls: '')],
                         ),
                         _AgBox(
                           cls: '',
@@ -358,7 +442,7 @@ class _Sub_TaskCardViewState extends _AgComponentState<_Sub_TaskCardView> {
                           cls: '',
                           layout: 'row',
                           inline: true,
-                          children: <Widget>[_AgStyledText(_str(_callFn(formatCost, <dynamic>[_prop(task, 'estimatedCost')])), cls: '')],
+                          children: <Widget>[_AgInlineValue(value: _callFn(formatCost, <dynamic>[_prop(task, 'estimatedCost')]), cls: '')],
                         ),
                       ]),
                     ),
@@ -395,7 +479,7 @@ class _Sub_TaskCardViewState extends _AgComponentState<_Sub_TaskCardView> {
                 _callFn(onQuickAssign, <dynamic>[_prop(a, 'id')]);
               },
               isButton: true,
-              children: <Widget>[_AgStyledText(_str(_prop(a, 'name')), cls: _str('cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300'))],
+              children: <Widget>[_AgInlineValue(value: _prop(a, 'name'), cls: _str('cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300'))],
             )),
           ]),
         ) : null))),
@@ -477,7 +561,7 @@ class _Sub_DraggableQueuedPillState extends _AgComponentState<_Sub_DraggableQueu
           cls: '',
           layout: 'row',
           inline: true,
-          children: <Widget>[_AgStyledText(_str(_prop(task, 'title')), cls: '')],
+          children: <Widget>[_AgInlineValue(value: _prop(task, 'title'), cls: '')],
         ),
         (_bool(onUnassign) ? _AgBox(
           cls: _str('relative ml-0.5 cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]'),
@@ -540,13 +624,13 @@ class _Sub_DroppableAgentCardState extends _AgComponentState<_Sub_DroppableAgent
               cls: _str('flex items-center gap-2.5'),
               layout: 'row',
               children: _buildChildren(<dynamic>[
-                _AgBox(cls: _str('flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'), layout: 'row', children: <Widget>[_AgStyledText(_str(_callFn(initialsOf, <dynamic>[_prop(agent, 'name')])), cls: _str('flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'))]),
+                _AgBox(cls: _str('flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'), layout: 'row', children: <Widget>[_AgInlineValue(value: _callFn(initialsOf, <dynamic>[_prop(agent, 'name')]), cls: _str('flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]'))]),
                 _AgBox(
                   cls: '',
                   layout: 'col',
                   children: _buildChildren(<dynamic>[
-                    _AgBox(cls: _str('text-[12.5px] font-medium leading-tight text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgStyledText(_str(_prop(agent, 'name')), cls: _str('text-[12.5px] font-medium leading-tight text-[var(--fg)]'))]),
-                    _AgBox(cls: _str('text-[10.5px] text-[var(--fg-subtle)]'), layout: 'col', children: <Widget>[_AgStyledText(_str(_prop(agent, 'model')), cls: _str('text-[10.5px] text-[var(--fg-subtle)]'))]),
+                    _AgBox(cls: _str('text-[12.5px] font-medium leading-tight text-[var(--fg)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: _prop(agent, 'name'), cls: _str('text-[12.5px] font-medium leading-tight text-[var(--fg)]'))]),
+                    _AgBox(cls: _str('text-[10.5px] text-[var(--fg-subtle)]'), layout: 'col', children: <Widget>[_AgInlineValue(value: _prop(agent, 'model'), cls: _str('text-[10.5px] text-[var(--fg-subtle)]'))]),
                   ]),
                 ),
               ]),
@@ -555,7 +639,7 @@ class _Sub_DroppableAgentCardState extends _AgComponentState<_Sub_DroppableAgent
               cls: _str('font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300'),
               layout: 'row',
               inline: true,
-              children: <Widget>[_AgStyledText('+${_str(_callFn(formatCost, <dynamic>[_prop(draggingTask, 'estimatedCost')]))} · until${_str(' ')}${_str(_callFn(formatFinishClock, <dynamic>[now, previewBusyMin]))}', cls: _str('font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300'))],
+              children: <Widget>[_AgStyledText('+${_jsxStr(_callFn(formatCost, <dynamic>[_prop(draggingTask, 'estimatedCost')]))} · until${_jsxStr(' ')}${_jsxStr(_callFn(formatFinishClock, <dynamic>[now, previewBusyMin]))}', cls: _str('font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300'))],
             ) : (_bool(isFree) ? _AgBox(
               cls: _str('rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400'),
               layout: 'row',
@@ -565,7 +649,7 @@ class _Sub_DroppableAgentCardState extends _AgComponentState<_Sub_DroppableAgent
               cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'),
               layout: 'row',
               inline: true,
-              children: <Widget>[_AgStyledText('Busy until${_str(_callFn(formatFinishClock, <dynamic>[now, busyMin]))}', cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'))],
+              children: <Widget>[_AgStyledText('Busy until${_jsxStr(_callFn(formatFinishClock, <dynamic>[now, busyMin]))}', cls: _str('font-mono-num text-[11px] text-[var(--fg-subtle)]'))],
             ))),
           ]),
         ),
@@ -583,7 +667,7 @@ class _Sub_DroppableAgentCardState extends _AgComponentState<_Sub_DroppableAgent
                   cls: '',
                   layout: 'row',
                   inline: true,
-                  children: <Widget>[_AgStyledText(_str(_prop(_prop(agent, 'activeTask'), 'title')), cls: '')],
+                  children: <Widget>[_AgInlineValue(value: _prop(_prop(agent, 'activeTask'), 'title'), cls: '')],
                 ),
               ]),
             ) : null),
@@ -593,7 +677,7 @@ class _Sub_DroppableAgentCardState extends _AgComponentState<_Sub_DroppableAgent
               layout: 'row',
               inline: true,
               animate: <String, dynamic>{'opacity': 1, 'scale': 1},
-              children: <Widget>[_AgStyledText('+${_str(_prop(draggingTask, 'title'))}', cls: _str('inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300'))],
+              children: <Widget>[_AgStyledText('+${_jsxStr(_prop(draggingTask, 'title'))}', cls: _str('inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300'))],
             ) : null),
           ]),
         ) : null),
@@ -646,6 +730,16 @@ class _AgRef {
   dynamic _value;
   final String name;
   final GlobalKey key = GlobalKey();
+  ScrollController? _scrollCtrl;
+  double _virtualScrollLeft = 0.0;
+  double _virtualScrollTop = 0.0;
+
+  ScrollController get scrollController => _scrollCtrl ??= ScrollController();
+
+  void dispose() {
+    _scrollCtrl?.dispose();
+    _scrollCtrl = null;
+  }
 
   dynamic get current => _value ?? _AgDomEl(this);
   set current(dynamic next) => _value = next;
@@ -680,18 +774,111 @@ class _AgDomEl {
 
   dynamic prop(String k) {
     final sz = ref.measureSize();
+    final sc = ref._scrollCtrl;
+    final hasSc = sc != null && sc.hasClients;
     switch (k) {
       case 'clientWidth':
       case 'offsetWidth':
-      case 'scrollWidth':
         return sz.width;
+      case 'scrollWidth':
+        return hasSc ? sz.width + sc.position.maxScrollExtent : sz.width;
       case 'clientHeight':
       case 'offsetHeight':
-      case 'scrollHeight':
         return sz.height;
-      case 'scrollTop':
+      case 'scrollHeight':
+        return hasSc ? sz.height + sc.position.maxScrollExtent : sz.height;
       case 'scrollLeft':
-        return 0.0;
+        return hasSc ? sc.offset : ref._virtualScrollLeft;
+      case 'scrollTop':
+        return hasSc ? sc.offset : ref._virtualScrollTop;
+      case 'dataset':
+      case 'style':
+        return <String, dynamic>{};
+      case 'classList':
+        return <String, dynamic>{
+          'add': ([dynamic _]) {},
+          'remove': ([dynamic _]) {},
+          'toggle': ([dynamic _]) => false,
+          'contains': ([dynamic _]) => false,
+        };
+      default:
+        return null;
+    }
+  }
+
+  dynamic invoke(String method, List<dynamic> args) {
+    switch (method) {
+      case 'getBoundingClientRect':
+        return getRect();
+      case 'scrollBy':
+        double dx = 0.0;
+        double dy = 0.0;
+        if (args.isNotEmpty && args[0] is Map) {
+          dx = _num((args[0] as Map)['left']).toDouble();
+          dy = _num((args[0] as Map)['top']).toDouble();
+        } else {
+          if (args.isNotEmpty) dx = _num(args[0]).toDouble();
+          if (args.length > 1) dy = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final delta = dx != 0.0 ? dx : dy;
+          final target = (sc.offset + delta).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          ref._virtualScrollLeft = math.max(0.0, ref._virtualScrollLeft + dx);
+          ref._virtualScrollTop = math.max(0.0, ref._virtualScrollTop + dy);
+        }
+        return null;
+      case 'scrollTo':
+        double? nx;
+        double? ny;
+        if (args.isNotEmpty && args[0] is Map) {
+          final m = args[0] as Map;
+          if (m['left'] != null) nx = _num(m['left']).toDouble();
+          if (m['top'] != null) ny = _num(m['top']).toDouble();
+        } else {
+          if (args.isNotEmpty && args[0] != null) nx = _num(args[0]).toDouble();
+          if (args.length > 1 && args[1] != null) ny = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final target = (nx ?? ny ?? 0.0).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          if (nx != null) ref._virtualScrollLeft = math.max(0.0, nx);
+          if (ny != null) ref._virtualScrollTop = math.max(0.0, ny);
+        }
+        return null;
+      case 'hasPointerCapture':
+        return false;
+      case 'contains':
+        return true;
+      case 'querySelectorAll':
+        return const <dynamic>[];
+      case 'closest':
+      case 'querySelector':
+      case 'getAttribute':
+      case 'setAttribute':
+      case 'removeAttribute':
+      case 'scrollIntoView':
+      case 'focus':
+      case 'blur':
+      case 'click':
+      case 'select':
+      case 'setPointerCapture':
+      case 'releasePointerCapture':
+      case 'addEventListener':
+      case 'removeEventListener':
+        return null;
       default:
         return null;
     }
@@ -700,7 +887,11 @@ class _AgDomEl {
 
 
 
-/// Base StatefulWidget State providing React-equivalent hook slots, intervals, and cleanup.
+
+
+
+
+/// Base StatefulWidget State providing Hook-equivalent state, effect, ref, and spring slots.
 abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _stateSlots = <int, dynamic>{};
   final Set<int> _stateInited = <int>{};
@@ -711,6 +902,7 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _effectCleanups = <int, dynamic>{};
   final Map<int, List<Timer>> _effectTimers = <int, List<Timer>>{};
   final Set<Timer> _allTimers = <Timer>{};
+  
   
   
   bool _effectFlushScheduled = false;
@@ -751,6 +943,8 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   _AgRef _useRefSlot(int slot, dynamic Function() init, String name) {
     return _refSlots.putIfAbsent(slot, () => _AgRef(init(), name));
   }
+
+  
 
   
 
@@ -854,6 +1048,8 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
 
   @override
   void dispose() {
+    
+    
     for (final slot in _effectInited.toList()) {
       _cleanupEffectSlot(slot);
     }
@@ -861,6 +1057,9 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
       t.cancel();
     }
     _allTimers.clear();
+    for (final r in _refSlots.values) {
+      r.dispose();
+    }
     
     super.dispose();
   }
@@ -898,6 +1097,12 @@ String _str(dynamic v) {
     return v.toString();
   }
   return v.toString();
+}
+
+String _jsxStr(dynamic v) {
+  
+  if (v == null || v is bool) return '';
+  return _str(v);
 }
 
 bool _isNaN(dynamic v) {
@@ -1618,6 +1823,27 @@ dynamic _callFn(dynamic fn, List<dynamic> args) {
 dynamic _applyFn(dynamic fn, List<dynamic> args) => _callFn(fn, args);
 
 dynamic _invokeMethod(dynamic target, String method, List<dynamic> args) {
+  if (target == null) return null;
+  if (target is _AgDomEl) {
+    return target.invoke(method, args);
+  }
+  if (target is _AgRef) {
+    return _AgDomEl(target).invoke(method, args);
+  }
+  
+  if (target is Future) {
+    if (method == 'then') {
+      return target.then((dynamic v) => args.isNotEmpty ? _callFn(args[0], <dynamic>[v]) : v);
+    }
+    if (method == 'catch') {
+      return target.catchError((dynamic e) => args.isNotEmpty ? _callFn(args[0], <dynamic>[e]) : null);
+    }
+    if (method == 'finally') {
+      return target.whenComplete(() {
+        if (args.isNotEmpty) _callFn(args[0], const <dynamic>[]);
+      });
+    }
+  }
   if (target is Map && target[method] is Function) {
     return _callFn(target[method], args);
   }
@@ -1742,16 +1968,34 @@ String _formatDuration(dynamic secondsArg) {
 String _defaultFormatCost(dynamic amountArg) => '\$${_num(amountArg).toStringAsFixed(2)}';
 
 Map<String, dynamic> _makePointerEvent(Offset localPos) {
+  final rectMap = <String, dynamic>{
+    'left': 0.0,
+    'top': 0.0,
+    'width': 320.0,
+    'height': 186.0,
+    'right': 320.0,
+    'bottom': 186.0,
+    'x': 0.0,
+    'y': 0.0,
+  };
   final target = <String, dynamic>{
+    'value': '',
+    'checked': false,
+    'dataset': <String, dynamic>{},
+    'closest': ([dynamic _]) => null,
+    'querySelector': ([dynamic _]) => null,
+    'querySelectorAll': ([dynamic _]) => const <dynamic>[],
+    'getAttribute': ([dynamic _]) => null,
+    'contains': ([dynamic _]) => true,
+    'focus': ([dynamic _]) {},
+    'blur': ([dynamic _]) {},
+    'scrollBy': ([dynamic _, dynamic __]) {},
+    'scrollTo': ([dynamic _, dynamic __]) {},
+    'scrollIntoView': ([dynamic _]) {},
     'setPointerCapture': ([dynamic _]) {},
     'releasePointerCapture': ([dynamic _]) {},
     'hasPointerCapture': ([dynamic _]) => false,
-    'getBoundingClientRect': () => <String, dynamic>{
-      'left': 0.0,
-      'top': 0.0,
-      'width': 320.0,
-      'height': 186.0,
-    },
+    'getBoundingClientRect': () => rectMap,
   };
   return <String, dynamic>{
     'clientX': localPos.dx,
@@ -1866,11 +2110,40 @@ Widget _wrapPointerRegion({
   );
 }
 
+Widget _unwrapParentData(Widget w) {
+  if (w is Expanded) return _unwrapParentData(w.child);
+  if (w is Flexible) return _unwrapParentData(w.child);
+  if (w is _AgPositioned) return _unwrapParentData(w.child);
+  if (w is Positioned) return _unwrapParentData(w.child);
+  return w;
+}
+
+List<Widget> _unwrapFlexChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? _unwrapParentData(w.child) : (w is Flexible ? _unwrapParentData(w.child) : (w is _AgPositioned ? _unwrapParentData(w.child) : (w is Positioned ? _unwrapParentData(w.child) : w))),
+  ];
+}
+
+List<Widget> _unwrapPositionedChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is _AgPositioned ? w.child : (w is Positioned ? w.child : w),
+  ];
+}
+
+List<Widget> _unwrapForStack(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? w.child : (w is Flexible ? w.child : w),
+  ];
+}
+
 Widget _toWidget(dynamic v) {
   if (v == null || v is bool) return const SizedBox.shrink();
-  if (v is Widget) return v;
+  if (v is Widget) return _unwrapParentData(v);
   if (v is Iterable) {
-    final kids = _buildChildren(v.toList());
+    final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
     if (kids.isEmpty) return const SizedBox.shrink();
     if (kids.length == 1) return kids.first;
     return Column(
@@ -2174,6 +2447,8 @@ class _AgTwResolved {
   bool hidden = false;
   bool pointerEventsNone = false;
   bool overflowHidden = false;
+  bool overflowXScroll = false;
+  bool overflowYScroll = false;
   bool isMonoNum = false;
   bool isMonoCode = false;
   bool uppercase = false;
@@ -2209,6 +2484,7 @@ class _AgTwResolved {
   Color? gradFrom;
   Color? gradVia;
   Color? gradTo;
+  Gradient? cssGradient;
   Alignment gradBegin = Alignment.centerLeft;
   Alignment gradEnd = Alignment.centerRight;
   Color? textColor;
@@ -2245,6 +2521,8 @@ class _AgTwResolved {
         if (t == 'hidden') { r.hidden = true; continue; }
         if (t == 'pointer-events-none') { r.pointerEventsNone = true; continue; }
         if (t == 'overflow-hidden') { r.overflowHidden = true; continue; }
+        if (t == 'overflow-x-auto' || t == 'overflow-x-scroll') { r.overflowXScroll = true; continue; }
+        if (t == 'overflow-y-auto' || t == 'overflow-y-scroll' || t == 'overflow-auto') { r.overflowYScroll = true; continue; }
         if (t == 'font-mono-num' || t == 'tabular-nums') { r.isMonoNum = true; continue; }
         if (t == 'font-mono-code') { r.isMonoCode = true; continue; }
         if (t == 'uppercase') { r.uppercase = true; continue; }
@@ -2424,8 +2702,14 @@ class _AgTwResolved {
         switch (k) {
           case 'backgroundColor':
           case 'background':
-            final s = _str(v);
-            if (!s.contains('gradient(')) {
+          case 'backgroundImage':
+            final s = _str(v).trim();
+            if (s.contains('gradient(')) {
+              if (rawMap['backgroundSize'] == null) {
+                final g = _parseCssGradient(s);
+                if (g != null) r.cssGradient = g;
+              }
+            } else if (k != 'backgroundImage') {
               final c = _parseCssColor(v);
               if (c != null) r.bgColor = c;
             }
@@ -2528,6 +2812,54 @@ class _AgTwResolved {
     applyMap(animateProps);
     return r;
   }
+}
+
+Gradient? _parseCssGradient(String raw) {
+  final s = raw.trim();
+  final colorMatches = RegExp(
+    r'rgba?\([^)]+\)|var\(--[A-Za-z0-9_-]+\)|#[0-9a-fA-F]{3,8}\b|\b(?:transparent|white|black)\b',
+  ).allMatches(s);
+  final colors = <Color>[];
+  for (final m in colorMatches) {
+    final c = _parseCssColor(m.group(0));
+    if (c != null) colors.add(c);
+  }
+  if (colors.length < 2) return null;
+
+  if (s.startsWith('linear-gradient(')) {
+    Alignment begin = Alignment.topCenter;
+    Alignment end = Alignment.bottomCenter;
+    if (s.contains('to right') || s.contains('90deg')) {
+      begin = Alignment.centerLeft;
+      end = Alignment.centerRight;
+    } else if (s.contains('to left') || s.contains('270deg') || s.contains('-90deg')) {
+      begin = Alignment.centerRight;
+      end = Alignment.centerLeft;
+    } else if (s.contains('to top') || s.contains('0deg')) {
+      begin = Alignment.bottomCenter;
+      end = Alignment.topCenter;
+    } else if (s.contains('to bottom right') || s.contains('135deg')) {
+      begin = Alignment.topLeft;
+      end = Alignment.bottomRight;
+    }
+    return LinearGradient(begin: begin, end: end, colors: colors);
+  }
+
+  if (s.startsWith('radial-gradient(')) {
+    final pxR = RegExp(r'([-+]?(?:\d+\.?\d*|\.\d+))px').firstMatch(s);
+    if (pxR != null && (double.tryParse(pxR.group(1)!) ?? 10.0) <= 3.0) {
+      return null;
+    }
+    Alignment center = Alignment.center;
+    final atM = RegExp(r'at\s+([-+]?(?:\d+\.?\d*|\.\d+))%\s+([-+]?(?:\d+\.?\d*|\.\d+))%').firstMatch(s);
+    if (atM != null) {
+      final px = (double.tryParse(atM.group(1)!) ?? 50.0).clamp(0.0, 100.0);
+      final py = (double.tryParse(atM.group(2)!) ?? 50.0).clamp(0.0, 100.0);
+      center = Alignment((px / 50.0) - 1.0, (py / 50.0) - 1.0);
+    }
+    return RadialGradient(center: center, radius: 0.85, colors: colors);
+  }
+  return null;
 }
 
 double? _parsePxOrNum(dynamic v) {
@@ -2640,9 +2972,33 @@ class _AgStyledText extends StatelessWidget {
   }
 }
 
+class _AgInlineValue extends StatelessWidget {
+  const _AgInlineValue({super.key, required this.value, required this.cls});
+  final dynamic value;
+  final String cls;
+
+  @override
+  Widget build(BuildContext context) {
+    final dynamic v = value;
+    if (v == null || v is bool) return const SizedBox.shrink();
+    if (v is Widget) return _unwrapParentData(v);
+    if (v is Iterable) {
+      final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
+      if (kids.isEmpty) return const SizedBox.shrink();
+      if (kids.length == 1) return kids.first;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: kids,
+      );
+    }
+    return _AgStyledText(_str(v), cls: cls);
+  }
+}
+
 /// CSS-faithful Positioned.fill + CustomSingleChildLayout supporting percentage left/top,
-/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and smooth spring gliding.
-class _AgPositioned extends StatelessWidget {
+/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and silky interpolated spring gliding.
+class _AgPositioned extends StatefulWidget {
   const _AgPositioned({
     super.key,
     required this.cls,
@@ -2657,39 +3013,122 @@ class _AgPositioned extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final r = _AgTwResolved.resolve(cls, style, animate);
-    if (r.hidden) return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+  State<_AgPositioned> createState() => _AgPositionedState();
+}
 
-    Widget inner = child;
-    if (r.pointerEventsNone) {
+class _AgPositionedState extends State<_AgPositioned> with SingleTickerProviderStateMixin {
+  late _AgTwResolved _fromR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+  late _AgTwResolved _toR = _fromR;
+  Curve _curve = AgentUiTokens.silkyCurve;
+  late final AnimationController _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+    value: 1.0,
+  );
+
+  static String _posSig(_AgTwResolved r) =>
+      '${r.posLeft}|${r.posRight}|${r.posTop}|${r.posBottom}|${r.width}|${r.height}|${r.tx}|${r.ty}';
+
+  static double _estDeltaPct(_AgTwResolved a, _AgTwResolved b) {
+    final lA = _evalCssCoord(a.posLeft, 100.0) ?? 0.0;
+    final lB = _evalCssCoord(b.posLeft, 100.0) ?? 0.0;
+    final tA = _evalCssCoord(a.posTop, 100.0) ?? 0.0;
+    final tB = _evalCssCoord(b.posTop, 100.0) ?? 0.0;
+    final wA = _evalCssCoord(a.width, 100.0) ?? 0.0;
+    final wB = _evalCssCoord(b.width, 100.0) ?? 0.0;
+    final dPos = math.sqrt((lB - lA) * (lB - lA) + (tB - tA) * (tB - tA));
+    return math.max(dPos, (wB - wA).abs() * 0.5);
+  }
+
+  @override
+  void didUpdateWidget(covariant _AgPositioned oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nextR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+    if (widget.animate == null) {
+      _fromR = nextR;
+      _toR = nextR;
+      _ctrl.value = 1.0;
+      return;
+    }
+    if (_posSig(_toR) != _posSig(nextR)) {
+      final delta = _estDeltaPct(_toR, nextR);
+      _fromR = _toR;
+      _toR = nextR;
+      _ctrl.duration = Duration(milliseconds: delta < 8.0 ? 90 : 280);
+      _curve = AgentUiTokens.silkyCurve;
+      _ctrl.forward(from: 0.0);
+    } else {
+      _toR = nextR;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_toR.hidden) {
+      return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+    }
+
+    Widget inner = widget.child;
+    if (_toR.pointerEventsNone) {
       inner = IgnorePointer(ignoring: true, child: inner);
     }
 
+    if (widget.animate == null) {
+      return Positioned.fill(
+        child: CustomSingleChildLayout(
+          delegate: _AgCssPosDelegate(_toR, _toR, 1.0),
+          child: inner,
+        ),
+      );
+    }
+
     return Positioned.fill(
-      child: CustomSingleChildLayout(
-        delegate: _AgCssPosDelegate(r),
+      child: AnimatedBuilder(
+        animation: _ctrl,
         child: inner,
+        builder: (BuildContext _, Widget? ch) {
+          final double t = _curve.transform(_ctrl.value);
+          return CustomSingleChildLayout(
+            delegate: _AgCssPosDelegate(_fromR, _toR, t),
+            child: ch,
+          );
+        },
       ),
     );
   }
 }
 
 class _AgCssPosDelegate extends SingleChildLayoutDelegate {
-  _AgCssPosDelegate(this.r);
+  _AgCssPosDelegate(this.fromR, this.r, this.t);
+  final _AgTwResolved fromR;
   final _AgTwResolved r;
+  final double t;
+
+  double? _lerpCoord(dynamic aSpec, dynamic bSpec, double refDim) {
+    final bVal = _evalCssCoord(bSpec, refDim);
+    if (t >= 0.999 || bVal == null) return bVal;
+    final aVal = _evalCssCoord(aSpec, refDim);
+    if (aVal == null) return bVal;
+    return ui.lerpDouble(aVal, bVal, t) ?? bVal;
+  }
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
     final h = constraints.maxHeight.isFinite ? constraints.maxHeight : 186.0;
 
-    final left = _evalCssCoord(r.posLeft, w);
-    final right = _evalCssCoord(r.posRight, w);
-    final top = _evalCssCoord(r.posTop, h);
-    final bottom = _evalCssCoord(r.posBottom, h);
-    final expW = _evalCssCoord(r.width, w);
-    final expH = _evalCssCoord(r.height, h);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, w);
+    final right = _lerpCoord(fromR.posRight, r.posRight, w);
+    final top = _lerpCoord(fromR.posTop, r.posTop, h);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, h);
+    final expW = _lerpCoord(fromR.width, r.width, w);
+    final expH = _lerpCoord(fromR.height, r.height, h);
 
     double minW = r.minWidth ?? 0.0;
     double maxW = r.maxWidth ?? w;
@@ -2721,10 +3160,10 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
-    final left = _evalCssCoord(r.posLeft, size.width);
-    final right = _evalCssCoord(r.posRight, size.width);
-    final top = _evalCssCoord(r.posTop, size.height);
-    final bottom = _evalCssCoord(r.posBottom, size.height);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, size.width);
+    final right = _lerpCoord(fromR.posRight, r.posRight, size.width);
+    final top = _lerpCoord(fromR.posTop, r.posTop, size.height);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, size.height);
 
     double dx = 0.0;
     if (left != null) {
@@ -2743,8 +3182,8 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
     if (r.negHalfX) dx -= childSize.width * 0.5;
     if (r.negFullX) dx -= childSize.width;
     if (r.negHalfY) dy -= childSize.height * 0.5;
-    dx += r.tx;
-    dy += r.ty;
+    dx += ui.lerpDouble(fromR.tx, r.tx, t) ?? r.tx;
+    dy += ui.lerpDouble(fromR.ty, r.ty, t) ?? r.ty;
     return Offset(dx, dy);
   }
 
@@ -2775,6 +3214,7 @@ class _AgBox extends StatelessWidget {
     this.onPointerCancel,
     this.onKeyDown,
     this.onKeyUp,
+    this.onScroll,
     this.isButton = false,
     this.disabled = false,
   });
@@ -2799,6 +3239,7 @@ class _AgBox extends StatelessWidget {
   final dynamic onPointerCancel;
   final dynamic onKeyDown;
   final dynamic onKeyUp;
+  final dynamic onScroll;
   final bool isButton;
   final bool disabled;
 
@@ -2842,7 +3283,7 @@ class _AgBox extends StatelessWidget {
       return _finalizeInteractive(frame, r);
     }
 
-    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && !useBackdropMask) {
+    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && r.cssGradient == null && !useBackdropMask) {
       Widget inset = SurfaceInset(
         padding: pad ?? EdgeInsets.zero,
         radius: r.radius ?? AgentUiTokens.radiusInner,
@@ -2883,15 +3324,16 @@ class _AgBox extends StatelessWidget {
       );
     }
 
-    final hasDecoration = r.bgColor != null || gradient != null || border != null || r.radius != null || r.hairlineShadow;
+    final Gradient? activeGradient = r.cssGradient ?? gradient;
+    final hasDecoration = r.bgColor != null || activeGradient != null || border != null || r.radius != null || r.hairlineShadow;
     final borderRadius = (r.radius != null && (r.borderW > 0 || (r.borderTW == 0 && r.borderBW == 0 && r.borderLW == 0)))
         ? BorderRadius.circular(r.radius!)
         : null;
 
     final decoration = hasDecoration
         ? BoxDecoration(
-            color: gradient == null ? r.bgColor : null,
-            gradient: gradient,
+            color: activeGradient == null ? r.bgColor : null,
+            gradient: activeGradient,
             border: border,
             borderRadius: borderRadius,
             boxShadow: r.hairlineShadow
@@ -3007,11 +3449,12 @@ class _AgBox extends StatelessWidget {
     if (children.isEmpty) return const SizedBox.shrink();
 
     if (layout == 'stack') {
-      final hasNonPos = children.any((w) => w is! _AgPositioned && w is! Positioned);
+      final stackKids = _unwrapForStack(children);
+      final hasNonPos = stackKids.any((w) => w is! _AgPositioned && w is! Positioned);
       Widget st = Stack(
         fit: hasNonPos ? StackFit.passthrough : StackFit.expand,
         clipBehavior: r.overflowHidden ? Clip.hardEdge : Clip.none,
-        children: children,
+        children: stackKids,
       );
       if (!hasNonPos && r.height is! num) {
         st = SizedBox(height: r.minHeight ?? 160.0, child: st);
@@ -3020,7 +3463,12 @@ class _AgBox extends StatelessWidget {
     }
 
     if (layout == 'center') {
-      return Center(child: children.length == 1 ? children.first : Column(mainAxisSize: MainAxisSize.min, children: children));
+      final safeKids = _unwrapFlexChildren(children);
+      return Center(
+        child: safeKids.length == 1
+            ? safeKids.first
+            : Column(mainAxisSize: MainAxisSize.min, children: safeKids),
+      );
     }
 
     if (layout.startsWith('grid:')) {
@@ -3032,16 +3480,61 @@ class _AgBox extends StatelessWidget {
 
     if (layout == 'row') {
       final spacing = r.gapX ?? (r.gap > 0 ? r.gap : r.spaceX);
+      final rowKids = _unwrapPositionedChildren(children);
       if (r.flexWrap) {
         return Wrap(
           spacing: spacing,
           runSpacing: r.gapY ?? (r.gap > 0 ? r.gap : 6.0),
           crossAxisAlignment: _wrapCross(r.alignItems),
           alignment: _wrapMain(r.justifyContent),
-          children: children.map((w) => w is Expanded ? w.child : (w is Flexible ? w.child : w)).toList(),
+          children: _unwrapFlexChildren(rowKids),
         );
       }
-      final spaced = _interleaveGap(children, spacing, true, false);
+      if (r.overflowXScroll) {
+        final spaced = _interleaveGap(_unwrapFlexChildren(rowKids), spacing, true, false);
+        Widget scrollRow = SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          controller: agRef?.scrollController,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: _flexCross(r.alignItems, true),
+            textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+            children: spaced,
+          ),
+        );
+        if (onScroll != null) {
+          scrollRow = NotificationListener<ScrollNotification>(
+            onNotification: (ScrollNotification _) {
+              _callHandler(onScroll);
+              return false;
+            },
+            child: scrollRow,
+          );
+        }
+        return scrollRow;
+      }
+      final bool hasFlexChild = rowKids.any((Widget w) => w is Expanded || w is Flexible);
+      if (hasFlexChild) {
+        return LayoutBuilder(
+          builder: (BuildContext _, BoxConstraints bc) {
+            final bounded = bc.maxWidth.isFinite;
+            final safeKids = bounded ? rowKids : _unwrapFlexChildren(rowKids);
+            final spaced = _interleaveGap(safeKids, spacing, true, false);
+            return Row(
+              mainAxisSize: (!bounded || (inline && r.justifyContent != 'between'))
+                  ? MainAxisSize.min
+                  : MainAxisSize.max,
+              mainAxisAlignment: (!bounded && r.justifyContent == 'between')
+                  ? MainAxisAlignment.start
+                  : _flexMain(r.justifyContent),
+              crossAxisAlignment: _flexCross(r.alignItems, true),
+              textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+              children: spaced,
+            );
+          },
+        );
+      }
+      final spaced = _interleaveGap(rowKids, spacing, true, false);
       return Row(
         mainAxisSize: (inline && r.justifyContent != 'between') ? MainAxisSize.min : MainAxisSize.max,
         mainAxisAlignment: _flexMain(r.justifyContent),
@@ -3053,13 +3546,30 @@ class _AgBox extends StatelessWidget {
 
     // Default: Column (col)
     final spacing = r.gapY ?? (r.gap > 0 ? r.gap : r.spaceY);
-    final spaced = _interleaveGap(children, spacing, false, r.divideY);
-    return Column(
+    final spaced = _interleaveGap(_unwrapFlexChildren(children), spacing, false, r.divideY);
+    Widget col = Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: _flexMain(r.justifyContent),
       crossAxisAlignment: _flexCross(r.alignItems, false),
       children: spaced,
     );
+    if (r.overflowYScroll && (r.maxHeight != null || r.height is num)) {
+      col = SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        controller: agRef?.scrollController,
+        child: col,
+      );
+      if (onScroll != null) {
+        col = NotificationListener<ScrollNotification>(
+          onNotification: (ScrollNotification _) {
+            _callHandler(onScroll);
+            return false;
+          },
+          child: col,
+        );
+      }
+    }
+    return col;
   }
 
   Widget _buildGrid(int cols, double gx, double gy) {
@@ -3516,7 +4026,10 @@ class _AgAnimatedCount extends StatelessWidget {
       tween: Tween<double>(end: value),
       builder: (BuildContext ctx, double v, Widget? _) {
         final txt = isInt ? v.round().toString() : v.toStringAsFixed(1);
-        return _AgStyledText('$prefix$txt$suffix', cls: 'font-mono-num $cls');
+        return DefaultTextStyle.merge(
+          style: const TextStyle(fontFeatures: AgentUiTokens.tabularFeatures),
+          child: _AgStyledText('$prefix$txt$suffix', cls: 'font-mono-num $cls'),
+        );
       },
     );
   }
@@ -3537,11 +4050,14 @@ class _AgAnimatedCost extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 360),
+      duration: const Duration(milliseconds: 320),
       curve: AgentUiTokens.silkyCurve,
       tween: Tween<double>(end: value),
       builder: (BuildContext ctx, double v, Widget? _) {
-        return _AgStyledText('\$${v.toStringAsFixed(decimals.clamp(0, 6))}', cls: 'font-mono-num $cls');
+        return DefaultTextStyle.merge(
+          style: const TextStyle(fontFeatures: AgentUiTokens.tabularFeatures),
+          child: _AgStyledText('\$${v.toStringAsFixed(decimals.clamp(0, 6))}', cls: 'font-mono-num $cls'),
+        );
       },
     );
   }

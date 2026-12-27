@@ -20,7 +20,7 @@ dynamic BAR_COUNT = 32;
 dynamic SVG_WIDTH = 320;
 dynamic SVG_HEIGHT = 44;
 dynamic BAR_WIDTH = 4.5;
-dynamic BAR_GAP = (_num(((_num(SVG_WIDTH) - _num((_num(BAR_COUNT) * _num(BAR_WIDTH)))))) / _num(((_num(BAR_COUNT) - _num(1)))));
+dynamic BAR_GAP = (_num(((_num(SVG_WIDTH) - _num((_num(BAR_COUNT) * _num(BAR_WIDTH)))))) / _num(_mathMax(<dynamic>[1, (_num(BAR_COUNT) - _num(1))])));
 
 /// 60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.
 class VoiceWaveformBar extends StatefulWidget {
@@ -62,7 +62,7 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
     (() { final dynamic _o4 = mutedRef; return _setProp(_o4, 'current', muted); })();
     dynamic activeConfig = (_arrFind(MODES, ([dynamic m]) => (_prop(m, 'id') == mode)) ?? _idx(MODES, 0));
     dynamic captionWords = _strSplit(_prop(activeConfig, 'caption'), ' ');
-    dynamic smoothDb = _num(_callFn(null, <dynamic>[audioDb, 280, 0.2])).round();
+    dynamic smoothDb = _num(_useOlaValue(0, audioDb, 280, 0.2)).round();
     _useEffectSlot(0, () {
       if ((mode == 'idle')) {
         _callFn(setVisibleWords, <dynamic>[_len(captionWords)]);
@@ -71,6 +71,9 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
       _callFn(setVisibleWords, <dynamic>[((mode == 'thinking') ? 3 : 1)]);
       dynamic intervalMs = ((mode == 'thinking') ? 240 : ((mode == 'listening') ? 165 : 135));
       dynamic timer = _setInterval(() {
+        if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
+          return null;
+        }
         _callFn(setVisibleWords, <dynamic>[([dynamic prev]) {
           if (_gte(prev, _len(captionWords))) {
             _clearTimer(null);
@@ -88,6 +91,9 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
       }
       dynamic base = _prop(activeConfig, 'baseDb');
       dynamic timer = _setInterval(() {
+        if ((('object' != 'undefined') && _bool(_prop(const <String, dynamic>{}, 'hidden')))) {
+          return null;
+        }
         dynamic jitter = ((mode == 'thinking') ? 3 : 6);
         dynamic next = _num(_add(base, (_num(((_num(_rng.nextDouble()) - _num(0.5)))) * _num(jitter)))).round();
         _callFn(setAudioDb, <dynamic>[_mathMax(<dynamic>[-60, _mathMin(<dynamic>[-4, next])])]);
@@ -99,7 +105,8 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
       dynamic rafId = 0;
       dynamic startTime = DateTime.now().millisecondsSinceEpoch;
       dynamic prevTime = startTime;
-      dynamic frame = ([dynamic now]) {
+      dynamic frame;
+      frame = ([dynamic now]) {
         dynamic dt = _mathMin(<dynamic>[0.05, _mathMax(<dynamic>[0.008, (_num(((_num(now) - _num(prevTime)))) / _num(1000))])]);
         (prevTime = now);
         dynamic t = (_num(((_num(now) - _num(startTime)))) / _num(1000));
@@ -109,7 +116,7 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
         dynamic velocities = _refCurrent(velocityRef);
         dynamic omega = ((curMode == 'idle') ? 7.5 : 15);
         for (dynamic i = 0; _lt(i, BAR_COUNT); (() { final dynamic _old6 = i; i = (_num(_old6) + 1); return _old6; })()) {
-          dynamic norm = (_num(i) / _num(((_num(BAR_COUNT) - _num(1)))));
+          dynamic norm = (_num(i) / _num(_mathMax(<dynamic>[1, (_num(BAR_COUNT) - _num(1))])));
           dynamic centered = (_num(_num((_num(norm) - _num(0.5))).abs()) * _num(2));
           dynamic bell = math.cos(_num((_num(((_num(centered) * _num(math.pi)))) / _num(2))).toDouble());
           dynamic envelope = _add(0.22, (_num(0.78) * _num(math.pow(_num(bell), _num(1.35)))));
@@ -163,16 +170,18 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
             _invokeMethod(rect, 'setAttribute', <dynamic>['opacity', _num(opacity).toStringAsFixed(_num(2).toInt().clamp(0, 20))]);
           }
         }
-        (rafId = _requestFrame(null));
+        (rafId = _requestFrame(frame));
       };
       (rafId = _requestFrame(frame));
       return () => _clearTimer(rafId);
     }, <dynamic>[]);
-    dynamic handleSelectMode = ([dynamic next]) {
+    dynamic handleSelectMode;
+    handleSelectMode = ([dynamic next]) {
       _callFn(setInterruptedNote, <dynamic>[false]);
       _callFn(setMode, <dynamic>[next]);
     };
-    dynamic handleInterrupt = () {
+    dynamic handleInterrupt;
+    handleInterrupt = () {
       if (((mode == 'speaking') || (mode == 'thinking'))) {
         _callFn(setMuted, <dynamic>[false]);
         _callFn(setInterruptedNote, <dynamic>[true]);
@@ -182,7 +191,8 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
         _callFn(setMode, <dynamic>['idle']);
       }
     };
-    dynamic handleReplayCaption = () {
+    dynamic handleReplayCaption;
+    handleReplayCaption = () {
       _callFn(setInterruptedNote, <dynamic>[false]);
       _callFn(setStreamNonce, <dynamic>[([dynamic n]) => _add(n, 1)]);
       if ((mode == 'idle')) {
@@ -194,7 +204,8 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
       if (!_bool(node)) {
         return null;
       }
-      dynamic onKeyDown = ([dynamic e]) {
+      dynamic onKeyDown;
+      onKeyDown = ([dynamic e]) {
         if (((_bool(_prop(e, 'metaKey')) || _bool(_prop(e, 'ctrlKey'))) || _bool(_prop(e, 'altKey')))) {
           return null;
         }
@@ -271,7 +282,7 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
                         cls: _str('relative z-10'),
                         layout: 'row',
                         inline: true,
-                        children: <Widget>[_AgStyledText(_str(_prop(item, 'label')), cls: _str('relative z-10'))],
+                        children: <Widget>[_AgInlineValue(value: _prop(item, 'label'), cls: _str('relative z-10'))],
                       ),
                     ]),
                   );
@@ -292,7 +303,7 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
                   cls: _str('relative flex min-w-0 flex-1 items-center'),
                   layout: 'row',
                   children: _buildChildren(<dynamic>[
-                    _AgSvgView(viewBox: _str('0 0 ${_str(SVG_WIDTH)} ${_str(SVG_HEIGHT)}'), width: null, height: null, cls: _str('h-[44px] w-full overflow-visible'), nodes: <dynamic>[_arrMap(_arrayFrom(<String, dynamic>{'length': BAR_COUNT}, null), ([dynamic _, dynamic i]) => _AgSvgNode('rect', <String, dynamic>{'ref': ([dynamic el]) {
+                    _AgSvgView(viewBox: _str('0 0 ${_str(SVG_WIDTH)} ${_str(SVG_HEIGHT)}'), width: null, height: null, cls: _str('h-[44px] w-full overflow-visible'), nodes: <dynamic>[_arrMap(_arrayFrom(<String, dynamic>{'length': BAR_COUNT}, null), ([dynamic u_, dynamic i]) => _AgSvgNode('rect', <String, dynamic>{'ref': ([dynamic el]) {
                       (() { final dynamic _o13 = _refCurrent(rectRefs); final dynamic _k14 = i; return _setIdx(_o13, _k14, el); })();
                     }, 'x': (_num(i) * _num((_add(BAR_WIDTH, BAR_GAP)))), 'y': (_num(((_num(SVG_HEIGHT) - _num(4)))) / _num(2)), 'width': BAR_WIDTH, 'height': 4, 'rx': (_num(BAR_WIDTH) / _num(2)), 'cls': _cn(<dynamic>['transition-[fill] duration-200', _prop(activeConfig, 'barFillClass')])}, <dynamic>[]))]),
                   ]),
@@ -355,7 +366,7 @@ class _VoiceWaveformBarState extends _AgComponentState<VoiceWaveformBar> {
                   layout: 'row',
                   inline: true,
                   children: <Widget>[_AgStyledText('Input silenced', cls: '')],
-                ) : _AgBox(cls: '', layout: 'row', inline: true, children: _buildChildren(<dynamic>[Text(_str(_prop(activeConfig, 'statusHint')))]))),
+                ) : _AgBox(cls: '', layout: 'row', inline: true, children: _buildChildren(<dynamic>[Text(_jsxStr(_prop(activeConfig, 'statusHint')))]))),
               ]),
             ),
             _AgBox(
@@ -438,6 +449,16 @@ class _AgRef {
   dynamic _value;
   final String name;
   final GlobalKey key = GlobalKey();
+  ScrollController? _scrollCtrl;
+  double _virtualScrollLeft = 0.0;
+  double _virtualScrollTop = 0.0;
+
+  ScrollController get scrollController => _scrollCtrl ??= ScrollController();
+
+  void dispose() {
+    _scrollCtrl?.dispose();
+    _scrollCtrl = null;
+  }
 
   dynamic get current => _value ?? _AgDomEl(this);
   set current(dynamic next) => _value = next;
@@ -472,18 +493,111 @@ class _AgDomEl {
 
   dynamic prop(String k) {
     final sz = ref.measureSize();
+    final sc = ref._scrollCtrl;
+    final hasSc = sc != null && sc.hasClients;
     switch (k) {
       case 'clientWidth':
       case 'offsetWidth':
-      case 'scrollWidth':
         return sz.width;
+      case 'scrollWidth':
+        return hasSc ? sz.width + sc.position.maxScrollExtent : sz.width;
       case 'clientHeight':
       case 'offsetHeight':
-      case 'scrollHeight':
         return sz.height;
-      case 'scrollTop':
+      case 'scrollHeight':
+        return hasSc ? sz.height + sc.position.maxScrollExtent : sz.height;
       case 'scrollLeft':
-        return 0.0;
+        return hasSc ? sc.offset : ref._virtualScrollLeft;
+      case 'scrollTop':
+        return hasSc ? sc.offset : ref._virtualScrollTop;
+      case 'dataset':
+      case 'style':
+        return <String, dynamic>{};
+      case 'classList':
+        return <String, dynamic>{
+          'add': ([dynamic _]) {},
+          'remove': ([dynamic _]) {},
+          'toggle': ([dynamic _]) => false,
+          'contains': ([dynamic _]) => false,
+        };
+      default:
+        return null;
+    }
+  }
+
+  dynamic invoke(String method, List<dynamic> args) {
+    switch (method) {
+      case 'getBoundingClientRect':
+        return getRect();
+      case 'scrollBy':
+        double dx = 0.0;
+        double dy = 0.0;
+        if (args.isNotEmpty && args[0] is Map) {
+          dx = _num((args[0] as Map)['left']).toDouble();
+          dy = _num((args[0] as Map)['top']).toDouble();
+        } else {
+          if (args.isNotEmpty) dx = _num(args[0]).toDouble();
+          if (args.length > 1) dy = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final delta = dx != 0.0 ? dx : dy;
+          final target = (sc.offset + delta).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          ref._virtualScrollLeft = math.max(0.0, ref._virtualScrollLeft + dx);
+          ref._virtualScrollTop = math.max(0.0, ref._virtualScrollTop + dy);
+        }
+        return null;
+      case 'scrollTo':
+        double? nx;
+        double? ny;
+        if (args.isNotEmpty && args[0] is Map) {
+          final m = args[0] as Map;
+          if (m['left'] != null) nx = _num(m['left']).toDouble();
+          if (m['top'] != null) ny = _num(m['top']).toDouble();
+        } else {
+          if (args.isNotEmpty && args[0] != null) nx = _num(args[0]).toDouble();
+          if (args.length > 1 && args[1] != null) ny = _num(args[1]).toDouble();
+        }
+        final sc = ref._scrollCtrl;
+        if (sc != null && sc.hasClients) {
+          final target = (nx ?? ny ?? 0.0).clamp(0.0, sc.position.maxScrollExtent);
+          sc.animateTo(
+            target,
+            duration: const Duration(milliseconds: 240),
+            curve: AgentUiTokens.silkyCurve,
+          );
+        } else {
+          if (nx != null) ref._virtualScrollLeft = math.max(0.0, nx);
+          if (ny != null) ref._virtualScrollTop = math.max(0.0, ny);
+        }
+        return null;
+      case 'hasPointerCapture':
+        return false;
+      case 'contains':
+        return true;
+      case 'querySelectorAll':
+        return const <dynamic>[];
+      case 'closest':
+      case 'querySelector':
+      case 'getAttribute':
+      case 'setAttribute':
+      case 'removeAttribute':
+      case 'scrollIntoView':
+      case 'focus':
+      case 'blur':
+      case 'click':
+      case 'select':
+      case 'setPointerCapture':
+      case 'releasePointerCapture':
+      case 'addEventListener':
+      case 'removeEventListener':
+        return null;
       default:
         return null;
     }
@@ -491,8 +605,68 @@ class _AgDomEl {
 }
 
 
+class _AgSpringDamperSlot {
+  _AgSpringDamperSlot(double initial)
+      : x = initial,
+        v = 0.0,
+        goal = initial,
+        lastMicros = DateTime.now().microsecondsSinceEpoch;
 
-/// Base StatefulWidget State providing React-equivalent hook slots, intervals, and cleanup.
+  double x;
+  double v;
+  double goal;
+  double halfLifeSec = 0.085;
+  double precision = 0.002;
+  bool active = false;
+  int lastMicros;
+}
+
+/// Exact analytical closed-form Daniel Holden critically damped spring step (frame-rate-independent).
+(double, double) stepCriticallyDampedSpring(
+  double x,
+  double v,
+  double goal,
+  double halfLifeSec,
+  double dtSec,
+) {
+  if (halfLifeSec < 1e-4 || dtSec <= 0.0) {
+    return (goal, 0.0);
+  }
+  const double ln2x4 = 2.772588722239781;
+  final double y = ln2x4 / halfLifeSec;
+  final double j0 = x - goal;
+  final double j1 = v + j0 * y;
+  final double decay = math.exp(-y * dtSec);
+  return (
+    decay * (j0 + j1 * dtSec) + goal,
+    decay * (v - j1 * y * dtSec),
+  );
+}
+
+Map<String, double> _stepCriticallyDampedSpringMap(
+  dynamic stateArg,
+  dynamic goalArg,
+  dynamic halfLifeArg,
+  dynamic dtArg,
+) {
+  final double sx = _num(_prop(stateArg, 'x')).toDouble();
+  final double sv = _num(_prop(stateArg, 'v')).toDouble();
+  final (double nx, double nv) = stepCriticallyDampedSpring(
+    sx,
+    sv,
+    _num(goalArg).toDouble(),
+    _num(halfLifeArg).toDouble(),
+    _num(dtArg).toDouble(),
+  );
+  return <String, double>{'x': nx, 'v': nv};
+}
+
+
+
+
+
+
+/// Base StatefulWidget State providing Hook-equivalent state, effect, ref, and spring slots.
 abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _stateSlots = <int, dynamic>{};
   final Set<int> _stateInited = <int>{};
@@ -503,6 +677,10 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   final Map<int, dynamic> _effectCleanups = <int, dynamic>{};
   final Map<int, List<Timer>> _effectTimers = <int, List<Timer>>{};
   final Set<Timer> _allTimers = <Timer>{};
+  
+  final Map<int, _AgSpringDamperSlot> _dampedSlots = <int, _AgSpringDamperSlot>{};
+  Timer? _dampedSpringTimer;
+  
   
   
   bool _effectFlushScheduled = false;
@@ -543,6 +721,108 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
   _AgRef _useRefSlot(int slot, dynamic Function() init, String name) {
     return _refSlots.putIfAbsent(slot, () => _AgRef(init(), name));
   }
+
+  
+  double _useCriticallyDampedValue(
+    int slot,
+    dynamic targetArg, [
+    dynamic halfLifeArg = 0.085,
+    dynamic precisionArg = 0.002,
+  ]) {
+    final double rawGoal = _num(targetArg).toDouble();
+    final double goal = rawGoal.isFinite ? rawGoal : 0.0;
+    final _AgSpringDamperSlot? existing = _dampedSlots[slot];
+    if (existing == null) {
+      final created = _AgSpringDamperSlot(goal)
+        ..halfLifeSec = math.max(0.012, _num(halfLifeArg).toDouble())
+        ..precision = math.max(1e-5, _num(precisionArg).toDouble());
+      _dampedSlots[slot] = created;
+      return goal;
+    }
+    existing.halfLifeSec = math.max(0.012, _num(halfLifeArg).toDouble());
+    existing.precision = math.max(1e-5, _num(precisionArg).toDouble());
+    if ((existing.goal - goal).abs() > existing.precision * 0.5) {
+      existing.goal = goal;
+      if (!existing.active) {
+        existing.active = true;
+        existing.lastMicros = DateTime.now().microsecondsSinceEpoch;
+      }
+      _ensureDampedSpringTicker();
+    } else if (existing.active) {
+      _ensureDampedSpringTicker();
+    }
+    return existing.x;
+  }
+
+  double _useOlaValue(
+    int slot,
+    dynamic targetArg, [
+    dynamic durationMsArg = 220,
+    dynamic precisionArg = 0.002,
+  ]) {
+    final double durMs = _num(durationMsArg).toDouble().clamp(16.0, 2400.0);
+    final double halfLifeSec = (durMs / 1000.0) * 0.36;
+    return _useCriticallyDampedValue(slot, targetArg, halfLifeSec, precisionArg);
+  }
+
+  Map<String, double> _useOlaPoint(
+    int slotX,
+    int slotY,
+    dynamic xArg,
+    dynamic yArg, [
+    dynamic durationMsArg = 200,
+  ]) {
+    final double dx = _useOlaValue(slotX, xArg, durationMsArg, 0.02);
+    final double dy = _useOlaValue(slotY, yArg, durationMsArg, 0.02);
+    return <String, double>{'x': dx, 'y': dy};
+  }
+
+  void _ensureDampedSpringTicker() {
+    if (_dampedSpringTimer != null) return;
+    _dampedSpringTimer = Timer.periodic(const Duration(milliseconds: 16), _tickDampedSprings);
+  }
+
+  void _tickDampedSprings(Timer timer) {
+    if (!mounted) {
+      timer.cancel();
+      _dampedSpringTimer = null;
+      return;
+    }
+    final int nowMicros = DateTime.now().microsecondsSinceEpoch;
+    bool anyActive = false;
+    bool anyChanged = false;
+    for (final s in _dampedSlots.values) {
+      if (!s.active) continue;
+      final double dt = ((nowMicros - s.lastMicros) / 1000000.0).clamp(0.001, 0.064);
+      s.lastMicros = nowMicros;
+      final (double nx, double nv) = stepCriticallyDampedSpring(
+        s.x,
+        s.v,
+        s.goal,
+        s.halfLifeSec,
+        dt,
+      );
+      if ((nx - s.goal).abs() <= s.precision && nv.abs() <= s.precision * 10.0) {
+        if (s.x != s.goal || s.v != 0.0) anyChanged = true;
+        s.x = s.goal;
+        s.v = 0.0;
+        s.active = false;
+      } else {
+        s.x = nx;
+        s.v = nv;
+        anyActive = true;
+        anyChanged = true;
+      }
+    }
+    if (!anyActive) {
+      timer.cancel();
+      _dampedSpringTimer = null;
+    }
+    if (anyChanged && mounted) {
+      setState(() {});
+    }
+  }
+  
 
   
 
@@ -646,6 +926,11 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
 
   @override
   void dispose() {
+    
+    _dampedSpringTimer?.cancel();
+    _dampedSpringTimer = null;
+    
+    
     for (final slot in _effectInited.toList()) {
       _cleanupEffectSlot(slot);
     }
@@ -653,6 +938,9 @@ abstract class _AgComponentState<T extends StatefulWidget> extends State<T> {
       t.cancel();
     }
     _allTimers.clear();
+    for (final r in _refSlots.values) {
+      r.dispose();
+    }
     
     super.dispose();
   }
@@ -690,6 +978,12 @@ String _str(dynamic v) {
     return v.toString();
   }
   return v.toString();
+}
+
+String _jsxStr(dynamic v) {
+  
+  if (v == null || v is bool) return '';
+  return _str(v);
 }
 
 bool _isNaN(dynamic v) {
@@ -1410,6 +1704,27 @@ dynamic _callFn(dynamic fn, List<dynamic> args) {
 dynamic _applyFn(dynamic fn, List<dynamic> args) => _callFn(fn, args);
 
 dynamic _invokeMethod(dynamic target, String method, List<dynamic> args) {
+  if (target == null) return null;
+  if (target is _AgDomEl) {
+    return target.invoke(method, args);
+  }
+  if (target is _AgRef) {
+    return _AgDomEl(target).invoke(method, args);
+  }
+  
+  if (target is Future) {
+    if (method == 'then') {
+      return target.then((dynamic v) => args.isNotEmpty ? _callFn(args[0], <dynamic>[v]) : v);
+    }
+    if (method == 'catch') {
+      return target.catchError((dynamic e) => args.isNotEmpty ? _callFn(args[0], <dynamic>[e]) : null);
+    }
+    if (method == 'finally') {
+      return target.whenComplete(() {
+        if (args.isNotEmpty) _callFn(args[0], const <dynamic>[]);
+      });
+    }
+  }
   if (target is Map && target[method] is Function) {
     return _callFn(target[method], args);
   }
@@ -1534,16 +1849,34 @@ String _formatDuration(dynamic secondsArg) {
 String _defaultFormatCost(dynamic amountArg) => '\$${_num(amountArg).toStringAsFixed(2)}';
 
 Map<String, dynamic> _makePointerEvent(Offset localPos) {
+  final rectMap = <String, dynamic>{
+    'left': 0.0,
+    'top': 0.0,
+    'width': 320.0,
+    'height': 186.0,
+    'right': 320.0,
+    'bottom': 186.0,
+    'x': 0.0,
+    'y': 0.0,
+  };
   final target = <String, dynamic>{
+    'value': '',
+    'checked': false,
+    'dataset': <String, dynamic>{},
+    'closest': ([dynamic _]) => null,
+    'querySelector': ([dynamic _]) => null,
+    'querySelectorAll': ([dynamic _]) => const <dynamic>[],
+    'getAttribute': ([dynamic _]) => null,
+    'contains': ([dynamic _]) => true,
+    'focus': ([dynamic _]) {},
+    'blur': ([dynamic _]) {},
+    'scrollBy': ([dynamic _, dynamic __]) {},
+    'scrollTo': ([dynamic _, dynamic __]) {},
+    'scrollIntoView': ([dynamic _]) {},
     'setPointerCapture': ([dynamic _]) {},
     'releasePointerCapture': ([dynamic _]) {},
     'hasPointerCapture': ([dynamic _]) => false,
-    'getBoundingClientRect': () => <String, dynamic>{
-      'left': 0.0,
-      'top': 0.0,
-      'width': 320.0,
-      'height': 186.0,
-    },
+    'getBoundingClientRect': () => rectMap,
   };
   return <String, dynamic>{
     'clientX': localPos.dx,
@@ -1658,11 +1991,40 @@ Widget _wrapPointerRegion({
   );
 }
 
+Widget _unwrapParentData(Widget w) {
+  if (w is Expanded) return _unwrapParentData(w.child);
+  if (w is Flexible) return _unwrapParentData(w.child);
+  if (w is _AgPositioned) return _unwrapParentData(w.child);
+  if (w is Positioned) return _unwrapParentData(w.child);
+  return w;
+}
+
+List<Widget> _unwrapFlexChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? _unwrapParentData(w.child) : (w is Flexible ? _unwrapParentData(w.child) : (w is _AgPositioned ? _unwrapParentData(w.child) : (w is Positioned ? _unwrapParentData(w.child) : w))),
+  ];
+}
+
+List<Widget> _unwrapPositionedChildren(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is _AgPositioned ? w.child : (w is Positioned ? w.child : w),
+  ];
+}
+
+List<Widget> _unwrapForStack(List<Widget> list) {
+  return <Widget>[
+    for (final w in list)
+      w is Expanded ? w.child : (w is Flexible ? w.child : w),
+  ];
+}
+
 Widget _toWidget(dynamic v) {
   if (v == null || v is bool) return const SizedBox.shrink();
-  if (v is Widget) return v;
+  if (v is Widget) return _unwrapParentData(v);
   if (v is Iterable) {
-    final kids = _buildChildren(v.toList());
+    final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
     if (kids.isEmpty) return const SizedBox.shrink();
     if (kids.length == 1) return kids.first;
     return Column(
@@ -1966,6 +2328,8 @@ class _AgTwResolved {
   bool hidden = false;
   bool pointerEventsNone = false;
   bool overflowHidden = false;
+  bool overflowXScroll = false;
+  bool overflowYScroll = false;
   bool isMonoNum = false;
   bool isMonoCode = false;
   bool uppercase = false;
@@ -2001,6 +2365,7 @@ class _AgTwResolved {
   Color? gradFrom;
   Color? gradVia;
   Color? gradTo;
+  Gradient? cssGradient;
   Alignment gradBegin = Alignment.centerLeft;
   Alignment gradEnd = Alignment.centerRight;
   Color? textColor;
@@ -2037,6 +2402,8 @@ class _AgTwResolved {
         if (t == 'hidden') { r.hidden = true; continue; }
         if (t == 'pointer-events-none') { r.pointerEventsNone = true; continue; }
         if (t == 'overflow-hidden') { r.overflowHidden = true; continue; }
+        if (t == 'overflow-x-auto' || t == 'overflow-x-scroll') { r.overflowXScroll = true; continue; }
+        if (t == 'overflow-y-auto' || t == 'overflow-y-scroll' || t == 'overflow-auto') { r.overflowYScroll = true; continue; }
         if (t == 'font-mono-num' || t == 'tabular-nums') { r.isMonoNum = true; continue; }
         if (t == 'font-mono-code') { r.isMonoCode = true; continue; }
         if (t == 'uppercase') { r.uppercase = true; continue; }
@@ -2216,8 +2583,14 @@ class _AgTwResolved {
         switch (k) {
           case 'backgroundColor':
           case 'background':
-            final s = _str(v);
-            if (!s.contains('gradient(')) {
+          case 'backgroundImage':
+            final s = _str(v).trim();
+            if (s.contains('gradient(')) {
+              if (rawMap['backgroundSize'] == null) {
+                final g = _parseCssGradient(s);
+                if (g != null) r.cssGradient = g;
+              }
+            } else if (k != 'backgroundImage') {
               final c = _parseCssColor(v);
               if (c != null) r.bgColor = c;
             }
@@ -2320,6 +2693,54 @@ class _AgTwResolved {
     applyMap(animateProps);
     return r;
   }
+}
+
+Gradient? _parseCssGradient(String raw) {
+  final s = raw.trim();
+  final colorMatches = RegExp(
+    r'rgba?\([^)]+\)|var\(--[A-Za-z0-9_-]+\)|#[0-9a-fA-F]{3,8}\b|\b(?:transparent|white|black)\b',
+  ).allMatches(s);
+  final colors = <Color>[];
+  for (final m in colorMatches) {
+    final c = _parseCssColor(m.group(0));
+    if (c != null) colors.add(c);
+  }
+  if (colors.length < 2) return null;
+
+  if (s.startsWith('linear-gradient(')) {
+    Alignment begin = Alignment.topCenter;
+    Alignment end = Alignment.bottomCenter;
+    if (s.contains('to right') || s.contains('90deg')) {
+      begin = Alignment.centerLeft;
+      end = Alignment.centerRight;
+    } else if (s.contains('to left') || s.contains('270deg') || s.contains('-90deg')) {
+      begin = Alignment.centerRight;
+      end = Alignment.centerLeft;
+    } else if (s.contains('to top') || s.contains('0deg')) {
+      begin = Alignment.bottomCenter;
+      end = Alignment.topCenter;
+    } else if (s.contains('to bottom right') || s.contains('135deg')) {
+      begin = Alignment.topLeft;
+      end = Alignment.bottomRight;
+    }
+    return LinearGradient(begin: begin, end: end, colors: colors);
+  }
+
+  if (s.startsWith('radial-gradient(')) {
+    final pxR = RegExp(r'([-+]?(?:\d+\.?\d*|\.\d+))px').firstMatch(s);
+    if (pxR != null && (double.tryParse(pxR.group(1)!) ?? 10.0) <= 3.0) {
+      return null;
+    }
+    Alignment center = Alignment.center;
+    final atM = RegExp(r'at\s+([-+]?(?:\d+\.?\d*|\.\d+))%\s+([-+]?(?:\d+\.?\d*|\.\d+))%').firstMatch(s);
+    if (atM != null) {
+      final px = (double.tryParse(atM.group(1)!) ?? 50.0).clamp(0.0, 100.0);
+      final py = (double.tryParse(atM.group(2)!) ?? 50.0).clamp(0.0, 100.0);
+      center = Alignment((px / 50.0) - 1.0, (py / 50.0) - 1.0);
+    }
+    return RadialGradient(center: center, radius: 0.85, colors: colors);
+  }
+  return null;
 }
 
 double? _parsePxOrNum(dynamic v) {
@@ -2432,9 +2853,33 @@ class _AgStyledText extends StatelessWidget {
   }
 }
 
+class _AgInlineValue extends StatelessWidget {
+  const _AgInlineValue({super.key, required this.value, required this.cls});
+  final dynamic value;
+  final String cls;
+
+  @override
+  Widget build(BuildContext context) {
+    final dynamic v = value;
+    if (v == null || v is bool) return const SizedBox.shrink();
+    if (v is Widget) return _unwrapParentData(v);
+    if (v is Iterable) {
+      final kids = _unwrapFlexChildren(_buildChildren(v.toList()));
+      if (kids.isEmpty) return const SizedBox.shrink();
+      if (kids.length == 1) return kids.first;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: kids,
+      );
+    }
+    return _AgStyledText(_str(v), cls: cls);
+  }
+}
+
 /// CSS-faithful Positioned.fill + CustomSingleChildLayout supporting percentage left/top,
-/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and smooth spring gliding.
-class _AgPositioned extends StatelessWidget {
+/// calc(A% - Bpx), -translate-x-1/2 -translate-y-1/2, and silky interpolated spring gliding.
+class _AgPositioned extends StatefulWidget {
   const _AgPositioned({
     super.key,
     required this.cls,
@@ -2449,39 +2894,122 @@ class _AgPositioned extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final r = _AgTwResolved.resolve(cls, style, animate);
-    if (r.hidden) return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+  State<_AgPositioned> createState() => _AgPositionedState();
+}
 
-    Widget inner = child;
-    if (r.pointerEventsNone) {
+class _AgPositionedState extends State<_AgPositioned> with SingleTickerProviderStateMixin {
+  late _AgTwResolved _fromR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+  late _AgTwResolved _toR = _fromR;
+  Curve _curve = AgentUiTokens.silkyCurve;
+  late final AnimationController _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+    value: 1.0,
+  );
+
+  static String _posSig(_AgTwResolved r) =>
+      '${r.posLeft}|${r.posRight}|${r.posTop}|${r.posBottom}|${r.width}|${r.height}|${r.tx}|${r.ty}';
+
+  static double _estDeltaPct(_AgTwResolved a, _AgTwResolved b) {
+    final lA = _evalCssCoord(a.posLeft, 100.0) ?? 0.0;
+    final lB = _evalCssCoord(b.posLeft, 100.0) ?? 0.0;
+    final tA = _evalCssCoord(a.posTop, 100.0) ?? 0.0;
+    final tB = _evalCssCoord(b.posTop, 100.0) ?? 0.0;
+    final wA = _evalCssCoord(a.width, 100.0) ?? 0.0;
+    final wB = _evalCssCoord(b.width, 100.0) ?? 0.0;
+    final dPos = math.sqrt((lB - lA) * (lB - lA) + (tB - tA) * (tB - tA));
+    return math.max(dPos, (wB - wA).abs() * 0.5);
+  }
+
+  @override
+  void didUpdateWidget(covariant _AgPositioned oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nextR = _AgTwResolved.resolve(widget.cls, widget.style, widget.animate);
+    if (widget.animate == null) {
+      _fromR = nextR;
+      _toR = nextR;
+      _ctrl.value = 1.0;
+      return;
+    }
+    if (_posSig(_toR) != _posSig(nextR)) {
+      final delta = _estDeltaPct(_toR, nextR);
+      _fromR = _toR;
+      _toR = nextR;
+      _ctrl.duration = Duration(milliseconds: delta < 8.0 ? 90 : 280);
+      _curve = AgentUiTokens.silkyCurve;
+      _ctrl.forward(from: 0.0);
+    } else {
+      _toR = nextR;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_toR.hidden) {
+      return const Positioned(left: 0, top: 0, width: 0, height: 0, child: SizedBox.shrink());
+    }
+
+    Widget inner = widget.child;
+    if (_toR.pointerEventsNone) {
       inner = IgnorePointer(ignoring: true, child: inner);
     }
 
+    if (widget.animate == null) {
+      return Positioned.fill(
+        child: CustomSingleChildLayout(
+          delegate: _AgCssPosDelegate(_toR, _toR, 1.0),
+          child: inner,
+        ),
+      );
+    }
+
     return Positioned.fill(
-      child: CustomSingleChildLayout(
-        delegate: _AgCssPosDelegate(r),
+      child: AnimatedBuilder(
+        animation: _ctrl,
         child: inner,
+        builder: (BuildContext _, Widget? ch) {
+          final double t = _curve.transform(_ctrl.value);
+          return CustomSingleChildLayout(
+            delegate: _AgCssPosDelegate(_fromR, _toR, t),
+            child: ch,
+          );
+        },
       ),
     );
   }
 }
 
 class _AgCssPosDelegate extends SingleChildLayoutDelegate {
-  _AgCssPosDelegate(this.r);
+  _AgCssPosDelegate(this.fromR, this.r, this.t);
+  final _AgTwResolved fromR;
   final _AgTwResolved r;
+  final double t;
+
+  double? _lerpCoord(dynamic aSpec, dynamic bSpec, double refDim) {
+    final bVal = _evalCssCoord(bSpec, refDim);
+    if (t >= 0.999 || bVal == null) return bVal;
+    final aVal = _evalCssCoord(aSpec, refDim);
+    if (aVal == null) return bVal;
+    return ui.lerpDouble(aVal, bVal, t) ?? bVal;
+  }
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final w = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
     final h = constraints.maxHeight.isFinite ? constraints.maxHeight : 186.0;
 
-    final left = _evalCssCoord(r.posLeft, w);
-    final right = _evalCssCoord(r.posRight, w);
-    final top = _evalCssCoord(r.posTop, h);
-    final bottom = _evalCssCoord(r.posBottom, h);
-    final expW = _evalCssCoord(r.width, w);
-    final expH = _evalCssCoord(r.height, h);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, w);
+    final right = _lerpCoord(fromR.posRight, r.posRight, w);
+    final top = _lerpCoord(fromR.posTop, r.posTop, h);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, h);
+    final expW = _lerpCoord(fromR.width, r.width, w);
+    final expH = _lerpCoord(fromR.height, r.height, h);
 
     double minW = r.minWidth ?? 0.0;
     double maxW = r.maxWidth ?? w;
@@ -2513,10 +3041,10 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
-    final left = _evalCssCoord(r.posLeft, size.width);
-    final right = _evalCssCoord(r.posRight, size.width);
-    final top = _evalCssCoord(r.posTop, size.height);
-    final bottom = _evalCssCoord(r.posBottom, size.height);
+    final left = _lerpCoord(fromR.posLeft, r.posLeft, size.width);
+    final right = _lerpCoord(fromR.posRight, r.posRight, size.width);
+    final top = _lerpCoord(fromR.posTop, r.posTop, size.height);
+    final bottom = _lerpCoord(fromR.posBottom, r.posBottom, size.height);
 
     double dx = 0.0;
     if (left != null) {
@@ -2535,8 +3063,8 @@ class _AgCssPosDelegate extends SingleChildLayoutDelegate {
     if (r.negHalfX) dx -= childSize.width * 0.5;
     if (r.negFullX) dx -= childSize.width;
     if (r.negHalfY) dy -= childSize.height * 0.5;
-    dx += r.tx;
-    dy += r.ty;
+    dx += ui.lerpDouble(fromR.tx, r.tx, t) ?? r.tx;
+    dy += ui.lerpDouble(fromR.ty, r.ty, t) ?? r.ty;
     return Offset(dx, dy);
   }
 
@@ -2567,6 +3095,7 @@ class _AgBox extends StatelessWidget {
     this.onPointerCancel,
     this.onKeyDown,
     this.onKeyUp,
+    this.onScroll,
     this.isButton = false,
     this.disabled = false,
   });
@@ -2591,6 +3120,7 @@ class _AgBox extends StatelessWidget {
   final dynamic onPointerCancel;
   final dynamic onKeyDown;
   final dynamic onKeyUp;
+  final dynamic onScroll;
   final bool isButton;
   final bool disabled;
 
@@ -2634,7 +3164,7 @@ class _AgBox extends StatelessWidget {
       return _finalizeInteractive(frame, r);
     }
 
-    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && !useBackdropMask) {
+    if (useSurfaceInset && r.bgColor == null && r.gradFrom == null && r.cssGradient == null && !useBackdropMask) {
       Widget inset = SurfaceInset(
         padding: pad ?? EdgeInsets.zero,
         radius: r.radius ?? AgentUiTokens.radiusInner,
@@ -2675,15 +3205,16 @@ class _AgBox extends StatelessWidget {
       );
     }
 
-    final hasDecoration = r.bgColor != null || gradient != null || border != null || r.radius != null || r.hairlineShadow;
+    final Gradient? activeGradient = r.cssGradient ?? gradient;
+    final hasDecoration = r.bgColor != null || activeGradient != null || border != null || r.radius != null || r.hairlineShadow;
     final borderRadius = (r.radius != null && (r.borderW > 0 || (r.borderTW == 0 && r.borderBW == 0 && r.borderLW == 0)))
         ? BorderRadius.circular(r.radius!)
         : null;
 
     final decoration = hasDecoration
         ? BoxDecoration(
-            color: gradient == null ? r.bgColor : null,
-            gradient: gradient,
+            color: activeGradient == null ? r.bgColor : null,
+            gradient: activeGradient,
             border: border,
             borderRadius: borderRadius,
             boxShadow: r.hairlineShadow
@@ -2799,11 +3330,12 @@ class _AgBox extends StatelessWidget {
     if (children.isEmpty) return const SizedBox.shrink();
 
     if (layout == 'stack') {
-      final hasNonPos = children.any((w) => w is! _AgPositioned && w is! Positioned);
+      final stackKids = _unwrapForStack(children);
+      final hasNonPos = stackKids.any((w) => w is! _AgPositioned && w is! Positioned);
       Widget st = Stack(
         fit: hasNonPos ? StackFit.passthrough : StackFit.expand,
         clipBehavior: r.overflowHidden ? Clip.hardEdge : Clip.none,
-        children: children,
+        children: stackKids,
       );
       if (!hasNonPos && r.height is! num) {
         st = SizedBox(height: r.minHeight ?? 160.0, child: st);
@@ -2812,7 +3344,12 @@ class _AgBox extends StatelessWidget {
     }
 
     if (layout == 'center') {
-      return Center(child: children.length == 1 ? children.first : Column(mainAxisSize: MainAxisSize.min, children: children));
+      final safeKids = _unwrapFlexChildren(children);
+      return Center(
+        child: safeKids.length == 1
+            ? safeKids.first
+            : Column(mainAxisSize: MainAxisSize.min, children: safeKids),
+      );
     }
 
     if (layout.startsWith('grid:')) {
@@ -2824,16 +3361,61 @@ class _AgBox extends StatelessWidget {
 
     if (layout == 'row') {
       final spacing = r.gapX ?? (r.gap > 0 ? r.gap : r.spaceX);
+      final rowKids = _unwrapPositionedChildren(children);
       if (r.flexWrap) {
         return Wrap(
           spacing: spacing,
           runSpacing: r.gapY ?? (r.gap > 0 ? r.gap : 6.0),
           crossAxisAlignment: _wrapCross(r.alignItems),
           alignment: _wrapMain(r.justifyContent),
-          children: children.map((w) => w is Expanded ? w.child : (w is Flexible ? w.child : w)).toList(),
+          children: _unwrapFlexChildren(rowKids),
         );
       }
-      final spaced = _interleaveGap(children, spacing, true, false);
+      if (r.overflowXScroll) {
+        final spaced = _interleaveGap(_unwrapFlexChildren(rowKids), spacing, true, false);
+        Widget scrollRow = SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          controller: agRef?.scrollController,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: _flexCross(r.alignItems, true),
+            textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+            children: spaced,
+          ),
+        );
+        if (onScroll != null) {
+          scrollRow = NotificationListener<ScrollNotification>(
+            onNotification: (ScrollNotification _) {
+              _callHandler(onScroll);
+              return false;
+            },
+            child: scrollRow,
+          );
+        }
+        return scrollRow;
+      }
+      final bool hasFlexChild = rowKids.any((Widget w) => w is Expanded || w is Flexible);
+      if (hasFlexChild) {
+        return LayoutBuilder(
+          builder: (BuildContext _, BoxConstraints bc) {
+            final bounded = bc.maxWidth.isFinite;
+            final safeKids = bounded ? rowKids : _unwrapFlexChildren(rowKids);
+            final spaced = _interleaveGap(safeKids, spacing, true, false);
+            return Row(
+              mainAxisSize: (!bounded || (inline && r.justifyContent != 'between'))
+                  ? MainAxisSize.min
+                  : MainAxisSize.max,
+              mainAxisAlignment: (!bounded && r.justifyContent == 'between')
+                  ? MainAxisAlignment.start
+                  : _flexMain(r.justifyContent),
+              crossAxisAlignment: _flexCross(r.alignItems, true),
+              textBaseline: r.alignItems == 'baseline' ? TextBaseline.alphabetic : null,
+              children: spaced,
+            );
+          },
+        );
+      }
+      final spaced = _interleaveGap(rowKids, spacing, true, false);
       return Row(
         mainAxisSize: (inline && r.justifyContent != 'between') ? MainAxisSize.min : MainAxisSize.max,
         mainAxisAlignment: _flexMain(r.justifyContent),
@@ -2845,13 +3427,30 @@ class _AgBox extends StatelessWidget {
 
     // Default: Column (col)
     final spacing = r.gapY ?? (r.gap > 0 ? r.gap : r.spaceY);
-    final spaced = _interleaveGap(children, spacing, false, r.divideY);
-    return Column(
+    final spaced = _interleaveGap(_unwrapFlexChildren(children), spacing, false, r.divideY);
+    Widget col = Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: _flexMain(r.justifyContent),
       crossAxisAlignment: _flexCross(r.alignItems, false),
       children: spaced,
     );
+    if (r.overflowYScroll && (r.maxHeight != null || r.height is num)) {
+      col = SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        controller: agRef?.scrollController,
+        child: col,
+      );
+      if (onScroll != null) {
+        col = NotificationListener<ScrollNotification>(
+          onNotification: (ScrollNotification _) {
+            _callHandler(onScroll);
+            return false;
+          },
+          child: col,
+        );
+      }
+    }
+    return col;
   }
 
   Widget _buildGrid(int cols, double gx, double gy) {
@@ -3866,7 +4465,10 @@ class _AgAnimatedCount extends StatelessWidget {
       tween: Tween<double>(end: value),
       builder: (BuildContext ctx, double v, Widget? _) {
         final txt = isInt ? v.round().toString() : v.toStringAsFixed(1);
-        return _AgStyledText('$prefix$txt$suffix', cls: 'font-mono-num $cls');
+        return DefaultTextStyle.merge(
+          style: const TextStyle(fontFeatures: AgentUiTokens.tabularFeatures),
+          child: _AgStyledText('$prefix$txt$suffix', cls: 'font-mono-num $cls'),
+        );
       },
     );
   }
@@ -3883,15 +4485,13 @@ class _AgBlurSwapLabel extends StatelessWidget {
       duration: const Duration(milliseconds: 240),
       switchInCurve: AgentUiTokens.silkyCurve,
       switchOutCurve: Curves.easeIn,
-      transitionBuilder: (Widget child, Animation<double> anim) {
-        return FadeTransition(
-          opacity: anim,
-          child: SlideTransition(
-            position: Tween<Offset>(begin: const Offset(0, 0.25), end: Offset.zero).animate(anim),
-            child: child,
-          ),
-        );
-      },
+      transitionBuilder: (Widget child, Animation<double> anim) => FadeTransition(
+        opacity: anim,
+        child: SlideTransition(
+          position: Tween<Offset>(begin: const Offset(0, 0.28), end: Offset.zero).animate(anim),
+          child: child,
+        ),
+      ),
       child: KeyedSubtree(
         key: ValueKey<String>(text),
         child: _AgStyledText(text, cls: cls),

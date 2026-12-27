@@ -5,7 +5,7 @@ description: Install and wire Agent UI Mix components for AI products across 10 
 
 # Agent UI Mix
 
-Calm, physically spring-tuned UI components built for AI products — **79 Free MIT components** in this open-source repository and **2,202 total components (2,123 Pro)** at [agentuimix.dev](https://agentuimix.dev).
+Calm, physically spring-tuned UI components built for AI products — **79 Free MIT components** in this open-source repository and **2,802 total components (2,723 Pro)** at [agentuimix.dev](https://agentuimix.dev).
 
 ## Recommended Setup (Hosted Remote MCP — Zero Local Install)
 
@@ -27,7 +27,7 @@ Or add to Cursor / Windsurf / Codex / Antigravity MCP config:
 }
 ```
 
-For Pro / Team users (all 2,202 components unlocked across 10 stacks), pass `"headers": { "Authorization": "Bearer agui_pro_..." }`.
+For Pro / Team users (all 2,802 components unlocked across 10 stacks), pass `"headers": { "Authorization": "Bearer agui_pro_..." }`.
 
 ## Workflow
 

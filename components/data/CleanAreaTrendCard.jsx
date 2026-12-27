@@ -36,7 +36,7 @@ export const CleanAreaTrendCard = ({ className }) => {
     const { pts, linePath, areaPath } = useMemo(() => {
         const mapped = series.points.map((d, i) => ({
             ...d,
-            x: PAD.left + (i / (series.points.length - 1)) * PW,
+            x: PAD.left + (i / Math.max(1, series.points.length - 1)) * PW,
             y: PAD.top + PH - (d.value / Y_MAX) * PH,
         }));
         const line = buildSmoothPath(mapped);

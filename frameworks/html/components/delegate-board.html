@@ -15,12 +15,12 @@
   </div>
 
   <script type="module">
-    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n";
+    const __STYLE_TEXT = "\n:host, .ag-root {\n  --canvas: #f8f9fb;\n  --stage: #f3f4f7;\n  --surface: #ffffff;\n  --surface-elevated: #ffffff;\n  --surface-subtle: rgba(15, 23, 42, 0.028);\n  --surface-muted: rgba(15, 23, 42, 0.052);\n  --surface-hover: rgba(15, 23, 42, 0.044);\n  --chart-tile: rgba(15, 23, 42, 0.04);\n  --fg: rgba(15, 23, 42, 0.89);\n  --fg-strong: #0c1220;\n  --fg-muted: rgba(15, 23, 42, 0.62);\n  --fg-subtle: rgba(15, 23, 42, 0.49);\n  --hairline: rgba(15, 23, 42, 0.076);\n  --hairline-strong: rgba(15, 23, 42, 0.14);\n  --accent-sky: #0190fe;\n  --accent-emerald: #1e9e68;\n  --accent-amber: #d97706;\n  --accent-rose: #e5484d;\n  --accent-violet: #6b5bc6;\n  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);\n  --shadow-floating: 0 0 0 0.5px rgba(15, 23, 42, 0.09), 0 8px 24px -6px rgba(15, 23, 42, 0.12);\n  font-family: -apple-system, BlinkMacSystemFont, \"Inter\", \"Segoe UI\", Roboto, sans-serif;\n  color: var(--fg);\n  box-sizing: border-box;\n}\n*, *::before, *::after { box-sizing: border-box; }\nbutton, input, textarea, select { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }\n.surface-frame {\n  background: var(--surface);\n  border-radius: 14px;\n  box-shadow: 0 0 0 0.5px var(--hairline), 0 1px 3px rgba(15, 23, 42, 0.045), 0 6px 16px -8px rgba(15, 23, 42, 0.06);\n}\n.surface-inset {\n  background: var(--surface-subtle);\n  border-radius: 8px;\n  box-shadow: inset 0 0 0 0.5px var(--hairline);\n}\n.font-mono-num {\n  font-variant-numeric: tabular-nums lining-nums;\n  font-feature-settings: \"tnum\" 1;\n}\n.font-mono-code {\n  font-family: ui-monospace, \"JetBrains Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n}\n.ag-fold-grid {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease-out;\n}\n.ag-fold-grid[data-open=\"true\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n.ag-fold-inner { overflow: hidden; min-height: 0; }\n@keyframes ag-ray-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.96; } }\n.ui-ray-spinner line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; animation: ag-ray-pulse 0.8s linear infinite; }\n\n\n\n@keyframes uiBlurRollIn {\n  from { opacity: 0; filter: blur(2px); transform: translateY(55%); }\n  to { opacity: 1; filter: blur(0); transform: translateY(0); }\n}\n@keyframes uiBlurRollOut {\n  from { opacity: 1; filter: blur(0); transform: translateY(0); }\n  to { opacity: 0; filter: blur(2px); transform: translateY(-55%); }\n}\n.ui-blur-roll-in { animation: uiBlurRollIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n.ui-blur-roll-out { animation: uiBlurRollOut 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n@keyframes uiShimmerText {\n  0% { background-position: 120% 0; }\n  100% { background-position: -120% 0; }\n}\n.ui-shimmer-text {\n  background: linear-gradient(110deg, rgba(15,23,42,0.46) 32%, rgba(15,23,42,0.92) 50%, rgba(15,23,42,0.46) 68%);\n  background-size: 240% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  animation: uiShimmerText 2.1s linear infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-blur-roll-in, .ui-blur-roll-out, .ui-shimmer-text { animation: none !important; }\n  .ui-shimmer-text { color: var(--fg-muted); background: none; -webkit-background-clip: border-box; background-clip: border-box; }\n}\n";
     const __SVG_NS = 'http://www.w3.org/2000/svg';
     const __SVG_TAGS = new Set(["svg","defs","pattern","linearGradient","radialGradient","stop","clipPath","mask","g","path","circle","ellipse","rect","line","polyline","polygon","text","tspan","foreignObject","filter","feGaussianBlur","feOffset","feBlend","feColorMatrix","feMerge","feMergeNode","feDropShadow","feComposite","feFlood","feMorphology","feTurbulence","feDisplacementMap","marker","symbol","use","image"]);
 
     "use strict";
-function cn(...inputs) {
+function __cn(...inputs) {
     const out = [];
     const push = (v) => {
         if (!v)
@@ -36,73 +36,376 @@ function cn(...inputs) {
     inputs.forEach(push);
     return out.join(' ');
 }
-const EASE_OUT_FAST = [0.22, 1, 0.36, 1];
-const EASE_AFFECTUI = EASE_OUT_FAST;
-const EASE_AFFECTUI_TEXT = EASE_OUT_FAST;
-const EASE_AFFECTUI_SWEEP = [0.19, 1, 0.22, 1];
-const EASE_CHART = [0.32, 0.72, 0.24, 1];
-const EASE_CHART_GLIDE = EASE_CHART;
-const EASE_IN_OUT_SMOOTH = [0.4, 0, 0.2, 1];
-const EXIT_RATIO = 0.72;
-const DECELERATION_NORMAL = 0.998;
-const DECELERATION_FAST = 0.992;
-function perceptualSpring(duration = 0.32, bounce = 0) { return { type: 'spring', duration, bounce }; }
-const SPRING_CRISP = perceptualSpring(0.28, 0.04);
-const SPRING_SNAPPY = SPRING_CRISP;
-const SPRING_MICRO_POP = perceptualSpring(0.22, 0.12);
-const SPRING_SHEET = perceptualSpring(0.36, 0);
-const SPRING_ZERO_BOUNCE = SPRING_SHEET;
-const SPRING_SOFT = perceptualSpring(0.42, 0.04);
-const SPRING_GENTLE = perceptualSpring(0.56, 0);
-const TRANSITION_ENTER = { duration: 0.22, ease: EASE_OUT_FAST };
-const TRANSITION_EXIT = { duration: 0.14, ease: EASE_OUT_FAST };
-function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-function interpolateRange(v, inMin, inMax, outMin, outMax) { const t = clamp01((v - inMin) / ((inMax - inMin) || 1)); return outMin + t * (outMax - outMin); }
-function perceptualScale(t) { return 0.96 + 0.04 * clamp01(t); }
-function prefersReducedMotion() { return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
-function opticalDuration(px) { return Math.min(0.42, Math.max(0.16, 0.14 + Math.sqrt(Math.abs(px)) * 0.012)); }
-function projectVelocity(v, decel = 0.995) { return (v / 1000) * decel / (1 - decel); }
-function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) {
-    if (v >= min && v <= max)
+function __clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+const __EASE_FAST = [0.22, 1, 0.36, 1];
+const __EASE_TEXT = [0.2, 0.7, 0.2, 1];
+const __EASE_SWEEP = [0.19, 1, 0.22, 1];
+const __EASE_CHART = [0.32, 0.72, 0.24, 1];
+const __EASE_SMOOTH = [0.4, 0, 0.2, 1];
+function __perceptualSpring(duration = 0.36, bounce = 0) {
+    const d = Math.max(0.08, duration);
+    const b = Math.max(-0.9, Math.min(0.9, bounce));
+    const omega = (2 * Math.PI) / d;
+    const stiffness = Number((omega * omega).toFixed(2));
+    const damping = Number((b >= 0 ? (4 * Math.PI * (1 - b)) / d : (4 * Math.PI) / (d * (1 + b))).toFixed(2));
+    return { type: 'spring', duration: d, bounce: b, mass: 1, stiffness, damping };
+}
+function __prefersReducedMotion() {
+    return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+function __createCubicBezier(p1x, p1y, p2x, p2y) {
+    const cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+    const cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+    const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+    const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+    const sampleDerivX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => {
+        if (x <= 0)
+            return 0;
+        if (x >= 1)
+            return 1;
+        let t2 = x;
+        for (let i = 0; i < 8; i++) {
+            const err = sampleX(t2) - x;
+            if (Math.abs(err) < 1e-6)
+                return sampleY(t2);
+            const d = sampleDerivX(t2);
+            if (Math.abs(d) < 1e-6)
+                break;
+            t2 -= err / d;
+        }
+        let t0 = 0, t1 = 1;
+        t2 = x;
+        for (let i = 0; i < 12 && t0 < t1; i++) {
+            const x2 = sampleX(t2);
+            if (Math.abs(x2 - x) < 1e-6)
+                return sampleY(t2);
+            if (x > x2)
+                t0 = t2;
+            else
+                t1 = t2;
+            t2 = (t1 - t0) * 0.5 + t0;
+        }
+        return sampleY(t2);
+    };
+}
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+const __LN2_4 = 4 * Math.LN2;
+function __stepSpring(state, goal, halfLife, dt) {
+    if (halfLife < 1e-4 || dt <= 0 || !Number.isFinite(goal))
+        return { x: goal, v: 0 };
+    const y = __LN2_4 / halfLife;
+    const j0 = state.x - goal;
+    const j1 = state.v + j0 * y;
+    const decay = Math.exp(-y * dt);
+    return { x: decay * (j0 + j1 * dt) + goal, v: decay * (state.v - j1 * y * dt) };
+}
+function __springHalfLifeFromCfg(cfg, fallback = 0.095) {
+    if (typeof cfg === 'number' && cfg > 0)
+        return cfg;
+    if (cfg && typeof cfg === 'object') {
+        if (typeof cfg.stiffness === 'number' && cfg.stiffness > 0) {
+            const omega = Math.sqrt(cfg.stiffness / Math.max(0.05, Number(cfg.mass ?? 1)));
+            return Math.max(0.025, Math.min(0.32, __LN2_4 / (omega || 16)));
+        }
+        if (typeof cfg.duration === 'number' && cfg.duration > 0)
+            return Math.max(0.025, cfg.duration * 0.32);
+    }
+    return fallback;
+}
+function __unwrapMV(v) {
+    return v && typeof v === 'object' && typeof v.get === 'function' ? v.get() : v;
+}
+function __interpVal(t, a, b) {
+    if (typeof a === 'number' && typeof b === 'number')
+        return a + (b - a) * t;
+    const ma = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(a).trim());
+    const mb = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(String(b).trim());
+    if (ma && mb && ma[2] === mb[2]) {
+        const na = Number(ma[1]), nb = Number(mb[1]);
+        return `${Number((na + (nb - na) * t).toFixed(3))}${ma[2]}`;
+    }
+    return t < 0.5 ? a : b;
+}
+function __mapRange(v, inArr, outArr) {
+    if (!Array.isArray(inArr) || !Array.isArray(outArr) || inArr.length === 0 || outArr.length === 0)
         return v;
-    const over = v < min ? min - v : v - max;
-    const safeDim = Math.max(1e-3, dim);
-    const damped = (1 - 1 / ((over * coeff) / safeDim + 1)) * safeDim;
-    return v < min ? min - damped : max + damped;
+    if (inArr.length === 1 || outArr.length === 1 || v <= inArr[0])
+        return outArr[0];
+    const last = Math.min(inArr.length, outArr.length) - 1;
+    if (v >= inArr[last])
+        return outArr[last];
+    for (let i = 0; i < last; i++) {
+        if (v >= inArr[i] && v <= inArr[i + 1]) {
+            const span = inArr[i + 1] - inArr[i];
+            const t = span === 0 ? 0 : __clamp01((v - inArr[i]) / span);
+            return __interpVal(t, outArr[i], outArr[i + 1]);
+        }
+    }
+    return outArr[last];
 }
-function laggedStagger(i, total, opts) {
-    const dur = opts?.itemDuration ?? 0.28;
-    const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1));
-    return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: i * step, duration: dur };
+function __bindMotionValue(init, readSig, writeSig) {
+    let cur = init;
+    const subs = new Set();
+    const mv = {
+        __isMV: true,
+        __animStop: null,
+        get() { void readSig(); return cur; },
+        set(next) { cur = next; writeSig(next); subs.forEach((cb) => cb(next)); },
+        on(ev, cb) {
+            if (ev === 'change' && typeof cb === 'function') {
+                subs.add(cb);
+                return () => { subs.delete(cb); };
+            }
+            return () => { };
+        },
+        onChange(cb) { return mv.on('change', cb); },
+        stop() { if (typeof mv.__animStop === 'function')
+            mv.__animStop(); },
+        toString() { return String(mv.get()); },
+        valueOf() { return mv.get(); },
+    };
+    return mv;
 }
-function staggerFrom(i, origin = 0, step = 0.035) { return Math.abs(i - origin) * step; }
+function __createDerivedMotionValue(sources, computeFn) {
+    const subs = new Set();
+    let unsubs = [];
+    const sync = () => {
+        if (subs.size > 0 && unsubs.length === 0) {
+            for (const s of sources) {
+                if (s && typeof s.on === 'function') {
+                    unsubs.push(s.on('change', () => { const next = computeFn(); subs.forEach((cb) => cb(next)); }));
+                }
+            }
+        }
+        else if (subs.size === 0 && unsubs.length > 0) {
+            unsubs.forEach((u) => u());
+            unsubs = [];
+        }
+    };
+    const mv = {
+        __isMV: true,
+        get() { return computeFn(); },
+        set(_v) { },
+        on(ev, cb) {
+            if (ev === 'change' && typeof cb === 'function') {
+                subs.add(cb);
+                sync();
+                return () => { subs.delete(cb); sync(); };
+            }
+            return () => { };
+        },
+        onChange(cb) { return mv.on('change', cb); },
+        toString() { return String(mv.get()); },
+        valueOf() { return mv.get(); },
+    };
+    return mv;
+}
+function __makeSpringMV(source, cfg, makeMV, onDispose) {
+    const isSrcMV = source && typeof source === 'object' && typeof source.get === 'function' && typeof source.on === 'function';
+    const init = Number(isSrcMV ? source.get() : (source ?? 0));
+    const out = makeMV(init);
+    if (!isSrcMV)
+        return out;
+    const hl = __springHalfLifeFromCfg(cfg, 0.095);
+    const st = { x: init, v: 0 };
+    let goal = init;
+    let raf = 0;
+    let lastTs = 0;
+    const stop = () => { if (raf && typeof cancelAnimationFrame === 'function')
+        cancelAnimationFrame(raf); raf = 0; };
+    const unsub = source.on('change', (nextVal) => {
+        goal = Number(nextVal ?? 0);
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+            stop();
+            st.x = goal;
+            st.v = 0;
+            out.set(goal);
+            return;
+        }
+        if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) {
+            out.set(goal);
+            return;
+        }
+        if (!raf) {
+            lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            const tick = (ts) => {
+                const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+                lastTs = ts;
+                const next = __stepSpring(st, goal, hl, dt);
+                st.x = next.x;
+                st.v = next.v;
+                if (Math.abs(st.x - goal) <= 0.002 && Math.abs(st.v) <= 0.02) {
+                    st.x = goal;
+                    st.v = 0;
+                    raf = 0;
+                    out.set(goal);
+                    return;
+                }
+                out.set(st.x);
+                raf = requestAnimationFrame(tick);
+            };
+            raf = requestAnimationFrame(tick);
+        }
+    });
+    onDispose?.(() => { unsub(); stop(); });
+    return out;
+}
+function __makeTransformMV(source, inRangeOrFn, outRange) {
+    const srcs = Array.isArray(source) ? source : [source];
+    return __createDerivedMotionValue(srcs, () => {
+        if (typeof inRangeOrFn === 'function') {
+            return Array.isArray(source) ? inRangeOrFn(source.map((s) => __unwrapMV(s))) : inRangeOrFn(__unwrapMV(source));
+        }
+        return __mapRange(Number(__unwrapMV(source) ?? 0), inRangeOrFn, outRange);
+    });
+}
+function __useMotionTemplate(strings, ...vals) {
+    return __createDerivedMotionValue(vals, () => {
+        let out = '';
+        for (let i = 0; i < strings.length; i++) {
+            out += strings[i];
+            if (i < vals.length)
+                out += String(__unwrapMV(vals[i]) ?? '');
+        }
+        return out;
+    });
+}
+function __animate(target, to, opts) {
+    const isMV = target && typeof target === 'object' && typeof target.get === 'function' && typeof target.set === 'function';
+    if (isMV && typeof target.__animStop === 'function')
+        target.__animStop();
+    let stopped = false;
+    let rafId = 0;
+    let resolveDone = null;
+    const donePromise = new Promise((res) => { resolveDone = res; });
+    const stop = () => {
+        if (stopped)
+            return;
+        stopped = true;
+        if (rafId && typeof cancelAnimationFrame === 'function')
+            cancelAnimationFrame(rafId);
+        if (isMV && target.__animStop === stop)
+            target.__animStop = null;
+        resolveDone?.();
+    };
+    if (!isMV || typeof to !== 'number') {
+        if (isMV)
+            target.set(to);
+        opts?.onComplete?.();
+        resolveDone?.();
+        return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+    }
+    const from = Number(target.get() ?? 0);
+    const durMs = Math.max(0, Number(opts?.duration ?? 0.32) * 1000);
+    if (__prefersReducedMotion() || durMs === 0 || Math.abs(to - from) < 1e-5 || typeof requestAnimationFrame !== 'function') {
+        target.set(to);
+        opts?.onUpdate?.(to);
+        opts?.onComplete?.();
+        resolveDone?.();
+        return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+    }
+    target.__animStop = stop;
+    const easeArr = Array.isArray(opts?.ease) && opts.ease.length === 4 ? opts.ease : null;
+    const easeFn = easeArr ? __createCubicBezier(easeArr[0], easeArr[1], easeArr[2], easeArr[3]) : __easeSilky;
+    const startTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const tick = (now) => {
+        if (stopped)
+            return;
+        const t = __clamp01(Math.max(0, now - startTs) / durMs);
+        const cur = t >= 1 ? to : from + (to - from) * easeFn(t);
+        target.set(cur);
+        opts?.onUpdate?.(cur);
+        if (t >= 1) {
+            if (target.__animStop === stop)
+                target.__animStop = null;
+            stopped = true;
+            opts?.onComplete?.();
+            resolveDone?.();
+        }
+        else {
+            rafId = requestAnimationFrame(tick);
+        }
+    };
+    rafId = requestAnimationFrame(tick);
+    return { stop, cancel: stop, then: donePromise.then.bind(donePromise) };
+}
+function __fmtCountNum(n, target) {
+    const dec = Number.isFinite(target) && !Number.isInteger(target) ? Math.min(4, (String(target).split('.')[1] || '').length) : 0;
+    return dec > 0 ? Number(n.toFixed(dec)).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : Math.round(n).toLocaleString('en-US');
+}
+const cn = __cn;
+const clamp01 = __clamp01;
+const EASE_OUT_FAST = __EASE_FAST;
+const EASE_AFFECTUI = __EASE_FAST;
+const EASE_AFFECTUI_TEXT = __EASE_TEXT;
+const EASE_AFFECTUI_SWEEP = __EASE_SWEEP;
+const EASE_CHART = __EASE_CHART;
+const EASE_CHART_GLIDE = __EASE_CHART;
+const EASE_IN_OUT_SMOOTH = __EASE_SMOOTH;
+const EXIT_RATIO = 0.68;
+const DECELERATION_NORMAL = 0.998;
+const DECELERATION_FAST = 0.99;
+const perceptualSpring = __perceptualSpring;
+const SPRING_CRISP = __perceptualSpring(0.28, 0.04);
+const SPRING_SNAPPY = __perceptualSpring(0.28, 0.04);
+const SPRING_MICRO_POP = __perceptualSpring(0.22, 0.12);
+const SPRING_SHEET = __perceptualSpring(0.36, 0);
+const SPRING_ZERO_BOUNCE = __perceptualSpring(0.36, 0);
+const SPRING_SOFT = __perceptualSpring(0.42, 0.04);
+const SPRING_GENTLE = __perceptualSpring(0.56, 0);
+const TRANSITION_ENTER = { duration: 0.22, ease: __EASE_FAST };
+const TRANSITION_EXIT = { duration: 0.14, ease: __EASE_FAST };
+const prefersReducedMotion = __prefersReducedMotion;
+const createCubicBezier = __createCubicBezier;
+const easeAffectUI = __easeSilky;
+const stepCriticallyDampedSpring = __stepSpring;
+const useMotionTemplate = __useMotionTemplate;
+const animate = __animate;
+function interpolateRange(v, a, b, c, d) { if (Array.isArray(a) && Array.isArray(b)) {
+    const [inMin, inMax] = a, [outMin, outMax] = b;
+    if (inMax === inMin)
+        return outMin;
+    let t = (v - inMin) / (inMax - inMin);
+    if (c?.clamp !== false)
+        t = __clamp01(t);
+    const e = c?.easing ? c.easing(t) : t;
+    return outMin + (outMax - outMin) * e;
+} const t = __clamp01((v - Number(a)) / ((Number(b) - Number(a)) || 1)); return Number(c) + t * (Number(d) - Number(c)); }
+function perceptualScale(t, from, to) { const u = __clamp01(t); if (from === undefined || to === undefined)
+    return 0.96 + 0.04 * u; return from > 0 && to > 0 ? from * Math.pow(to / from, u) : from + (to - from) * u; }
+function opticalDuration(distancePx, areaFraction = 0.15) { const distTerm = Math.min(1, Math.max(0, Math.abs(distancePx)) / 480) * 140; const areaTerm = Math.min(1, Math.max(0, areaFraction)) * 90; return Math.round(Math.min(340, Math.max(110, 120 + distTerm + areaTerm))); }
+function projectVelocity(v, decel = 0.998) { return ((v / 1000) * decel) / (1 - decel); }
+function rubberBandClamp(v, min, max, dim = 180, coeff = 0.55) { if (v >= min && v <= max)
+    return v; const over = v < min ? min - v : v - max; const d = Math.max(1, dim); const damp = (over * d * coeff) / (d + coeff * over); return v < min ? min - damp : max + damp; }
+function laggedStagger(i, total, opts) { const dur = opts?.itemDuration ?? 0.28; const step = total <= 1 ? 0 : Math.min(dur * (opts?.lagRatio ?? 0.14), (opts?.maxTotalDelay ?? 0.36) / Math.max(1, total - 1)); return { delayMs: Math.round(i * step * 1000), durationMs: Math.round(dur * 1000), delay: Number((i * step).toFixed(4)), duration: dur }; }
+function staggerFrom(index, total = 1, opts) { if (typeof opts === 'number')
+    return Math.abs(index - total) * opts; if (total <= 1)
+    return 0; const from = opts?.from ?? 'first', step = opts?.step ?? 0.035, maxDelay = opts?.maxDelay ?? 0.32; const dist = from === 'last' ? total - 1 - index : from === 'center' ? Math.abs(index - (total - 1) / 2) : from === 'edges' ? Math.min(index, total - 1 - index) : index; const maxDist = from === 'center' || from === 'edges' ? Math.max(1, (total - 1) / 2) : Math.max(1, total - 1); return Number((dist * Math.min(step, maxDelay / maxDist)).toFixed(4)); }
 const __UNITLESS = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex', 'flexGrow', 'flexShrink', 'order', 'scale', 'scaleX', 'scaleY', 'pathLength', 'fillOpacity', 'strokeOpacity', 'stopOpacity', 'columnCount', 'gridRow', 'gridColumn']);
+const __TF_SHORTHANDS = new Set(['x', 'y', 'z', 'scale', 'scaleX', 'scaleY', 'rotate', 'rotateZ', 'rotateX', 'rotateY', 'skewX', 'skewY']);
+const __AG_SPRING_LINEAR = 'linear(0, 0.141, 0.359, 0.562, 0.719, 0.828, 0.898, 0.941, 0.967, 0.982, 0.99, 0.995, 1)';
+const __AG_TRANSITION = `transform 280ms ${__AG_SPRING_LINEAR}, left 280ms ${__AG_SPRING_LINEAR}, top 280ms ${__AG_SPRING_LINEAR}, right 280ms ${__AG_SPRING_LINEAR}, bottom 280ms ${__AG_SPRING_LINEAR}, width 280ms ${__AG_SPRING_LINEAR}, height 280ms ${__AG_SPRING_LINEAR}, clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1)`;
 function __agStyle(base, anim) {
-    const merged = { ...(base || {}) };
-    const tf = [];
-    if (merged.transform)
-        tf.push(String(merged.transform));
-    if (anim && typeof anim === 'object') {
-        for (const [k, raw] of Object.entries(anim)) {
-            const v = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+    const merged = {};
+    const tfMap = {};
+    const tfBase = [];
+    const ingest = (src) => {
+        if (!src || typeof src !== 'object')
+            return;
+        for (const [k, rawIn] of Object.entries(src)) {
+            const raw = __unwrapMV(rawIn);
+            const v = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
             if (v === undefined || v === null)
                 continue;
-            if (k === 'x')
-                tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
-            else if (k === 'y')
-                tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
-            else if (k === 'scale')
-                tf.push(`scale(${v})`);
-            else if (k === 'scaleX')
-                tf.push(`scaleX(${v})`);
-            else if (k === 'scaleY')
-                tf.push(`scaleY(${v})`);
-            else if (k === 'rotate' || k === 'rotateZ')
-                tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
-            else if (k === 'rotateX')
-                tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
-            else if (k === 'rotateY')
-                tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+            if (typeof v === 'number' && Number.isNaN(v))
+                continue;
+            if (k === 'transform') {
+                tfBase.length = 0;
+                tfBase.push(String(v));
+            }
+            else if (__TF_SHORTHANDS.has(k))
+                tfMap[k] = v;
             else if (k === 'pathLength') {
                 merged.strokeDasharray = '1 1';
                 merged.strokeDashoffset = String(1 - Number(v));
@@ -110,8 +413,36 @@ function __agStyle(base, anim) {
             else
                 merged[k] = v;
         }
-        if (!merged.transition)
-            merged.transition = 'all 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    };
+    ingest(base);
+    ingest(anim);
+    const tf = [...tfBase];
+    for (const [k, v] of Object.entries(tfMap)) {
+        if (k === 'x')
+            tf.push(`translateX(${typeof v === 'number' ? v + 'px' : v})`);
+        else if (k === 'y')
+            tf.push(`translateY(${typeof v === 'number' ? v + 'px' : v})`);
+        else if (k === 'z')
+            tf.push(`translateZ(${typeof v === 'number' ? v + 'px' : v})`);
+        else if (k === 'scale')
+            tf.push(`scale(${v})`);
+        else if (k === 'scaleX')
+            tf.push(`scaleX(${v})`);
+        else if (k === 'scaleY')
+            tf.push(`scaleY(${v})`);
+        else if (k === 'rotate' || k === 'rotateZ')
+            tf.push(`rotate(${typeof v === 'number' ? v + 'deg' : v})`);
+        else if (k === 'rotateX')
+            tf.push(`rotateX(${typeof v === 'number' ? v + 'deg' : v})`);
+        else if (k === 'rotateY')
+            tf.push(`rotateY(${typeof v === 'number' ? v + 'deg' : v})`);
+        else if (k === 'skewX')
+            tf.push(`skewX(${typeof v === 'number' ? v + 'deg' : v})`);
+        else if (k === 'skewY')
+            tf.push(`skewY(${typeof v === 'number' ? v + 'deg' : v})`);
+    }
+    if (anim && typeof anim === 'object' && !merged.transition) {
+        merged.transition = __prefersReducedMotion() ? 'opacity 120ms ease' : __AG_TRANSITION;
     }
     if (tf.length > 0)
         merged.transform = tf.join(' ');
@@ -123,29 +454,24 @@ function __agStyle(base, anim) {
             parts.push(String(raw));
             continue;
         }
-        const val = Array.isArray(raw) ? raw[raw.length - 1] : raw;
+        const val = __unwrapMV(Array.isArray(raw) ? raw[raw.length - 1] : raw);
+        if (typeof val === 'number' && Number.isNaN(val))
+            continue;
         const cssKey = k.startsWith('--') ? k : k.replace(/^Webkit/, '-webkit-').replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
         const cssVal = typeof val === 'number' && !__UNITLESS.has(k) && !k.startsWith('--') ? `${val}px` : String(val);
         parts.push(`${cssKey}:${cssVal}`);
     }
     return parts.join(';');
 }
-function formatDuration(sec) {
-    if (sec === undefined || sec === null)
-        return '0s';
-    const s = Math.max(0, Math.floor(sec));
-    if (s < 60)
-        return `${s}s`;
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return `${m}m ${rem.toString().padStart(2, '0')}s`;
-}
+function formatDuration(sec) { if (sec === undefined || sec === null)
+    return '0s'; const s = Math.max(0, Math.floor(sec)); if (s < 60)
+    return `${s}s`; const m = Math.floor(s / 60), rem = s % 60; return `${m}m ${rem.toString().padStart(2, '0')}s`; }
 function defaultFormatCost(usd) { return usd === undefined ? '$0.00' : `$${usd.toFixed(2)}`; }
 function __statusPillMeta(status) {
     const s = status ?? 'queued';
     const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
     const label = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
-    return { cls: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
+    return { cls: __cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium leading-4 whitespace-nowrap select-none', cls), label };
 }
 const PointerSensor = 'PointerSensor';
 const KeyboardSensor = 'KeyboardSensor';
@@ -193,7 +519,6 @@ const ArrowRight = (p) => __renderLucide("ArrowRight", p);
 
     // Minimal hooks runtime bound to the active Custom Element instance
     let __inst = null;
-    const React = { createElement: __h, Fragment: __Frag, forwardRef: (fn) => fn, memo: (fn) => fn };
     function useId() {
       const i = __inst, idx = i.hookIdx++;
       if (!(idx in i.hooks)) i.hooks[idx] = 'ag-' + Math.random().toString(36).slice(2, 8);
@@ -230,17 +555,121 @@ const ArrowRight = (p) => __renderLucide("ArrowRight", p);
       }
     }
     const useLayoutEffect = useEffect;
+    const React = {
+      createElement: __h,
+      Fragment: __Frag,
+      forwardRef: (fn) => fn,
+      memo: (fn) => fn,
+      useId,
+      useRef,
+      useState,
+      useMemo,
+      useCallback,
+      useEffect,
+      useLayoutEffect,
+    };
     function useAutoPlayState() {
       const [active, setActive] = useState(true);
       return { inView: active, hasEntered: true, active, playing: active, inViewport: active, setPlaying: setActive, yieldToUser: () => setActive(false), resumeAutoPlay: () => setActive(true) };
     }
     const useInViewport = useAutoPlayState;
-    function useCriticallyDampedValue(target) { return target; }
-    function useOlaValue(target) { return target; }
-    function useOlaPoint(x, y) { return typeof x === 'object' && x !== null ? x : { x: x ?? 0, y: y ?? 0 }; }
-    function useMotionValue(init) { return { get: () => init, set: () => {} }; }
-    function useSpring(v) { return v; }
-    function useTransform(v) { return v; }
+    function useCriticallyDampedValue(target, halfLifeSec = 0.085, precision = 0.002) {
+      const goal = Number(target ?? 0);
+      const stRef = useRef(null);
+      if (!stRef.current) stRef.current = { x: goal, v: 0, goal };
+      stRef.current.goal = goal;
+      const [val, setVal] = useState(goal);
+      useEffect(() => {
+        const st = stRef.current;
+        const hl = Math.max(0.015, Number(halfLifeSec ?? 0.085));
+        const prec = Math.max(1e-5, Number(precision ?? 0.002));
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+          st.x = goal; st.v = 0; setVal(goal); return;
+        }
+        if (Math.abs(st.x - goal) <= prec && Math.abs(st.v) <= prec * 10) {
+          st.x = goal; st.v = 0; setVal(goal); return;
+        }
+        let raf = 0;
+        let lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (ts) => {
+          const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+          lastTs = ts;
+          const next = __stepSpring(st, st.goal, hl, dt);
+          st.x = next.x; st.v = next.v;
+          if (Math.abs(st.x - st.goal) <= prec && Math.abs(st.v) <= prec * 10) {
+            st.x = st.goal; st.v = 0; setVal(st.goal); return;
+          }
+          setVal(st.x);
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); };
+      }, [goal, halfLifeSec, precision]);
+      return __prefersReducedMotion() ? goal : val;
+    }
+    function useOlaValue(target, durationMs = 220, precision = 0.002) {
+      const hl = Math.max(0.02, ((Number(durationMs) || 220) / 1000) * 0.32);
+      return useCriticallyDampedValue(target, hl, precision);
+    }
+    function useOlaPoint(xIn, yIn, durationMs = 200) {
+      const gx = typeof xIn === 'object' && xIn !== null ? Number(xIn.x ?? 0) : Number(xIn ?? 0);
+      const gy = typeof xIn === 'object' && xIn !== null ? Number(xIn.y ?? 0) : Number(yIn ?? 0);
+      const stRef = useRef(null);
+      if (!stRef.current) stRef.current = { sx: { x: gx, v: 0 }, sy: { x: gy, v: 0 }, gx, gy };
+      stRef.current.gx = gx; stRef.current.gy = gy;
+      const [pt, setPt] = useState({ x: gx, y: gy });
+      const syncPt = (nx, ny) => setPt((prev) => (prev && prev.x === nx && prev.y === ny ? prev : { x: nx, y: ny }));
+      useEffect(() => {
+        const st = stRef.current;
+        const hl = Math.max(0.02, ((Number(durationMs) || 200) / 1000) * 0.32);
+        if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+          st.sx.x = gx; st.sx.v = 0; st.sy.x = gy; st.sy.v = 0; syncPt(gx, gy); return;
+        }
+        if (Math.abs(st.sx.x - gx) <= 0.02 && Math.abs(st.sy.x - gy) <= 0.02 && Math.abs(st.sx.v) <= 0.2 && Math.abs(st.sy.v) <= 0.2) {
+          st.sx.x = gx; st.sx.v = 0; st.sy.x = gy; st.sy.v = 0; syncPt(gx, gy); return;
+        }
+        let raf = 0;
+        let lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const tick = (ts) => {
+          const dt = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+          lastTs = ts;
+          const rx = __stepSpring(st.sx, st.gx, hl, dt), ry = __stepSpring(st.sy, st.gy, hl, dt);
+          st.sx.x = rx.x; st.sx.v = rx.v; st.sy.x = ry.x; st.sy.v = ry.v;
+          if (Math.abs(st.sx.x - st.gx) <= 0.02 && Math.abs(st.sy.x - st.gy) <= 0.02 && Math.abs(st.sx.v) <= 0.2 && Math.abs(st.sy.v) <= 0.2) {
+            st.sx.x = st.gx; st.sx.v = 0; st.sy.x = st.gy; st.sy.v = 0; syncPt(st.gx, st.gy); return;
+          }
+          syncPt(st.sx.x, st.sy.x);
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => { if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf); };
+      }, [gx, gy, durationMs]);
+      return __prefersReducedMotion() ? { x: gx, y: gy } : pt;
+    }
+    function createAgMotionValue(init) {
+      const owner = __inst;
+      return __bindMotionValue(init, () => init, () => { if (owner) owner.schedule(); });
+    }
+    function useMotionValue(init) {
+      const r = useRef(null);
+      if (!r.current) r.current = createAgMotionValue(init);
+      return r.current;
+    }
+    function useSpring(src, cfg) {
+      const r = useRef(null);
+      if (!r.current) {
+        const owner = __inst;
+        const makeMV = (v) => __bindMotionValue(v, () => v, () => { if (owner) owner.schedule(); });
+        let dispose = null;
+        const mv = __makeSpringMV(src, cfg, makeMV, (fn) => { dispose = fn; });
+        r.current = { mv, dispose };
+      }
+      useEffect(() => () => { r.current?.dispose?.(); }, []);
+      return r.current.mv;
+    }
+    function useTransform(src, inRangeOrFn, outRange) {
+      return __makeTransformMV(src, inRangeOrFn, outRange);
+    }
 
     // Motion & Quiet Studio Primitives
     const LayoutGroup = (p) => p.children;
@@ -248,50 +677,237 @@ const ArrowRight = (p) => __renderLucide("ArrowRight", p);
     const TooltipProvider = (p) => p.children;
     const motion = new Proxy({}, {
       get: (_, tag) => (p) => {
-        const { animate, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
-        return __h(String(tag), { ...rest, style: __agStyle(style, animate) }, children);
+        const { animate: animProp, initial, exit, transition, layout, layoutId, whileHover, whileTap, children, style, ...rest } = p || {};
+        return __h(String(tag), { ...rest, style: __agStyle(style, animProp) }, children);
       }
     });
     function Button(p) {
       const v = p.variant ?? 'secondary', sz = p.size ?? 'sm';
       const vCls = v === 'primary' ? 'bg-zinc-900 text-white' : v === 'ghost' ? 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]' : v === 'danger' ? 'bg-rose-50 text-rose-700' : v === 'amber' ? 'bg-amber-50 text-amber-800' : v === 'sky' ? 'bg-sky-50 text-sky-700' : 'bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]';
       const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
-      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
+      return __h('button', { type: p.type ?? 'button', disabled: p.disabled, title: p.title, 'aria-label': p['aria-label'], onClick: p.onClick, onPointerDown: p.onPointerDown, className: __cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.className) }, p.children);
     }
-    function AnimatedCount(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `${p.prefix ?? ''}${typeof p.value === 'number' ? p.value.toLocaleString('en-US') : (p.value ?? '')}${p.suffix ?? ''}`); }
-    function AnimatedCost(p) { return __h('span', { className: cn('font-mono-num', p.className) }, `$${Number(p.value ?? 0).toFixed(p.decimals ?? 2)}`); }
-    function BlurSwapLabel(p) { return __h('span', { className: cn('inline-block transition-opacity duration-150', p.className) }, p.text ?? ''); }
-    function FoldPanel(p) { return __h('div', { className: cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: cn('ag-fold-inner', p.innerClassName) }, p.children)); }
+    function AnimatedCount(p) {
+      const raw = p.value, pre = p.prefix ?? '', suf = p.suffix ?? '';
+      if (typeof raw !== 'number' || !Number.isFinite(raw)) {
+        return __h('span', { className: __cn('font-mono-num tabular-nums', p.className) }, `${pre}${raw ?? ''}${suf}`);
+      }
+      const finalTxt = `${pre}${__fmtCountNum(raw, raw)}${suf}`;
+      return __h('span', {
+        className: __cn('font-mono-num tabular-nums', p.className),
+        ref: (el) => {
+          if (!el) return;
+          const setTxt = (t) => { if (el.childNodes?.[0]?.nodeType === 3) el.childNodes[0].nodeValue = t; else el.textContent = t; };
+          const st = el.__agRoll;
+          if (!st) { el.__agRoll = { cur: raw, target: raw, raf: 0 }; return; }
+          if (st.target === raw) {
+            if (st.raf) queueMicrotask(() => { if (st.raf) setTxt(`${pre}${__fmtCountNum(st.cur, raw)}${suf}`); });
+            return;
+          }
+          const from = st.cur; st.target = raw;
+          if (st.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(st.raf);
+          if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(raw - from) < 1e-6) {
+            st.cur = raw; st.raf = 0; setTxt(finalTxt); return;
+          }
+          queueMicrotask(() => { if (st.raf) setTxt(`${pre}${__fmtCountNum(from, raw)}${suf}`); });
+          const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (now) => {
+            if (el.isConnected === false) { st.raf = 0; return; }
+            const t = __clamp01((now - sTs) / 320);
+            const c = t >= 1 ? raw : from + (raw - from) * __easeSilky(t);
+            st.cur = c; setTxt(`${pre}${__fmtCountNum(c, raw)}${suf}`);
+            st.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+          };
+          st.raf = requestAnimationFrame(tick);
+        }
+      }, finalTxt);
+    }
+    function AnimatedCost(p) {
+      const next = Number(p.value ?? 0), dec = p.decimals ?? 2;
+      const finalTxt = `$${next.toFixed(dec)}`;
+      return __h('span', {
+        className: __cn('font-mono-num tabular-nums', p.className),
+        ref: (el) => {
+          if (!el || !Number.isFinite(next)) return;
+          const setTxt = (t) => { if (el.childNodes?.[0]?.nodeType === 3) el.childNodes[0].nodeValue = t; else el.textContent = t; };
+          const st = el.__agRoll;
+          if (!st) { el.__agRoll = { cur: next, target: next, raf: 0 }; return; }
+          if (st.target === next) {
+            if (st.raf) queueMicrotask(() => { if (st.raf) setTxt(`$${st.cur.toFixed(dec)}`); });
+            return;
+          }
+          const from = st.cur; st.target = next;
+          if (st.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(st.raf);
+          if (__prefersReducedMotion() || typeof requestAnimationFrame !== 'function' || Math.abs(next - from) < 1e-6) {
+            st.cur = next; st.raf = 0; setTxt(finalTxt); return;
+          }
+          queueMicrotask(() => { if (st.raf) setTxt(`$${from.toFixed(dec)}`); });
+          const sTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          const tick = (now) => {
+            if (el.isConnected === false) { st.raf = 0; return; }
+            const t = __clamp01((now - sTs) / 320);
+            const c = t >= 1 ? next : from + (next - from) * __easeSilky(t);
+            st.cur = c; setTxt(`$${c.toFixed(dec)}`);
+            st.raf = t >= 1 ? 0 : requestAnimationFrame(tick);
+          };
+          st.raf = requestAnimationFrame(tick);
+        }
+      }, finalTxt);
+    }
+    function BlurSwapLabel(p) {
+      const nextTxt = String(p.text ?? '');
+      return __h('span', {
+        className: __cn('relative inline-flex items-center align-middle', p.className),
+        ref: (el) => {
+          if (!el) return;
+          if (el.__agCurTxt === undefined) { el.__agCurTxt = nextTxt; return; }
+          if (el.__agCurTxt === nextTxt) return;
+          const oldTxt = el.__agCurTxt; el.__agCurTxt = nextTxt;
+          if (__prefersReducedMotion()) return;
+          queueMicrotask(() => {
+            const inSpan = el.childNodes?.[0];
+            const outSpan = el.childNodes?.[1];
+            if (!inSpan || !outSpan) return;
+            el.setAttribute('class', __cn('relative inline-flex items-center align-middle overflow-hidden', p.className));
+            inSpan.setAttribute('class', __cn('inline-block whitespace-nowrap ui-blur-roll-in', p.shimmer && 'ui-shimmer-text'));
+            if (outSpan.childNodes?.[0]?.nodeType === 3) outSpan.childNodes[0].nodeValue = oldTxt;
+            else outSpan.textContent = oldTxt;
+            outSpan.setAttribute('class', 'ui-blur-roll-out pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]');
+            if (el.__agSwapTimer) clearTimeout(el.__agSwapTimer);
+            el.__agSwapTimer = setTimeout(() => {
+              el.__agSwapTimer = 0;
+              if (outSpan.childNodes?.[0]?.nodeType === 3) outSpan.childNodes[0].nodeValue = '';
+              else outSpan.textContent = '';
+              outSpan.setAttribute('class', 'pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]');
+              inSpan.setAttribute('class', __cn('inline-block whitespace-nowrap', p.shimmer && 'ui-shimmer-text'));
+              el.setAttribute('class', __cn('relative inline-flex items-center align-middle', p.className));
+            }, 260);
+          });
+        }
+      },
+        __h('span', { className: __cn('inline-block whitespace-nowrap', p.shimmer && 'ui-shimmer-text') }, nextTxt),
+        __h('span', { 'aria-hidden': 'true', className: 'pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]' }, '')
+      );
+    }
+    function FoldPanel(p) { return __h('div', { className: __cn('ag-fold-grid', p.className), 'data-open': p.open ? 'true' : 'false' }, __h('div', { className: __cn('ag-fold-inner', p.innerClassName) }, p.children)); }
     function CopyMorphButton(p) {
       const [copied, setCopied] = useState(false);
-      return __h('button', { type: 'button', className: cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
+      return __h('button', { type: 'button', className: __cn('inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium cursor-pointer text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]', p.className), onClick: (e) => { e.stopPropagation(); navigator?.clipboard?.writeText?.(p.text ?? ''); p.onCopied?.(); setCopied(true); setTimeout(() => setCopied(false), 1500); } }, copied ? (p.copiedLabel ?? 'Copied') : (p.label ?? 'Copy'));
     }
-    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
-    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
+    function SpringSwitch(p) { return __h('button', { type: 'button', role: 'switch', 'aria-checked': String(!!p.checked), onClick: () => p.onCheckedChange?.(!p.checked), className: __cn('relative inline-flex h-[20px] w-[35px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors', p.checked ? 'bg-sky-500 justify-end' : 'bg-zinc-200 justify-start', p.className) }, __h('span', { className: 'block h-4 w-4 rounded-full bg-white shadow' })); }
+    function RaySpinner(p) { return __h('svg', { width: p.size ?? 14, height: p.size ?? 14, viewBox: '0 0 16 16', fill: 'none', className: __cn('ui-ray-spinner shrink-0', p.className) }, [0,1,2,3,4,5,6,7].map((i) => __h('line', { x1: 8, y1: 2.2, x2: 8, y2: 5.1, transform: `rotate(${i * 45} 8 8)`, style: `animation-delay:${(i - 8) * 100}ms` }))); }
     function SpinnerRing(p) { return RaySpinner({ size: 14, className: p.className }); }
     function AnimatedCheck(p) { return __h('svg', { viewBox: '0 0 14 14', fill: 'none', className: p.className ?? 'h-2.5 w-2.5', 'aria-hidden': 'true' }, __h('path', { d: 'M2.8 7.3L5.6 10.2L11.4 3.8', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' })); }
-    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
-    function ShimmerText(p) { return __h('span', { className: cn(p.active !== false && 'animate-pulse', p.className) }, p.text ?? p.children); }
-    function Kbd(p) { return __h('kbd', { className: cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
+    function DrawCheckCircle(p) { return __h('span', { style: `width:${p.size ?? 16}px;height:${p.size ?? 16}px`, className: __cn('inline-flex items-center justify-center rounded-full text-[10px]', p.checked !== false ? 'bg-emerald-500 text-white' : 'border border-[var(--hairline-strong)]', p.className) }, p.checked !== false ? '✓' : ''); }
+    function ShimmerText(p) { return __h('span', { className: __cn(p.active !== false && 'ui-shimmer-text', p.className) }, p.text ?? p.children); }
+    function Kbd(p) { return __h('kbd', { className: __cn('font-mono-code inline-flex h-[18px] px-1.5 text-[10px]', p.className) }, p.children); }
     function Tooltip(p) { return __h('span', { title: typeof p.content === 'string' ? p.content : undefined }, p.children); }
     function Popover(p) { return __h('div', {}, p.children); }
     function PopoverTrigger(p) { return __h('div', {}, p.children); }
     function PopoverContent(p) { return __h('div', { className: p.className, onClick: p.onClick }, p.children); }
-    function FixedSkeleton(p) { return __h('div', { style: p.style, className: cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
-    function ToolBadgeCluster(p) { return __h('span', { className: cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
-    function AgentStatusPill(p) { return __h('span', { className: cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
+    function FixedSkeleton(p) { return __h('div', { style: p.style, className: __cn('animate-pulse rounded bg-[var(--surface-muted)]', p.className) }); }
+    function ToolBadgeCluster(p) { return __h('span', { className: __cn('inline-flex items-center gap-1', p.className) }, (p.tools || []).map((t) => __h('span', { className: 'rounded bg-[var(--surface-muted)] px-1 py-0.5 text-[10px]' }, t))); }
+    function AgentStatusPill(p) { return __h('span', { className: __cn('inline-flex items-center rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px] font-medium', p.className) }, p.label ?? p.status); }
     function StatusPill(p) {
       const s = p.status ?? 'queued';
       const cls = s === 'running' ? 'bg-sky-500/[0.08] text-sky-600' : s === 'done' ? 'bg-emerald-500/[0.09] text-emerald-700' : s === 'needs-you' ? 'bg-amber-500/[0.12] text-amber-700' : s === 'failed' ? 'bg-rose-500/[0.1] text-rose-600' : 'bg-zinc-500/[0.08] text-zinc-600';
       const lbl = s === 'running' ? 'Running' : s === 'done' ? 'Done' : s === 'needs-you' ? 'Needs you' : s === 'failed' ? 'Failed' : s === 'stopped' ? 'Stopped' : 'Queued';
-      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
+      return p.interactive ? __h('button', { type: 'button', onClick: p.onClick, className: __cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium cursor-pointer', cls, p.className) }, lbl) : __h('span', { className: __cn('inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11px] font-medium', cls, p.className) }, lbl);
     }
-    function ToolChip(p) { return __h('span', { className: cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
+    function ToolChip(p) { return __h('span', { className: __cn('inline-flex items-center rounded-[5px] bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10.5px]', p.className) }, p.label ?? p.tool); }
     const DndContext = (p) => p.children;
     const DragOverlay = (p) => p.children;
 
     "use strict";
 const UNASSIGNED_ZONE_ID = '__unassigned__';
+const DEFAULT_UNASSIGNED = [
+    {
+        id: 'u1',
+        title: 'Fix flaky checkout test',
+        estimatedMin: 6,
+        estimatedCost: 0.24,
+        tools: ['github', 'terminal'],
+    },
+    {
+        id: 'u2',
+        title: 'Summarize churn calls',
+        estimatedMin: 8,
+        estimatedCost: 0.32,
+        tools: ['doc', 'chart'],
+    },
+    {
+        id: 'u3',
+        title: 'Update pricing page',
+        estimatedMin: 10,
+        estimatedCost: 0.45,
+        tools: ['code', 'stripe'],
+    },
+    {
+        id: 'u4',
+        title: 'Clean up CRM duplicates',
+        estimatedMin: 5,
+        estimatedCost: 0.14,
+        tools: ['crm'],
+    },
+];
+const DEFAULT_DELEGATE_AGENTS = [
+    {
+        id: 'researcher',
+        name: 'Researcher',
+        model: 'Opus 5.5',
+        activeTask: {
+            id: 'a1',
+            title: 'Competitor scan',
+            estimatedMin: 9,
+            estimatedCost: 0.62,
+            tools: ['search'],
+        },
+        activeRemainingMin: 9,
+        queuedTasks: [],
+    },
+    {
+        id: 'writer',
+        name: 'Writer',
+        model: 'Sonnet 5.5',
+        activeTask: {
+            id: 'a2',
+            title: 'Write release notes',
+            estimatedMin: 15,
+            estimatedCost: 0.48,
+            tools: ['doc'],
+        },
+        activeRemainingMin: 15,
+        queuedTasks: [],
+    },
+    {
+        id: 'coder',
+        name: 'Coder',
+        model: 'GPT-6 Sui',
+        activeTask: {
+            id: 'a3',
+            title: 'Refactor auth',
+            estimatedMin: 12,
+            estimatedCost: 0.74,
+            tools: ['code'],
+        },
+        activeRemainingMin: 12,
+        queuedTasks: [
+            {
+                id: 'a4',
+                title: 'Upgrade Stripe SDK',
+                estimatedMin: 14,
+                estimatedCost: 0.52,
+                tools: ['stripe'],
+            },
+        ],
+    },
+    {
+        id: 'ops',
+        name: 'Ops',
+        model: 'Gemini 3.8 Flash',
+        queuedTasks: [],
+    },
+];
 function formatFinishClock(baseNowMs, addMinutes) {
     const d = new Date(baseNowMs + addMinutes * 60_000);
     const hh = d.getHours().toString().padStart(2, '0');
@@ -397,11 +1013,106 @@ const DroppableAgentCard = ({ agent, draggingTask, draggingSourceAgentId, isActi
                 "+ ",
                 draggingTask.title))))));
 };
-const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onAssignTask, onUnassignTask, onAddTask, now = Date.now(), formatCost = defaultFormatCost, className, }) => {
+const DelegateBoard = ({ unassigned: controlledUnassigned = undefined, agents: controlledAgents = undefined, autoAssign: controlledAutoAssign = undefined, onAutoAssignChange, onAssignTask, onUnassignTask, onAddTask, now = Date.now(), formatCost = defaultFormatCost, className, } = {}) => {
+    const isUncontrolled = controlledUnassigned === undefined && controlledAgents === undefined;
+    const [internalUnassigned, setInternalUnassigned] = useState(DEFAULT_UNASSIGNED);
+    const [internalAgents, setInternalAgents] = useState(DEFAULT_DELEGATE_AGENTS);
+    const [internalAutoAssign, setInternalAutoAssign] = useState(false);
+    const unassigned = controlledUnassigned ?? internalUnassigned;
+    const agents = controlledAgents ?? internalAgents;
+    const autoAssign = controlledAutoAssign ?? internalAutoAssign;
     const [activeDrag, setActiveDrag] = useState(null);
     const [overZoneId, setOverZoneId] = useState(null);
     const [quickAssignTaskId, setQuickAssignTaskId] = useState(null);
     const [newTaskTitle, setNewTaskTitle] = useState('');
+    const effectiveAssignTask = (taskId, targetAgentId) => {
+        if (isUncontrolled) {
+            let foundTask = internalUnassigned.find((t) => t.id === taskId);
+            let sourceAgentId = null;
+            if (!foundTask) {
+                for (const ag of internalAgents) {
+                    const queued = ag.queuedTasks.find((t) => t.id === taskId);
+                    if (queued) {
+                        foundTask = queued;
+                        sourceAgentId = ag.id;
+                        break;
+                    }
+                }
+            }
+            if (foundTask) {
+                const task = foundTask;
+                if (!sourceAgentId) {
+                    setInternalUnassigned((prev) => prev.filter((t) => t.id !== taskId));
+                }
+                setInternalAgents((prev) => prev.map((a) => {
+                    let nextQueued = a.queuedTasks;
+                    if (sourceAgentId && a.id === sourceAgentId) {
+                        nextQueued = nextQueued.filter((t) => t.id !== taskId);
+                    }
+                    if (a.id === targetAgentId) {
+                        if (!a.activeTask) {
+                            return {
+                                ...a,
+                                activeTask: task,
+                                activeRemainingMin: task.estimatedMin,
+                                queuedTasks: nextQueued,
+                            };
+                        }
+                        return { ...a, queuedTasks: [...nextQueued.filter((t) => t.id !== taskId), task] };
+                    }
+                    return nextQueued !== a.queuedTasks ? { ...a, queuedTasks: nextQueued } : a;
+                }));
+            }
+        }
+        onAssignTask?.(taskId, targetAgentId);
+    };
+    const effectiveUnassignTask = isUncontrolled || onUnassignTask
+        ? (taskId, agentId) => {
+            if (isUncontrolled) {
+                const agent = internalAgents.find((a) => a.id === agentId);
+                const task = agent?.queuedTasks.find((t) => t.id === taskId);
+                if (task) {
+                    setInternalAgents((prev) => prev.map((a) => a.id === agentId
+                        ? { ...a, queuedTasks: a.queuedTasks.filter((t) => t.id !== taskId) }
+                        : a));
+                    setInternalUnassigned((prev) => [task, ...prev.filter((t) => t.id !== taskId)]);
+                }
+            }
+            onUnassignTask?.(taskId, agentId);
+        }
+        : undefined;
+    const effectiveAddTask = isUncontrolled || onAddTask
+        ? (taskTitle) => {
+            if (isUncontrolled) {
+                const task = {
+                    id: `custom-${Date.now()}`,
+                    title: taskTitle,
+                    estimatedMin: 7,
+                    estimatedCost: 0.25,
+                    tools: ['sparkle'],
+                };
+                if (autoAssign && internalAgents.length > 0) {
+                    const sorted = [...internalAgents].sort((a, b) => getAgentBusyMinutes(a) - getAgentBusyMinutes(b));
+                    const target = sorted[0];
+                    setInternalAgents((prev) => prev.map((a) => a.id !== target.id
+                        ? a
+                        : !a.activeTask
+                            ? { ...a, activeTask: task, activeRemainingMin: task.estimatedMin }
+                            : { ...a, queuedTasks: [...a.queuedTasks, task] }));
+                }
+                else {
+                    setInternalUnassigned((prev) => [...prev, task]);
+                }
+            }
+            onAddTask?.(taskTitle);
+        }
+        : undefined;
+    const effectiveAutoAssignChange = (enabled) => {
+        if (controlledAutoAssign === undefined) {
+            setInternalAutoAssign(enabled);
+        }
+        onAutoAssignChange?.(enabled);
+    };
     const { setNodeRef: setUnassignedDropRef, isOver: isOverUnassigned } = useDroppable({
         id: UNASSIGNED_ZONE_ID,
     });
@@ -422,15 +1133,15 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
         if (over && activeDrag) {
             const targetId = String(over.id);
             if (targetId === UNASSIGNED_ZONE_ID) {
-                if (activeDrag.sourceAgentId && onUnassignTask) {
-                    onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+                if (activeDrag.sourceAgentId && effectiveUnassignTask) {
+                    effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
                 }
             }
             else if (targetId !== activeDrag.sourceAgentId) {
-                if (activeDrag.sourceAgentId && onUnassignTask) {
-                    onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+                if (activeDrag.sourceAgentId && effectiveUnassignTask && !isUncontrolled) {
+                    effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
                 }
-                onAssignTask(activeDrag.task.id, targetId);
+                effectiveAssignTask(activeDrag.task.id, targetId);
             }
         }
         setActiveDrag(null);
@@ -441,7 +1152,7 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
         const trimmed = newTaskTitle.trim();
         if (!trimmed)
             return;
-        onAddTask?.(trimmed);
+        effectiveAddTask?.(trimmed);
         setNewTaskTitle('');
     };
     const returningToUnassigned = Boolean(activeDrag?.sourceAgentId && (isOverUnassigned || overZoneId === UNASSIGNED_ZONE_ID));
@@ -461,7 +1172,7 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
                             : 'Drag tasks onto or between agents')),
                     __h("div", { className: "inline-flex items-center gap-2 select-none" },
                         __h("span", { className: "text-[12px] text-[var(--fg-muted)]" }, "Auto"),
-                        __h(SpringSwitch, { checked: autoAssign, onCheckedChange: onAutoAssignChange, "aria-label": "Auto assign tasks" }))),
+                        __h(SpringSwitch, { checked: autoAssign, onCheckedChange: effectiveAutoAssignChange, "aria-label": "Auto assign tasks" }))),
                 __h("div", { className: "grid flex-1 grid-cols-1 gap-4 md:grid-cols-12" },
                     __h("div", { ref: setUnassignedDropRef, className: cn('flex flex-col rounded-[10px] p-3 transition-[background-color,box-shadow] duration-150 md:col-span-5', returningToUnassigned
                             ? 'bg-sky-500/[0.06] shadow-[0_0_0_1.5px_rgba(56,189,248,0.5)]'
@@ -474,10 +1185,10 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
                             __h(AnimatePresence, { mode: "popLayout", initial: false }, unassigned.length === 0 ? (__h(motion.div, { key: "empty", initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.18 }, className: "flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[var(--hairline-strong)] py-8 text-center" },
                                 __h(CheckCircle2, { className: "mb-1.5 h-4 w-4 text-emerald-500/80" }),
                                 __h("p", { className: "text-[12px] text-[var(--fg-subtle)]" }, returningToUnassigned ? 'Drop to unassign' : 'Everything is handed out'))) : (unassigned.map((task) => (__h(DraggableTaskItem, { key: task.id, task: task, formatCost: formatCost, agents: agents, quickOpen: quickAssignTaskId === task.id, onToggleQuick: () => setQuickAssignTaskId((prev) => (prev === task.id ? null : task.id)), onQuickAssign: (agentId) => {
-                                    onAssignTask(task.id, agentId);
+                                    effectiveAssignTask(task.id, agentId);
                                     setQuickAssignTaskId(null);
                                 } })))))),
-                        onAddTask && (__h("form", { onSubmit: handleAddSubmit, className: "mt-2.5 flex items-center gap-1.5" },
+                        effectiveAddTask && (__h("form", { onSubmit: handleAddSubmit, className: "mt-2.5 flex items-center gap-1.5" },
                             __h("input", { type: "text", value: newTaskTitle, onChange: (e) => setNewTaskTitle(e.target.value), placeholder: "+ New task...", className: "min-w-0 flex-1 rounded-[7px] bg-[var(--surface)] px-2.5 py-1.5 text-[11.5px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] outline-none focus:ring-2 focus:ring-sky-500/30" }),
                             newTaskTitle.trim() && (__h("button", { type: "submit", className: "inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950", "aria-label": "Add task" },
                                 __h(Plus, { className: "h-3.5 w-3.5" })))))),
@@ -487,7 +1198,7 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
                             __h("span", { className: "font-mono-num text-[var(--fg-subtle)]" },
                                 __h(AnimatedCost, { value: totalQueueCost }),
                                 " in queues")),
-                        __h("div", { className: "flex flex-1 flex-col gap-2" }, agents.map((agent) => (__h(DroppableAgentCard, { key: agent.id, agent: agent, draggingTask: activeDrag?.task, draggingSourceAgentId: activeDrag?.sourceAgentId ?? null, isActiveDropTarget: overZoneId === agent.id, now: now, formatCost: formatCost, onUnassignTask: onUnassignTask }))))))),
+                        __h("div", { className: "flex flex-1 flex-col gap-2" }, agents.map((agent) => (__h(DroppableAgentCard, { key: agent.id, agent: agent, draggingTask: activeDrag?.task, draggingSourceAgentId: activeDrag?.sourceAgentId ?? null, isActiveDropTarget: overZoneId === agent.id, now: now, formatCost: formatCost, onUnassignTask: effectiveUnassignTask }))))))),
             __h(DragOverlay, { dropAnimation: { duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' } }, activeDrag ? (__h(TaskCardView, { task: activeDrag.task, formatCost: formatCost, isOverlay: true })) : null))));
 };
 
@@ -589,7 +1300,10 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
         this.hookIdx = 0;
         this.scheduled = false;
         this.rootDom = null;
+        this.__props = null;
       }
+      get props() { return this.__props; }
+      set props(v) { this.__props = v; if (this.mountEl) this.schedule(); }
       connectedCallback() {
         const styleEl = document.createElement('style');
         styleEl.textContent = __STYLE_TEXT;
@@ -599,6 +1313,7 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
         this.renderNow();
       }
       disconnectedCallback() {
+        this.isConnected = false;
         for (const ef of this.effects) { if (typeof ef?.cleanup === 'function') ef.cleanup(); }
       }
       schedule() {
@@ -610,14 +1325,17 @@ const DelegateBoard = ({ unassigned, agents, autoAssign, onAutoAssignChange, onA
         __inst = this;
         this.hookIdx = 0;
         this.pendingEffects = [];
-        const vtree = DelegateBoard({ className: this.getAttribute('class') || '' });
+        const vtree = DelegateBoard({ className: this.getAttribute('class') || '', ...(this.__props || {}) });
         __inst = null;
         this.rootDom = __reconcile(this.mountEl, Array.isArray(vtree) ? __h('div', {}, vtree) : vtree, this.rootDom, false);
-        for (const p of this.pendingEffects) {
+        const effectsToRun = this.pendingEffects;
+        this.pendingEffects = [];
+        for (const p of effectsToRun) {
           const prev = this.effects[p.idx];
           if (typeof prev?.cleanup === 'function') prev.cleanup();
-          const cleanup = p.cb();
-          this.effects[p.idx] = { deps: p.deps, cleanup };
+          const record = { deps: p.deps, cleanup: null };
+          this.effects[p.idx] = record;
+          record.cleanup = p.cb();
         }
       }
     }

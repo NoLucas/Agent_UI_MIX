@@ -70,6 +70,8 @@ export const AgentSandbox = ({ className }) => {
         if (state !== 'running' || isRestarting)
             return;
         const id = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setUptimeSec((s) => s + 1);
         }, 1000);
         return () => window.clearInterval(id);
@@ -79,6 +81,8 @@ export const AgentSandbox = ({ className }) => {
         if (state !== 'running' || isRestarting)
             return;
         const id = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             const idx = poolIndex.current % STREAM_POOL.length;
             poolIndex.current += 1;
             const sample = STREAM_POOL[idx];

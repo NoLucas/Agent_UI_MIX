@@ -69,7 +69,7 @@ const BAR_COUNT = 32;
 const SVG_WIDTH = 320;
 const SVG_HEIGHT = 44;
 const BAR_WIDTH = 4.5;
-const BAR_GAP = (SVG_WIDTH - BAR_COUNT * BAR_WIDTH) / (BAR_COUNT - 1);
+const BAR_GAP = (SVG_WIDTH - BAR_COUNT * BAR_WIDTH) / Math.max(1, BAR_COUNT - 1);
 
 export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }) => {
   const [mode, setMode] = useState<VoiceMode>('speaking');
@@ -104,6 +104,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
     const intervalMs = mode === 'thinking' ? 240 : mode === 'listening' ? 165 : 135;
 
     const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setVisibleWords((prev) => {
         if (prev >= captionWords.length) {
           window.clearInterval(timer);
@@ -124,6 +125,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
     }
     const base = activeConfig.baseDb;
     const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       const jitter = mode === 'thinking' ? 3 : 6;
       const next = Math.round(base + (Math.random() - 0.5) * jitter);
       setAudioDb(Math.max(-60, Math.min(-4, next)));
@@ -154,7 +156,7 @@ export const VoiceWaveformBar: React.FC<{ className?: string }> = ({ className }
       const omega = curMode === 'idle' ? 7.5 : 15;
 
       for (let i = 0; i < BAR_COUNT; i++) {
-        const norm = i / (BAR_COUNT - 1);
+        const norm = i / Math.max(1, BAR_COUNT - 1);
         const centered = Math.abs(norm - 0.5) * 2;
         const bell = Math.cos((centered * Math.PI) / 2);
         const envelope = 0.22 + 0.78 * Math.pow(bell, 1.35);

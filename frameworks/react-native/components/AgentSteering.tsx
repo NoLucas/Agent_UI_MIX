@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -1270,7 +1403,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1296,12 +1429,30 @@ const Button: React.FC<{
   );
 };
 
-const ShimmerText: React.FC<{ children?: React.ReactNode; active?: boolean; className?: string }> = ({ children, active = true, className }) => {
+const ShimmerText: React.FC<{
+  children?: React.ReactNode;
+  active?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ children, active = true, className, __inheritCls }) => {
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const col = active ? tokens.colors.blueText : tokens.colors.fgMuted;
+  const arr = React.Children.toArray(children);
+  const isScalarOnly = arr.every((c) => typeof c === 'string' || typeof c === 'number');
+  if (isScalarOnly) {
+    return (
+      <Text style={[{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle]}>
+        {children}
+      </Text>
+    );
+  }
   return (
-    <Text style={[{ color: active ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}>
-      {children}
-    </Text>
+    <__RnColorCtx.Provider value={col}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center' }, tw.viewStyle]}>
+        {__rnTextWrap(children, [{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle])}
+      </View>
+    </__RnColorCtx.Provider>
   );
 };
 
@@ -1390,26 +1541,67 @@ function formatDuration(seconds: number): string {
  * Component Implementation (1:1 Lowered from TypeScript AST)
  * ------------------------------------------------------------------------ */
 
+export interface StandaloneAgentSteeringProps extends Partial<AgentSteeringProps> {
+  title?: string;
+  model?: string;
+  status?: 'running' | 'done' | 'paused';
+  elapsedSec?: number;
+  steps?: SteeringStep[];
+  notes?: SteeringNote[];
+  onQueueNote?: (text: string) => void;
+  onInterruptNote?: (text: string) => void;
+  onPromoteQueuedNote?: (noteId: string) => void;
+  onRemoveQueuedNote?: (noteId: string) => void;
+  onReset?: () => void;
+  className?: string;
+}
+
+const DEFAULT_STEERING_STEPS: SteeringStep[] = [
+  { id: 'st1', title: 'Read schema and 14 migrations', status: 'done', durationSec: 1.4 },
+  { id: 'st2', title: 'Plan the split into accounts and profiles', status: 'done', durationSec: 4.6 },
+  { id: 'st3', title: 'Write migration 0042_split_users', status: 'running', durationSec: 1.2 },
+  { id: 'st4', title: 'Dry run on staging', status: 'pending' },
+  { id: 'st5', title: 'Open a pull request for review', status: 'pending' },
+];
+
+const DEFAULT_STEERING_NOTES: SteeringNote[] = [
+  {
+    id: 'n1',
+    text: 'Use Postgres 16 syntax — prod isn’t on 17 yet',
+    state: 'queued',
+  },
+];
+
 const PRESET_STEERS = [
   'Use Postgres 16 syntax — prod isn’t on 17 yet',
   'Keep the old users view for a week',
   'Add a rollback SQL script too',
 ];
 
-export const AgentSteering: React.FC<AgentSteeringProps> = ({
-  title,
-  model,
-  status,
-  elapsedSec,
-  steps,
-  notes,
+export const AgentSteering: React.FC<StandaloneAgentSteeringProps> = ({
+  title = 'Migrate users table',
+  model = 'Opus 5.5',
+  status: controlledStatus = undefined,
+  elapsedSec: controlledElapsedSec = undefined,
+  steps: controlledSteps = undefined,
+  notes: controlledNotes = undefined,
   onQueueNote,
   onInterruptNote,
   onPromoteQueuedNote,
   onRemoveQueuedNote,
   onReset,
   className,
-}) => {
+} = {}) => {
+  const isUncontrolled = controlledSteps === undefined && controlledNotes === undefined;
+  const [internalSteps, setInternalSteps] = useState<SteeringStep[]>(DEFAULT_STEERING_STEPS);
+  const [internalNotes, setInternalNotes] = useState<SteeringNote[]>(DEFAULT_STEERING_NOTES);
+  const [internalStatus, setInternalStatus] = useState<'running' | 'done' | 'paused'>('running');
+
+  const steps = controlledSteps ?? internalSteps;
+  const notes = controlledNotes ?? internalNotes;
+  const status = controlledStatus ?? internalStatus;
+  const elapsedSec = controlledElapsedSec ?? 128;
+
   const [draft, setDraft] = useState('');
 
   const runningIdx = steps.findIndex((s) => s.status === 'running');
@@ -1419,17 +1611,82 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
 
   const queuedNotes = notes.filter((n) => n.state === 'queued');
 
+  const adaptInternalRunningStep = (text: string) => {
+    if (/postgres\s*16/i.test(text)) {
+      setInternalSteps((prev) =>
+        prev.map((s) =>
+          s.status === 'running' && s.id === 'st3'
+            ? { ...s, adaptedTitle: 'Write migration 0042 for Postgres 16' }
+            : s
+        )
+      );
+    }
+  };
+
+  const handleQueue = (text: string) => {
+    if (isUncontrolled) {
+      setInternalNotes((prev) => [...prev, { id: `note-${Date.now()}`, text, state: 'queued' }]);
+    }
+    onQueueNote?.(text);
+  };
+
+  const handleInterrupt = (text: string) => {
+    if (isUncontrolled) {
+      const running = steps.find((s) => s.status === 'running');
+      if (running) {
+        adaptInternalRunningStep(text);
+        setInternalNotes((prev) => [
+          ...prev,
+          { id: `note-${Date.now()}`, text, state: 'interrupted', attachedStepId: running.id },
+        ]);
+      }
+    }
+    onInterruptNote?.(text);
+  };
+
+  const handlePromote = (noteId: string) => {
+    if (isUncontrolled) {
+      const running = steps.find((s) => s.status === 'running');
+      const target = notes.find((n) => n.id === noteId);
+      if (running && target) {
+        adaptInternalRunningStep(target.text);
+        setInternalNotes((prev) =>
+          prev.map((n) =>
+            n.id === noteId ? { ...n, state: 'picked-up', attachedStepId: running.id } : n
+          )
+        );
+      }
+    }
+    onPromoteQueuedNote?.(noteId);
+  };
+
+  const handleRemove = (noteId: string) => {
+    if (isUncontrolled) {
+      setInternalNotes((prev) => prev.filter((n) => n.id !== noteId));
+    }
+    onRemoveQueuedNote?.(noteId);
+  };
+
+  const effectiveOnReset = isUncontrolled
+    ? () => {
+        setInternalSteps(DEFAULT_STEERING_STEPS.map((s) => ({ ...s })));
+        setInternalNotes(DEFAULT_STEERING_NOTES.map((n) => ({ ...n })));
+        setInternalStatus('running');
+        onReset?.();
+      }
+    : onReset;
+
   const submitQueue = () => {
     const trimmed = draft.trim();
     if (!trimmed) return;
-    onQueueNote(trimmed);
+    handleQueue(trimmed);
     setDraft('');
   };
 
   const submitInterrupt = () => {
     const trimmed = draft.trim();
     if (!trimmed) return;
-    onInterruptNote(trimmed);
+    handleInterrupt(trimmed);
     setDraft('');
   };
 
@@ -1441,11 +1698,11 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
 <Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "mt-1 text-[11.5px] text-[var(--fg-subtle)]"])}>
               {model} · Step {currentStepNum} of {steps.length}
             </Text></View>
-<View style={__tw("flex items-center gap-2").viewStyle}>{(status === 'running' ? <View style={__tw("font-mono-num inline-flex items-center gap-1.5 rounded-full bg-sky-500/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-sky-600 dark:bg-sky-400/12 dark:text-sky-400").viewStyle}><SpinnerRing className="h-2.5 w-2.5" />
-<ShimmerText active>Running · {formatDuration(elapsedSec)}</ShimmerText></View> : <View style={__tw("flex items-center gap-2").viewStyle}><View style={__tw("font-mono-num inline-flex items-center gap-1.5 rounded-full bg-emerald-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400").viewStyle}><AnimatedCheck className="h-2.5 w-2.5" />
+<View style={__tw("flex items-center gap-2").viewStyle}>{(status === 'running' ? <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num inline-flex items-center gap-1.5 rounded-full bg-sky-500/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-sky-600 dark:bg-sky-400/12 dark:text-sky-400").viewStyle]}><SpinnerRing className="h-2.5 w-2.5" />
+<ShimmerText active __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), "font-mono-num inline-flex items-center gap-1.5 rounded-full bg-sky-500/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-sky-600 dark:bg-sky-400/12 dark:text-sky-400"]}>Running · {formatDuration(elapsedSec)}</ShimmerText></View> : <View style={__tw("flex items-center gap-2").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num inline-flex items-center gap-1.5 rounded-full bg-emerald-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400").viewStyle]}><AnimatedCheck className="h-2.5 w-2.5" />
 <Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "font-mono-num inline-flex items-center gap-1.5 rounded-full bg-emerald-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400"])}>Done · </Text>
 {__rnTextWrap(formatDuration(elapsedSec), __twText([cn('surface-frame flex flex-col overflow-hidden', className), "font-mono-num inline-flex items-center gap-1.5 rounded-full bg-emerald-500/[0.09] px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400"]))}</View>
-{(Boolean(onReset) && <Button size="xs" variant="secondary" onClick={onReset}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col overflow-hidden', className)} />
+{(Boolean(effectiveOnReset) && <Button size="xs" variant="secondary" onClick={effectiveOnReset}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col overflow-hidden', className)} />
 <Text style={__twText("text-[12px] font-medium")}>Replay</Text></Button>)}</View>)}</View></View>
 <View style={__tw("flex-1 px-4 py-1").viewStyle}><View style={__tw("space-y-0.5").viewStyle}>{steps.map((step) => {
               const isDone = step.status === 'done';
@@ -1459,14 +1716,14 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                       'flex items-center justify-between gap-3 rounded-[7px] px-2 py-1.5 transition-colors duration-150',
                       isRunning && 'bg-sky-500/[0.055] dark:bg-sky-400/[0.08]'
                     )).viewStyle}><View style={__tw("flex min-w-0 items-center gap-2.5").viewStyle}>{(isDone ? <DrawCheckCircle checked size={15} /> : (isRunning ? <SpinnerRing className="h-3.5 w-3.5 shrink-0 text-sky-500" /> : <View style={__tw("h-3 w-3 shrink-0 rounded-full border border-zinc-300 dark:border-zinc-700").viewStyle} />))}
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                           'truncate text-[13px] transition-colors',
                           isDone
                             ? 'text-[var(--fg-muted)]'
                             : isRunning
                               ? 'font-medium text-[var(--fg)]'
                               : 'text-[var(--fg-subtle)]'
-                        )).viewStyle}>{__rnTextWrap(step.adaptedTitle ?? step.title, __twText([cn('surface-frame flex flex-col overflow-hidden', className), cn(
+                        )).viewStyle]}>{__rnTextWrap(step.adaptedTitle ?? step.title, __twText([cn('surface-frame flex flex-col overflow-hidden', className), cn(
                       'flex items-center justify-between gap-3 rounded-[7px] px-2 py-1.5 transition-colors duration-150',
                       isRunning && 'bg-sky-500/[0.055] dark:bg-sky-400/[0.08]'
                     ), cn(
@@ -1477,7 +1734,7 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                               ? 'font-medium text-[var(--fg)]'
                               : 'text-[var(--fg-subtle)]'
                         )]))}</View></View>
-{(Boolean(step.durationSec !== undefined && (isDone || isRunning)) && <View style={__tw("font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), cn(
+{(Boolean(step.durationSec !== undefined && (isDone || isRunning)) && <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), cn(
                       'flex items-center justify-between gap-3 rounded-[7px] px-2 py-1.5 transition-colors duration-150',
                       isRunning && 'bg-sky-500/[0.055] dark:bg-sky-400/[0.08]'
                     ), "font-mono-num shrink-0 text-[11px] text-[var(--fg-subtle)]"])}>{step.durationSec.toFixed(1)}s</Text></View>)}</View>
@@ -1486,8 +1743,8 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                         return (
                           <View key={note.id} style={__tw("flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]").viewStyle}><View style={__tw("flex min-w-0 items-center gap-1.5 text-[var(--fg-muted)]").viewStyle}><CornerDownRight className="h-3 w-3 shrink-0 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "flex min-w-0 items-center gap-1.5 text-[var(--fg-muted)]"]} />
 <Text numberOfLines={1} style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "flex min-w-0 items-center gap-1.5 text-[var(--fg-muted)]", "truncate"])}>{note.text}</Text></View>
-{(isInterrupted ? <View style={__tw("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300").viewStyle}><Zap className="h-2.5 w-2.5 fill-current" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300"]} />
-<Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300"])}>Interrupted</Text></View> : <View style={__tw("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-2 py-[1px] text-[10px] font-medium text-emerald-700 dark:text-emerald-400").viewStyle}><AnimatedCheck className="h-2.5 w-2.5" />
+{(isInterrupted ? <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300").viewStyle]}><Zap className="h-2.5 w-2.5 fill-current" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300"]} />
+<Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sky-500/12 px-2 py-[1px] text-[10px] font-medium text-sky-700 dark:text-sky-300"])}>Interrupted</Text></View> : <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-2 py-[1px] text-[10px] font-medium text-emerald-700 dark:text-emerald-400").viewStyle]}><AnimatedCheck className="h-2.5 w-2.5" />
 <Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "flex items-center justify-between gap-2 rounded-[7px] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[11.5px]", "inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-2 py-[1px] text-[10px] font-medium text-emerald-700 dark:text-emerald-400"])}>Picked up</Text></View>)}</View>
                         );
                       })}</View>)}</View>
@@ -1495,10 +1752,10 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
             })}</View></View>
 <FoldPanel open={queuedNotes.length > 0} className={queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0'}><SurfaceInset style={__tw("surface-inset overflow-hidden border border-[var(--hairline)]").viewStyle}><View style={__tw("px-3 py-1.5 text-[10px] font-medium tracking-wider text-[var(--fg-subtle)] uppercase").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "px-3 py-1.5 text-[10px] font-medium tracking-wider text-[var(--fg-subtle)] uppercase"])}>Queued for next step</Text></View>
 <View style={__tw("divide-y divide-[var(--hairline)]").viewStyle}>{queuedNotes.map((note) => (
-                <View key={note.id} style={__tw("flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]").viewStyle}><View style={__tw("min-w-0 truncate text-[var(--fg)]").viewStyle}>{__rnTextWrap(note.text, __twText([cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]", "min-w-0 truncate text-[var(--fg)]"]))}</View>
-<View style={__tw("flex shrink-0 items-center gap-1").viewStyle}><Button size="xs" variant="sky" onClick={() => onPromoteQueuedNote(note.id)} title="Apply to current step now"><Zap className="h-2.5 w-2.5 fill-current" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]"]} />
+                <View key={note.id} style={__tw("flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("min-w-0 truncate text-[var(--fg)]").viewStyle]}>{__rnTextWrap(note.text, __twText([cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]", "min-w-0 truncate text-[var(--fg)]"]))}</View>
+<View style={__tw("flex shrink-0 items-center gap-1").viewStyle}><Button size="xs" variant="sky" onClick={() => handlePromote(note.id)} title="Apply to current step now"><Zap className="h-2.5 w-2.5 fill-current" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]"]} />
 <Text style={__twText("text-[12px] font-medium")}>Now</Text></Button>
-<Pressable accessibilityLabel={"Remove queued note"} accessibilityRole="button" onPress={() => __callRnHandler(() => onRemoveQueuedNote(note.id), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("relative cursor-pointer rounded p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]", "relative cursor-pointer rounded p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View></View>
+<Pressable accessibilityLabel={"Remove queued note"} accessibilityRole="button" onPress={(e) => __callRnHandler(() => handleRemove(note.id), __synthRnEvent(e))} style={__tw("relative cursor-pointer rounded p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-3 w-3" __inheritCls={[cn('surface-frame flex flex-col overflow-hidden', className), queuedNotes.length > 0 ? 'mx-5 mt-3' : 'mx-5 mt-0', "flex items-center justify-between gap-2 px-3 py-1.5 text-[12px]", "relative cursor-pointer rounded p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable></View></View>
               ))}</View></SurfaceInset></FoldPanel>
 <View style={__tw("mt-3 border-t border-[var(--hairline)] px-5 py-3").viewStyle}><View style={__tw("flex items-center gap-2 rounded-[9px] bg-[var(--surface-subtle)] px-3 py-1.5 shadow-[var(--shadow-hairline)] transition-[background-color,box-shadow] duration-150 focus-within:bg-[var(--surface)] focus-within:ring-2 focus-within:ring-sky-500/25").viewStyle}><__RnInput type={"text"} value={draft} placeholder={status === 'done' ? 'Run finished — replay to steer again' : 'Steer the agent...'} disabled={status === 'done'} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.shiftKey) {
@@ -1512,7 +1769,7 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
 <Button type="submit" size="xs" variant="primary" disabled={!draft.trim() || status === 'done'} title="Enter to queue for next step"><Send className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col overflow-hidden', className)} />
 <Text style={__twText("text-[12px] font-medium")}>Queue</Text></Button></View></View>
 {(Boolean(status === 'running') && <View style={__tw("mt-2 flex flex-wrap items-center gap-1.5").viewStyle}>{PRESET_STEERS.map((preset) => (
-                <Pressable key={preset} accessibilityRole="button" onPress={() => __callRnHandler(() => onQueueNote(preset), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"])}>+ </Text>
+                <Pressable key={preset} accessibilityRole="button" onPress={(e) => __callRnHandler(() => handleQueue(preset), __synthRnEvent(e))} style={__tw("cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col overflow-hidden', className), "cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"])}>+ </Text>
 {__rnTextWrap(preset, __twText([cn('surface-frame flex flex-col overflow-hidden', className), "cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]))}</Pressable>
               ))}</View>)}</View></SurfaceFrame></LayoutGroup>
   );

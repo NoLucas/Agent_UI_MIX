@@ -103,7 +103,7 @@ export const AgentFleet = ({ className }) => {
 
                 {/* Calm Mini Activity Sparkline */}
                 <div className="hidden h-5 items-end gap-[2px] sm:flex" aria-hidden="true">
-                  {run.bars.map((h, i) => (<span key={i} style={{ height: `${Math.max(18, h * 10)}%` }} className={cn('w-[3px] rounded-full transition-colors duration-200', run.status === 'running'
+                  {run.bars.map((h, barIdx) => (<span key={`${run.id}-bar-${barIdx}`} style={{ height: `${Math.max(18, h * 10)}%` }} className={cn('w-[3px] rounded-full transition-colors duration-200', run.status === 'running'
                         ? 'bg-sky-500/65'
                         : run.status === 'needs-you'
                             ? 'bg-amber-500/65'

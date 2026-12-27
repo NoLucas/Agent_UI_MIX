@@ -143,7 +143,7 @@ export const AgentCheckpoints: React.FC<{ className?: string }> = ({ className }
             className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[13px] h-[1px] bg-[var(--hairline-strong)]"
           >
             <motion.div
-              animate={{ scaleX: selectedIdx / (CHECKPOINTS.length - 1) }}
+              animate={{ scaleX: selectedIdx / Math.max(1, CHECKPOINTS.length - 1) }}
               transition={CALM_SPRING}
               className="h-full origin-left bg-sky-500/45"
             />

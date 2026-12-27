@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -908,6 +1041,92 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 const __RnGrid: React.FC<{
   cols: number;
   classStr?: string;
@@ -1238,7 +1457,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function perceptualSpring(durationSec = 0.36, bounce = 0) {
   const d = Math.max(0.08, durationSec);
@@ -1270,23 +1488,66 @@ function useDroppable(_cfg: { id: string | number; data?: any; disabled?: boolea
 const DndContext: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 const DragOverlay: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
-const AnimatedCount: React.FC<{ value: number; suffix?: string; className?: string }> = ({ value, suffix = '', className }) => {
+const AnimatedCount: React.FC<{
+  value: number;
+  suffix?: string;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, suffix = '', className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value) ? Number(value).toLocaleString('en-US') : String(value);
+  const fracDigits = (() => {
+    if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+    const parts = String(value).split('.');
+    return parts[1] ? Math.min(4, parts[1].length) : 0;
+  })();
+  const sample = fracDigits === 0 ? Math.round(rolling) : Number(rolling.toFixed(fracDigits));
+  const formatted = Number.isFinite(sample)
+    ? sample.toLocaleString('en-US', {
+        minimumFractionDigits: fracDigits,
+        maximumFractionDigits: fracDigits,
+      })
+    : String(value);
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}{suffix}
     </Text>
   );
 };
 
-const AnimatedCost: React.FC<{ value: number; decimals?: number; className?: string }> = ({ value, decimals = 2, className }) => {
+const AnimatedCost: React.FC<{
+  value: number;
+  decimals?: number;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, decimals = 2, className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value)
-    ? '$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  const formatted = Number.isFinite(rolling)
+    ? '$' +
+      Number(rolling).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })
     : '$0.00';
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}
     </Text>
   );
@@ -1405,6 +1666,109 @@ function defaultFormatCost(amount: number): string {
 
 const UNASSIGNED_ZONE_ID = '__unassigned__';
 
+export interface StandaloneDelegateBoardProps extends Partial<DelegateBoardProps> {
+  unassigned?: DelegateTask[];
+  agents?: DelegateAgent[];
+  autoAssign?: boolean;
+  onAutoAssignChange?: (enabled: boolean) => void;
+  onAssignTask?: (taskId: string, agentId: string) => void;
+  onUnassignTask?: (taskId: string, agentId: string) => void;
+  onAddTask?: (title: string) => void;
+  now?: number;
+  formatCost?: (amount: number) => string;
+  className?: string;
+}
+
+const DEFAULT_UNASSIGNED: DelegateTask[] = [
+  {
+    id: 'u1',
+    title: 'Fix flaky checkout test',
+    estimatedMin: 6,
+    estimatedCost: 0.24,
+    tools: ['github', 'terminal'],
+  },
+  {
+    id: 'u2',
+    title: 'Summarize churn calls',
+    estimatedMin: 8,
+    estimatedCost: 0.32,
+    tools: ['doc', 'chart'],
+  },
+  {
+    id: 'u3',
+    title: 'Update pricing page',
+    estimatedMin: 10,
+    estimatedCost: 0.45,
+    tools: ['code', 'stripe'],
+  },
+  {
+    id: 'u4',
+    title: 'Clean up CRM duplicates',
+    estimatedMin: 5,
+    estimatedCost: 0.14,
+    tools: ['crm'],
+  },
+];
+
+const DEFAULT_DELEGATE_AGENTS: DelegateAgent[] = [
+  {
+    id: 'researcher',
+    name: 'Researcher',
+    model: 'Opus 5.5',
+    activeTask: {
+      id: 'a1',
+      title: 'Competitor scan',
+      estimatedMin: 9,
+      estimatedCost: 0.62,
+      tools: ['search'],
+    },
+    activeRemainingMin: 9,
+    queuedTasks: [],
+  },
+  {
+    id: 'writer',
+    name: 'Writer',
+    model: 'Sonnet 5.5',
+    activeTask: {
+      id: 'a2',
+      title: 'Write release notes',
+      estimatedMin: 15,
+      estimatedCost: 0.48,
+      tools: ['doc'],
+    },
+    activeRemainingMin: 15,
+    queuedTasks: [],
+  },
+  {
+    id: 'coder',
+    name: 'Coder',
+    model: 'GPT-6 Sui',
+    activeTask: {
+      id: 'a3',
+      title: 'Refactor auth',
+      estimatedMin: 12,
+      estimatedCost: 0.74,
+      tools: ['code'],
+    },
+    activeRemainingMin: 12,
+    queuedTasks: [
+      {
+        id: 'a4',
+        title: 'Upgrade Stripe SDK',
+        estimatedMin: 14,
+        estimatedCost: 0.52,
+        tools: ['stripe'],
+      },
+    ],
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    model: 'Gemini 3.8 Flash',
+    queuedTasks: [],
+  },
+];
+
 function formatFinishClock(baseNowMs: number, addMinutes: number): string {
   const d = new Date(baseNowMs + addMinutes * 60_000);
   const hh = d.getHours().toString().padStart(2, '0');
@@ -1462,16 +1826,16 @@ const TaskCardView: React.FC<{
 <Text style={__twText("font-mono-num flex items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--fg-subtle)]")}>~{task.estimatedMin}m</Text>
 <Text style={__twText("font-mono-num flex items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--fg-subtle)]")}>·</Text>
 <Text style={__twText("font-mono-num flex items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--fg-subtle)]")}>{formatCost(task.estimatedCost)}</Text></View>
-{(Boolean(!isOverlay && onToggleQuick) && <Pressable accessibilityRole="button" onPress={() => __callRnHandler((e) => {
+{(Boolean(!isOverlay && onToggleQuick) && <Pressable accessibilityRole="button" onPress={(e) => __callRnHandler((e) => {
                 e.stopPropagation();
                 onToggleQuick();
-              }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("inline-flex cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-medium text-sky-600 opacity-0 transition-opacity hover:bg-sky-500/10 group-hover:opacity-100 focus:opacity-100 dark:text-sky-400").viewStyle}><Text style={__twText("inline-flex cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-medium text-sky-600 opacity-0 transition-opacity hover:bg-sky-500/10 group-hover:opacity-100 focus:opacity-100 dark:text-sky-400")}>Assign</Text>
+              }, __synthRnEvent(e))} style={__tw("inline-flex cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-medium text-sky-600 opacity-0 transition-opacity hover:bg-sky-500/10 group-hover:opacity-100 focus:opacity-100 dark:text-sky-400").viewStyle}><Text style={__twText("inline-flex cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-medium text-sky-600 opacity-0 transition-opacity hover:bg-sky-500/10 group-hover:opacity-100 focus:opacity-100 dark:text-sky-400")}>Assign</Text>
 <ArrowRight className="h-2.5 w-2.5" __inheritCls={"inline-flex cursor-pointer items-center gap-0.5 rounded-[5px] px-1.5 py-0.5 text-[10.5px] font-medium text-sky-600 opacity-0 transition-opacity hover:bg-sky-500/10 group-hover:opacity-100 focus:opacity-100 dark:text-sky-400"} /></Pressable>)}</View></View></View>
 <FoldPanel open={Boolean(!isOverlay && quickOpen && agents && onQuickAssign)}>{(Boolean(agents && onQuickAssign) && <View style={__tw("mt-2 flex flex-wrap gap-1 border-t border-[var(--hairline)] pt-2").viewStyle}>{agents.map((a) => (
-            <Pressable key={a.id} accessibilityRole="button" onPress={() => __callRnHandler((e) => {
+            <Pressable key={a.id} accessibilityRole="button" onPress={(e) => __callRnHandler((e) => {
                 e.stopPropagation();
                 onQuickAssign(a.id);
-              }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300").viewStyle}>{__rnTextWrap(a.name, __twText("cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300"))}</Pressable>
+              }, __synthRnEvent(e))} style={__tw("cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300").viewStyle}>{__rnTextWrap(a.name, __twText("cursor-pointer rounded-[5px] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--fg-muted)] transition-colors hover:bg-sky-500/10 hover:text-sky-700 dark:hover:text-sky-300"))}</Pressable>
           ))}</View>)}</FoldPanel></View>
 );
 
@@ -1504,12 +1868,12 @@ const DraggableQueuedPill: React.FC<{
   });
 
   return (
-    <View ref={(el) => setNodeRef.__bindHost?.(el)} onLayout={(e) => { setNodeRef.__w = e.nativeEvent.layout.width; setNodeRef.__h = e.nativeEvent.layout.height; setNodeRef.__onLayout?.(e); }} style={__tw("inline-flex cursor-grab items-center gap-1 rounded-[6px] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] transition-colors hover:text-[var(--fg)] active:cursor-grabbing", undefined, { opacity: isDragging ? 0.3 : 1, scale: 1 }).viewStyle}><ToolBadgeCluster tools={task.tools?.slice(0, 1)} size="xs" withTooltips={false} />
+    <View ref={(el) => setNodeRef.__bindHost?.(el)} onLayout={(e) => { setNodeRef.__w = e.nativeEvent.layout.width; setNodeRef.__h = e.nativeEvent.layout.height; setNodeRef.__onLayout?.(e); }} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex cursor-grab items-center gap-1 rounded-[6px] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] transition-colors hover:text-[var(--fg)] active:cursor-grabbing", undefined, { opacity: isDragging ? 0.3 : 1, scale: 1 }).viewStyle]}><ToolBadgeCluster tools={task.tools?.slice(0, 1)} size="xs" withTooltips={false} />
 <Text style={__twText("inline-flex cursor-grab items-center gap-1 rounded-[6px] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] transition-colors hover:text-[var(--fg)] active:cursor-grabbing")}>{task.title}</Text>
-{(Boolean(onUnassign) && <Pressable accessibilityLabel={`Return ${task.title} to unassigned`} accessibilityRole="button" onPress={() => __callRnHandler((e) => {
+{(Boolean(onUnassign) && <Pressable accessibilityLabel={`Return ${task.title} to unassigned`} accessibilityRole="button" onPress={(e) => __callRnHandler((e) => {
             e.stopPropagation();
             onUnassign();
-          }, { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw("relative ml-0.5 cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-2.5 w-2.5" __inheritCls={["inline-flex cursor-grab items-center gap-1 rounded-[6px] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] transition-colors hover:text-[var(--fg)] active:cursor-grabbing", "relative ml-0.5 cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>)}</View>
+          }, __synthRnEvent(e))} style={__tw("relative ml-0.5 cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]").viewStyle}><X className="h-2.5 w-2.5" __inheritCls={["inline-flex cursor-grab items-center gap-1 rounded-[6px] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] transition-colors hover:text-[var(--fg)] active:cursor-grabbing", "relative ml-0.5 cursor-pointer rounded p-0.5 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"]} /></Pressable>)}</View>
   );
 };
 
@@ -1543,31 +1907,31 @@ const DroppableAgentCard: React.FC<{
         highlighted
           ? 'bg-sky-500/[0.06] shadow-[0_0_0_1.5px_rgba(56,189,248,0.55)] dark:bg-sky-400/[0.09]'
           : 'bg-[var(--surface-subtle)]'
-      )).viewStyle}><View style={__tw("flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2.5").viewStyle}><View style={__tw("flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]").viewStyle}>{__rnTextWrap(initialsOf(agent.name), __twText("flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]"))}</View>
+      )).viewStyle}><View style={__tw("flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]").viewStyle]}>{__rnTextWrap(initialsOf(agent.name), __twText("flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface)] text-[10px] font-semibold tracking-tight text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]"))}</View>
 <View><Text style={__twText("text-[12.5px] font-medium leading-tight text-[var(--fg)]")}>
               {agent.name}
             </Text>
 <Text style={__twText("text-[10.5px] text-[var(--fg-subtle)]")}>{agent.model}</Text></View></View>
-{(highlighted && draggingTask ? <View style={__tw("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300").viewStyle}><Text style={__twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300")}>+</Text>
+{(highlighted && draggingTask ? <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300").viewStyle]}><Text style={__twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300")}>+</Text>
 {__rnTextWrap(formatCost(draggingTask.estimatedCost), __twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300"))}
 <Text style={__twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300")}> · until{' '}</Text>
-{__rnTextWrap(formatFinishClock(now, previewBusyMin), __twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300"))}</View> : (isFree ? <View style={__tw("rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400").viewStyle}><Text style={__twText("rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400")}>Free</Text></View> : <Text style={__twText("font-mono-num text-[11px] text-[var(--fg-subtle)]")}>
+{__rnTextWrap(formatFinishClock(now, previewBusyMin), __twText("font-mono-num inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300"))}</View> : (isFree ? <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400").viewStyle]}><Text style={__twText("rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400")}>Free</Text></View> : <Text style={__twText("font-mono-num text-[11px] text-[var(--fg-subtle)]")}>
             Busy until {formatFinishClock(now, busyMin)}
           </Text>))}</View>
-{(Boolean((agent.activeTask || agent.queuedTasks.length > 0 || highlighted)) && <View style={__tw("mt-2 flex flex-wrap items-center gap-1.5").viewStyle}>{(Boolean(agent.activeTask) && <View style={__tw("inline-flex items-center gap-1.5 rounded-[6px] bg-sky-500/[0.08] px-2 py-1 text-[11px] font-medium text-sky-800 dark:bg-sky-400/12 dark:text-sky-200").viewStyle}><SpinnerRing className="h-2.5 w-2.5 text-sky-500" />
+{(Boolean((agent.activeTask || agent.queuedTasks.length > 0 || highlighted)) && <View style={__tw("mt-2 flex flex-wrap items-center gap-1.5").viewStyle}>{(Boolean(agent.activeTask) && <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 rounded-[6px] bg-sky-500/[0.08] px-2 py-1 text-[11px] font-medium text-sky-800 dark:bg-sky-400/12 dark:text-sky-200").viewStyle]}><SpinnerRing className="h-2.5 w-2.5 text-sky-500" />
 <Text style={__twText("inline-flex items-center gap-1.5 rounded-[6px] bg-sky-500/[0.08] px-2 py-1 text-[11px] font-medium text-sky-800 dark:bg-sky-400/12 dark:text-sky-200")}>{agent.activeTask.title}</Text></View>)}
 <AnimatePresence initial={false}>{agent.queuedTasks.map((qt) => (
               <DraggableQueuedPill key={qt.id} task={qt} agentId={agent.id} onUnassign={onUnassignTask ? () => onUnassignTask(qt.id, agent.id) : undefined} />
             ))}</AnimatePresence>
-{(Boolean(highlighted && draggingTask) && <View style={__tw("inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300", undefined, { opacity: 1, scale: 1 }).viewStyle}><Text style={__twText("inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300")}>+ </Text>
+{(Boolean(highlighted && draggingTask) && <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300", undefined, { opacity: 1, scale: 1 }).viewStyle]}><Text style={__twText("inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300")}>+ </Text>
 {__rnTextWrap(draggingTask.title, __twText("inline-flex items-center gap-1 rounded-[6px] border border-dashed border-sky-400/70 bg-sky-500/[0.07] px-2 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300"))}</View>)}</View>)}</View>
   );
 };
 
-export const DelegateBoard: React.FC<DelegateBoardProps> = ({
-  unassigned,
-  agents,
-  autoAssign,
+export const DelegateBoard: React.FC<StandaloneDelegateBoardProps> = ({
+  unassigned: controlledUnassigned = undefined,
+  agents: controlledAgents = undefined,
+  autoAssign: controlledAutoAssign = undefined,
   onAutoAssignChange,
   onAssignTask,
   onUnassignTask,
@@ -1575,7 +1939,16 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
   now = Date.now(),
   formatCost = defaultFormatCost,
   className,
-}) => {
+} = {}) => {
+  const isUncontrolled = controlledUnassigned === undefined && controlledAgents === undefined;
+  const [internalUnassigned, setInternalUnassigned] = useState<DelegateTask[]>(DEFAULT_UNASSIGNED);
+  const [internalAgents, setInternalAgents] = useState<DelegateAgent[]>(DEFAULT_DELEGATE_AGENTS);
+  const [internalAutoAssign, setInternalAutoAssign] = useState<boolean>(false);
+
+  const unassigned = controlledUnassigned ?? internalUnassigned;
+  const agents = controlledAgents ?? internalAgents;
+  const autoAssign = controlledAutoAssign ?? internalAutoAssign;
+
   const [activeDrag, setActiveDrag] = useState<{
     task: DelegateTask;
     sourceAgentId: string | null;
@@ -1583,6 +1956,111 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
   const [overZoneId, setOverZoneId] = useState<string | null>(null);
   const [quickAssignTaskId, setQuickAssignTaskId] = useState<string | null>(null);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+
+  const effectiveAssignTask = (taskId: string, targetAgentId: string) => {
+    if (isUncontrolled) {
+      let foundTask = internalUnassigned.find((t) => t.id === taskId);
+      let sourceAgentId: string | null = null;
+      if (!foundTask) {
+        for (const ag of internalAgents) {
+          const queued = ag.queuedTasks.find((t) => t.id === taskId);
+          if (queued) {
+            foundTask = queued;
+            sourceAgentId = ag.id;
+            break;
+          }
+        }
+      }
+      if (foundTask) {
+        const task = foundTask;
+        if (!sourceAgentId) {
+          setInternalUnassigned((prev) => prev.filter((t) => t.id !== taskId));
+        }
+        setInternalAgents((prev) =>
+          prev.map((a) => {
+            let nextQueued = a.queuedTasks;
+            if (sourceAgentId && a.id === sourceAgentId) {
+              nextQueued = nextQueued.filter((t) => t.id !== taskId);
+            }
+            if (a.id === targetAgentId) {
+              if (!a.activeTask) {
+                return {
+                  ...a,
+                  activeTask: task,
+                  activeRemainingMin: task.estimatedMin,
+                  queuedTasks: nextQueued,
+                };
+              }
+              return { ...a, queuedTasks: [...nextQueued.filter((t) => t.id !== taskId), task] };
+            }
+            return nextQueued !== a.queuedTasks ? { ...a, queuedTasks: nextQueued } : a;
+          })
+        );
+      }
+    }
+    onAssignTask?.(taskId, targetAgentId);
+  };
+
+  const effectiveUnassignTask =
+    isUncontrolled || onUnassignTask
+      ? (taskId: string, agentId: string) => {
+          if (isUncontrolled) {
+            const agent = internalAgents.find((a) => a.id === agentId);
+            const task = agent?.queuedTasks.find((t) => t.id === taskId);
+            if (task) {
+              setInternalAgents((prev) =>
+                prev.map((a) =>
+                  a.id === agentId
+                    ? { ...a, queuedTasks: a.queuedTasks.filter((t) => t.id !== taskId) }
+                    : a
+                )
+              );
+              setInternalUnassigned((prev) => [task, ...prev.filter((t) => t.id !== taskId)]);
+            }
+          }
+          onUnassignTask?.(taskId, agentId);
+        }
+      : undefined;
+
+  const effectiveAddTask =
+    isUncontrolled || onAddTask
+      ? (taskTitle: string) => {
+          if (isUncontrolled) {
+            const task: DelegateTask = {
+              id: `custom-${Date.now()}`,
+              title: taskTitle,
+              estimatedMin: 7,
+              estimatedCost: 0.25,
+              tools: ['sparkle'],
+            };
+            if (autoAssign && internalAgents.length > 0) {
+              const sorted = [...internalAgents].sort(
+                (a, b) => getAgentBusyMinutes(a) - getAgentBusyMinutes(b)
+              );
+              const target = sorted[0];
+              setInternalAgents((prev) =>
+                prev.map((a) =>
+                  a.id !== target.id
+                    ? a
+                    : !a.activeTask
+                      ? { ...a, activeTask: task, activeRemainingMin: task.estimatedMin }
+                      : { ...a, queuedTasks: [...a.queuedTasks, task] }
+                )
+              );
+            } else {
+              setInternalUnassigned((prev) => [...prev, task]);
+            }
+          }
+          onAddTask?.(taskTitle);
+        }
+      : undefined;
+
+  const effectiveAutoAssignChange = (enabled: boolean) => {
+    if (controlledAutoAssign === undefined) {
+      setInternalAutoAssign(enabled);
+    }
+    onAutoAssignChange?.(enabled);
+  };
 
   const { setNodeRef: setUnassignedDropRef, isOver: isOverUnassigned } = useDroppable({
     id: UNASSIGNED_ZONE_ID,
@@ -1617,14 +2095,14 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
     if (over && activeDrag) {
       const targetId = String(over.id);
       if (targetId === UNASSIGNED_ZONE_ID) {
-        if (activeDrag.sourceAgentId && onUnassignTask) {
-          onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+        if (activeDrag.sourceAgentId && effectiveUnassignTask) {
+          effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
         }
       } else if (targetId !== activeDrag.sourceAgentId) {
-        if (activeDrag.sourceAgentId && onUnassignTask) {
-          onUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
+        if (activeDrag.sourceAgentId && effectiveUnassignTask && !isUncontrolled) {
+          effectiveUnassignTask(activeDrag.task.id, activeDrag.sourceAgentId);
         }
-        onAssignTask(activeDrag.task.id, targetId);
+        effectiveAssignTask(activeDrag.task.id, targetId);
       }
     }
     setActiveDrag(null);
@@ -1635,7 +2113,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
     e.preventDefault();
     const trimmed = newTaskTitle.trim();
     if (!trimmed) return;
-    onAddTask?.(trimmed);
+    effectiveAddTask?.(trimmed);
     setNewTaskTitle('');
   };
 
@@ -1647,7 +2125,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
     <LayoutGroup id="delegate-board"><DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd} onDragCancel={() => {
           setActiveDrag(null);
           setOverZoneId(null);
-        }}><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex flex-wrap items-baseline gap-2").viewStyle}><View style={__tw("inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]").viewStyle}><LayoutGrid className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"]} />
+        }}><SurfaceFrame padded={false} style={__tw(cn('surface-frame flex flex-col p-5', className)).viewStyle}><View style={__tw("mb-4 flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex flex-wrap items-baseline gap-2").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]").viewStyle]}><LayoutGrid className="h-3.5 w-3.5 text-[var(--fg-muted)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>Delegate</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] text-[var(--fg-subtle)]"])}>
                 {autoAssign
@@ -1655,7 +2133,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                   : 'Drag tasks onto or between agents'}
               </Text></View>
 <View style={__tw("inline-flex items-center gap-2 select-none").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12px] text-[var(--fg-muted)]"])}>Auto</Text>
-<SpringSwitch checked={autoAssign} onCheckedChange={onAutoAssignChange} aria-label="Auto assign tasks" /></View></View>
+<SpringSwitch checked={autoAssign} onCheckedChange={effectiveAutoAssignChange} aria-label="Auto assign tasks" /></View></View>
 <__RnGrid cols={12} classStr={"grid flex-1 grid-cols-1 gap-4 md:grid-cols-12"}><View ref={(el) => setUnassignedDropRef.__bindHost?.(el)} onLayout={(e) => { setUnassignedDropRef.__w = e.nativeEvent.layout.width; setUnassignedDropRef.__h = e.nativeEvent.layout.height; setUnassignedDropRef.__onLayout?.(e); }} style={__tw(cn(
                 'flex flex-col rounded-[10px] p-3 transition-[background-color,box-shadow] duration-150 md:col-span-5',
                 returningToUnassigned
@@ -1663,7 +2141,7 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                   : 'bg-[var(--surface-subtle)]'
               )).viewStyle}><View style={__tw("mb-2.5 flex items-center justify-between px-0.5").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11.5px] font-medium text-[var(--fg-muted)]"])}>Unassigned</Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[11px] text-[var(--fg-subtle)]"])}>
-                  <AnimatedCount value={unassigned.length} />
+                  <AnimatedCount value={unassigned.length} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[11px] text-[var(--fg-subtle)]"]} />
                 </Text></View>
 <View style={__tw("flex flex-1 flex-col gap-2").viewStyle}><AnimatePresence mode="popLayout" initial={false}>{(unassigned.length === 0 ? <View key={"empty"} style={__tw("flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[var(--hairline-strong)] py-8 text-center", undefined, { opacity: 1 }).viewStyle}><CheckCircle2 className="mb-1.5 h-4 w-4 text-emerald-500/80" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[var(--hairline-strong)] py-8 text-center"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[var(--hairline-strong)] py-8 text-center", "text-[12px] text-[var(--fg-subtle)]"])}>
@@ -1671,18 +2149,18 @@ export const DelegateBoard: React.FC<DelegateBoardProps> = ({
                       </Text></View> : unassigned.map((task) => (
                       <DraggableTaskItem key={task.id} task={task} formatCost={formatCost} agents={agents} quickOpen={quickAssignTaskId === task.id} onToggleQuick={() =>
                           setQuickAssignTaskId((prev) => (prev === task.id ? null : task.id))} onQuickAssign={(agentId) => {
-                          onAssignTask(task.id, agentId);
+                          effectiveAssignTask(task.id, agentId);
                           setQuickAssignTaskId(null);
                         }} />
                     )))}</AnimatePresence></View>
-{(Boolean(onAddTask) && <View style={__tw("mt-2.5 flex items-center gap-1.5").viewStyle}><__RnInput type={"text"} value={newTaskTitle} placeholder={"+ New task..."} onChange={(e) => setNewTaskTitle(e.target.value)} classStr={"min-w-0 flex-1 rounded-[7px] bg-[var(--surface)] px-2.5 py-1.5 text-[11.5px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] outline-none focus:ring-2 focus:ring-sky-500/30"} />
+{(Boolean(effectiveAddTask) && <View style={__tw("mt-2.5 flex items-center gap-1.5").viewStyle}><__RnInput type={"text"} value={newTaskTitle} placeholder={"+ New task..."} onChange={(e) => setNewTaskTitle(e.target.value)} classStr={"min-w-0 flex-1 rounded-[7px] bg-[var(--surface)] px-2.5 py-1.5 text-[11.5px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] outline-none focus:ring-2 focus:ring-sky-500/30"} />
 {(Boolean(newTaskTitle.trim()) && <Pressable accessibilityLabel={"Add task"} accessibilityRole="button" style={__tw("inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950").viewStyle}><Plus className="h-3.5 w-3.5" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"]} /></Pressable>)}</View>)}</View>
 <View style={__tw("flex flex-col md:col-span-7").viewStyle}><View style={__tw("mb-2.5 flex items-center justify-between px-0.5 text-[11.5px]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mb-2.5 flex items-center justify-between px-0.5 text-[11.5px]", "font-medium text-[var(--fg-muted)]"])}>Agents</Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mb-2.5 flex items-center justify-between px-0.5 text-[11.5px]", "font-mono-num text-[var(--fg-subtle)]"])}>
-                  <AnimatedCost value={totalQueueCost} /> in queues
+                  <AnimatedCost value={totalQueueCost} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "mb-2.5 flex items-center justify-between px-0.5 text-[11.5px]", "font-mono-num text-[var(--fg-subtle)]"]} /> in queues
                 </Text></View>
 <View style={__tw("flex flex-1 flex-col gap-2").viewStyle}>{agents.map((agent) => (
-                  <DroppableAgentCard key={agent.id} agent={agent} draggingTask={activeDrag?.task} draggingSourceAgentId={activeDrag?.sourceAgentId ?? null} isActiveDropTarget={overZoneId === agent.id} now={now} formatCost={formatCost} onUnassignTask={onUnassignTask} />
+                  <DroppableAgentCard key={agent.id} agent={agent} draggingTask={activeDrag?.task} draggingSourceAgentId={activeDrag?.sourceAgentId ?? null} isActiveDropTarget={overZoneId === agent.id} now={now} formatCost={formatCost} onUnassignTask={effectiveUnassignTask} />
                 ))}</View></View></__RnGrid></SurfaceFrame>
 <DragOverlay dropAnimation={{ duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>{(activeDrag ? <TaskCardView task={activeDrag.task} formatCost={formatCost} isOverlay /> : null)}</DragOverlay></DndContext></LayoutGroup>
   );

@@ -36,6 +36,8 @@ export const AgentSwarmGrid = ({ className }) => {
         if (paused)
             return;
         const interval = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setTick((t) => (t + 1) % 16);
         }, 1250);
         return () => window.clearInterval(interval);

@@ -27,6 +27,7 @@ export const AgentBudgetGuard: React.FC<{ className?: string }> = ({ className }
   useEffect(() => {
     if (isFrozen) return;
     const interval = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setSpend((prev) => Math.min(cap, Number((prev + 0.14).toFixed(2))));
     }, 2100);
     return () => window.clearInterval(interval);

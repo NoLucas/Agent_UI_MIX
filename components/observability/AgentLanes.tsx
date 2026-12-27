@@ -9,6 +9,107 @@ import { AnimatedCost, AnimatedCount, Button, FoldPanel, Tooltip } from '../../f
 const WINDOWS = [15, 30, 60];
 const LABEL_COL_W = 144;
 
+export interface StandaloneAgentLanesProps extends Partial<AgentLanesProps> {
+  lanes?: AgentLane[];
+  windowMinutes?: number;
+  onWindowChange?: (minutes: number) => void;
+  onSelectTask?: (lane: AgentLane, task: LaneTask) => void;
+  onResolveTask?: (lane: AgentLane, task: LaneTask, action: 'approve' | 'dismiss') => void;
+  title?: string;
+  className?: string;
+}
+
+const DEFAULT_LANES: AgentLane[] = [
+  {
+    id: 'researcher',
+    name: 'Researcher',
+    model: 'Opus 5.5',
+    tasks: [
+      {
+        id: 't1',
+        title: 'Competitor pricing',
+        startMin: -25,
+        endMin: -14,
+        status: 'done',
+        tools: ['search', 'browser'],
+        cost: 0.24,
+        summary: 'Compared 5 SaaS competitors across 3 tiers.',
+      },
+      {
+        id: 't2',
+        title: 'Customer interviews',
+        startMin: -9,
+        endMin: 0,
+        status: 'running',
+        tools: ['doc', 'chart'],
+        cost: 0.18,
+        summary: 'Extracting willingness-to-pay quotes from 18 transcripts.',
+      },
+    ],
+  },
+  {
+    id: 'writer',
+    name: 'Writer',
+    model: 'Sonnet 5.5',
+    tasks: [
+      {
+        id: 't3',
+        title: 'Draft pricing page',
+        startMin: -13,
+        endMin: 0,
+        status: 'running',
+        tools: ['doc'],
+        cost: 0.19,
+        summary: 'Writing hero headline, feature matrix, and FAQ.',
+      },
+    ],
+  },
+  {
+    id: 'reviewer',
+    name: 'Reviewer',
+    model: 'GPT-6 Sui',
+    tasks: [
+      {
+        id: 't4',
+        title: 'PR #482 billing',
+        startMin: -26,
+        endMin: -18,
+        status: 'done',
+        tools: ['github', 'code'],
+        cost: 0.11,
+        summary: 'Approved after checking Stripe proration edge cases.',
+      },
+    ],
+  },
+  {
+    id: 'ops',
+    name: 'Ops',
+    model: 'Gemini 3.8 Flash',
+    tasks: [
+      {
+        id: 't5',
+        title: 'Sync CRM',
+        startMin: -28,
+        endMin: -20,
+        status: 'done',
+        tools: ['crm'],
+        cost: 0.05,
+        summary: 'Synced 1,420 accounts with updated plan metadata.',
+      },
+      {
+        id: 't6',
+        title: 'Rotate API keys',
+        startMin: -11,
+        endMin: -2,
+        status: 'needs-you',
+        tools: ['shield'],
+        cost: 0.02,
+        ask: 'Confirm rotating production Stripe webhook secret in 2 regions.',
+      },
+    ],
+  },
+];
+
 function formatOffsetLabel(offsetMin: number): string {
   if (Math.abs(offsetMin) < 0.2) return 'Now';
   const absSec = Math.round(Math.abs(offsetMin) * 60);
@@ -17,15 +118,20 @@ function formatOffsetLabel(offsetMin: number): string {
   return s === 0 ? `-${m}m` : `-${m}m ${s.toString().padStart(2, '0')}s`;
 }
 
-export const AgentLanes: React.FC<AgentLanesProps> = ({
-  lanes,
-  windowMinutes = 30,
+export const AgentLanes: React.FC<StandaloneAgentLanesProps> = ({
+  lanes: controlledLanes = undefined,
+  windowMinutes: controlledWindowMinutes = undefined,
   onWindowChange,
   onSelectTask,
   onResolveTask,
   title = 'Agents',
   className,
-}) => {
+} = {}) => {
+  const [internalLanes, setInternalLanes] = useState<AgentLane[]>(DEFAULT_LANES);
+  const [internalWindowMinutes, setInternalWindowMinutes] = useState<number>(30);
+  const lanes = controlledLanes ?? internalLanes;
+  const windowMinutes = controlledWindowMinutes ?? internalWindowMinutes;
+
   const [selected, setSelected] = useState<{ lane: AgentLane; task: LaneTask } | null>(null);
   const [scrubPct, setScrubPct] = useState<number | null>(null);
   const lastScrubRef = useRef<number>(50);
@@ -114,7 +220,12 @@ export const AgentLanes: React.FC<AgentLanesProps> = ({
                 <button
                   key={win}
                   type="button"
-                  onClick={() => onWindowChange?.(win)}
+                  onClick={() => {
+                    if (controlledWindowMinutes === undefined) {
+                      setInternalWindowMinutes(win);
+                    }
+                    onWindowChange?.(win);
+                  }}
                   className={cn(
                     'font-mono-num relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors',
                     active ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
@@ -369,19 +480,41 @@ export const AgentLanes: React.FC<AgentLanesProps> = ({
               </div>
 
               <div className="flex items-center gap-1.5">
-                {selected.task.status === 'needs-you' && onResolveTask && (
-                  <Button
-                    size="xs"
-                    variant="primary"
-                    onClick={() => {
-                      onResolveTask(selected.lane, selected.task, 'approve');
-                      setSelected(null);
-                    }}
-                  >
-                    <Check className="h-3 w-3" />
-                    Approve &amp; resume
-                  </Button>
-                )}
+                {selected.task.status === 'needs-you' &&
+                  (Boolean(onResolveTask) || controlledLanes === undefined) && (
+                    <Button
+                      size="xs"
+                      variant="primary"
+                      onClick={() => {
+                        if (controlledLanes === undefined) {
+                          setInternalLanes((prev) =>
+                            prev.map((l) =>
+                              l.id !== selected.lane.id
+                                ? l
+                                : {
+                                    ...l,
+                                    tasks: l.tasks.map((t) =>
+                                      t.id === selected.task.id
+                                        ? {
+                                            ...t,
+                                            status: 'done',
+                                            ask: undefined,
+                                            summary: 'Approved and verified with zero downtime.',
+                                          }
+                                        : t
+                                    ),
+                                  }
+                            )
+                          );
+                        }
+                        onResolveTask?.(selected.lane, selected.task, 'approve');
+                        setSelected(null);
+                      }}
+                    >
+                      <Check className="h-3 w-3" />
+                      Approve &amp; resume
+                    </Button>
+                  )}
                 <button
                   type="button"
                   onClick={() => setSelected(null)}

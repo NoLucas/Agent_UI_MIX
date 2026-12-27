@@ -71,6 +71,8 @@ export const AgentActivityLog = ({ className }) => {
     // Calm live event stream with Pause-on-Hover buffering (never shifts while reading)
     useEffect(() => {
         const id = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             const template = STREAM_POOL[cursorRef.current % STREAM_POOL.length];
             cursorRef.current += 1;
             const next = {

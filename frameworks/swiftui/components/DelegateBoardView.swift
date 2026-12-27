@@ -8,6 +8,9 @@ public struct DelegateBoardView: View {
     @State private var autoPlayActive: Bool = true
     @State private var refSizes: [String: CGSize] = [:]
     @State private var _timers = AgTimerBag()
+    @State private var s_internalUnassigned: AgVal
+    @State private var s_internalAgents: AgVal
+    @State private var s_internalAutoAssign: AgVal
     @State private var s_activeDrag: AgVal
     @State private var s_overZoneId: AgVal
     @State private var s_quickAssignTaskId: AgVal
@@ -15,9 +18,9 @@ public struct DelegateBoardView: View {
 
     public init() {
         let _initProps: AgVal = .dict([:])
-        let v_unassigned: AgVal = (_initProps["unassigned"]).agCoal(.arr([]))
-        let v_agents: AgVal = (_initProps["agents"]).agCoal(.arr([]))
-        let v_autoAssign: AgVal = (_initProps["autoAssign"]).agCoal(.bool(false))
+        let v_controlledUnassigned: AgVal = (_initProps["unassigned"]).agCoal(AgVal.null)
+        let v_controlledAgents: AgVal = (_initProps["agents"]).agCoal(AgVal.null)
+        let v_controlledAutoAssign: AgVal = (_initProps["autoAssign"]).agCoal(AgVal.null)
         let v_onAutoAssignChange: AgVal = _initProps["onAutoAssignChange"]
         let v_onAssignTask: AgVal = _initProps["onAssignTask"]
         let v_onUnassignTask: AgVal = _initProps["onUnassignTask"]
@@ -25,6 +28,19 @@ public struct DelegateBoardView: View {
         let v_now: AgVal = (_initProps["now"]).agCoal(AgVal.num(Date().timeIntervalSince1970 * 1000.0))
         let v_formatCost: AgVal = (_initProps["formatCost"]).agCoal(AgVal.makeFn { DelegateBoardView._agDefaultFormatCost($0.first ?? .num(0)) })
         let v_clsName: AgVal = _initProps["class\u{004E}ame"]
+        let v_isUncontrolled: AgVal = (AgVal.bool((v_controlledUnassigned).agEq(AgVal.null))).agAnd(AgVal.bool((v_controlledAgents).agEq(AgVal.null)))
+        let v_internalUnassigned: AgVal = DelegateBoardView._agUnwrapInit(DelegateBoardView.m_DEFAULT_UNASSIGNED)
+        self._s_internalUnassigned = State(initialValue: v_internalUnassigned)
+        let v_setInternalUnassigned: AgVal = AgVal.noopFn
+        let v_internalAgents: AgVal = DelegateBoardView._agUnwrapInit(DelegateBoardView.m_DEFAULT_DELEGATE_AGENTS)
+        self._s_internalAgents = State(initialValue: v_internalAgents)
+        let v_setInternalAgents: AgVal = AgVal.noopFn
+        let v_internalAutoAssign: AgVal = DelegateBoardView._agUnwrapInit(AgVal.bool(false))
+        self._s_internalAutoAssign = State(initialValue: v_internalAutoAssign)
+        let v_setInternalAutoAssign: AgVal = AgVal.noopFn
+        let v_unassigned: AgVal = (v_controlledUnassigned).agCoal(v_internalUnassigned)
+        let v_agents: AgVal = (v_controlledAgents).agCoal(v_internalAgents)
+        let v_autoAssign: AgVal = (v_controlledAutoAssign).agCoal(v_internalAutoAssign)
         let v_activeDrag: AgVal = DelegateBoardView._agUnwrapInit(AgVal.null)
         self._s_activeDrag = State(initialValue: v_activeDrag)
         let v_setActiveDrag: AgVal = AgVal.noopFn
@@ -38,9 +54,9 @@ public struct DelegateBoardView: View {
         self._s_newTaskTitle = State(initialValue: v_newTaskTitle)
         let v_setNewTaskTitle: AgVal = AgVal.noopFn
         self.p_props = _initProps
-        _ = v_unassigned
-        _ = v_agents
-        _ = v_autoAssign
+        _ = v_controlledUnassigned
+        _ = v_controlledAgents
+        _ = v_controlledAutoAssign
         _ = v_onAutoAssignChange
         _ = v_onAssignTask
         _ = v_onUnassignTask
@@ -48,6 +64,16 @@ public struct DelegateBoardView: View {
         _ = v_now
         _ = v_formatCost
         _ = v_clsName
+        _ = v_isUncontrolled
+        _ = v_internalUnassigned
+        _ = v_setInternalUnassigned
+        _ = v_internalAgents
+        _ = v_setInternalAgents
+        _ = v_internalAutoAssign
+        _ = v_setInternalAutoAssign
+        _ = v_unassigned
+        _ = v_agents
+        _ = v_autoAssign
         _ = v_activeDrag
         _ = v_setActiveDrag
         _ = v_overZoneId
@@ -59,6 +85,8 @@ public struct DelegateBoardView: View {
     }
 
     private static let m_UNASSIGNED_ZONE_ID: AgVal = AgVal.str("__unassigned__")
+    private static let m_DEFAULT_UNASSIGNED: AgVal = AgVal.arr([AgVal.dict(["id": AgVal.str("u1"), "title": AgVal.str("Fix flaky checkout test"), "estimatedMin": AgVal.num(6), "estimatedCost": AgVal.num(0.24), "tools": AgVal.arr([AgVal.str("github"), AgVal.str("terminal")])]), AgVal.dict(["id": AgVal.str("u2"), "title": AgVal.str("Summarize churn calls"), "estimatedMin": AgVal.num(8), "estimatedCost": AgVal.num(0.32), "tools": AgVal.arr([AgVal.str("doc"), AgVal.str("chart")])]), AgVal.dict(["id": AgVal.str("u3"), "title": AgVal.str("Update pricing page"), "estimatedMin": AgVal.num(10), "estimatedCost": AgVal.num(0.45), "tools": AgVal.arr([AgVal.str("code"), AgVal.str("stripe")])]), AgVal.dict(["id": AgVal.str("u4"), "title": AgVal.str("Clean up CRM duplicates"), "estimatedMin": AgVal.num(5), "estimatedCost": AgVal.num(0.14), "tools": AgVal.arr([AgVal.str("crm")])])])
+    private static let m_DEFAULT_DELEGATE_AGENTS: AgVal = AgVal.arr([AgVal.dict(["id": AgVal.str("researcher"), "name": AgVal.str("Researcher"), "model": AgVal.str("Opus 5.5"), "activeTask": AgVal.dict(["id": AgVal.str("a1"), "title": AgVal.str("Competitor scan"), "estimatedMin": AgVal.num(9), "estimatedCost": AgVal.num(0.62), "tools": AgVal.arr([AgVal.str("search")])]), "activeRemainingMin": AgVal.num(9), "queuedTasks": AgVal.arr([])]), AgVal.dict(["id": AgVal.str("writer"), "name": AgVal.str("Writer"), "model": AgVal.str("Sonnet 5.5"), "activeTask": AgVal.dict(["id": AgVal.str("a2"), "title": AgVal.str("Write release notes"), "estimatedMin": AgVal.num(15), "estimatedCost": AgVal.num(0.48), "tools": AgVal.arr([AgVal.str("doc")])]), "activeRemainingMin": AgVal.num(15), "queuedTasks": AgVal.arr([])]), AgVal.dict(["id": AgVal.str("coder"), "name": AgVal.str("Coder"), "model": AgVal.str("GPT-6 Sui"), "activeTask": AgVal.dict(["id": AgVal.str("a3"), "title": AgVal.str("Refactor auth"), "estimatedMin": AgVal.num(12), "estimatedCost": AgVal.num(0.74), "tools": AgVal.arr([AgVal.str("code")])]), "activeRemainingMin": AgVal.num(12), "queuedTasks": AgVal.arr([AgVal.dict(["id": AgVal.str("a4"), "title": AgVal.str("Upgrade Stripe SDK"), "estimatedMin": AgVal.num(14), "estimatedCost": AgVal.num(0.52), "tools": AgVal.arr([AgVal.str("stripe")])])])]), AgVal.dict(["id": AgVal.str("ops"), "name": AgVal.str("Ops"), "model": AgVal.str("Gemini 3.8 Flash"), "queuedTasks": AgVal.arr([])])])
     private static let m_formatFinishClock: AgVal = AgVal.makeFn { _args in
         let v_baseNowMs: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
         let v_addMinutes: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
@@ -133,9 +161,9 @@ public struct DelegateBoardView: View {
     }
 
     private func buildScope() -> [String: AgVal] {
-        let v_unassigned: AgVal = (p_props["unassigned"]).agCoal(.arr([]))
-        let v_agents: AgVal = (p_props["agents"]).agCoal(.arr([]))
-        let v_autoAssign: AgVal = (p_props["autoAssign"]).agCoal(.bool(false))
+        let v_controlledUnassigned: AgVal = (p_props["unassigned"]).agCoal(AgVal.null)
+        let v_controlledAgents: AgVal = (p_props["agents"]).agCoal(AgVal.null)
+        let v_controlledAutoAssign: AgVal = (p_props["autoAssign"]).agCoal(AgVal.null)
         let v_onAutoAssignChange: AgVal = p_props["onAutoAssignChange"]
         let v_onAssignTask: AgVal = p_props["onAssignTask"]
         let v_onUnassignTask: AgVal = p_props["onUnassignTask"]
@@ -143,9 +171,146 @@ public struct DelegateBoardView: View {
         let v_now: AgVal = (p_props["now"]).agCoal(AgVal.num(Date().timeIntervalSince1970 * 1000.0))
         let v_formatCost: AgVal = (p_props["formatCost"]).agCoal(AgVal.makeFn { DelegateBoardView._agDefaultFormatCost($0.first ?? .num(0)) })
         let v_clsName: AgVal = p_props["class\u{004E}ame"]
-        let _db1: AgVal = AgVal.dict(["setNodeRef": AgVal.noopFn, "isOver": .bool(false)])
-        let v_setUnassignedDropRef: AgVal = _db1["setNodeRef"]
-        let v_isOverUnassigned: AgVal = _db1["isOver"]
+        let v_isUncontrolled: AgVal = (AgVal.bool((v_controlledUnassigned).agEq(AgVal.null))).agAnd(AgVal.bool((v_controlledAgents).agEq(AgVal.null)))
+        let v_unassigned: AgVal = (v_controlledUnassigned).agCoal(s_internalUnassigned)
+        let v_agents: AgVal = (v_controlledAgents).agCoal(s_internalAgents)
+        let v_autoAssign: AgVal = (v_controlledAutoAssign).agCoal(s_internalAutoAssign)
+        let v_effectiveAssignTask: AgVal = AgVal.makeFn { _args in
+            let v_taskId: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+            let v_targetAgentId: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
+            if (v_isUncontrolled).isTruthy {
+                var v_foundTask: AgVal = (s_internalUnassigned).agInvoke("find", [AgVal.makeFn { _args in
+                    let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                    return AgVal.bool(((v_t)["id"]).agEq(v_taskId))
+                }])
+                var v_sourceAgentId: AgVal = AgVal.null
+                if ((v_foundTask).agNot).isTruthy {
+                    for _iter1 in (s_internalAgents).agItems {
+                        let v_ag: AgVal = _iter1
+                        let v_queued: AgVal = ((v_ag)["queuedTasks"]).agInvoke("find", [AgVal.makeFn { _args in
+                            let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return AgVal.bool(((v_t)["id"]).agEq(v_taskId))
+                        }])
+                        if (v_queued).isTruthy {
+                            v_foundTask = v_queued
+                            v_sourceAgentId = (v_ag)["id"]
+                            break
+                        }
+                    }
+                }
+                if (v_foundTask).isTruthy {
+                    let v_task: AgVal = v_foundTask
+                    if ((v_sourceAgentId).agNot).isTruthy {
+                        _ = ({ () -> AgVal in s_internalUnassigned = _agResolveNext(s_internalUnassigned, AgVal.makeFn { _args in
+                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                return (v_prev).agInvoke("filter", [AgVal.makeFn { _args in
+                                    let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                    return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
+                                }])
+                            }); return .null })()
+                    }
+                    _ = ({ () -> AgVal in s_internalAgents = _agResolveNext(s_internalAgents, AgVal.makeFn { _args in
+                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
+                                let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                var v_nextQueued: AgVal = (v_a)["queuedTasks"]
+                                if ((v_sourceAgentId).agAnd(AgVal.bool(((v_a)["id"]).agEq(v_sourceAgentId)))).isTruthy {
+                                    v_nextQueued = (v_nextQueued).agInvoke("filter", [AgVal.makeFn { _args in
+                                        let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                        return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
+                                    }])
+                                }
+                                if (AgVal.bool(((v_a)["id"]).agEq(v_targetAgentId))).isTruthy {
+                                    if (((v_a)["activeTask"]).agNot).isTruthy {
+                                        return AgVal.buildDict([.spread(v_a), .pair(.str("activeTask"), v_task), .pair(.str("activeRemainingMin"), (v_task)["estimatedMin"]), .pair(.str("queuedTasks"), v_nextQueued)])
+                                    }
+                                    return AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), AgVal.buildArr([.spread((v_nextQueued).agInvoke("filter", [AgVal.makeFn { _args in
+                                        let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                        return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
+                                    }])), .single(v_task)]))])
+                                }
+                                return ((AgVal.bool(!(v_nextQueued).agEq((v_a)["queuedTasks"]))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), v_nextQueued)])) : (v_a))
+                            }])
+                        }); return .null })()
+                }
+            }
+            _ = (v_onAssignTask).call([v_taskId, v_targetAgentId])
+            return AgVal.null
+        }
+        let v_effectiveUnassignTask: AgVal = (((v_isUncontrolled).agOr(v_onUnassignTask)).isTruthy ? (AgVal.makeFn { _args in
+            let v_taskId: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+            let v_agentId: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
+            if (v_isUncontrolled).isTruthy {
+                let v_agent: AgVal = (s_internalAgents).agInvoke("find", [AgVal.makeFn { _args in
+                    let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                    return AgVal.bool(((v_a)["id"]).agEq(v_agentId))
+                }])
+                let v_task: AgVal = ((v_agent)["queuedTasks"]).agInvoke("find", [AgVal.makeFn { _args in
+                    let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                    return AgVal.bool(((v_t)["id"]).agEq(v_taskId))
+                }])
+                if (v_task).isTruthy {
+                    _ = ({ () -> AgVal in s_internalAgents = _agResolveNext(s_internalAgents, AgVal.makeFn { _args in
+                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
+                                let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                return ((AgVal.bool(((v_a)["id"]).agEq(v_agentId))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), ((v_a)["queuedTasks"]).agInvoke("filter", [AgVal.makeFn { _args in
+                                    let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                    return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
+                                }]))])) : (v_a))
+                            }])
+                        }); return .null })()
+                    _ = ({ () -> AgVal in s_internalUnassigned = _agResolveNext(s_internalUnassigned, AgVal.makeFn { _args in
+                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return AgVal.buildArr([.single(v_task), .spread((v_prev).agInvoke("filter", [AgVal.makeFn { _args in
+                                let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
+                            }]))])
+                        }); return .null })()
+                }
+            }
+            _ = (v_onUnassignTask).call([v_taskId, v_agentId])
+            return AgVal.null
+        }) : (AgVal.null))
+        let v_effectiveAddTask: AgVal = (((v_isUncontrolled).agOr(v_onAddTask)).isTruthy ? (AgVal.makeFn { _args in
+            let v_taskTitle: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+            if (v_isUncontrolled).isTruthy {
+                let v_task: AgVal = AgVal.dict(["id": AgVal.str("custom-" + (AgVal.num(Date().timeIntervalSince1970 * 1000.0)).strVal), "title": v_taskTitle, "estimatedMin": AgVal.num(7), "estimatedCost": AgVal.num(0.25), "tools": AgVal.arr([AgVal.str("sparkle")])])
+                if ((v_autoAssign).agAnd(AgVal.bool(((s_internalAgents)["length"]).agGt(AgVal.num(0))))).isTruthy {
+                    let v_sorted: AgVal = (AgVal.buildArr([.spread(s_internalAgents)])).agInvoke("sort", [AgVal.makeFn { _args in
+                        let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                        let v_b: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
+                        return ((DelegateBoardView.m_getAgentBusyMinutes).call([v_a])).agSub((DelegateBoardView.m_getAgentBusyMinutes).call([v_b]))
+                    }])
+                    let v_target: AgVal = (v_sorted)[AgVal.num(0)]
+                    _ = ({ () -> AgVal in s_internalAgents = _agResolveNext(s_internalAgents, AgVal.makeFn { _args in
+                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
+                                let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                return ((AgVal.bool(!((v_a)["id"]).agEq((v_target)["id"]))).isTruthy ? (v_a) : (((((v_a)["activeTask"]).agNot).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("activeTask"), v_task), .pair(.str("activeRemainingMin"), (v_task)["estimatedMin"])])) : (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), AgVal.buildArr([.spread((v_a)["queuedTasks"]), .single(v_task)]))])))))
+                            }])
+                        }); return .null })()
+                } else {
+                    _ = ({ () -> AgVal in s_internalUnassigned = _agResolveNext(s_internalUnassigned, AgVal.makeFn { _args in
+                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                            return AgVal.buildArr([.spread(v_prev), .single(v_task)])
+                        }); return .null })()
+                }
+            }
+            _ = (v_onAddTask).call([v_taskTitle])
+            return AgVal.null
+        }) : (AgVal.null))
+        let v_effectiveAutoAssignChange: AgVal = AgVal.makeFn { _args in
+            let v_enabled: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+            if (AgVal.bool((v_controlledAutoAssign).agEq(AgVal.null))).isTruthy {
+                _ = ({ () -> AgVal in s_internalAutoAssign = _agResolveNext(s_internalAutoAssign, v_enabled); return .null })()
+            }
+            _ = (v_onAutoAssignChange).call([v_enabled])
+            return AgVal.null
+        }
+        let _db2: AgVal = AgVal.dict(["setNodeRef": AgVal.noopFn, "isOver": .bool(false)])
+        let v_setUnassignedDropRef: AgVal = _db2["setNodeRef"]
+        let v_isOverUnassigned: AgVal = _db2["isOver"]
         let v_sensors: AgVal = AgVal.null
         let v_totalQueueCost: AgVal = (AgVal.makeFn { _args in
             return (v_agents).agInvoke("reduce", [AgVal.makeFn { _args in
@@ -170,20 +335,20 @@ public struct DelegateBoardView: View {
         }
         let v_handleDragEnd: AgVal = AgVal.makeFn { _args in
             let v_event: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-            let _db2: AgVal = v_event
-            let v_over: AgVal = _db2["over"]
+            let _db3: AgVal = v_event
+            let v_over: AgVal = _db3["over"]
             if ((v_over).agAnd(s_activeDrag)).isTruthy {
                 let v_targetId: AgVal = AgVal.str(((v_over)["id"]).strVal)
                 if (AgVal.bool((v_targetId).agEq(DelegateBoardView.m_UNASSIGNED_ZONE_ID))).isTruthy {
-                    if (((s_activeDrag)["sourceAgentId"]).agAnd(v_onUnassignTask)).isTruthy {
-                        _ = (v_onUnassignTask).call([((s_activeDrag)["task"])["id"], (s_activeDrag)["sourceAgentId"]])
+                    if (((s_activeDrag)["sourceAgentId"]).agAnd(v_effectiveUnassignTask)).isTruthy {
+                        _ = (v_effectiveUnassignTask).call([((s_activeDrag)["task"])["id"], (s_activeDrag)["sourceAgentId"]])
                     }
                 } else {
                     if (AgVal.bool(!(v_targetId).agEq((s_activeDrag)["sourceAgentId"]))).isTruthy {
-                        if (((s_activeDrag)["sourceAgentId"]).agAnd(v_onUnassignTask)).isTruthy {
-                            _ = (v_onUnassignTask).call([((s_activeDrag)["task"])["id"], (s_activeDrag)["sourceAgentId"]])
+                        if ((((s_activeDrag)["sourceAgentId"]).agAnd(v_effectiveUnassignTask)).agAnd((v_isUncontrolled).agNot)).isTruthy {
+                            _ = (v_effectiveUnassignTask).call([((s_activeDrag)["task"])["id"], (s_activeDrag)["sourceAgentId"]])
                         }
-                        _ = (v_onAssignTask).call([((s_activeDrag)["task"])["id"], v_targetId])
+                        _ = (v_effectiveAssignTask).call([((s_activeDrag)["task"])["id"], v_targetId])
                     }
                 }
             }
@@ -198,19 +363,19 @@ public struct DelegateBoardView: View {
             if ((v_trimmed).agNot).isTruthy {
                 return AgVal.null
             }
-            _ = (v_onAddTask).call([v_trimmed])
+            _ = (v_effectiveAddTask).call([v_trimmed])
             _ = ({ () -> AgVal in s_newTaskTitle = _agResolveNext(s_newTaskTitle, AgVal.str("")); return .null })()
             return AgVal.null
         }
         let v_returningToUnassigned: AgVal = AgVal.bool((((s_activeDrag)["sourceAgentId"]).agAnd((v_isOverUnassigned).agOr(AgVal.bool((s_overZoneId).agEq(DelegateBoardView.m_UNASSIGNED_ZONE_ID))))).isTruthy)
-        return ["unassigned": v_unassigned, "agents": v_agents, "autoAssign": v_autoAssign, "onAutoAssignChange": v_onAutoAssignChange, "onAssignTask": v_onAssignTask, "onUnassignTask": v_onUnassignTask, "onAddTask": v_onAddTask, "now": v_now, "formatCost": v_formatCost, "class\u{004E}ame": v_clsName, "setUnassignedDropRef": v_setUnassignedDropRef, "isOverUnassigned": v_isOverUnassigned, "sensors": v_sensors, "totalQueueCost": v_totalQueueCost, "handleDragStart": v_handleDragStart, "handleDragOver": v_handleDragOver, "handleDragEnd": v_handleDragEnd, "handleAddSubmit": v_handleAddSubmit, "returningToUnassigned": v_returningToUnassigned]
+        return ["controlledUnassigned": v_controlledUnassigned, "controlledAgents": v_controlledAgents, "controlledAutoAssign": v_controlledAutoAssign, "onAutoAssignChange": v_onAutoAssignChange, "onAssignTask": v_onAssignTask, "onUnassignTask": v_onUnassignTask, "onAddTask": v_onAddTask, "now": v_now, "formatCost": v_formatCost, "class\u{004E}ame": v_clsName, "isUncontrolled": v_isUncontrolled, "unassigned": v_unassigned, "agents": v_agents, "autoAssign": v_autoAssign, "effectiveAssignTask": v_effectiveAssignTask, "effectiveUnassignTask": v_effectiveUnassignTask, "effectiveAddTask": v_effectiveAddTask, "effectiveAutoAssignChange": v_effectiveAutoAssignChange, "setUnassignedDropRef": v_setUnassignedDropRef, "isOverUnassigned": v_isOverUnassigned, "sensors": v_sensors, "totalQueueCost": v_totalQueueCost, "handleDragStart": v_handleDragStart, "handleDragOver": v_handleDragOver, "handleDragEnd": v_handleDragEnd, "handleAddSubmit": v_handleAddSubmit, "returningToUnassigned": v_returningToUnassigned]
     }
 
     private func renderContent() -> AnyView {
         let _env = buildScope()
-        let v_unassigned: AgVal = _env["unassigned"] ?? .null
-        let v_agents: AgVal = _env["agents"] ?? .null
-        let v_autoAssign: AgVal = _env["autoAssign"] ?? .null
+        let v_controlledUnassigned: AgVal = _env["controlledUnassigned"] ?? .null
+        let v_controlledAgents: AgVal = _env["controlledAgents"] ?? .null
+        let v_controlledAutoAssign: AgVal = _env["controlledAutoAssign"] ?? .null
         let v_onAutoAssignChange: AgVal = _env["onAutoAssignChange"] ?? .null
         let v_onAssignTask: AgVal = _env["onAssignTask"] ?? .null
         let v_onUnassignTask: AgVal = _env["onUnassignTask"] ?? .null
@@ -218,6 +383,14 @@ public struct DelegateBoardView: View {
         let v_now: AgVal = _env["now"] ?? .null
         let v_formatCost: AgVal = _env["formatCost"] ?? .null
         let v_clsName: AgVal = _env["class\u{004E}ame"] ?? .null
+        let v_isUncontrolled: AgVal = _env["isUncontrolled"] ?? .null
+        let v_unassigned: AgVal = _env["unassigned"] ?? .null
+        let v_agents: AgVal = _env["agents"] ?? .null
+        let v_autoAssign: AgVal = _env["autoAssign"] ?? .null
+        let v_effectiveAssignTask: AgVal = _env["effectiveAssignTask"] ?? .null
+        let v_effectiveUnassignTask: AgVal = _env["effectiveUnassignTask"] ?? .null
+        let v_effectiveAddTask: AgVal = _env["effectiveAddTask"] ?? .null
+        let v_effectiveAutoAssignChange: AgVal = _env["effectiveAutoAssignChange"] ?? .null
         let v_setUnassignedDropRef: AgVal = _env["setUnassignedDropRef"] ?? .null
         let v_isOverUnassigned: AgVal = _env["isOverUnassigned"] ?? .null
         let v_sensors: AgVal = _env["sensors"] ?? .null
@@ -239,7 +412,7 @@ public struct DelegateBoardView: View {
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                             }
-                            VStack(alignment: .leading, spacing: 0) {
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Group {
                                     if (v_autoAssign).isTruthy {
                                         DelegateBoardView._agRenderVal(AgVal.str("New tasks route to the first free agent"))
@@ -259,7 +432,7 @@ public struct DelegateBoardView: View {
                             .font(.system(size: 12, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             _AgSpringSwitchView(checked: (v_autoAssign).isTruthy) { _next in
-                                withAnimation(AgentUI.Motion.crisp) { _ = (v_onAutoAssignChange).call([.bool(_next)]) }
+                                withAnimation(AgentUI.Motion.crisp) { _ = (v_effectiveAutoAssignChange).call([.bool(_next)]) }
                             }
                         }
                     }
@@ -271,13 +444,13 @@ public struct DelegateBoardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 Spacer(minLength: 0)
-                                VStack(alignment: .leading, spacing: 0) {
-                                    Text(((v_unassigned)["length"]).strVal + (.str("")).strVal)
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    Text(((v_unassigned)["length"]).strVal)
+                                    .font(.system(size: 11, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()
                                     .contentTransition(.numericText())
-                                    .font(.system(size: 11, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .animation(AgentUI.Motion.snappy, value: ((v_unassigned)["length"]).doubleVal)
                                 }
                             }
                             .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
@@ -288,7 +461,7 @@ public struct DelegateBoardView: View {
                                         if (AgVal.bool(((v_unassigned)["length"]).agEq(AgVal.num(0)))).isTruthy {
                                             VStack(alignment: .center, spacing: 0) {
                                                 AgLucideIcon(paths: DelegateBoardView._agIcons["CheckCircle2"] ?? [], size: 16, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000))
-                                                VStack(alignment: .leading, spacing: 0) {
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     Group {
                                                         if (v_returningToUnassigned).isTruthy {
                                                             DelegateBoardView._agRenderVal(AgVal.str("Drop to unassign"))
@@ -308,10 +481,10 @@ public struct DelegateBoardView: View {
                                             .opacity(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
                                             .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
                                         } else {
-                                            ForEach(Array((v_unassigned).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                            ForEach(Array((v_unassigned).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                                 ({ () -> AnyView in
-                                                    let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                                                    let v_task: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                    let v_task: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                                     return AnyView(AnyView(sub_DraggableTaskItem(AgVal.buildDict([.pair(.str("task"), v_task), .pair(.str("formatCost"), v_formatCost), .pair(.str("agents"), v_agents), .pair(.str("quickOpen"), AgVal.bool((s_quickAssignTaskId).agEq((v_task)["id"]))), .pair(.str("onToggleQuick"), AgVal.makeFn { _args in
                                                         return ({ () -> AgVal in s_quickAssignTaskId = _agResolveNext(s_quickAssignTaskId, AgVal.makeFn { _args in
                                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -319,7 +492,7 @@ public struct DelegateBoardView: View {
                                                             }); return .null })()
                                                     }), .pair(.str("onQuickAssign"), AgVal.makeFn { _args in
                                                         let v_agentId: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                        _ = (v_onAssignTask).call([(v_task)["id"], v_agentId])
+                                                        _ = (v_effectiveAssignTask).call([(v_task)["id"], v_agentId])
                                                         _ = ({ () -> AgVal in s_quickAssignTaskId = _agResolveNext(s_quickAssignTaskId, AgVal.null); return .null })()
                                                         return AgVal.null
                                                     })]))))
@@ -331,7 +504,7 @@ public struct DelegateBoardView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             Group {
-                                if (v_onAddTask).isTruthy {
+                                if (v_effectiveAddTask).isTruthy {
                                     HStack(alignment: .center, spacing: 6) {
                                         TextField((AgVal.str("+ New task...")).strVal, text: Binding<String>(
                                         get: { (s_newTaskTitle).strVal },
@@ -379,13 +552,13 @@ public struct DelegateBoardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 Spacer(minLength: 0)
-                                VStack(alignment: .leading, spacing: 0) {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     Text(DelegateBoardView._agFormatCurrency(v_totalQueueCost, decimals: .num(2)))
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()
                                     .contentTransition(.numericText())
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .animation(AgentUI.Motion.snappy, value: (v_totalQueueCost).doubleVal)
                                     Text("in queues")
                                     .font(.system(size: 11.5, weight: .regular))
                                     .monospacedDigit()
@@ -395,11 +568,11 @@ public struct DelegateBoardView: View {
                             .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
                             VStack(alignment: .leading, spacing: 8) {
-                                ForEach(Array((v_agents).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
+                                ForEach(Array((v_agents).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                     ({ () -> AnyView in
-                                        let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
-                                        let v_agent: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
-                                        return AnyView(AnyView(sub_DroppableAgentCard(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("draggingTask"), (s_activeDrag)["task"]), .pair(.str("draggingSourceAgentId"), ((s_activeDrag)["sourceAgentId"]).agCoal(AgVal.null)), .pair(.str("isActiveDropTarget"), AgVal.bool((s_overZoneId).agEq((v_agent)["id"]))), .pair(.str("now"), v_now), .pair(.str("formatCost"), v_formatCost), .pair(.str("onUnassignTask"), v_onUnassignTask)]))))
+                                        let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                        let v_agent: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                        return AnyView(AnyView(sub_DroppableAgentCard(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("draggingTask"), (s_activeDrag)["task"]), .pair(.str("draggingSourceAgentId"), ((s_activeDrag)["sourceAgentId"]).agCoal(AgVal.null)), .pair(.str("isActiveDropTarget"), AgVal.bool((s_overZoneId).agEq((v_agent)["id"]))), .pair(.str("now"), v_now), .pair(.str("formatCost"), v_formatCost), .pair(.str("onUnassignTask"), v_effectiveUnassignTask)]))))
                                     })()
                                 }
                             }
@@ -425,15 +598,15 @@ public struct DelegateBoardView: View {
     }
 
     private func sub_TaskCardView(_ _props: AgVal) -> AnyView {
-        let _db9: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
-        let v_task: AgVal = _db9["task"]
-        let v_formatCost: AgVal = _db9["formatCost"]
-        let v_isOverlay: AgVal = _db9["isOverlay"]
-        let v_isDragging: AgVal = _db9["isDragging"]
-        let v_agents: AgVal = _db9["agents"]
-        let v_quickOpen: AgVal = _db9["quickOpen"]
-        let v_onToggleQuick: AgVal = _db9["onToggleQuick"]
-        let v_onQuickAssign: AgVal = _db9["onQuickAssign"]
+        let _db10: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
+        let v_task: AgVal = _db10["task"]
+        let v_formatCost: AgVal = _db10["formatCost"]
+        let v_isOverlay: AgVal = _db10["isOverlay"]
+        let v_isDragging: AgVal = _db10["isDragging"]
+        let v_agents: AgVal = _db10["agents"]
+        let v_quickOpen: AgVal = _db10["quickOpen"]
+        let v_onToggleQuick: AgVal = _db10["onToggleQuick"]
+        let v_onQuickAssign: AgVal = _db10["onQuickAssign"]
         return AnyView(VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 6) {
                 AgLucideIcon(paths: DelegateBoardView._agIcons["GripVertical"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
@@ -454,7 +627,7 @@ public struct DelegateBoardView: View {
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            VStack(alignment: .leading, spacing: 0) {
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 DelegateBoardView._agRenderVal((v_formatCost).call([(v_task)["estimatedCost"]]))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
@@ -493,10 +666,10 @@ public struct DelegateBoardView: View {
                         Group {
                             if ((v_agents).agAnd(v_onQuickAssign)).isTruthy {
                                 HStack(alignment: .center, spacing: 4) {
-                                    ForEach(Array((v_agents).agItems.enumerated()), id: \.offset) { _fi10, _fe11 in
+                                    ForEach(Array((v_agents).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
                                         ({ () -> AnyView in
-                                            let _fa12: [AgVal] = [_fe11, .num(Double(_fi10))]
-                                            let v_a: AgVal = (0 < _fa12.count ? _fa12[0] : AgVal.null)
+                                            let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
+                                            let v_a: AgVal = (0 < _fa13.count ? _fa13[0] : AgVal.null)
                                             return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                         _ = (v_e).agInvoke("stopPropagation", [])
@@ -534,18 +707,18 @@ public struct DelegateBoardView: View {
     }
 
     private func sub_DraggableTaskItem(_ _props: AgVal) -> AnyView {
-        let _db13: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
-        let v_task: AgVal = _db13["task"]
-        let v_formatCost: AgVal = _db13["formatCost"]
-        let v_agents: AgVal = _db13["agents"]
-        let v_quickOpen: AgVal = _db13["quickOpen"]
-        let v_onToggleQuick: AgVal = _db13["onToggleQuick"]
-        let v_onQuickAssign: AgVal = _db13["onQuickAssign"]
-        let _db14: AgVal = AgVal.dict(["attributes": .dict([:]), "listeners": .dict([:]), "setNodeRef": AgVal.noopFn, "isDragging": .bool(false)])
-        let v_attributes: AgVal = _db14["attributes"]
-        let v_listeners: AgVal = _db14["listeners"]
-        let v_setNodeRef: AgVal = _db14["setNodeRef"]
-        let v_isDragging: AgVal = _db14["isDragging"]
+        let _db14: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
+        let v_task: AgVal = _db14["task"]
+        let v_formatCost: AgVal = _db14["formatCost"]
+        let v_agents: AgVal = _db14["agents"]
+        let v_quickOpen: AgVal = _db14["quickOpen"]
+        let v_onToggleQuick: AgVal = _db14["onToggleQuick"]
+        let v_onQuickAssign: AgVal = _db14["onQuickAssign"]
+        let _db15: AgVal = AgVal.dict(["attributes": .dict([:]), "listeners": .dict([:]), "setNodeRef": AgVal.noopFn, "isDragging": .bool(false)])
+        let v_attributes: AgVal = _db15["attributes"]
+        let v_listeners: AgVal = _db15["listeners"]
+        let v_setNodeRef: AgVal = _db15["setNodeRef"]
+        let v_isDragging: AgVal = _db15["isDragging"]
         return AnyView(VStack(alignment: .leading, spacing: 0) {
             AnyView(sub_TaskCardView(AgVal.buildDict([.pair(.str("task"), v_task), .pair(.str("formatCost"), v_formatCost), .pair(.str("isDragging"), v_isDragging), .pair(.str("agents"), v_agents), .pair(.str("quickOpen"), v_quickOpen), .pair(.str("onToggleQuick"), v_onToggleQuick), .pair(.str("onQuickAssign"), v_onQuickAssign)])))
         }
@@ -555,18 +728,18 @@ public struct DelegateBoardView: View {
     }
 
     private func sub_DraggableQueuedPill(_ _props: AgVal) -> AnyView {
-        let _db15: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
-        let v_task: AgVal = _db15["task"]
-        let v_agentId: AgVal = _db15["agentId"]
-        let v_onUnassign: AgVal = _db15["onUnassign"]
-        let _db16: AgVal = AgVal.dict(["attributes": .dict([:]), "listeners": .dict([:]), "setNodeRef": AgVal.noopFn, "isDragging": .bool(false)])
-        let v_attributes: AgVal = _db16["attributes"]
-        let v_listeners: AgVal = _db16["listeners"]
-        let v_setNodeRef: AgVal = _db16["setNodeRef"]
-        let v_isDragging: AgVal = _db16["isDragging"]
+        let _db16: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
+        let v_task: AgVal = _db16["task"]
+        let v_agentId: AgVal = _db16["agentId"]
+        let v_onUnassign: AgVal = _db16["onUnassign"]
+        let _db17: AgVal = AgVal.dict(["attributes": .dict([:]), "listeners": .dict([:]), "setNodeRef": AgVal.noopFn, "isDragging": .bool(false)])
+        let v_attributes: AgVal = _db17["attributes"]
+        let v_listeners: AgVal = _db17["listeners"]
+        let v_setNodeRef: AgVal = _db17["setNodeRef"]
+        let v_isDragging: AgVal = _db17["isDragging"]
         return AnyView(HStack(alignment: .center, spacing: 4) {
             _AgToolBadgeClusterView(tools: (((v_task)["tools"]).agInvoke("slice", [AgVal.num(0), AgVal.num(1)])).agItems.map { $0.strVal }, iconMap: DelegateBoardView._agIcons)
-            VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
                 DelegateBoardView._agRenderVal((v_task)["title"])
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -598,17 +771,17 @@ public struct DelegateBoardView: View {
     }
 
     private func sub_DroppableAgentCard(_ _props: AgVal) -> AnyView {
-        let _db17: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
-        let v_agent: AgVal = _db17["agent"]
-        let v_draggingTask: AgVal = _db17["draggingTask"]
-        let v_draggingSourceAgentId: AgVal = _db17["draggingSourceAgentId"]
-        let v_isActiveDropTarget: AgVal = _db17["isActiveDropTarget"]
-        let v_now: AgVal = _db17["now"]
-        let v_formatCost: AgVal = _db17["formatCost"]
-        let v_onUnassignTask: AgVal = _db17["onUnassignTask"]
-        let _db18: AgVal = AgVal.dict(["setNodeRef": AgVal.noopFn, "isOver": .bool(false)])
-        let v_setNodeRef: AgVal = _db18["setNodeRef"]
-        let v_isOver: AgVal = _db18["isOver"]
+        let _db18: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
+        let v_agent: AgVal = _db18["agent"]
+        let v_draggingTask: AgVal = _db18["draggingTask"]
+        let v_draggingSourceAgentId: AgVal = _db18["draggingSourceAgentId"]
+        let v_isActiveDropTarget: AgVal = _db18["isActiveDropTarget"]
+        let v_now: AgVal = _db18["now"]
+        let v_formatCost: AgVal = _db18["formatCost"]
+        let v_onUnassignTask: AgVal = _db18["onUnassignTask"]
+        let _db19: AgVal = AgVal.dict(["setNodeRef": AgVal.noopFn, "isOver": .bool(false)])
+        let v_setNodeRef: AgVal = _db19["setNodeRef"]
+        let v_isOver: AgVal = _db19["isOver"]
         let v_isDifferentTarget: AgVal = (v_draggingTask).agAnd(AgVal.bool(!(v_draggingSourceAgentId).agEq((v_agent)["id"])))
         let v_highlighted: AgVal = AgVal.bool((((v_isOver).agOr(v_isActiveDropTarget)).agAnd(v_isDifferentTarget)).isTruthy)
         let v_busyMin: AgVal = (DelegateBoardView.m_getAgentBusyMinutes).call([v_agent])
@@ -676,21 +849,21 @@ public struct DelegateBoardView: View {
                                     AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                     .frame(width: 10)
                                     .frame(height: 10)
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         DelegateBoardView._agRenderVal(((v_agent)["activeTask"])["title"])
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(Color(.sRGB, red: 0.0275, green: 0.3490, blue: 0.5216, opacity: 1.0000))
                                     }
                                 }
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))
                             }
                         }
                         Group {
-                            ForEach(Array(((v_agent)["queuedTasks"]).agItems.enumerated()), id: \.offset) { _fi19, _fe20 in
+                            ForEach(Array(((v_agent)["queuedTasks"]).agItems.enumerated()), id: \.offset) { _fi20, _fe21 in
                                 ({ () -> AnyView in
-                                    let _fa21: [AgVal] = [_fe20, .num(Double(_fi19))]
-                                    let v_qt: AgVal = (0 < _fa21.count ? _fa21[0] : AgVal.null)
+                                    let _fa22: [AgVal] = [_fe21, .num(Double(_fi20))]
+                                    let v_qt: AgVal = (0 < _fa22.count ? _fa22[0] : AgVal.null)
                                     return AnyView(AnyView(sub_DraggableQueuedPill(AgVal.buildDict([.pair(.str("task"), v_qt), .pair(.str("agentId"), (v_agent)["id"]), .pair(.str("onUnassign"), ((v_onUnassignTask).isTruthy ? (AgVal.makeFn { _args in
                                         return (v_onUnassignTask).call([(v_qt)["id"], (v_agent)["id"]])
                                     }) : (AgVal.null)))]))))
@@ -703,7 +876,7 @@ public struct DelegateBoardView: View {
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0700)))
                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 0.7000), lineWidth: 1))
                                 .scaleEffect(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
                                 .opacity(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
@@ -724,6 +897,14 @@ public struct DelegateBoardView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
+        switch v.strVal {
+        case "primary": return .primary
+        case "ghost": return .ghost
+        default: return .secondary
+        }
     }
 
     private static func _agCn(_ parts: [AgVal]) -> AgVal {
@@ -861,13 +1042,33 @@ public struct DelegateBoardView: View {
         "offsetHeight": .num(h),
         "scrollWidth": .num(w),
         "scrollHeight": .num(h),
+        "scrollLeft": .num(0),
+        "scrollTop": .num(0),
+        "offsetLeft": .num(0),
+        "offsetTop": .num(0),
+        "dataset": .dict([:]),
+        "style": .dict([:]),
         "getBoundingClientRect": AgVal.makeFn { _ in rect },
         "setPointerCapture": AgVal.noopFn,
         "releasePointerCapture": AgVal.noopFn,
+        "hasPointerCapture": AgVal.makeFn { _ in .bool(false) },
         "scrollTo": AgVal.noopFn,
+        "scrollBy": AgVal.noopFn,
         "scrollIntoView": AgVal.noopFn,
+        "closest": AgVal.makeFn { _ in .null },
+        "contains": AgVal.makeFn { _ in .bool(false) },
+        "matches": AgVal.makeFn { _ in .bool(false) },
+        "querySelector": AgVal.makeFn { _ in .null },
+        "querySelectorAll": AgVal.makeFn { _ in .arr([]) },
+        "getAttribute": AgVal.makeFn { _ in .null },
+        "setAttribute": AgVal.noopFn,
+        "addEventListener": AgVal.noopFn,
+        "removeEventListener": AgVal.noopFn,
         "focus": AgVal.noopFn,
-        "blur": AgVal.noopFn
+        "blur": AgVal.noopFn,
+        "select": AgVal.noopFn,
+        "click": AgVal.noopFn,
+        "setSelectionRange": AgVal.noopFn
         ])
     }
 
@@ -994,6 +1195,117 @@ public struct DelegateBoardView: View {
             }
         }
         return fallback
+    }
+
+    @ViewBuilder
+    private static func _agBackgroundView(_ val: AgVal, cornerRadius: CGFloat) -> some View {
+        let s = val.strVal.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = s.lowercased()
+        if lower.hasPrefix("radial-gradient(") {
+            let g = _agParseRadialBg(s)
+            GeometryReader { geo in
+                RadialGradient(
+                colors: g.colors,
+                center: UnitPoint(
+                x: g.xIsPx ? (g.cx / Swift.max(1, geo.size.width)) : (g.cx / 100.0),
+                y: g.yIsPx ? (g.cy / Swift.max(1, geo.size.height)) : (g.cy / 100.0)
+                ),
+                startRadius: 0,
+                endRadius: g.radius > 0 ? g.radius : Swift.max(geo.size.width, geo.size.height) * 0.65
+                )
+            }
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else if lower.hasPrefix("linear-gradient(") {
+            let g = _agParseLinearBg(s)
+            LinearGradient(colors: g.colors, startPoint: g.start, endPoint: g.end)
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(_agColorFromVal(val, fallback: Color.clear))
+        }
+    }
+
+    private static func _agSplitGradientArgs(_ inner: String) -> [String] {
+        var out: [String] = []
+        var cur = ""
+        var depth = 0
+        for ch in inner {
+            if ch == "(" { depth += 1; cur.append(ch) }
+            else if ch == ")" { depth = Swift.max(0, depth - 1); cur.append(ch) }
+            else if ch == "," && depth == 0 {
+                out.append(cur.trimmingCharacters(in: .whitespacesAndNewlines))
+                cur = ""
+            } else {
+                cur.append(ch)
+            }
+        }
+        let tail = cur.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !tail.isEmpty { out.append(tail) }
+        return out
+    }
+
+    private static func _agExtractStopColor(_ raw: String) -> Color {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let closeParen = t.lastIndex(of: ")") {
+            let head = String(t[...closeParen])
+            return _agColorFromVal(.str(head), fallback: .clear)
+        }
+        let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
+    }
+
+    private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var cx: CGFloat = 50, cy: CGFloat = 50, radius: CGFloat = 0
+        var xIsPx = false, yIsPx = false
+        var stopStart = 0
+        if let first = args.first, first.lowercased().contains("at ") || first.lowercased().contains("circle") {
+            stopStart = 1
+            let lowerFirst = first.lowercased()
+            if let atRange = lowerFirst.range(of: " at ") {
+                let head = lowerFirst[..<atRange.lowerBound]
+                for tok in head.split(whereSeparator: { $0.isWhitespace }) {
+                    if tok.hasSuffix("px"), let v = Double(tok.dropLast(2)) { radius = CGFloat(v) }
+                }
+                let coords = lowerFirst[atRange.upperBound...].split(whereSeparator: { $0.isWhitespace })
+                if coords.count >= 1 {
+                    let c0 = String(coords[0])
+                    if c0.hasSuffix("px"), let v = Double(c0.dropLast(2)) { cx = CGFloat(v); xIsPx = true }
+                    else if let v = Double(c0.replacingOccurrences(of: "%", with: "")) { cx = CGFloat(v) }
+                }
+                if coords.count >= 2 {
+                    let c1 = String(coords[1])
+                    if c1.hasSuffix("px"), let v = Double(c1.dropLast(2)) { cy = CGFloat(v); yIsPx = true }
+                    else if let v = Double(c1.replacingOccurrences(of: "%", with: "")) { cy = CGFloat(v) }
+                }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (cx, cy, xIsPx, yIsPx, radius, cols)
+    }
+
+    private static func _agParseLinearBg(_ css: String) -> (start: UnitPoint, end: UnitPoint, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var start: UnitPoint = .top, end: UnitPoint = .bottom
+        var stopStart = 0
+        if let first = args.first?.lowercased() {
+            if first.hasPrefix("to ") || first.hasSuffix("deg") {
+                stopStart = 1
+                if first.contains("right") { start = .leading; end = .trailing }
+                else if first.contains("left") { start = .trailing; end = .leading }
+                else if first.contains("top") { start = .bottom; end = .top }
+                else if first == "90deg" { start = .leading; end = .trailing }
+                else if first == "270deg" || first == "-90deg" { start = .trailing; end = .leading }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (start, end, cols)
     }
 
     @ViewBuilder
@@ -1229,6 +1541,31 @@ private final class AgRefBox: @unchecked Sendable {
     init(_ initial: AgVal = .null) { self.current = initial }
 }
 
+private final class AgMotionListeners: @unchecked Sendable {
+    private var nextId: Int = 1
+    private var callbacks: [Int: ([AgVal]) -> AgVal] = [:]
+
+    func subscribe(_ cb: AgVal) -> AgVal {
+        guard case .fn(_, let f) = cb else { return AgVal.noopFn }
+        let id = nextId
+        nextId += 1
+        callbacks[id] = f
+        return AgVal.makeFn { [weak self] _ in
+            self?.callbacks.removeValue(forKey: id)
+            return .null
+        }
+    }
+
+    func notify(_ v: AgVal) {
+        let list = Array(callbacks.values)
+        for f in list { _ = f([v]) }
+    }
+
+    func clear() {
+        callbacks.removeAll()
+    }
+}
+
 private final class AgTimerBag: @unchecked Sendable {
     private var nextId: Int = 1
     private var tasks: [Int: Task<Void, Never>] = [:]
@@ -1258,6 +1595,37 @@ private final class AgTimerBag: @unchecked Sendable {
             }
         }
         return .num(Double(id))
+    }
+
+    func afterAnimate(opts: AgVal) -> AgVal {
+        let durSec = opts["duration"].doubleVal
+        let ms = durSec > 0 ? (durSec * 1000.0) : 280.0
+        var cancelled = false
+        var pending: [AgVal] = []
+        let onComplete = opts["onComplete"]
+        if case .fn = onComplete { pending.append(onComplete) }
+        let tid = setTimeout(ms) {
+            guard !cancelled else { return }
+            let list = pending
+            pending.removeAll()
+            for cb in list { _ = cb.call([]) }
+        }
+        let stopFn = AgVal.makeFn { [weak self] _ in
+            cancelled = true
+            pending.removeAll()
+            self?.clear(tid)
+            return .null
+        }
+        return .dict([
+        "stop": stopFn,
+        "cancel": stopFn,
+        "then": AgVal.makeFn { args in
+            if let cb = args.first, case .fn = cb, !cancelled {
+                pending.append(cb)
+            }
+            return .dict(["stop": stopFn, "cancel": stopFn, "then": AgVal.noopFn])
+        }
+        ])
     }
 
     func clear(_ idVal: AgVal) {
@@ -1811,6 +2179,15 @@ case view(Int, () -> AnyView)
             return .str(self.strVal)
         }
 
+        // MotionValue fallback methods (get, set, on, onChange, stop) on derived/primitive motion values
+        switch method {
+        case "get": return self
+        case "getVelocity": return .num(0)
+        case "set", "jump", "stop", "cancel", "destroy", "clearListeners": return .null
+        case "on", "onChange": return AgVal.noopFn
+        default: break
+        }
+
         // String methods
         let s = self.strVal
         switch method {
@@ -2113,18 +2490,18 @@ private func _agResolveNext(_ cur: AgVal, _ nextOrFn: AgVal) -> AgVal {
 
 // MARK: - Optical Iris Mask, CSS ClipPath, & SVG Vector Engine
 
-private struct AgInvertedIrisShape: Shape {
+private struct AgInvertedIrisShape: Shape, Animatable {
     var cxPct: CGFloat
     var cyPct: CGFloat
     var radiusVal: CGFloat
     var isPct: Bool
 
-    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGFloat> {
-        get { AnimatablePair(AnimatablePair(cxPct, cyPct), radiusVal) }
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(cxPct, AnimatablePair(cyPct, radiusVal)) }
         set {
-            cxPct = newValue.first.first
-            cyPct = newValue.first.second
-            radiusVal = newValue.second
+            cxPct = newValue.first
+            cyPct = newValue.second.first
+            radiusVal = newValue.second.second
         }
     }
 
@@ -2161,47 +2538,133 @@ private func _agEvalCssDim(_ raw: String, span: CGFloat) -> CGFloat {
     return 0
 }
 
-private struct AgCssClipShape: Shape {
-    var spec: String
+private func _agParseCssLinearDim(_ raw: String) -> (pct: CGFloat, px: CGFloat) {
+    let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    if s.hasPrefix("calc(") && s.hasSuffix(")") {
+        let inner = s.dropFirst(5).dropLast().trimmingCharacters(in: .whitespaces)
+        if let minusRange = inner.range(of: " - ") {
+            let l = _agParseCssLinearDim(String(inner[..<minusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[minusRange.upperBound...]))
+            return (l.pct - r.pct, l.px - r.px)
+        }
+        if let plusRange = inner.range(of: " + ") {
+            let l = _agParseCssLinearDim(String(inner[..<plusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[plusRange.upperBound...]))
+            return (l.pct + r.pct, l.px + r.px)
+        }
+    }
+    if s.hasSuffix("%"), let v = Double(s.dropLast()) { return (CGFloat(v), 0) }
+    if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return (0, CGFloat(v)) }
+    if let v = Double(s) { return (0, CGFloat(v)) }
+    return (0, 0)
+}
 
-    func path(in rect: CGRect) -> Path {
+private struct AgCssClipShape: Shape, Animatable {
+    private enum Mode { case circle, inset, polygon, full }
+    private var mode: Mode
+    private var rawSpec: String
+    var a0: CGFloat = 0
+    var a1: CGFloat = 0
+    var a2: CGFloat = 0
+    var a3: CGFloat = 0
+    var b0: CGFloat = 0
+    var b1: CGFloat = 0
+    var b2: CGFloat = 0
+    var b3: CGFloat = 0
+    private var cornerRadius: CGFloat = 0
+
+    typealias Pair2 = AnimatablePair<CGFloat, CGFloat>
+    typealias Pair4 = AnimatablePair<Pair2, Pair2>
+
+    var animatableData: AnimatablePair<Pair4, Pair4> {
+        get {
+            AnimatablePair(
+            AnimatablePair(AnimatablePair(a0, a1), AnimatablePair(a2, a3)),
+            AnimatablePair(AnimatablePair(b0, b1), AnimatablePair(b2, b3))
+            )
+        }
+        set {
+            a0 = newValue.first.first.first
+            a1 = newValue.first.first.second
+            a2 = newValue.first.second.first
+            a3 = newValue.first.second.second
+            b0 = newValue.second.first.first
+            b1 = newValue.second.first.second
+            b2 = newValue.second.second.first
+            b3 = newValue.second.second.second
+        }
+    }
+
+    init(spec: String) {
+        self.rawSpec = spec
         let trimmed = spec.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("circle(") && trimmed.hasSuffix(")") {
+            self.mode = .circle
             let inner = String(trimmed.dropFirst(7).dropLast())
             let parts = inner.components(separatedBy: " at ")
             let rTok = parts.first?.trimmingCharacters(in: .whitespaces) ?? "50%"
-            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
-            let r = _agEvalCssDim(rTok, span: refDiag)
-            var cx = rect.midX
-            var cy = rect.midY
+            let rd = _agParseCssLinearDim(rTok)
+            self.a0 = rd.pct; self.a1 = rd.px
+            var cxDim: (pct: CGFloat, px: CGFloat) = (50, 0)
+            var cyDim: (pct: CGFloat, px: CGFloat) = (50, 0)
             if parts.count > 1 {
                 let coords = _agSplitCssTokens(parts[1])
-                if coords.count >= 1 { cx = rect.minX + _agEvalCssDim(coords[0], span: rect.width) }
-                if coords.count >= 2 { cy = rect.minY + _agEvalCssDim(coords[1], span: rect.height) }
+                if coords.count >= 1 { cxDim = _agParseCssLinearDim(coords[0]) }
+                if coords.count >= 2 { cyDim = _agParseCssLinearDim(coords[1]) }
             }
+            self.a2 = cxDim.pct; self.a3 = cxDim.px
+            self.b0 = cyDim.pct; self.b1 = cyDim.px
+        } else if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
+            self.mode = .inset
+            let inner = String(trimmed.dropFirst(6).dropLast())
+            let roundParts = inner.components(separatedBy: "round")
+            let beforeRound = roundParts.first ?? inner
+            if roundParts.count > 1 {
+                let cr = _agParseCssLinearDim(roundParts[1])
+                self.cornerRadius = cr.px
+            }
+            let toks = _agSplitCssTokens(beforeRound)
+            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
+            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            self.a0 = td.pct; self.a1 = td.px
+            self.a2 = rd.pct; self.a3 = rd.px
+            self.b0 = bd.pct; self.b1 = bd.px
+            self.b2 = ld.pct; self.b3 = ld.px
+        } else if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            self.mode = .polygon
+        } else {
+            self.mode = .full
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        switch mode {
+        case .circle:
+            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
+            let r = refDiag * (a0 / 100.0) + a1
+            let cx = rect.minX + rect.width * (a2 / 100.0) + a3
+            let cy = rect.minY + rect.height * (b0 / 100.0) + b1
             var p = Path()
             if r > 0.1 {
                 p.addEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2.0, height: r * 2.0))
             }
             return p
-        }
-        if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
-            let inner = String(trimmed.dropFirst(6).dropLast())
-            let beforeRound = inner.components(separatedBy: "round").first ?? inner
-            let toks = _agSplitCssTokens(beforeRound)
-            let t = toks.count >= 1 ? _agEvalCssDim(toks[0], span: rect.height) : 0
-            let r = toks.count >= 2 ? _agEvalCssDim(toks[1], span: rect.width) : t
-            let b = toks.count >= 3 ? _agEvalCssDim(toks[2], span: rect.height) : t
-            let l = toks.count >= 4 ? _agEvalCssDim(toks[3], span: rect.width) : r
+        case .inset:
+            let t = rect.height * (a0 / 100.0) + a1
+            let r = rect.width * (a2 / 100.0) + a3
+            let b = rect.height * (b0 / 100.0) + b1
+            let l = rect.width * (b2 / 100.0) + b3
             let sub = CGRect(
             x: rect.minX + l,
             y: rect.minY + t,
             width: Swift.max(0, rect.width - l - r),
             height: Swift.max(0, rect.height - t - b)
             )
-            return Path(sub)
-        }
-        if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            return cornerRadius > 0 ? Path(roundedRect: sub, cornerRadius: cornerRadius) : Path(sub)
+        case .polygon:
+            let trimmed = rawSpec.trimmingCharacters(in: .whitespacesAndNewlines)
             let inner = String(trimmed.dropFirst(8).dropLast())
             let pairs = inner.components(separatedBy: ",")
             var p = Path()
@@ -2216,8 +2679,9 @@ private struct AgCssClipShape: Shape {
             }
             if started { p.closeSubpath() }
             return p
+        case .full:
+            return Path(rect)
         }
-        return Path(rect)
     }
 }
 
@@ -2488,6 +2952,99 @@ private struct AgLucideIcon: View {
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+}
+
+private struct _AgBlurSwapLabelView: View {
+    let text: String
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Text(text)
+            .id(text)
+            .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 4)), removal: .opacity.combined(with: .offset(y: -4))))
+        }
+        .clipped()
+        .animation(AgentUI.Motion.snappy, value: text)
+    }
+}
+
+private struct _AgCssTransformModifier: ViewModifier {
+    var spec: String
+    var origin: String = "center"
+
+    func body(content: Content) -> some View {
+        let p = Self.parse(spec)
+        let anchor = Self.parseAnchor(origin)
+        content
+        .scaleEffect(x: p.sx, y: p.sy, anchor: anchor)
+        .rotationEffect(.degrees(p.rotZ), anchor: anchor)
+        .rotation3DEffect(.degrees(p.rotX), axis: (x: 1, y: 0, z: 0), anchor: anchor, perspective: 0.5)
+        .rotation3DEffect(.degrees(p.rotY), axis: (x: 0, y: 1, z: 0), anchor: anchor, perspective: 0.5)
+        .offset(x: p.tx, y: p.ty)
+    }
+
+    private static func parseAnchor(_ s: String) -> UnitPoint {
+        let l = s.lowercased()
+        if l.contains("left") && l.contains("top") { return .topLeading }
+        if l.contains("right") && l.contains("top") { return .topTrailing }
+        if l.contains("left") && l.contains("bottom") { return .bottomLeading }
+        if l.contains("right") && l.contains("bottom") { return .bottomTrailing }
+        if l.contains("left") || l.hasPrefix("0 ") || l == "0" { return .leading }
+        if l.contains("right") || l.hasPrefix("100%") { return .trailing }
+        if l.contains("top") { return .top }
+        if l.contains("bottom") { return .bottom }
+        return .center
+    }
+
+    private static func parseScalar(_ tok: String) -> (val: Double, isPct: Bool) {
+        let t = tok.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.hasSuffix("%"), let v = Double(t.dropLast()) { return (v, true) }
+        if t.hasSuffix("deg"), let v = Double(t.dropLast(3)) { return (v, false) }
+        if t.hasSuffix("px"), let v = Double(t.dropLast(2)) { return (v, false) }
+        return (Double(t) ?? 0, false)
+    }
+
+    private static func parse(_ s: String) -> (tx: CGFloat, ty: CGFloat, sx: CGFloat, sy: CGFloat, rotZ: Double, rotX: Double, rotY: Double) {
+        var tx: CGFloat = 0, ty: CGFloat = 0
+        var sx: CGFloat = 1, sy: CGFloat = 1
+        var rotZ: Double = 0, rotX: Double = 0, rotY: Double = 0
+        var rest = s[...]
+        while let openIdx = rest.firstIndex(of: "("),
+        let closeIdx = rest[openIdx...].firstIndex(of: ")") {
+            let fnName = rest[..<openIdx].trimmingCharacters(in: .whitespacesAndNewlines).split(whereSeparator: { $0.isWhitespace }).last.map(String.init) ?? ""
+            let argsStr = String(rest[rest.index(after: openIdx)..<closeIdx])
+            let args = argsStr.split(separator: ",").map { parseScalar(String($0)) }
+            switch fnName {
+            case "translate3d", "translate":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+                if args.count >= 2, !args[1].isPct { ty += CGFloat(args[1].val) }
+            case "translateX":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+            case "translateY":
+                if let a0 = args.first, !a0.isPct { ty += CGFloat(a0.val) }
+            case "scale":
+                if let a0 = args.first {
+                    let v0 = CGFloat(a0.isPct ? a0.val / 100.0 : a0.val)
+                    sx *= v0
+                    sy *= args.count >= 2 ? CGFloat(args[1].isPct ? args[1].val / 100.0 : args[1].val) : v0
+                }
+            case "scaleX":
+                if let a0 = args.first { sx *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "scaleY":
+                if let a0 = args.first { sy *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "rotate", "rotateZ":
+                if let a0 = args.first { rotZ += a0.val }
+            case "rotateX":
+                if let a0 = args.first { rotX += a0.val }
+            case "rotateY":
+                if let a0 = args.first { rotY += a0.val }
+            default:
+                break
+            }
+            rest = rest[rest.index(after: closeIdx)...]
+        }
+        return (tx, ty, sx, sy, rotZ, rotX, rotY)
     }
 }
 

@@ -1,10 +1,41 @@
 import React, { useState } from 'react';
 import { LayoutGroup, motion } from 'motion/react';
 import { Compass, Zap, X, CornerDownRight, RotateCcw, Send } from 'lucide-react';
-import type { AgentSteeringProps } from '../../foundations/types/agent';
+import type { AgentSteeringProps, SteeringNote, SteeringStep } from '../../foundations/types/agent';
 import { cn, perceptualSpring } from '../../foundations/lib/utils';
 import { AnimatedCheck, SpinnerRing, formatDuration } from '../../foundations/components/ToolIcons';
 import { Button, DrawCheckCircle, FoldPanel, Kbd, ShimmerText } from '../../foundations/components/ui/primitives';
+
+export interface StandaloneAgentSteeringProps extends Partial<AgentSteeringProps> {
+  title?: string;
+  model?: string;
+  status?: 'running' | 'done' | 'paused';
+  elapsedSec?: number;
+  steps?: SteeringStep[];
+  notes?: SteeringNote[];
+  onQueueNote?: (text: string) => void;
+  onInterruptNote?: (text: string) => void;
+  onPromoteQueuedNote?: (noteId: string) => void;
+  onRemoveQueuedNote?: (noteId: string) => void;
+  onReset?: () => void;
+  className?: string;
+}
+
+const DEFAULT_STEERING_STEPS: SteeringStep[] = [
+  { id: 'st1', title: 'Read schema and 14 migrations', status: 'done', durationSec: 1.4 },
+  { id: 'st2', title: 'Plan the split into accounts and profiles', status: 'done', durationSec: 4.6 },
+  { id: 'st3', title: 'Write migration 0042_split_users', status: 'running', durationSec: 1.2 },
+  { id: 'st4', title: 'Dry run on staging', status: 'pending' },
+  { id: 'st5', title: 'Open a pull request for review', status: 'pending' },
+];
+
+const DEFAULT_STEERING_NOTES: SteeringNote[] = [
+  {
+    id: 'n1',
+    text: 'Use Postgres 16 syntax — prod isn’t on 17 yet',
+    state: 'queued',
+  },
+];
 
 const PRESET_STEERS = [
   'Use Postgres 16 syntax — prod isn’t on 17 yet',
@@ -12,20 +43,30 @@ const PRESET_STEERS = [
   'Add a rollback SQL script too',
 ];
 
-export const AgentSteering: React.FC<AgentSteeringProps> = ({
-  title,
-  model,
-  status,
-  elapsedSec,
-  steps,
-  notes,
+export const AgentSteering: React.FC<StandaloneAgentSteeringProps> = ({
+  title = 'Migrate users table',
+  model = 'Opus 5.5',
+  status: controlledStatus = undefined,
+  elapsedSec: controlledElapsedSec = undefined,
+  steps: controlledSteps = undefined,
+  notes: controlledNotes = undefined,
   onQueueNote,
   onInterruptNote,
   onPromoteQueuedNote,
   onRemoveQueuedNote,
   onReset,
   className,
-}) => {
+} = {}) => {
+  const isUncontrolled = controlledSteps === undefined && controlledNotes === undefined;
+  const [internalSteps, setInternalSteps] = useState<SteeringStep[]>(DEFAULT_STEERING_STEPS);
+  const [internalNotes, setInternalNotes] = useState<SteeringNote[]>(DEFAULT_STEERING_NOTES);
+  const [internalStatus, setInternalStatus] = useState<'running' | 'done' | 'paused'>('running');
+
+  const steps = controlledSteps ?? internalSteps;
+  const notes = controlledNotes ?? internalNotes;
+  const status = controlledStatus ?? internalStatus;
+  const elapsedSec = controlledElapsedSec ?? 128;
+
   const [draft, setDraft] = useState('');
 
   const runningIdx = steps.findIndex((s) => s.status === 'running');
@@ -35,17 +76,82 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
 
   const queuedNotes = notes.filter((n) => n.state === 'queued');
 
+  const adaptInternalRunningStep = (text: string) => {
+    if (/postgres\s*16/i.test(text)) {
+      setInternalSteps((prev) =>
+        prev.map((s) =>
+          s.status === 'running' && s.id === 'st3'
+            ? { ...s, adaptedTitle: 'Write migration 0042 for Postgres 16' }
+            : s
+        )
+      );
+    }
+  };
+
+  const handleQueue = (text: string) => {
+    if (isUncontrolled) {
+      setInternalNotes((prev) => [...prev, { id: `note-${Date.now()}`, text, state: 'queued' }]);
+    }
+    onQueueNote?.(text);
+  };
+
+  const handleInterrupt = (text: string) => {
+    if (isUncontrolled) {
+      const running = steps.find((s) => s.status === 'running');
+      if (running) {
+        adaptInternalRunningStep(text);
+        setInternalNotes((prev) => [
+          ...prev,
+          { id: `note-${Date.now()}`, text, state: 'interrupted', attachedStepId: running.id },
+        ]);
+      }
+    }
+    onInterruptNote?.(text);
+  };
+
+  const handlePromote = (noteId: string) => {
+    if (isUncontrolled) {
+      const running = steps.find((s) => s.status === 'running');
+      const target = notes.find((n) => n.id === noteId);
+      if (running && target) {
+        adaptInternalRunningStep(target.text);
+        setInternalNotes((prev) =>
+          prev.map((n) =>
+            n.id === noteId ? { ...n, state: 'picked-up', attachedStepId: running.id } : n
+          )
+        );
+      }
+    }
+    onPromoteQueuedNote?.(noteId);
+  };
+
+  const handleRemove = (noteId: string) => {
+    if (isUncontrolled) {
+      setInternalNotes((prev) => prev.filter((n) => n.id !== noteId));
+    }
+    onRemoveQueuedNote?.(noteId);
+  };
+
+  const effectiveOnReset = isUncontrolled
+    ? () => {
+        setInternalSteps(DEFAULT_STEERING_STEPS.map((s) => ({ ...s })));
+        setInternalNotes(DEFAULT_STEERING_NOTES.map((n) => ({ ...n })));
+        setInternalStatus('running');
+        onReset?.();
+      }
+    : onReset;
+
   const submitQueue = () => {
     const trimmed = draft.trim();
     if (!trimmed) return;
-    onQueueNote(trimmed);
+    handleQueue(trimmed);
     setDraft('');
   };
 
   const submitInterrupt = () => {
     const trimmed = draft.trim();
     if (!trimmed) return;
-    onInterruptNote(trimmed);
+    handleInterrupt(trimmed);
     setDraft('');
   };
 
@@ -78,8 +184,8 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                   <AnimatedCheck className="h-2.5 w-2.5" />
                   Done · {formatDuration(elapsedSec)}
                 </span>
-                {onReset && (
-                  <Button size="xs" variant="secondary" onClick={onReset}>
+                {effectiveOnReset && (
+                  <Button size="xs" variant="secondary" onClick={effectiveOnReset}>
                     <RotateCcw className="h-3 w-3" />
                     Replay
                   </Button>
@@ -195,7 +301,7 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                     <Button
                       size="xs"
                       variant="sky"
-                      onClick={() => onPromoteQueuedNote(note.id)}
+                      onClick={() => handlePromote(note.id)}
                       title="Apply to current step now"
                     >
                       <Zap className="h-2.5 w-2.5 fill-current" />
@@ -203,7 +309,7 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                     </Button>
                     <button
                       type="button"
-                      onClick={() => onRemoveQueuedNote(note.id)}
+                      onClick={() => handleRemove(note.id)}
                       aria-label="Remove queued note"
                       className="relative cursor-pointer rounded p-1 text-[var(--fg-subtle)] after:absolute after:-inset-1 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
                     >
@@ -275,7 +381,7 @@ export const AgentSteering: React.FC<AgentSteeringProps> = ({
                 <button
                   key={preset}
                   type="button"
-                  onClick={() => onQueueNote(preset)}
+                  onClick={() => handleQueue(preset)}
                   className="cursor-pointer rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--fg-subtle)] shadow-[var(--shadow-hairline)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
                 >
                   + {preset}

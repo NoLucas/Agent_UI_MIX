@@ -106,6 +106,9 @@ public struct FileDropUploadFlowView: View {
             let v_stepTickMs: AgVal = AgVal.num(90)
             let v_stepIncrement: AgVal = AgVal.mathCall("max", [AgVal.num(5), AgVal.mathCall("min", [AgVal.num(14), AgVal.mathCall("round", [(AgVal.num(135)).agDiv(AgVal.mathCall("sqrt", [AgVal.mathCall("max", [AgVal.num(40), v_sizeKb])]))])])])
             let v_timerId: AgVal = _timers.setInterval((v_stepTickMs).doubleVal) { _ = (AgVal.makeFn { _args in
+                    if ((AgVal.bool(!((AgVal.null).agTypeof).agEq(AgVal.str("undef\u{0069}ned")))).agAnd(AgVal.dict([:]))).isTruthy {
+                        return AgVal.null
+                    }
                     _ = ({ () -> AgVal in s_files = _agResolveNext(s_files, AgVal.makeFn { _args in
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
@@ -218,13 +221,13 @@ public struct FileDropUploadFlowView: View {
                     Text("Context File Ingestion")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text((v_indexedCount).strVal + (.str("")).strVal)
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text((v_indexedCount).strVal)
+                        .font(.system(size: 10.5, weight: .regular))
+                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()
                         .contentTransition(.numericText())
-                        .font(.system(size: 10.5, weight: .regular))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        .animation(AgentUI.Motion.snappy, value: (v_indexedCount).doubleVal)
                         Text("indexed")
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
@@ -237,13 +240,13 @@ public struct FileDropUploadFlowView: View {
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 10) {
                     VStack(alignment: .trailing, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text((v_totalIndexedTokens).strVal + (AgVal.str(" tok")).strVal)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
                             .contentTransition(.numericText())
-                            .font(.system(size: 12, weight: .medium))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            .animation(AgentUI.Motion.snappy, value: (v_totalIndexedTokens).doubleVal)
                         }
                     }
                     Group {
@@ -272,7 +275,7 @@ public struct FileDropUploadFlowView: View {
                 .offset(x: 0, y: FileDropUploadFlowView._agKeyframeOffset(((s_isDragging).isTruthy ? ((AgVal.num(2)).agNeg) : (AgVal.num(0)))))
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
                 .animation(AgentUI.Motion.snappy, value: ((s_isDragging).isTruthy ? ((AgVal.num(2)).agNeg) : (AgVal.num(0))))
-                VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Group {
                         if (s_isDragging).isTruthy {
                             FileDropUploadFlowView._agRenderVal(AgVal.str("Release to ingest into agent context"))
@@ -295,9 +298,10 @@ public struct FileDropUploadFlowView: View {
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairlineStrong, lineWidth: 1))
             .modifier(_AgDynamicTwModifier(cls: (FileDropUploadFlowView._agCn([AgVal.str("group relative flex cursor-pointer flex-col items-center justify-center rounded-[10px] border border-dashed px-4 py-5 text-center transition-[background-color,border-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((s_isDragging).isTruthy ? (AgVal.str("border-sky-500/60 bg-sky-500/[0.05] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.16)]")) : (AgVal.str("border-[var(--hairline-strong)] bg-[var(--surface-subtle)] hover:border-zinc-400/50 hover:bg-[var(--surface-hover)] dark:hover:border-zinc-500/50")))])).strVal, cornerRadius: 10))
             .contentShape(Rectangle())
-            .onTapGesture { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+            .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                         return (FileDropUploadFlowView._agTargetElement(refSizes["inputRef"])).agInvoke("click", [])
-                    }).call([FileDropUploadFlowView._agMakePointerEvent(.zero, size: nil)]) } }
+                    }).call([FileDropUploadFlowView._agMakePointerEvent(_tapPt, size: refSizes["__el_1"])]) } }
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_1"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_1"] = _ns } })
             .focusable()
             .onKeyPress { _press in
                 let _ev = FileDropUploadFlowView._agMakeKeyEvent(_press)
@@ -316,10 +320,10 @@ public struct FileDropUploadFlowView: View {
                 .font(.system(size: 11, weight: .regular))
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 2))
-                ForEach(Array((FileDropUploadFlowView.m_SAMPLE_FILES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                ForEach(Array((FileDropUploadFlowView.m_SAMPLE_FILES).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                     ({ () -> AnyView in
-                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                        let v_sample: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                        let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                        let v_sample: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
                         return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                     return (v_handleAddSample).call([v_sample])
                                 }).call([FileDropUploadFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -340,10 +344,10 @@ public struct FileDropUploadFlowView: View {
                         if (AgVal.bool(((s_files)["length"]).agGt(AgVal.num(0)))).isTruthy {
                             VStack(alignment: .leading, spacing: 0) {
                                 Group {
-                                    ForEach(Array((s_files).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                    ForEach(Array((s_files).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                                         ({ () -> AnyView in
-                                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                            let v_file: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                            let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
+                                            let v_file: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
                                             let v_isUploading: AgVal = AgVal.bool(((v_file)["status"]).agEq(AgVal.str("uploading")))
                                             return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 10) {
@@ -358,7 +362,7 @@ public struct FileDropUploadFlowView: View {
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                             }
                                                             HStack(alignment: .center, spacing: 6) {
-                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                     FileDropUploadFlowView._agRenderVal((FileDropUploadFlowView.m_formatSize).call([(v_file)["sizeKb"]]))
                                                                     .font(.system(size: 11, weight: .regular))
                                                                     .monospacedDigit()
@@ -368,17 +372,17 @@ public struct FileDropUploadFlowView: View {
                                                                 .font(.system(size: 11, weight: .regular))
                                                                 .monospacedDigit()
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                     Text("~")
                                                                     .font(.system(size: 11, weight: .regular))
                                                                     .monospacedDigit()
                                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                    Text(((v_file)["estimatedTokens"]).strVal + (.str("")).strVal)
+                                                                    Text(((v_file)["estimatedTokens"]).strVal)
+                                                                    .font(.system(size: 11, weight: .regular))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                     .monospacedDigit()
                                                                     .contentTransition(.numericText())
-                                                                    .font(.system(size: 11, weight: .regular))
-                                                                    .monospacedDigit()
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    .animation(AgentUI.Motion.snappy, value: ((v_file)["estimatedTokens"]).doubleVal)
                                                                     Text("tokens")
                                                                     .font(.system(size: 11, weight: .regular))
                                                                     .monospacedDigit()
@@ -399,7 +403,7 @@ public struct FileDropUploadFlowView: View {
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                                                                 }
                                                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))
                                                             } else {
                                                                 HStack(alignment: .center, spacing: 4) {
                                                                     AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
@@ -410,7 +414,7 @@ public struct FileDropUploadFlowView: View {
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                                 }
                                                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
                                                             }
                                                         }
                                                         Group {
@@ -564,8 +568,8 @@ public struct FileDropUploadFlowView: View {
     }
 
     private func sub_FileKindGlyph(_ _props: AgVal) -> AnyView {
-        let _db7: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
-        let v_kind: AgVal = _db7["kind"]
+        let _db8: AgVal = (0 < [_props].count ? [_props][0] : AgVal.null)
+        let v_kind: AgVal = _db8["kind"]
         let v_cls: AgVal = AgVal.str("h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]")
         if (AgVal.bool((v_kind).agEq(AgVal.str("sql")))).isTruthy {
             return AnyView(AgLucideIcon(paths: FileDropUploadFlowView._agIcons["Database"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
@@ -586,6 +590,14 @@ public struct FileDropUploadFlowView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
+        switch v.strVal {
+        case "primary": return .primary
+        case "ghost": return .ghost
+        default: return .secondary
+        }
     }
 
     private static func _agCn(_ parts: [AgVal]) -> AgVal {
@@ -723,13 +735,33 @@ public struct FileDropUploadFlowView: View {
         "offsetHeight": .num(h),
         "scrollWidth": .num(w),
         "scrollHeight": .num(h),
+        "scrollLeft": .num(0),
+        "scrollTop": .num(0),
+        "offsetLeft": .num(0),
+        "offsetTop": .num(0),
+        "dataset": .dict([:]),
+        "style": .dict([:]),
         "getBoundingClientRect": AgVal.makeFn { _ in rect },
         "setPointerCapture": AgVal.noopFn,
         "releasePointerCapture": AgVal.noopFn,
+        "hasPointerCapture": AgVal.makeFn { _ in .bool(false) },
         "scrollTo": AgVal.noopFn,
+        "scrollBy": AgVal.noopFn,
         "scrollIntoView": AgVal.noopFn,
+        "closest": AgVal.makeFn { _ in .null },
+        "contains": AgVal.makeFn { _ in .bool(false) },
+        "matches": AgVal.makeFn { _ in .bool(false) },
+        "querySelector": AgVal.makeFn { _ in .null },
+        "querySelectorAll": AgVal.makeFn { _ in .arr([]) },
+        "getAttribute": AgVal.makeFn { _ in .null },
+        "setAttribute": AgVal.noopFn,
+        "addEventListener": AgVal.noopFn,
+        "removeEventListener": AgVal.noopFn,
         "focus": AgVal.noopFn,
-        "blur": AgVal.noopFn
+        "blur": AgVal.noopFn,
+        "select": AgVal.noopFn,
+        "click": AgVal.noopFn,
+        "setSelectionRange": AgVal.noopFn
         ])
     }
 
@@ -856,6 +888,117 @@ public struct FileDropUploadFlowView: View {
             }
         }
         return fallback
+    }
+
+    @ViewBuilder
+    private static func _agBackgroundView(_ val: AgVal, cornerRadius: CGFloat) -> some View {
+        let s = val.strVal.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = s.lowercased()
+        if lower.hasPrefix("radial-gradient(") {
+            let g = _agParseRadialBg(s)
+            GeometryReader { geo in
+                RadialGradient(
+                colors: g.colors,
+                center: UnitPoint(
+                x: g.xIsPx ? (g.cx / Swift.max(1, geo.size.width)) : (g.cx / 100.0),
+                y: g.yIsPx ? (g.cy / Swift.max(1, geo.size.height)) : (g.cy / 100.0)
+                ),
+                startRadius: 0,
+                endRadius: g.radius > 0 ? g.radius : Swift.max(geo.size.width, geo.size.height) * 0.65
+                )
+            }
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else if lower.hasPrefix("linear-gradient(") {
+            let g = _agParseLinearBg(s)
+            LinearGradient(colors: g.colors, startPoint: g.start, endPoint: g.end)
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(_agColorFromVal(val, fallback: Color.clear))
+        }
+    }
+
+    private static func _agSplitGradientArgs(_ inner: String) -> [String] {
+        var out: [String] = []
+        var cur = ""
+        var depth = 0
+        for ch in inner {
+            if ch == "(" { depth += 1; cur.append(ch) }
+            else if ch == ")" { depth = Swift.max(0, depth - 1); cur.append(ch) }
+            else if ch == "," && depth == 0 {
+                out.append(cur.trimmingCharacters(in: .whitespacesAndNewlines))
+                cur = ""
+            } else {
+                cur.append(ch)
+            }
+        }
+        let tail = cur.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !tail.isEmpty { out.append(tail) }
+        return out
+    }
+
+    private static func _agExtractStopColor(_ raw: String) -> Color {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let closeParen = t.lastIndex(of: ")") {
+            let head = String(t[...closeParen])
+            return _agColorFromVal(.str(head), fallback: .clear)
+        }
+        let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
+    }
+
+    private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var cx: CGFloat = 50, cy: CGFloat = 50, radius: CGFloat = 0
+        var xIsPx = false, yIsPx = false
+        var stopStart = 0
+        if let first = args.first, first.lowercased().contains("at ") || first.lowercased().contains("circle") {
+            stopStart = 1
+            let lowerFirst = first.lowercased()
+            if let atRange = lowerFirst.range(of: " at ") {
+                let head = lowerFirst[..<atRange.lowerBound]
+                for tok in head.split(whereSeparator: { $0.isWhitespace }) {
+                    if tok.hasSuffix("px"), let v = Double(tok.dropLast(2)) { radius = CGFloat(v) }
+                }
+                let coords = lowerFirst[atRange.upperBound...].split(whereSeparator: { $0.isWhitespace })
+                if coords.count >= 1 {
+                    let c0 = String(coords[0])
+                    if c0.hasSuffix("px"), let v = Double(c0.dropLast(2)) { cx = CGFloat(v); xIsPx = true }
+                    else if let v = Double(c0.replacingOccurrences(of: "%", with: "")) { cx = CGFloat(v) }
+                }
+                if coords.count >= 2 {
+                    let c1 = String(coords[1])
+                    if c1.hasSuffix("px"), let v = Double(c1.dropLast(2)) { cy = CGFloat(v); yIsPx = true }
+                    else if let v = Double(c1.replacingOccurrences(of: "%", with: "")) { cy = CGFloat(v) }
+                }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (cx, cy, xIsPx, yIsPx, radius, cols)
+    }
+
+    private static func _agParseLinearBg(_ css: String) -> (start: UnitPoint, end: UnitPoint, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var start: UnitPoint = .top, end: UnitPoint = .bottom
+        var stopStart = 0
+        if let first = args.first?.lowercased() {
+            if first.hasPrefix("to ") || first.hasSuffix("deg") {
+                stopStart = 1
+                if first.contains("right") { start = .leading; end = .trailing }
+                else if first.contains("left") { start = .trailing; end = .leading }
+                else if first.contains("top") { start = .bottom; end = .top }
+                else if first == "90deg" { start = .leading; end = .trailing }
+                else if first == "270deg" || first == "-90deg" { start = .trailing; end = .leading }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (start, end, cols)
     }
 
     @ViewBuilder
@@ -1091,6 +1234,31 @@ private final class AgRefBox: @unchecked Sendable {
     init(_ initial: AgVal = .null) { self.current = initial }
 }
 
+private final class AgMotionListeners: @unchecked Sendable {
+    private var nextId: Int = 1
+    private var callbacks: [Int: ([AgVal]) -> AgVal] = [:]
+
+    func subscribe(_ cb: AgVal) -> AgVal {
+        guard case .fn(_, let f) = cb else { return AgVal.noopFn }
+        let id = nextId
+        nextId += 1
+        callbacks[id] = f
+        return AgVal.makeFn { [weak self] _ in
+            self?.callbacks.removeValue(forKey: id)
+            return .null
+        }
+    }
+
+    func notify(_ v: AgVal) {
+        let list = Array(callbacks.values)
+        for f in list { _ = f([v]) }
+    }
+
+    func clear() {
+        callbacks.removeAll()
+    }
+}
+
 private final class AgTimerBag: @unchecked Sendable {
     private var nextId: Int = 1
     private var tasks: [Int: Task<Void, Never>] = [:]
@@ -1120,6 +1288,37 @@ private final class AgTimerBag: @unchecked Sendable {
             }
         }
         return .num(Double(id))
+    }
+
+    func afterAnimate(opts: AgVal) -> AgVal {
+        let durSec = opts["duration"].doubleVal
+        let ms = durSec > 0 ? (durSec * 1000.0) : 280.0
+        var cancelled = false
+        var pending: [AgVal] = []
+        let onComplete = opts["onComplete"]
+        if case .fn = onComplete { pending.append(onComplete) }
+        let tid = setTimeout(ms) {
+            guard !cancelled else { return }
+            let list = pending
+            pending.removeAll()
+            for cb in list { _ = cb.call([]) }
+        }
+        let stopFn = AgVal.makeFn { [weak self] _ in
+            cancelled = true
+            pending.removeAll()
+            self?.clear(tid)
+            return .null
+        }
+        return .dict([
+        "stop": stopFn,
+        "cancel": stopFn,
+        "then": AgVal.makeFn { args in
+            if let cb = args.first, case .fn = cb, !cancelled {
+                pending.append(cb)
+            }
+            return .dict(["stop": stopFn, "cancel": stopFn, "then": AgVal.noopFn])
+        }
+        ])
     }
 
     func clear(_ idVal: AgVal) {
@@ -1673,6 +1872,15 @@ case view(Int, () -> AnyView)
             return .str(self.strVal)
         }
 
+        // MotionValue fallback methods (get, set, on, onChange, stop) on derived/primitive motion values
+        switch method {
+        case "get": return self
+        case "getVelocity": return .num(0)
+        case "set", "jump", "stop", "cancel", "destroy", "clearListeners": return .null
+        case "on", "onChange": return AgVal.noopFn
+        default: break
+        }
+
         // String methods
         let s = self.strVal
         switch method {
@@ -1975,18 +2183,18 @@ private func _agResolveNext(_ cur: AgVal, _ nextOrFn: AgVal) -> AgVal {
 
 // MARK: - Optical Iris Mask, CSS ClipPath, & SVG Vector Engine
 
-private struct AgInvertedIrisShape: Shape {
+private struct AgInvertedIrisShape: Shape, Animatable {
     var cxPct: CGFloat
     var cyPct: CGFloat
     var radiusVal: CGFloat
     var isPct: Bool
 
-    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGFloat> {
-        get { AnimatablePair(AnimatablePair(cxPct, cyPct), radiusVal) }
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(cxPct, AnimatablePair(cyPct, radiusVal)) }
         set {
-            cxPct = newValue.first.first
-            cyPct = newValue.first.second
-            radiusVal = newValue.second
+            cxPct = newValue.first
+            cyPct = newValue.second.first
+            radiusVal = newValue.second.second
         }
     }
 
@@ -2023,47 +2231,133 @@ private func _agEvalCssDim(_ raw: String, span: CGFloat) -> CGFloat {
     return 0
 }
 
-private struct AgCssClipShape: Shape {
-    var spec: String
+private func _agParseCssLinearDim(_ raw: String) -> (pct: CGFloat, px: CGFloat) {
+    let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    if s.hasPrefix("calc(") && s.hasSuffix(")") {
+        let inner = s.dropFirst(5).dropLast().trimmingCharacters(in: .whitespaces)
+        if let minusRange = inner.range(of: " - ") {
+            let l = _agParseCssLinearDim(String(inner[..<minusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[minusRange.upperBound...]))
+            return (l.pct - r.pct, l.px - r.px)
+        }
+        if let plusRange = inner.range(of: " + ") {
+            let l = _agParseCssLinearDim(String(inner[..<plusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[plusRange.upperBound...]))
+            return (l.pct + r.pct, l.px + r.px)
+        }
+    }
+    if s.hasSuffix("%"), let v = Double(s.dropLast()) { return (CGFloat(v), 0) }
+    if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return (0, CGFloat(v)) }
+    if let v = Double(s) { return (0, CGFloat(v)) }
+    return (0, 0)
+}
 
-    func path(in rect: CGRect) -> Path {
+private struct AgCssClipShape: Shape, Animatable {
+    private enum Mode { case circle, inset, polygon, full }
+    private var mode: Mode
+    private var rawSpec: String
+    var a0: CGFloat = 0
+    var a1: CGFloat = 0
+    var a2: CGFloat = 0
+    var a3: CGFloat = 0
+    var b0: CGFloat = 0
+    var b1: CGFloat = 0
+    var b2: CGFloat = 0
+    var b3: CGFloat = 0
+    private var cornerRadius: CGFloat = 0
+
+    typealias Pair2 = AnimatablePair<CGFloat, CGFloat>
+    typealias Pair4 = AnimatablePair<Pair2, Pair2>
+
+    var animatableData: AnimatablePair<Pair4, Pair4> {
+        get {
+            AnimatablePair(
+            AnimatablePair(AnimatablePair(a0, a1), AnimatablePair(a2, a3)),
+            AnimatablePair(AnimatablePair(b0, b1), AnimatablePair(b2, b3))
+            )
+        }
+        set {
+            a0 = newValue.first.first.first
+            a1 = newValue.first.first.second
+            a2 = newValue.first.second.first
+            a3 = newValue.first.second.second
+            b0 = newValue.second.first.first
+            b1 = newValue.second.first.second
+            b2 = newValue.second.second.first
+            b3 = newValue.second.second.second
+        }
+    }
+
+    init(spec: String) {
+        self.rawSpec = spec
         let trimmed = spec.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("circle(") && trimmed.hasSuffix(")") {
+            self.mode = .circle
             let inner = String(trimmed.dropFirst(7).dropLast())
             let parts = inner.components(separatedBy: " at ")
             let rTok = parts.first?.trimmingCharacters(in: .whitespaces) ?? "50%"
-            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
-            let r = _agEvalCssDim(rTok, span: refDiag)
-            var cx = rect.midX
-            var cy = rect.midY
+            let rd = _agParseCssLinearDim(rTok)
+            self.a0 = rd.pct; self.a1 = rd.px
+            var cxDim: (pct: CGFloat, px: CGFloat) = (50, 0)
+            var cyDim: (pct: CGFloat, px: CGFloat) = (50, 0)
             if parts.count > 1 {
                 let coords = _agSplitCssTokens(parts[1])
-                if coords.count >= 1 { cx = rect.minX + _agEvalCssDim(coords[0], span: rect.width) }
-                if coords.count >= 2 { cy = rect.minY + _agEvalCssDim(coords[1], span: rect.height) }
+                if coords.count >= 1 { cxDim = _agParseCssLinearDim(coords[0]) }
+                if coords.count >= 2 { cyDim = _agParseCssLinearDim(coords[1]) }
             }
+            self.a2 = cxDim.pct; self.a3 = cxDim.px
+            self.b0 = cyDim.pct; self.b1 = cyDim.px
+        } else if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
+            self.mode = .inset
+            let inner = String(trimmed.dropFirst(6).dropLast())
+            let roundParts = inner.components(separatedBy: "round")
+            let beforeRound = roundParts.first ?? inner
+            if roundParts.count > 1 {
+                let cr = _agParseCssLinearDim(roundParts[1])
+                self.cornerRadius = cr.px
+            }
+            let toks = _agSplitCssTokens(beforeRound)
+            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
+            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            self.a0 = td.pct; self.a1 = td.px
+            self.a2 = rd.pct; self.a3 = rd.px
+            self.b0 = bd.pct; self.b1 = bd.px
+            self.b2 = ld.pct; self.b3 = ld.px
+        } else if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            self.mode = .polygon
+        } else {
+            self.mode = .full
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        switch mode {
+        case .circle:
+            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
+            let r = refDiag * (a0 / 100.0) + a1
+            let cx = rect.minX + rect.width * (a2 / 100.0) + a3
+            let cy = rect.minY + rect.height * (b0 / 100.0) + b1
             var p = Path()
             if r > 0.1 {
                 p.addEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2.0, height: r * 2.0))
             }
             return p
-        }
-        if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
-            let inner = String(trimmed.dropFirst(6).dropLast())
-            let beforeRound = inner.components(separatedBy: "round").first ?? inner
-            let toks = _agSplitCssTokens(beforeRound)
-            let t = toks.count >= 1 ? _agEvalCssDim(toks[0], span: rect.height) : 0
-            let r = toks.count >= 2 ? _agEvalCssDim(toks[1], span: rect.width) : t
-            let b = toks.count >= 3 ? _agEvalCssDim(toks[2], span: rect.height) : t
-            let l = toks.count >= 4 ? _agEvalCssDim(toks[3], span: rect.width) : r
+        case .inset:
+            let t = rect.height * (a0 / 100.0) + a1
+            let r = rect.width * (a2 / 100.0) + a3
+            let b = rect.height * (b0 / 100.0) + b1
+            let l = rect.width * (b2 / 100.0) + b3
             let sub = CGRect(
             x: rect.minX + l,
             y: rect.minY + t,
             width: Swift.max(0, rect.width - l - r),
             height: Swift.max(0, rect.height - t - b)
             )
-            return Path(sub)
-        }
-        if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            return cornerRadius > 0 ? Path(roundedRect: sub, cornerRadius: cornerRadius) : Path(sub)
+        case .polygon:
+            let trimmed = rawSpec.trimmingCharacters(in: .whitespacesAndNewlines)
             let inner = String(trimmed.dropFirst(8).dropLast())
             let pairs = inner.components(separatedBy: ",")
             var p = Path()
@@ -2078,8 +2372,9 @@ private struct AgCssClipShape: Shape {
             }
             if started { p.closeSubpath() }
             return p
+        case .full:
+            return Path(rect)
         }
-        return Path(rect)
     }
 }
 
@@ -2350,6 +2645,99 @@ private struct AgLucideIcon: View {
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+}
+
+private struct _AgBlurSwapLabelView: View {
+    let text: String
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Text(text)
+            .id(text)
+            .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 4)), removal: .opacity.combined(with: .offset(y: -4))))
+        }
+        .clipped()
+        .animation(AgentUI.Motion.snappy, value: text)
+    }
+}
+
+private struct _AgCssTransformModifier: ViewModifier {
+    var spec: String
+    var origin: String = "center"
+
+    func body(content: Content) -> some View {
+        let p = Self.parse(spec)
+        let anchor = Self.parseAnchor(origin)
+        content
+        .scaleEffect(x: p.sx, y: p.sy, anchor: anchor)
+        .rotationEffect(.degrees(p.rotZ), anchor: anchor)
+        .rotation3DEffect(.degrees(p.rotX), axis: (x: 1, y: 0, z: 0), anchor: anchor, perspective: 0.5)
+        .rotation3DEffect(.degrees(p.rotY), axis: (x: 0, y: 1, z: 0), anchor: anchor, perspective: 0.5)
+        .offset(x: p.tx, y: p.ty)
+    }
+
+    private static func parseAnchor(_ s: String) -> UnitPoint {
+        let l = s.lowercased()
+        if l.contains("left") && l.contains("top") { return .topLeading }
+        if l.contains("right") && l.contains("top") { return .topTrailing }
+        if l.contains("left") && l.contains("bottom") { return .bottomLeading }
+        if l.contains("right") && l.contains("bottom") { return .bottomTrailing }
+        if l.contains("left") || l.hasPrefix("0 ") || l == "0" { return .leading }
+        if l.contains("right") || l.hasPrefix("100%") { return .trailing }
+        if l.contains("top") { return .top }
+        if l.contains("bottom") { return .bottom }
+        return .center
+    }
+
+    private static func parseScalar(_ tok: String) -> (val: Double, isPct: Bool) {
+        let t = tok.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.hasSuffix("%"), let v = Double(t.dropLast()) { return (v, true) }
+        if t.hasSuffix("deg"), let v = Double(t.dropLast(3)) { return (v, false) }
+        if t.hasSuffix("px"), let v = Double(t.dropLast(2)) { return (v, false) }
+        return (Double(t) ?? 0, false)
+    }
+
+    private static func parse(_ s: String) -> (tx: CGFloat, ty: CGFloat, sx: CGFloat, sy: CGFloat, rotZ: Double, rotX: Double, rotY: Double) {
+        var tx: CGFloat = 0, ty: CGFloat = 0
+        var sx: CGFloat = 1, sy: CGFloat = 1
+        var rotZ: Double = 0, rotX: Double = 0, rotY: Double = 0
+        var rest = s[...]
+        while let openIdx = rest.firstIndex(of: "("),
+        let closeIdx = rest[openIdx...].firstIndex(of: ")") {
+            let fnName = rest[..<openIdx].trimmingCharacters(in: .whitespacesAndNewlines).split(whereSeparator: { $0.isWhitespace }).last.map(String.init) ?? ""
+            let argsStr = String(rest[rest.index(after: openIdx)..<closeIdx])
+            let args = argsStr.split(separator: ",").map { parseScalar(String($0)) }
+            switch fnName {
+            case "translate3d", "translate":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+                if args.count >= 2, !args[1].isPct { ty += CGFloat(args[1].val) }
+            case "translateX":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+            case "translateY":
+                if let a0 = args.first, !a0.isPct { ty += CGFloat(a0.val) }
+            case "scale":
+                if let a0 = args.first {
+                    let v0 = CGFloat(a0.isPct ? a0.val / 100.0 : a0.val)
+                    sx *= v0
+                    sy *= args.count >= 2 ? CGFloat(args[1].isPct ? args[1].val / 100.0 : args[1].val) : v0
+                }
+            case "scaleX":
+                if let a0 = args.first { sx *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "scaleY":
+                if let a0 = args.first { sy *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "rotate", "rotateZ":
+                if let a0 = args.first { rotZ += a0.val }
+            case "rotateX":
+                if let a0 = args.first { rotX += a0.val }
+            case "rotateY":
+                if let a0 = args.first { rotY += a0.val }
+            default:
+                break
+            }
+            rest = rest[rest.index(after: closeIdx)...]
+        }
+        return (tx, ty, sx, sy, rotZ, rotX, rotY)
     }
 }
 

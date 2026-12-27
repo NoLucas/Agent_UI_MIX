@@ -122,6 +122,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
     );
 
     const timerId = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setFiles((prev) =>
         prev.map((item) => {
           if (item.id !== id) return item;
@@ -391,7 +392,7 @@ export const FileDropUploadFlow: React.FC<{ className?: string }> = ({ className
                             className="h-full rounded-full bg-sky-500/85"
                             initial={{ width: '4%' }}
                             animate={{ width: `${file.progress}%` }}
-                            transition={{ duration: 0.12, ease: 'linear' }}
+                            transition={{ duration: 0.12, ease: EASE_OUT_FAST }}
                           />
                         </div>
                       </FoldPanel>

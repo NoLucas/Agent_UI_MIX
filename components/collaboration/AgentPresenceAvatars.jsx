@@ -88,6 +88,8 @@ export const AgentPresenceAvatars = ({ className }) => {
     const [followingId, setFollowingId] = useState('codex');
     useEffect(() => {
         const interval = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setMembers((prev) => prev.map((m) => {
                 if (m.status === 'idle')
                     return m;

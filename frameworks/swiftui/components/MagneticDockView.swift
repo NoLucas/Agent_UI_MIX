@@ -84,11 +84,10 @@ public struct MagneticDockView: View {
                         .frame(width: 6)
                         .frame(height: 6)
                         .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), (v_activeTool)["dotColor"]])).strVal, cornerRadius: 999))
-                        Text(((v_activeTool)["label"]).strVal)
-                        .contentTransition(.interpolate)
+                        _AgBlurSwapLabelView(text: ((v_activeTool)["label"]).strVal)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        VStack(alignment: .leading, spacing: 0) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
                             MagneticDockView._agRenderVal((v_activeTool)["metric"])
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
@@ -107,14 +106,14 @@ public struct MagneticDockView: View {
                                 HStack(alignment: .center, spacing: 10) {
                                     MagneticDockView._agRenderDynamicTag(v_ActiveIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                                     VStack(alignment: .leading, spacing: 0) {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             MagneticDockView._agRenderVal((v_activeTool)["label"])
                                             .font(.system(size: 12, weight: .medium))
                                             .lineLimit(1)
                                             .truncationMode(.tail)
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             MagneticDockView._agRenderVal((v_activeTool)["statusLine"])
                                             .font(.system(size: 11, weight: .regular))
                                             .lineLimit(1)
@@ -169,14 +168,14 @@ public struct MagneticDockView: View {
                         .onContinuousHover { _phase in
                             switch _phase {
                             case .active(let _pt):
-                                withAnimation(AgentUI.Motion.snappy) {
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                                     _ = (AgVal.makeFn { _args in
                                         let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                         return ({ () -> AgVal in s_pointerX = _agResolveNext(s_pointerX, (v_e)["clientX"]); return .null })()
                                     }).call([MagneticDockView._agMakePointerEvent(_pt, size: refSizes["__el_4"])])
                                 }
                             case .ended:
-                                withAnimation(AgentUI.Motion.snappy) {
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                                     _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_pointerX = _agResolveNext(s_pointerX, AgVal.null); return .null })()
                                     }).call([MagneticDockView._agMakePointerEvent(.zero, size: refSizes["__el_4"])])
@@ -184,7 +183,7 @@ public struct MagneticDockView: View {
                             }
                         }
                         .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                            withAnimation(AgentUI.Motion.snappy) {
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                                 _ = (AgVal.makeFn { _args in
                                     let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                     return ({ () -> AgVal in s_pointerX = _agResolveNext(s_pointerX, (v_e)["clientX"]); return .null })()
@@ -221,7 +220,7 @@ public struct MagneticDockView: View {
         let v_pointerX: AgVal = _db5["pointerX"]
         let v_isActive: AgVal = _db5["isActive"]
         let v_onSelect: AgVal = _db5["onSelect"]
-        let v_slotRef: AgVal = (AgVal.null).call([AgVal.null])
+        let v_slotRef: AgVal = AgVal.dict(["current": AgVal.null])
         var v_proximity: AgVal = AgVal.num(0)
         if ((AgVal.bool(!(v_pointerX).agEq(AgVal.null))).agAnd((v_slotRef)["current"])).isTruthy {
             let v_bounds: AgVal = ((v_slotRef)["current"]).agInvoke("getBoundingClientRect", [])
@@ -245,6 +244,7 @@ public struct MagneticDockView: View {
                             HStack(alignment: .center, spacing: 0) {
                                 MagneticDockView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-[17px] w-[17px]"))]), size: 17, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                             }
+                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_iconScale).agInvoke("toFixed", [AgVal.num(3)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
                         }
                         .frame(width: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
                         .frame(height: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
@@ -252,6 +252,7 @@ public struct MagneticDockView: View {
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                         .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("relative flex shrink-0 cursor-pointer items-center justify-center rounded-[8px] transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.95] will-change-transform"), ((v_isActive).isTruthy ? (MagneticDockView._agCn([(v_tool)["activeTint"], AgVal.str("shadow-[var(--shadow-hairline)]")])) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
+                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(0, " + ((v_liftY).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
                         .frame(width: MagneticDockView._agResolveBarWidth(AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px"), total: _barGeo.size.width), alignment: .leading)
                         .frame(maxHeight: .infinity)
                     }
@@ -260,7 +261,7 @@ public struct MagneticDockView: View {
                 .buttonStyle(.plain)
             }
             .help((AgVal.makeView { AnyView(HStack(alignment: .center, spacing: 6) {
-                    VStack(alignment: .leading, spacing: 0) {
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
                         MagneticDockView._agRenderVal((v_tool)["label"])
                     }
                     Text(("⌘" + ((v_tool)["shortcut"]).strVal).trimmingCharacters(in: .whitespaces))
@@ -285,6 +286,14 @@ public struct MagneticDockView: View {
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {
         if case .fn(_, let f) = v { return f([]) }
         return v
+    }
+
+    private static func _agButtonVariant(_ v: AgVal) -> AgentButtonVariant {
+        switch v.strVal {
+        case "primary": return .primary
+        case "ghost": return .ghost
+        default: return .secondary
+        }
     }
 
     private static func _agCn(_ parts: [AgVal]) -> AgVal {
@@ -422,13 +431,33 @@ public struct MagneticDockView: View {
         "offsetHeight": .num(h),
         "scrollWidth": .num(w),
         "scrollHeight": .num(h),
+        "scrollLeft": .num(0),
+        "scrollTop": .num(0),
+        "offsetLeft": .num(0),
+        "offsetTop": .num(0),
+        "dataset": .dict([:]),
+        "style": .dict([:]),
         "getBoundingClientRect": AgVal.makeFn { _ in rect },
         "setPointerCapture": AgVal.noopFn,
         "releasePointerCapture": AgVal.noopFn,
+        "hasPointerCapture": AgVal.makeFn { _ in .bool(false) },
         "scrollTo": AgVal.noopFn,
+        "scrollBy": AgVal.noopFn,
         "scrollIntoView": AgVal.noopFn,
+        "closest": AgVal.makeFn { _ in .null },
+        "contains": AgVal.makeFn { _ in .bool(false) },
+        "matches": AgVal.makeFn { _ in .bool(false) },
+        "querySelector": AgVal.makeFn { _ in .null },
+        "querySelectorAll": AgVal.makeFn { _ in .arr([]) },
+        "getAttribute": AgVal.makeFn { _ in .null },
+        "setAttribute": AgVal.noopFn,
+        "addEventListener": AgVal.noopFn,
+        "removeEventListener": AgVal.noopFn,
         "focus": AgVal.noopFn,
-        "blur": AgVal.noopFn
+        "blur": AgVal.noopFn,
+        "select": AgVal.noopFn,
+        "click": AgVal.noopFn,
+        "setSelectionRange": AgVal.noopFn
         ])
     }
 
@@ -555,6 +584,117 @@ public struct MagneticDockView: View {
             }
         }
         return fallback
+    }
+
+    @ViewBuilder
+    private static func _agBackgroundView(_ val: AgVal, cornerRadius: CGFloat) -> some View {
+        let s = val.strVal.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = s.lowercased()
+        if lower.hasPrefix("radial-gradient(") {
+            let g = _agParseRadialBg(s)
+            GeometryReader { geo in
+                RadialGradient(
+                colors: g.colors,
+                center: UnitPoint(
+                x: g.xIsPx ? (g.cx / Swift.max(1, geo.size.width)) : (g.cx / 100.0),
+                y: g.yIsPx ? (g.cy / Swift.max(1, geo.size.height)) : (g.cy / 100.0)
+                ),
+                startRadius: 0,
+                endRadius: g.radius > 0 ? g.radius : Swift.max(geo.size.width, geo.size.height) * 0.65
+                )
+            }
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else if lower.hasPrefix("linear-gradient(") {
+            let g = _agParseLinearBg(s)
+            LinearGradient(colors: g.colors, startPoint: g.start, endPoint: g.end)
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(_agColorFromVal(val, fallback: Color.clear))
+        }
+    }
+
+    private static func _agSplitGradientArgs(_ inner: String) -> [String] {
+        var out: [String] = []
+        var cur = ""
+        var depth = 0
+        for ch in inner {
+            if ch == "(" { depth += 1; cur.append(ch) }
+            else if ch == ")" { depth = Swift.max(0, depth - 1); cur.append(ch) }
+            else if ch == "," && depth == 0 {
+                out.append(cur.trimmingCharacters(in: .whitespacesAndNewlines))
+                cur = ""
+            } else {
+                cur.append(ch)
+            }
+        }
+        let tail = cur.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !tail.isEmpty { out.append(tail) }
+        return out
+    }
+
+    private static func _agExtractStopColor(_ raw: String) -> Color {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let closeParen = t.lastIndex(of: ")") {
+            let head = String(t[...closeParen])
+            return _agColorFromVal(.str(head), fallback: .clear)
+        }
+        let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
+    }
+
+    private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var cx: CGFloat = 50, cy: CGFloat = 50, radius: CGFloat = 0
+        var xIsPx = false, yIsPx = false
+        var stopStart = 0
+        if let first = args.first, first.lowercased().contains("at ") || first.lowercased().contains("circle") {
+            stopStart = 1
+            let lowerFirst = first.lowercased()
+            if let atRange = lowerFirst.range(of: " at ") {
+                let head = lowerFirst[..<atRange.lowerBound]
+                for tok in head.split(whereSeparator: { $0.isWhitespace }) {
+                    if tok.hasSuffix("px"), let v = Double(tok.dropLast(2)) { radius = CGFloat(v) }
+                }
+                let coords = lowerFirst[atRange.upperBound...].split(whereSeparator: { $0.isWhitespace })
+                if coords.count >= 1 {
+                    let c0 = String(coords[0])
+                    if c0.hasSuffix("px"), let v = Double(c0.dropLast(2)) { cx = CGFloat(v); xIsPx = true }
+                    else if let v = Double(c0.replacingOccurrences(of: "%", with: "")) { cx = CGFloat(v) }
+                }
+                if coords.count >= 2 {
+                    let c1 = String(coords[1])
+                    if c1.hasSuffix("px"), let v = Double(c1.dropLast(2)) { cy = CGFloat(v); yIsPx = true }
+                    else if let v = Double(c1.replacingOccurrences(of: "%", with: "")) { cy = CGFloat(v) }
+                }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (cx, cy, xIsPx, yIsPx, radius, cols)
+    }
+
+    private static func _agParseLinearBg(_ css: String) -> (start: UnitPoint, end: UnitPoint, colors: [Color]) {
+        let inner = String(css.dropFirst(16).dropLast())
+        let args = _agSplitGradientArgs(inner)
+        var start: UnitPoint = .top, end: UnitPoint = .bottom
+        var stopStart = 0
+        if let first = args.first?.lowercased() {
+            if first.hasPrefix("to ") || first.hasSuffix("deg") {
+                stopStart = 1
+                if first.contains("right") { start = .leading; end = .trailing }
+                else if first.contains("left") { start = .trailing; end = .leading }
+                else if first.contains("top") { start = .bottom; end = .top }
+                else if first == "90deg" { start = .leading; end = .trailing }
+                else if first == "270deg" || first == "-90deg" { start = .trailing; end = .leading }
+            }
+        }
+        var cols = args.dropFirst(stopStart).map { _agExtractStopColor($0) }
+        if cols.isEmpty { cols = [.clear, .clear] }
+        else if cols.count == 1 { cols.append(.clear) }
+        return (start, end, cols)
     }
 
     @ViewBuilder
@@ -790,6 +930,31 @@ private final class AgRefBox: @unchecked Sendable {
     init(_ initial: AgVal = .null) { self.current = initial }
 }
 
+private final class AgMotionListeners: @unchecked Sendable {
+    private var nextId: Int = 1
+    private var callbacks: [Int: ([AgVal]) -> AgVal] = [:]
+
+    func subscribe(_ cb: AgVal) -> AgVal {
+        guard case .fn(_, let f) = cb else { return AgVal.noopFn }
+        let id = nextId
+        nextId += 1
+        callbacks[id] = f
+        return AgVal.makeFn { [weak self] _ in
+            self?.callbacks.removeValue(forKey: id)
+            return .null
+        }
+    }
+
+    func notify(_ v: AgVal) {
+        let list = Array(callbacks.values)
+        for f in list { _ = f([v]) }
+    }
+
+    func clear() {
+        callbacks.removeAll()
+    }
+}
+
 private final class AgTimerBag: @unchecked Sendable {
     private var nextId: Int = 1
     private var tasks: [Int: Task<Void, Never>] = [:]
@@ -819,6 +984,37 @@ private final class AgTimerBag: @unchecked Sendable {
             }
         }
         return .num(Double(id))
+    }
+
+    func afterAnimate(opts: AgVal) -> AgVal {
+        let durSec = opts["duration"].doubleVal
+        let ms = durSec > 0 ? (durSec * 1000.0) : 280.0
+        var cancelled = false
+        var pending: [AgVal] = []
+        let onComplete = opts["onComplete"]
+        if case .fn = onComplete { pending.append(onComplete) }
+        let tid = setTimeout(ms) {
+            guard !cancelled else { return }
+            let list = pending
+            pending.removeAll()
+            for cb in list { _ = cb.call([]) }
+        }
+        let stopFn = AgVal.makeFn { [weak self] _ in
+            cancelled = true
+            pending.removeAll()
+            self?.clear(tid)
+            return .null
+        }
+        return .dict([
+        "stop": stopFn,
+        "cancel": stopFn,
+        "then": AgVal.makeFn { args in
+            if let cb = args.first, case .fn = cb, !cancelled {
+                pending.append(cb)
+            }
+            return .dict(["stop": stopFn, "cancel": stopFn, "then": AgVal.noopFn])
+        }
+        ])
     }
 
     func clear(_ idVal: AgVal) {
@@ -1372,6 +1568,15 @@ case view(Int, () -> AnyView)
             return .str(self.strVal)
         }
 
+        // MotionValue fallback methods (get, set, on, onChange, stop) on derived/primitive motion values
+        switch method {
+        case "get": return self
+        case "getVelocity": return .num(0)
+        case "set", "jump", "stop", "cancel", "destroy", "clearListeners": return .null
+        case "on", "onChange": return AgVal.noopFn
+        default: break
+        }
+
         // String methods
         let s = self.strVal
         switch method {
@@ -1674,18 +1879,18 @@ private func _agResolveNext(_ cur: AgVal, _ nextOrFn: AgVal) -> AgVal {
 
 // MARK: - Optical Iris Mask, CSS ClipPath, & SVG Vector Engine
 
-private struct AgInvertedIrisShape: Shape {
+private struct AgInvertedIrisShape: Shape, Animatable {
     var cxPct: CGFloat
     var cyPct: CGFloat
     var radiusVal: CGFloat
     var isPct: Bool
 
-    var animatableData: AnimatablePair<AnimatablePair<CGFloat, CGFloat>, CGFloat> {
-        get { AnimatablePair(AnimatablePair(cxPct, cyPct), radiusVal) }
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(cxPct, AnimatablePair(cyPct, radiusVal)) }
         set {
-            cxPct = newValue.first.first
-            cyPct = newValue.first.second
-            radiusVal = newValue.second
+            cxPct = newValue.first
+            cyPct = newValue.second.first
+            radiusVal = newValue.second.second
         }
     }
 
@@ -1722,47 +1927,133 @@ private func _agEvalCssDim(_ raw: String, span: CGFloat) -> CGFloat {
     return 0
 }
 
-private struct AgCssClipShape: Shape {
-    var spec: String
+private func _agParseCssLinearDim(_ raw: String) -> (pct: CGFloat, px: CGFloat) {
+    let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    if s.hasPrefix("calc(") && s.hasSuffix(")") {
+        let inner = s.dropFirst(5).dropLast().trimmingCharacters(in: .whitespaces)
+        if let minusRange = inner.range(of: " - ") {
+            let l = _agParseCssLinearDim(String(inner[..<minusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[minusRange.upperBound...]))
+            return (l.pct - r.pct, l.px - r.px)
+        }
+        if let plusRange = inner.range(of: " + ") {
+            let l = _agParseCssLinearDim(String(inner[..<plusRange.lowerBound]))
+            let r = _agParseCssLinearDim(String(inner[plusRange.upperBound...]))
+            return (l.pct + r.pct, l.px + r.px)
+        }
+    }
+    if s.hasSuffix("%"), let v = Double(s.dropLast()) { return (CGFloat(v), 0) }
+    if s.hasSuffix("px"), let v = Double(s.dropLast(2)) { return (0, CGFloat(v)) }
+    if let v = Double(s) { return (0, CGFloat(v)) }
+    return (0, 0)
+}
 
-    func path(in rect: CGRect) -> Path {
+private struct AgCssClipShape: Shape, Animatable {
+    private enum Mode { case circle, inset, polygon, full }
+    private var mode: Mode
+    private var rawSpec: String
+    var a0: CGFloat = 0
+    var a1: CGFloat = 0
+    var a2: CGFloat = 0
+    var a3: CGFloat = 0
+    var b0: CGFloat = 0
+    var b1: CGFloat = 0
+    var b2: CGFloat = 0
+    var b3: CGFloat = 0
+    private var cornerRadius: CGFloat = 0
+
+    typealias Pair2 = AnimatablePair<CGFloat, CGFloat>
+    typealias Pair4 = AnimatablePair<Pair2, Pair2>
+
+    var animatableData: AnimatablePair<Pair4, Pair4> {
+        get {
+            AnimatablePair(
+            AnimatablePair(AnimatablePair(a0, a1), AnimatablePair(a2, a3)),
+            AnimatablePair(AnimatablePair(b0, b1), AnimatablePair(b2, b3))
+            )
+        }
+        set {
+            a0 = newValue.first.first.first
+            a1 = newValue.first.first.second
+            a2 = newValue.first.second.first
+            a3 = newValue.first.second.second
+            b0 = newValue.second.first.first
+            b1 = newValue.second.first.second
+            b2 = newValue.second.second.first
+            b3 = newValue.second.second.second
+        }
+    }
+
+    init(spec: String) {
+        self.rawSpec = spec
         let trimmed = spec.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("circle(") && trimmed.hasSuffix(")") {
+            self.mode = .circle
             let inner = String(trimmed.dropFirst(7).dropLast())
             let parts = inner.components(separatedBy: " at ")
             let rTok = parts.first?.trimmingCharacters(in: .whitespaces) ?? "50%"
-            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
-            let r = _agEvalCssDim(rTok, span: refDiag)
-            var cx = rect.midX
-            var cy = rect.midY
+            let rd = _agParseCssLinearDim(rTok)
+            self.a0 = rd.pct; self.a1 = rd.px
+            var cxDim: (pct: CGFloat, px: CGFloat) = (50, 0)
+            var cyDim: (pct: CGFloat, px: CGFloat) = (50, 0)
             if parts.count > 1 {
                 let coords = _agSplitCssTokens(parts[1])
-                if coords.count >= 1 { cx = rect.minX + _agEvalCssDim(coords[0], span: rect.width) }
-                if coords.count >= 2 { cy = rect.minY + _agEvalCssDim(coords[1], span: rect.height) }
+                if coords.count >= 1 { cxDim = _agParseCssLinearDim(coords[0]) }
+                if coords.count >= 2 { cyDim = _agParseCssLinearDim(coords[1]) }
             }
+            self.a2 = cxDim.pct; self.a3 = cxDim.px
+            self.b0 = cyDim.pct; self.b1 = cyDim.px
+        } else if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
+            self.mode = .inset
+            let inner = String(trimmed.dropFirst(6).dropLast())
+            let roundParts = inner.components(separatedBy: "round")
+            let beforeRound = roundParts.first ?? inner
+            if roundParts.count > 1 {
+                let cr = _agParseCssLinearDim(roundParts[1])
+                self.cornerRadius = cr.px
+            }
+            let toks = _agSplitCssTokens(beforeRound)
+            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
+            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            self.a0 = td.pct; self.a1 = td.px
+            self.a2 = rd.pct; self.a3 = rd.px
+            self.b0 = bd.pct; self.b1 = bd.px
+            self.b2 = ld.pct; self.b3 = ld.px
+        } else if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            self.mode = .polygon
+        } else {
+            self.mode = .full
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        switch mode {
+        case .circle:
+            let refDiag = hypot(rect.width, rect.height) / sqrt(2.0)
+            let r = refDiag * (a0 / 100.0) + a1
+            let cx = rect.minX + rect.width * (a2 / 100.0) + a3
+            let cy = rect.minY + rect.height * (b0 / 100.0) + b1
             var p = Path()
             if r > 0.1 {
                 p.addEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2.0, height: r * 2.0))
             }
             return p
-        }
-        if trimmed.hasPrefix("inset(") && trimmed.hasSuffix(")") {
-            let inner = String(trimmed.dropFirst(6).dropLast())
-            let beforeRound = inner.components(separatedBy: "round").first ?? inner
-            let toks = _agSplitCssTokens(beforeRound)
-            let t = toks.count >= 1 ? _agEvalCssDim(toks[0], span: rect.height) : 0
-            let r = toks.count >= 2 ? _agEvalCssDim(toks[1], span: rect.width) : t
-            let b = toks.count >= 3 ? _agEvalCssDim(toks[2], span: rect.height) : t
-            let l = toks.count >= 4 ? _agEvalCssDim(toks[3], span: rect.width) : r
+        case .inset:
+            let t = rect.height * (a0 / 100.0) + a1
+            let r = rect.width * (a2 / 100.0) + a3
+            let b = rect.height * (b0 / 100.0) + b1
+            let l = rect.width * (b2 / 100.0) + b3
             let sub = CGRect(
             x: rect.minX + l,
             y: rect.minY + t,
             width: Swift.max(0, rect.width - l - r),
             height: Swift.max(0, rect.height - t - b)
             )
-            return Path(sub)
-        }
-        if trimmed.hasPrefix("polygon(") && trimmed.hasSuffix(")") {
+            return cornerRadius > 0 ? Path(roundedRect: sub, cornerRadius: cornerRadius) : Path(sub)
+        case .polygon:
+            let trimmed = rawSpec.trimmingCharacters(in: .whitespacesAndNewlines)
             let inner = String(trimmed.dropFirst(8).dropLast())
             let pairs = inner.components(separatedBy: ",")
             var p = Path()
@@ -1777,8 +2068,9 @@ private struct AgCssClipShape: Shape {
             }
             if started { p.closeSubpath() }
             return p
+        case .full:
+            return Path(rect)
         }
-        return Path(rect)
     }
 }
 
@@ -2049,6 +2341,99 @@ private struct AgLucideIcon: View {
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+}
+
+private struct _AgBlurSwapLabelView: View {
+    let text: String
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Text(text)
+            .id(text)
+            .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 4)), removal: .opacity.combined(with: .offset(y: -4))))
+        }
+        .clipped()
+        .animation(AgentUI.Motion.snappy, value: text)
+    }
+}
+
+private struct _AgCssTransformModifier: ViewModifier {
+    var spec: String
+    var origin: String = "center"
+
+    func body(content: Content) -> some View {
+        let p = Self.parse(spec)
+        let anchor = Self.parseAnchor(origin)
+        content
+        .scaleEffect(x: p.sx, y: p.sy, anchor: anchor)
+        .rotationEffect(.degrees(p.rotZ), anchor: anchor)
+        .rotation3DEffect(.degrees(p.rotX), axis: (x: 1, y: 0, z: 0), anchor: anchor, perspective: 0.5)
+        .rotation3DEffect(.degrees(p.rotY), axis: (x: 0, y: 1, z: 0), anchor: anchor, perspective: 0.5)
+        .offset(x: p.tx, y: p.ty)
+    }
+
+    private static func parseAnchor(_ s: String) -> UnitPoint {
+        let l = s.lowercased()
+        if l.contains("left") && l.contains("top") { return .topLeading }
+        if l.contains("right") && l.contains("top") { return .topTrailing }
+        if l.contains("left") && l.contains("bottom") { return .bottomLeading }
+        if l.contains("right") && l.contains("bottom") { return .bottomTrailing }
+        if l.contains("left") || l.hasPrefix("0 ") || l == "0" { return .leading }
+        if l.contains("right") || l.hasPrefix("100%") { return .trailing }
+        if l.contains("top") { return .top }
+        if l.contains("bottom") { return .bottom }
+        return .center
+    }
+
+    private static func parseScalar(_ tok: String) -> (val: Double, isPct: Bool) {
+        let t = tok.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.hasSuffix("%"), let v = Double(t.dropLast()) { return (v, true) }
+        if t.hasSuffix("deg"), let v = Double(t.dropLast(3)) { return (v, false) }
+        if t.hasSuffix("px"), let v = Double(t.dropLast(2)) { return (v, false) }
+        return (Double(t) ?? 0, false)
+    }
+
+    private static func parse(_ s: String) -> (tx: CGFloat, ty: CGFloat, sx: CGFloat, sy: CGFloat, rotZ: Double, rotX: Double, rotY: Double) {
+        var tx: CGFloat = 0, ty: CGFloat = 0
+        var sx: CGFloat = 1, sy: CGFloat = 1
+        var rotZ: Double = 0, rotX: Double = 0, rotY: Double = 0
+        var rest = s[...]
+        while let openIdx = rest.firstIndex(of: "("),
+        let closeIdx = rest[openIdx...].firstIndex(of: ")") {
+            let fnName = rest[..<openIdx].trimmingCharacters(in: .whitespacesAndNewlines).split(whereSeparator: { $0.isWhitespace }).last.map(String.init) ?? ""
+            let argsStr = String(rest[rest.index(after: openIdx)..<closeIdx])
+            let args = argsStr.split(separator: ",").map { parseScalar(String($0)) }
+            switch fnName {
+            case "translate3d", "translate":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+                if args.count >= 2, !args[1].isPct { ty += CGFloat(args[1].val) }
+            case "translateX":
+                if let a0 = args.first, !a0.isPct { tx += CGFloat(a0.val) }
+            case "translateY":
+                if let a0 = args.first, !a0.isPct { ty += CGFloat(a0.val) }
+            case "scale":
+                if let a0 = args.first {
+                    let v0 = CGFloat(a0.isPct ? a0.val / 100.0 : a0.val)
+                    sx *= v0
+                    sy *= args.count >= 2 ? CGFloat(args[1].isPct ? args[1].val / 100.0 : args[1].val) : v0
+                }
+            case "scaleX":
+                if let a0 = args.first { sx *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "scaleY":
+                if let a0 = args.first { sy *= CGFloat(a0.isPct ? a0.val / 100.0 : a0.val) }
+            case "rotate", "rotateZ":
+                if let a0 = args.first { rotZ += a0.val }
+            case "rotateX":
+                if let a0 = args.first { rotX += a0.val }
+            case "rotateY":
+                if let a0 = args.first { rotY += a0.val }
+            default:
+                break
+            }
+            rest = rest[rest.index(after: closeIdx)...]
+        }
+        return (tx, ty, sx, sy, rotZ, rotX, rotY)
     }
 }
 

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -904,6 +1037,92 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 const __RnGrid: React.FC<{
   cols: number;
   classStr?: string;
@@ -1082,7 +1301,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_ZERO_BOUNCE = { type: "spring" as const, ...tokens.springs.zeroBounce };
 
@@ -1148,7 +1366,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1174,22 +1392,65 @@ const Button: React.FC<{
   );
 };
 
-const AnimatedCount: React.FC<{ value: number; suffix?: string; className?: string }> = ({ value, suffix = '', className }) => {
+const AnimatedCount: React.FC<{
+  value: number;
+  suffix?: string;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, suffix = '', className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value) ? Number(value).toLocaleString('en-US') : String(value);
+  const fracDigits = (() => {
+    if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+    const parts = String(value).split('.');
+    return parts[1] ? Math.min(4, parts[1].length) : 0;
+  })();
+  const sample = fracDigits === 0 ? Math.round(rolling) : Number(rolling.toFixed(fracDigits));
+  const formatted = Number.isFinite(sample)
+    ? sample.toLocaleString('en-US', {
+        minimumFractionDigits: fracDigits,
+        maximumFractionDigits: fracDigits,
+      })
+    : String(value);
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}{suffix}
     </Text>
   );
 };
 
-const ShimmerText: React.FC<{ children?: React.ReactNode; active?: boolean; className?: string }> = ({ children, active = true, className }) => {
+const ShimmerText: React.FC<{
+  children?: React.ReactNode;
+  active?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ children, active = true, className, __inheritCls }) => {
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const col = active ? tokens.colors.blueText : tokens.colors.fgMuted;
+  const arr = React.Children.toArray(children);
+  const isScalarOnly = arr.every((c) => typeof c === 'string' || typeof c === 'number');
+  if (isScalarOnly) {
+    return (
+      <Text style={[{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle]}>
+        {children}
+      </Text>
+    );
+  }
   return (
-    <Text style={[{ color: active ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}>
-      {children}
-    </Text>
+    <__RnColorCtx.Provider value={col}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center' }, tw.viewStyle]}>
+        {__rnTextWrap(children, [{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle])}
+      </View>
+    </__RnColorCtx.Provider>
   );
 };
 
@@ -1418,6 +1679,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
   useEffect(() => {
     if (state !== 'running' || isRestarting) return;
     const id = setInterval(() => {
+      if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       setUptimeSec((s) => s + 1);
     }, 1000);
     return () => clearInterval(id);
@@ -1427,6 +1689,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
   useEffect(() => {
     if (state !== 'running' || isRestarting) return;
     const id = setInterval(() => {
+      if (typeof ((globalThis as any).document) !== 'undefined' && ((globalThis as any).document).hidden) return;
       const idx = poolIndex.current % STREAM_POOL.length;
       poolIndex.current += 1;
       const sample = STREAM_POOL[idx];
@@ -1558,30 +1821,30 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
 <PopoverContent align="end"><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mb-2 text-[11px] font-medium text-[var(--fg)]"])}>
                 Sandbox Network Policy
               </Text>
-<View style={__tw("flex flex-col gap-1.5").viewStyle}><Pressable accessibilityRole="button" onPress={() => __callRnHandler(() => selectPolicy('locked'), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+<View style={__tw("flex flex-col gap-1.5").viewStyle}><Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(() => selectPolicy('locked'), __synthRnEvent(e))} style={__tw(cn(
                     'flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150',
                     policy === 'locked'
                       ? 'bg-emerald-500/[0.09] text-[var(--fg)] shadow-[inset_0_0_0_1px_rgba(16,185,129,0.28)]'
                       : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
-                  )).viewStyle}><View style={__tw("flex items-center gap-1.5 text-[11.5px] font-medium").viewStyle}><Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"]} />
+                  )).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-1.5 text-[11.5px] font-medium").viewStyle]}><Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"])}>Egress locked</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-0.5 text-[10.5px] text-[var(--fg-subtle)]"])}>
                     Air-gapped container · zero external sockets
                   </Text></Pressable>
-<Pressable accessibilityRole="button" onPress={() => __callRnHandler(() => selectPolicy('allowlisted'), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+<Pressable accessibilityRole="button" onPress={(e) => __callRnHandler(() => selectPolicy('allowlisted'), __synthRnEvent(e))} style={__tw(cn(
                     'flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150',
                     policy === 'allowlisted'
                       ? 'bg-amber-500/[0.1] text-[var(--fg)] shadow-[inset_0_0_0_1px_rgba(245,158,11,0.3)]'
                       : 'bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
-                  )).viewStyle}><View style={__tw("flex items-center gap-1.5 text-[11.5px] font-medium").viewStyle}><Globe className="h-3 w-3 text-amber-600 dark:text-amber-400" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"]} />
+                  )).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-1.5 text-[11.5px] font-medium").viewStyle]}><Globe className="h-3 w-3 text-amber-600 dark:text-amber-400" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[11.5px] font-medium"])}>Allowlisted</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code mt-0.5 text-[10px] text-[var(--fg-subtle)]"])}>
                     {ALLOWLIST_HOSTS.join(', ')}
                   </Text></Pressable></View></PopoverContent></Popover></View>
-<__RnGrid cols={2} classStr={"mb-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"}><View style={__tw("rounded-[10px] bg-[var(--surface-subtle)] px-3.5 py-2.5 shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between text-[11.5px]").viewStyle}><View style={__tw("flex items-center gap-1.5 font-medium text-[var(--fg-muted)]").viewStyle}><Cpu className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"]} />
+<__RnGrid cols={2} classStr={"mb-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"}><View style={__tw("rounded-[10px] bg-[var(--surface-subtle)] px-3.5 py-2.5 shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between text-[11.5px]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-1.5 font-medium text-[var(--fg-muted)]").viewStyle]}><Cpu className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"])}>CPU</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "font-mono-num text-[12px] font-medium text-[var(--fg)]"])}>
-                <AnimatedCount value={cpuPct} suffix="%" />
+                <AnimatedCount value={cpuPct} suffix="%" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "font-mono-num text-[12px] font-medium text-[var(--fg)]"]} />
               </Text></View>
 <View style={__tw("mt-2 h-[5px] overflow-hidden rounded-full bg-[var(--surface-muted)]").viewStyle}><View style={__tw(cn(
                   'h-full rounded-full transition-colors duration-200',
@@ -1595,10 +1858,10 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-1.5 flex items-center justify-between text-[10px] text-[var(--fg-subtle)]", "font-mono-num"])}>
                 {state === 'running' ? 'throttled 0%' : 'idle'}
               </Text></View></View>
-<View style={__tw("rounded-[10px] bg-[var(--surface-subtle)] px-3.5 py-2.5 shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between text-[11.5px]").viewStyle}><View style={__tw("flex items-center gap-1.5 font-medium text-[var(--fg-muted)]").viewStyle}><HardDrive className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"]} />
+<View style={__tw("rounded-[10px] bg-[var(--surface-subtle)] px-3.5 py-2.5 shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between text-[11.5px]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-1.5 font-medium text-[var(--fg-muted)]").viewStyle]}><HardDrive className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "flex items-center gap-1.5 font-medium text-[var(--fg-muted)]"])}>Memory</Text></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "font-mono-num text-[12px] font-medium text-[var(--fg)]"])}>
-                <AnimatedCount value={ramMb} suffix=" MB" />
+                <AnimatedCount value={ramMb} suffix=" MB" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center justify-between text-[11.5px]", "font-mono-num text-[12px] font-medium text-[var(--fg)]"]} />
               </Text></View>
 <View style={__tw("mt-2 h-[5px] overflow-hidden rounded-full bg-[var(--surface-muted)]").viewStyle}><View style={__tw(cn(
                   'h-full rounded-full transition-colors duration-200',
@@ -1608,9 +1871,9 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
                 ), undefined, { width: `${ramPct}%` }).viewStyle} /></View>
 <View style={__tw("mt-1.5 flex items-center justify-between text-[10px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-1.5 flex items-center justify-between text-[10px] text-[var(--fg-subtle)]"])}>{RAM_LIMIT_MB} MB cap</Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "mt-1.5 flex items-center justify-between text-[10px] text-[var(--fg-subtle)]", "font-mono-num"])}>{ramPct}% allocated</Text></View></View></__RnGrid>
-<View style={__tw("overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between border-b border-[var(--hairline)] px-3 py-1.5").viewStyle}><View style={__tw("flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--fg-muted)]").viewStyle}><Terminal className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--fg-muted)]"]} />
+<View style={__tw("overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]").viewStyle}><View style={__tw("flex items-center justify-between border-b border-[var(--hairline)] px-3 py-1.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--fg-muted)]").viewStyle]}><Terminal className="h-3 w-3 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--fg-muted)]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--fg-muted)]"])}>stdout</Text></View>
-<View style={__tw("flex items-center gap-2").viewStyle}><View style={__tw("font-mono-num text-[10px]").viewStyle}>{(state === 'running' && !isRestarting ? <ShimmerText active>streaming</ShimmerText> : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[10px]", "text-[var(--fg-subtle)]"])}>
+<View style={__tw("flex items-center gap-2").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num text-[10px]").viewStyle]}>{(state === 'running' && !isRestarting ? <ShimmerText active __inheritCls={[cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[10px]"]}>streaming</ShimmerText> : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num text-[10px]", "text-[var(--fg-subtle)]"])}>
                     {isRestarting ? 'restarting' : 'paused'}
                   </Text>)}</View>
 <CopyMorphButton text={stdoutText} label="Copy" copiedLabel="Copied" size="xs" /></View></View>
@@ -1619,8 +1882,8 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
                     opacity: 1,
                     y: 0,
                     transition: { duration: 0.16, ease: EASE_OUT_FAST },
-                  }).viewStyle}><View style={__tw("font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]").viewStyle}>{__rnTextWrap(line.ts, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", "font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]"]))}</View>
-<View style={__tw(cn(
+                  }).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]").viewStyle]}>{__rnTextWrap(line.ts, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", "font-mono-num shrink-0 text-[10px] text-[var(--fg-subtle)]"]))}</View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                       'shrink-0 text-[10px] font-medium',
                       line.tag === 'ok'
                         ? 'text-emerald-600 dark:text-emerald-400'
@@ -1629,7 +1892,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
                           : line.tag === 'net'
                             ? 'text-amber-600 dark:text-amber-400'
                             : 'text-[var(--fg-subtle)]'
-                    )).viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", cn(
+                    )).viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", cn(
                       'shrink-0 text-[10px] font-medium',
                       line.tag === 'ok'
                         ? 'text-emerald-600 dark:text-emerald-400'
@@ -1659,7 +1922,7 @@ export const AgentSandbox: React.FC<{ className?: string }> = ({ className }) =>
                             ? 'text-amber-600 dark:text-amber-400'
                             : 'text-[var(--fg-subtle)]'
                     )])}>]</Text></View>
-<View style={__tw("min-w-0 break-words text-[var(--fg-muted)]").viewStyle}>{__rnTextWrap(line.text, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", "min-w-0 break-words text-[var(--fg-muted)]"]))}</View></View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("min-w-0 break-words text-[var(--fg-muted)]").viewStyle]}>{__rnTextWrap(line.text, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-code max-h-[156px] overflow-y-auto px-3 py-2.5 text-[11px] leading-[1.6]", "min-w-0 break-words text-[var(--fg-muted)]"]))}</View></View>
               ))}</AnimatePresence></View></View></SurfaceFrame></LayoutGroup>
   );
 };

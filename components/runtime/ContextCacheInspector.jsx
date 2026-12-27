@@ -32,6 +32,8 @@ export const ContextCacheInspector = ({ className }) => {
         if (cachedPrefixCount === 0 || isWarming)
             return;
         const id = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setTtlSec((s) => (s > 1 ? s - 1 : 300));
         }, 1000);
         return () => window.clearInterval(id);

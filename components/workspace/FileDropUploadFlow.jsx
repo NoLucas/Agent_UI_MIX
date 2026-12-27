@@ -74,6 +74,8 @@ export const FileDropUploadFlow = ({ className }) => {
         const stepTickMs = 90;
         const stepIncrement = Math.max(5, Math.min(14, Math.round(135 / Math.sqrt(Math.max(40, sizeKb)))));
         const timerId = window.setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden)
+                return;
             setFiles((prev) => prev.map((item) => {
                 if (item.id !== id)
                     return item;
@@ -256,7 +258,7 @@ export const FileDropUploadFlow = ({ className }) => {
                       {/* Shadow-Safe FoldPanel Progress Hairline */}
                       <FoldPanel open={isUploading}>
                         <div className="mt-2 h-[3.5px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                          <motion.div className="h-full rounded-full bg-sky-500/85" initial={{ width: '4%' }} animate={{ width: `${file.progress}%` }} transition={{ duration: 0.12, ease: 'linear' }}/>
+                          <motion.div className="h-full rounded-full bg-sky-500/85" initial={{ width: '4%' }} animate={{ width: `${file.progress}%` }} transition={{ duration: 0.12, ease: EASE_OUT_FAST }}/>
                         </div>
                       </FoldPanel>
                     </motion.div>);

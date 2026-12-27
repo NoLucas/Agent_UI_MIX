@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -814,15 +947,86 @@ const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }
 
 const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
-const BlurSwapLabel: React.FC<{ text: string; shimmer?: boolean; className?: string }> = ({ text, shimmer, className }) => {
+const BlurSwapLabel: React.FC<{
+  text: string;
+  shimmer?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ text, shimmer = false, className, __inheritCls }) => {
+  const ctxColor = React.useContext(__RnColorCtx);
+  const [current, setCurrent] = useState<string>(text);
+  const [prev, setPrev] = useState<string | null>(null);
+  const swapProgress = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (text === current) return undefined;
+    setPrev(current);
+    setCurrent(text);
+    swapProgress.setValue(0);
+    const anim = Animated.timing(swapProgress, {
+      toValue: 1,
+      duration: 240,
+      easing: tokens.easings.silky,
+      useNativeDriver: true,
+    });
+    anim.start(({ finished }) => {
+      if (finished) setPrev(null);
+    });
+    return () => anim.stop();
+  }, [text, current, swapProgress]);
+
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const enterTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [5, 0],
+  });
+  const exitOpacity = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
+  });
+  const exitTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  });
+  const baseColor =
+    shimmer
+      ? tokens.colors.blueText
+      : ctxColor && ctxColor !== tokens.colors.fg
+        ? ctxColor
+        : tokens.colors.fgMuted;
+  const resolvedTextStyle: StyleProp<TextStyle> = [
+    { fontSize: 11.5, color: baseColor },
+    inhTw ? inhTw.textStyle : null,
+    tw.textStyle,
+    shimmer ? { color: tokens.colors.blueText } : null,
+  ];
+
   return (
-    <Text
-      numberOfLines={1}
-      style={[{ fontSize: 11.5, color: shimmer ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}
-    >
-      {text}
-    </Text>
+    <View style={[{ position: 'relative', overflow: 'hidden', justifyContent: 'center' }, tw.viewStyle]}>
+      <Animated.View style={{ opacity: swapProgress, transform: [{ translateY: enterTranslateY }] }}>
+        <Text numberOfLines={1} style={resolvedTextStyle}>
+          {current}
+        </Text>
+      </Animated.View>
+      {prev !== null ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              justifyContent: 'center',
+              opacity: exitOpacity,
+              transform: [{ translateY: exitTranslateY }],
+            },
+          ]}
+        >
+          <Text numberOfLines={1} style={resolvedTextStyle}>
+            {prev}
+          </Text>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 };
 
@@ -1020,25 +1224,23 @@ export const CopyableCodeBlock: React.FC<{ className?: string }> = ({ className 
 <View accessibilityLabel={"CLI package runner"} accessibilityRole="tablist" style={__tw("inline-flex items-center rounded-[8px] bg-[var(--chart-tile)] p-[2px]").viewStyle}>{SNIPPETS.map((snippet) => {
                 const isActive = snippet.id === activeRunner;
                 return (
-                  <Pressable key={snippet.id} accessibilityRole="tab" onPress={() => __callRnHandler(() => setActiveRunner(snippet.id), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                  <Pressable key={snippet.id} accessibilityRole="tab" onPress={(e) => __callRnHandler(() => setActiveRunner(snippet.id), __synthRnEvent(e))} style={__tw(cn(
                       'font-mono-code relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                       isActive
                         ? 'text-[var(--fg)]'
                         : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
                     )).viewStyle}>{(Boolean(isActive) && <View style={__tw("absolute inset-0 rounded-[6px] bg-[var(--surface)] shadow-[var(--shadow-hairline)]").viewStyle} />)}
-<View style={__tw("relative z-10").viewStyle}>{__rnTextWrap(snippet.label, __twText([cn('surface-frame flex flex-col p-4', className), "relative z-10"]))}</View></Pressable>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10").viewStyle]}>{__rnTextWrap(snippet.label, __twText([cn('surface-frame flex flex-col p-4', className), "relative z-10"]))}</View></Pressable>
                 );
               })}</View></View>
 <CopyMorphButton key={activeRunner} text={rawText} label="Copy" copiedLabel="Copied" size="sm" className="min-w-[76px] justify-center rounded-[7px] bg-[var(--surface-subtle)] px-2.5 ring-[0.5px] ring-[var(--hairline-strong)]" /></View>
 <SurfaceInset style={__tw("surface-inset overflow-hidden").viewStyle}><View style={__tw("overflow-x-auto py-3").viewStyle}><AnimatePresence mode="wait" initial={false}><View key={current.id} style={__tw("font-mono-code min-w-max text-[12px] leading-[1.68]", undefined, { opacity: 1, y: 0, transition: TRANSITION_ENTER }).viewStyle}>{current.lines.map((tokens, idx) => (
-                  <View key={idx} style={__tw("group flex items-baseline px-3 transition-colors duration-100 hover:bg-[var(--surface-hover)]/70").viewStyle}><View style={__tw("font-mono-num mr-3.5 inline-block w-4 shrink-0 border-r border-[var(--hairline)] pr-3 text-right text-[11px] text-[var(--fg-subtle)]/75 select-none").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-4', className), "font-mono-code min-w-max text-[12px] leading-[1.68]", "font-mono-num mr-3.5 inline-block w-4 shrink-0 border-r border-[var(--hairline)] pr-3 text-right text-[11px] text-[var(--fg-subtle)]/75 select-none"])}>{idx + 1}</Text></View>
-<View style={__tw("whitespace-pre").viewStyle}>{tokens.map((tok, tokenIdx) => (
-                        <View key={tokenIdx} style={__tw(TOKEN_TONE_CLASS[tok.tone ?? 'plain']).viewStyle}>{__rnTextWrap(tok.text, __twText([cn('surface-frame flex flex-col p-4', className), "font-mono-code min-w-max text-[12px] leading-[1.68]", TOKEN_TONE_CLASS[tok.tone ?? 'plain']]))}</View>
+                  <View key={idx} style={__tw("group flex items-baseline px-3 transition-colors duration-100 hover:bg-[var(--surface-hover)]/70").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num mr-3.5 inline-block w-4 shrink-0 border-r border-[var(--hairline)] pr-3 text-right text-[11px] text-[var(--fg-subtle)]/75 select-none").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-4', className), "font-mono-code min-w-max text-[12px] leading-[1.68]", "font-mono-num mr-3.5 inline-block w-4 shrink-0 border-r border-[var(--hairline)] pr-3 text-right text-[11px] text-[var(--fg-subtle)]/75 select-none"])}>{idx + 1}</Text></View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("whitespace-pre").viewStyle]}>{tokens.map((tok, tokenIdx) => (
+                        <View key={tokenIdx} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(TOKEN_TONE_CLASS[tok.tone ?? 'plain']).viewStyle]}>{__rnTextWrap(tok.text, __twText([cn('surface-frame flex flex-col p-4', className), "font-mono-code min-w-max text-[12px] leading-[1.68]", TOKEN_TONE_CLASS[tok.tone ?? 'plain']]))}</View>
                       ))}</View></View>
                 ))}</View></AnimatePresence></View>
-<View style={__tw("flex items-center justify-between border-t border-[var(--hairline)] px-3.5 py-1.5 text-[10.5px] text-[var(--fg-subtle)]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-4', className), "flex items-center justify-between border-t border-[var(--hairline)] px-3.5 py-1.5 text-[10.5px] text-[var(--fg-subtle)]", "font-mono-code"])}>
-              <BlurSwapLabel text={`${current.shell} · quickstart`} />
-            </Text>
+<View style={__tw("flex items-center justify-between border-t border-[var(--hairline)] px-3.5 py-1.5 text-[10.5px] text-[var(--fg-subtle)]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-code").viewStyle]}><BlurSwapLabel text={`${current.shell} · quickstart`} __inheritCls={[cn('surface-frame flex flex-col p-4', className), "flex items-center justify-between border-t border-[var(--hairline)] px-3.5 py-1.5 text-[10.5px] text-[var(--fg-subtle)]", "font-mono-code"]} /></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-4', className), "flex items-center justify-between border-t border-[var(--hairline)] px-3.5 py-1.5 text-[10.5px] text-[var(--fg-subtle)]", "font-mono-num"])}>
               {current.lines.length} lines · {rawText.length} B
             </Text></View></SurfaceInset></SurfaceFrame></LayoutGroup>

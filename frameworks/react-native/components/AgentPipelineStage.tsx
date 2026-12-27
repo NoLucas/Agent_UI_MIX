@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -1032,7 +1165,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SPRING_CRISP = { type: "spring" as const, ...tokens.springs.snappy };
 
@@ -1098,7 +1230,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1124,24 +1256,113 @@ const Button: React.FC<{
   );
 };
 
-const BlurSwapLabel: React.FC<{ text: string; shimmer?: boolean; className?: string }> = ({ text, shimmer, className }) => {
+const BlurSwapLabel: React.FC<{
+  text: string;
+  shimmer?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ text, shimmer = false, className, __inheritCls }) => {
+  const ctxColor = React.useContext(__RnColorCtx);
+  const [current, setCurrent] = useState<string>(text);
+  const [prev, setPrev] = useState<string | null>(null);
+  const swapProgress = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (text === current) return undefined;
+    setPrev(current);
+    setCurrent(text);
+    swapProgress.setValue(0);
+    const anim = Animated.timing(swapProgress, {
+      toValue: 1,
+      duration: 240,
+      easing: tokens.easings.silky,
+      useNativeDriver: true,
+    });
+    anim.start(({ finished }) => {
+      if (finished) setPrev(null);
+    });
+    return () => anim.stop();
+  }, [text, current, swapProgress]);
+
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const enterTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [5, 0],
+  });
+  const exitOpacity = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
+  });
+  const exitTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  });
+  const baseColor =
+    shimmer
+      ? tokens.colors.blueText
+      : ctxColor && ctxColor !== tokens.colors.fg
+        ? ctxColor
+        : tokens.colors.fgMuted;
+  const resolvedTextStyle: StyleProp<TextStyle> = [
+    { fontSize: 11.5, color: baseColor },
+    inhTw ? inhTw.textStyle : null,
+    tw.textStyle,
+    shimmer ? { color: tokens.colors.blueText } : null,
+  ];
+
   return (
-    <Text
-      numberOfLines={1}
-      style={[{ fontSize: 11.5, color: shimmer ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}
-    >
-      {text}
-    </Text>
+    <View style={[{ position: 'relative', overflow: 'hidden', justifyContent: 'center' }, tw.viewStyle]}>
+      <Animated.View style={{ opacity: swapProgress, transform: [{ translateY: enterTranslateY }] }}>
+        <Text numberOfLines={1} style={resolvedTextStyle}>
+          {current}
+        </Text>
+      </Animated.View>
+      {prev !== null ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              justifyContent: 'center',
+              opacity: exitOpacity,
+              transform: [{ translateY: exitTranslateY }],
+            },
+          ]}
+        >
+          <Text numberOfLines={1} style={resolvedTextStyle}>
+            {prev}
+          </Text>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 };
 
-const ShimmerText: React.FC<{ children?: React.ReactNode; active?: boolean; className?: string }> = ({ children, active = true, className }) => {
+const ShimmerText: React.FC<{
+  children?: React.ReactNode;
+  active?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ children, active = true, className, __inheritCls }) => {
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const col = active ? tokens.colors.blueText : tokens.colors.fgMuted;
+  const arr = React.Children.toArray(children);
+  const isScalarOnly = arr.every((c) => typeof c === 'string' || typeof c === 'number');
+  if (isScalarOnly) {
+    return (
+      <Text style={[{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle]}>
+        {children}
+      </Text>
+    );
+  }
   return (
-    <Text style={[{ color: active ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}>
-      {children}
-    </Text>
+    <__RnColorCtx.Provider value={col}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center' }, tw.viewStyle]}>
+        {__rnTextWrap(children, [{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle])}
+      </View>
+    </__RnColorCtx.Provider>
   );
 };
 
@@ -1360,7 +1581,7 @@ export const AgentPipelineStage: React.FC<{ className?: string }> = ({ className
   };
 
   const current = PIPELINE_STAGES[activeIdx];
-  const progressRatio = completedAll ? 1 : activeIdx / (PIPELINE_STAGES.length - 1);
+  const progressRatio = completedAll ? 1 : activeIdx / Math.max(1, PIPELINE_STAGES.length - 1);
   const currentStatus: AgentNodeStatus = completedAll ? 'done' : 'running';
 
   return (
@@ -1368,12 +1589,10 @@ export const AgentPipelineStage: React.FC<{ className?: string }> = ({ className
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[13px] font-medium tracking-[-0.01em] text-[var(--fg)]"])}>
               Agent Pipeline
             </Text>
-<Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11.5px] text-[var(--fg-subtle)]"])}>
-              ·{' '}
-              <BlurSwapLabel text={completedAll
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("text-[11.5px] text-[var(--fg-subtle)]").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[11.5px] text-[var(--fg-subtle)]"])}>·{' '}</Text>
+<BlurSwapLabel text={completedAll
                     ? '5/5 deployed'
-                    : `Stage ${activeIdx + 1}/${PIPELINE_STAGES.length} · ${current.label}`} shimmer={!completedAll} className="text-[11.5px]" />
-            </Text></View>
+                    : `Stage ${activeIdx + 1}/${PIPELINE_STAGES.length} · ${current.label}`} shimmer={!completedAll} className="text-[11.5px]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "text-[11.5px] text-[var(--fg-subtle)]"]} /></View></View>
 <View style={__tw("flex items-center gap-1.5").viewStyle}>{(Boolean(!completedAll) && <Button size="xs" variant="sky" onClick={advanceStage}>{(activeIdx === PIPELINE_STAGES.length - 1 ? <Text style={__twText("text-[12px] font-medium")}>{'Promote Prod'}</Text> : <Text style={__twText("text-[12px] font-medium")}>{'Advance stage'}</Text>)}
 <ArrowRight className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} /></Button>)}
 <Button size="xs" variant="ghost" onClick={replay}><RotateCcw className="h-3 w-3" __inheritCls={cn('surface-frame flex flex-col p-5', className)} />
@@ -1387,21 +1606,24 @@ export const AgentPipelineStage: React.FC<{ className?: string }> = ({ className
               const isActive = !completedAll && idx === activeIdx;
 
               return (
-                <Pressable key={stage.id} accessibilityRole="button" onPress={() => __callRnHandler(() => selectStage(idx), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} style={__tw(cn(
+                <Pressable key={stage.id} accessibilityRole="button" onPress={(e) => __callRnHandler(() => selectStage(idx), __synthRnEvent(e))} style={__tw(cn(
                     'relative flex cursor-pointer flex-col items-center rounded-[8px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35',
                     isActive
                       ? 'text-[var(--fg)]'
                       : 'text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
                   )).viewStyle}>{(Boolean(isActive) && <View pointerEvents="none" style={__tw("pointer-events-none absolute inset-0 rounded-[8px] bg-[var(--surface-subtle)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.28)]").viewStyle} />)}
-<View style={__tw("relative z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--surface)] ring-2 ring-[var(--surface)]").viewStyle}>{(isDone ? <DrawCheckCircle checked size={18} className="bg-emerald-500 dark:bg-emerald-500" /> : (isActive ? <View style={__tw("flex h-[18px] w-[18px] items-center justify-center rounded-full bg-sky-500/12 text-sky-600 dark:text-sky-400").viewStyle}><RaySpinner size={12} /></View> : <View style={__tw("flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--surface-muted)]").viewStyle}><View style={__tw("h-1.5 w-1.5 rounded-full bg-zinc-400/70 dark:bg-zinc-600").viewStyle} /></View>))}</View>
-<View style={__tw(cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--surface)] ring-2 ring-[var(--surface)]").viewStyle]}>{(isDone ? <DrawCheckCircle checked size={18} className="bg-emerald-500 dark:bg-emerald-500" /> : (isActive ? <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex h-[18px] w-[18px] items-center justify-center rounded-full bg-sky-500/12 text-sky-600 dark:text-sky-400").viewStyle]}><RaySpinner size={12} /></View> : <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--surface-muted)]").viewStyle]}><View style={__tw("h-1.5 w-1.5 rounded-full bg-zinc-400/70 dark:bg-zinc-600").viewStyle} /></View>))}</View>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                       'relative z-10 mt-1.5 text-[11.5px] font-medium',
                       isActive || isDone ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)]'
-                    )).viewStyle}>{(isActive ? <ShimmerText active>{stage.label}</ShimmerText> : __rnTextWrap(stage.label, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+                    )).viewStyle]}>{(isActive ? <ShimmerText active __inheritCls={[cn('surface-frame flex flex-col p-5', className), cn(
+                      'relative z-10 mt-1.5 text-[11.5px] font-medium',
+                      isActive || isDone ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)]'
+                    )]}>{stage.label}</ShimmerText> : __rnTextWrap(stage.label, __twText([cn('surface-frame flex flex-col p-5', className), cn(
                       'relative z-10 mt-1.5 text-[11.5px] font-medium',
                       isActive || isDone ? 'text-[var(--fg)]' : 'text-[var(--fg-subtle)]'
                     )])))}</View>
-<View style={__tw("font-mono-num relative z-10 text-[10px] text-[var(--fg-subtle)]").viewStyle}>{__rnTextWrap(stage.duration, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num relative z-10 text-[10px] text-[var(--fg-subtle)]"]))}</View></Pressable>
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num relative z-10 text-[10px] text-[var(--fg-subtle)]").viewStyle]}>{__rnTextWrap(stage.duration, __twText([cn('surface-frame flex flex-col p-5', className), "font-mono-num relative z-10 text-[10px] text-[var(--fg-subtle)]"]))}</View></Pressable>
               );
             })}</__RnGrid></View>
 <SurfaceInset style={__tw("surface-inset mt-3.5 overflow-hidden p-3.5").viewStyle}><AnimatePresence mode="wait" initial={false}><View key={`${current.id}-${completedAll ? 'done' : 'active'}`} style={__tw(undefined, undefined, { opacity: 1, x: 0, transition: { duration: 0.2, ease: EASE_OUT_FAST } }).viewStyle}><View style={__tw("flex flex-wrap items-center justify-between gap-2").viewStyle}><View style={__tw("flex items-center gap-2").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "text-[12.5px] font-medium text-[var(--fg)]"])}>
@@ -1414,7 +1636,7 @@ export const AgentPipelineStage: React.FC<{ className?: string }> = ({ className
                 {current.summary}
               </Text>
 <View style={__tw("mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--hairline)] pt-2.5").viewStyle}>{current.artifacts.map((artifact) => (
-                  <View key={artifact.name} style={__tw("inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]").viewStyle}><FileText className="h-2.5 w-2.5 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]"]} />
+                  <View key={artifact.name} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]").viewStyle]}><FileText className="h-2.5 w-2.5 text-[var(--fg-subtle)]" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]"]} />
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]", "font-mono-code text-[var(--fg)]"])}>{artifact.name}</Text>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--surface-muted)] px-2 py-0.5 text-[10.5px]", "font-mono-num text-[10px] text-[var(--fg-subtle)]"])}>
                       {artifact.meta}

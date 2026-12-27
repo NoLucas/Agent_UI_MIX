@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -1022,7 +1155,6 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
@@ -1087,7 +1219,7 @@ const Button: React.FC<{
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);
-          onClick?.({ preventDefault: () => {}, stopPropagation: () => {} });
+          onClick?.(__synthRnEvent(e));
         }}
         style={[
           {
@@ -1113,12 +1245,30 @@ const Button: React.FC<{
   );
 };
 
-const ShimmerText: React.FC<{ children?: React.ReactNode; active?: boolean; className?: string }> = ({ children, active = true, className }) => {
+const ShimmerText: React.FC<{
+  children?: React.ReactNode;
+  active?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ children, active = true, className, __inheritCls }) => {
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const col = active ? tokens.colors.blueText : tokens.colors.fgMuted;
+  const arr = React.Children.toArray(children);
+  const isScalarOnly = arr.every((c) => typeof c === 'string' || typeof c === 'number');
+  if (isScalarOnly) {
+    return (
+      <Text style={[{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle]}>
+        {children}
+      </Text>
+    );
+  }
   return (
-    <Text style={[{ color: active ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}>
-      {children}
-    </Text>
+    <__RnColorCtx.Provider value={col}>
+      <View style={[{ flexDirection: 'row', alignItems: 'center' }, tw.viewStyle]}>
+        {__rnTextWrap(children, [{ color: col }, inhTw ? inhTw.textStyle : null, tw.textStyle])}
+      </View>
+    </__RnColorCtx.Provider>
   );
 };
 
@@ -1393,7 +1543,7 @@ export const KillSwitchBanner: React.FC<{ className?: string }> = ({ className }
               Fleet Kill Switch
             </Text></View>
 <StatusPill status={halted ? 'stopped' : 'running'} /></View>
-<AnimatePresence mode="wait" initial={false}>{(!halted ? <View key={"armed"} style={__tw(undefined, undefined, { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT_FAST } }).viewStyle}><Pressable accessibilityLabel={"Hold to halt 6 agents"} accessibilityRole="button" onPressIn={() => __callRnHandler(handlePointerDown, { preventDefault: () => {}, stopPropagation: () => {} })} onPressOut={() => __callRnHandler(handlePointerUp, { preventDefault: () => {}, stopPropagation: () => {} })} style={__tw(cn(
+<AnimatePresence mode="wait" initial={false}>{(!halted ? <View key={"armed"} style={__tw(undefined, undefined, { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT_FAST } }).viewStyle}><Pressable accessibilityLabel={"Hold to halt 6 agents"} accessibilityRole="button" onPressIn={(e) => __callRnHandler(handlePointerDown, __synthRnEvent(e))} onPressOut={(e) => __callRnHandler(handlePointerUp, __synthRnEvent(e))} style={__tw(cn(
                   'group relative flex h-11 w-full cursor-pointer items-center justify-between overflow-hidden rounded-[8px] px-3.5 text-left select-none outline-none transition-[transform,box-shadow,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-rose-500/40',
                   holding
                     ? 'scale-[0.992] bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.34)]'
@@ -1403,17 +1553,21 @@ export const KillSwitchBanner: React.FC<{ className?: string }> = ({ className }
                     transition: holding ? 'none' : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }).viewStyle} />
 {(Boolean(holding && progress > 0.01) && <View pointerEvents="none" style={__tw("pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-rose-500/70 dark:bg-rose-400/80", { left: `${progress * 100}%` }).viewStyle} />)}
-<View style={__tw("relative z-10 flex items-center gap-2 text-[12.5px] font-medium text-rose-700 dark:text-rose-300").viewStyle}><OctagonX className="h-3.5 w-3.5 shrink-0" __inheritCls={[cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("relative z-10 flex items-center gap-2 text-[12.5px] font-medium text-rose-700 dark:text-rose-300").viewStyle]}><OctagonX className="h-3.5 w-3.5 shrink-0" __inheritCls={[cn(
           'surface-frame flex flex-col p-5 transition-shadow duration-200',
           halted && 'card-state-failed',
           className
         ), "relative z-10 flex items-center gap-2 text-[12.5px] font-medium text-rose-700 dark:text-rose-300"]} />
-{(holding ? <ShimmerText active>Keep holding to confirm halt…</ShimmerText> : <Text style={__twText([cn(
+{(holding ? <ShimmerText active __inheritCls={[cn(
+          'surface-frame flex flex-col p-5 transition-shadow duration-200',
+          halted && 'card-state-failed',
+          className
+        ), "relative z-10 flex items-center gap-2 text-[12.5px] font-medium text-rose-700 dark:text-rose-300"]}>Keep holding to confirm halt…</ShimmerText> : <Text style={__twText([cn(
           'surface-frame flex flex-col p-5 transition-shadow duration-200',
           halted && 'card-state-failed',
           className
         ), "relative z-10 flex items-center gap-2 text-[12.5px] font-medium text-rose-700 dark:text-rose-300"])}>{`Hold to halt ${ACTIVE_AGENTS.length} agents`}</Text>)}</View>
-<View style={__tw("font-mono-num relative z-10 flex items-center gap-1.5 text-[11px] font-medium text-rose-600/90 dark:text-rose-300/90").viewStyle}>{(holding ? <Text style={__twText([cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-mono-num relative z-10 flex items-center gap-1.5 text-[11px] font-medium text-rose-600/90 dark:text-rose-300/90").viewStyle]}>{(holding ? <Text style={__twText([cn(
           'surface-frame flex flex-col p-5 transition-shadow duration-200',
           halted && 'card-state-failed',
           className
@@ -1427,7 +1581,7 @@ export const KillSwitchBanner: React.FC<{ className?: string }> = ({ className }
           halted && 'card-state-failed',
           className
         ), "font-mono-num relative z-10 flex items-center gap-1.5 text-[11px] font-medium text-rose-600/90 dark:text-rose-300/90", "text-[var(--fg-subtle)]"])}>1.1s</Text></>)}</View></Pressable>
-<FoldPanel open={tapHint}><View style={__tw("pt-2 text-[11px] text-[var(--fg-muted)]").viewStyle}><Text style={__twText([cn(
+<FoldPanel open={tapHint}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("pt-2 text-[11px] text-[var(--fg-muted)]").viewStyle]}><Text style={__twText([cn(
           'surface-frame flex flex-col p-5 transition-shadow duration-200',
           halted && 'card-state-failed',
           className
@@ -1439,7 +1593,7 @@ export const KillSwitchBanner: React.FC<{ className?: string }> = ({ className }
         ), "text-[12.5px] font-medium text-[var(--fg)]"])}>
                       All {ACTIVE_AGENTS.length} agents halted
                     </Text>
-<View style={__tw("rounded-[5px] bg-rose-500/12 px-1.5 py-[0.5px] text-[10px] font-medium text-rose-700 dark:bg-rose-400/15 dark:text-rose-300").viewStyle}><Text style={__twText([cn(
+<View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("rounded-[5px] bg-rose-500/12 px-1.5 py-[0.5px] text-[10px] font-medium text-rose-700 dark:bg-rose-400/15 dark:text-rose-300").viewStyle]}><Text style={__twText([cn(
           'surface-frame flex flex-col p-5 transition-shadow duration-200',
           halted && 'card-state-failed',
           className

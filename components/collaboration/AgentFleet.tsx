@@ -143,9 +143,9 @@ export const AgentFleet: React.FC<{ className?: string }> = ({ className }) => {
 
                 {/* Calm Mini Activity Sparkline */}
                 <div className="hidden h-5 items-end gap-[2px] sm:flex" aria-hidden="true">
-                  {run.bars.map((h, i) => (
+                  {run.bars.map((h, barIdx) => (
                     <span
-                      key={i}
+                      key={`${run.id}-bar-${barIdx}`}
                       style={{ height: `${Math.max(18, h * 10)}%` }}
                       className={cn(
                         'w-[3px] rounded-full transition-colors duration-200',

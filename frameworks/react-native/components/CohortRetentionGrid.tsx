@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -59,12 +60,25 @@ interface __RnElement {
   focus?: () => void;
   blur?: () => void;
   click?: () => void;
+  select?: () => void;
+  setSelectionRange?: (start: number, end: number) => void;
   contains?: (other: any) => boolean;
-  scrollTo?: (opts?: any) => void;
+  closest: (selector?: string) => any;
+  scrollTo: (optsOrX?: any, y?: number) => void;
+  scrollBy: (optsOrX?: any, y?: number) => void;
+  scrollIntoView: (opts?: any) => void;
+  setPointerCapture: (pointerId?: number) => void;
+  releasePointerCapture: (pointerId?: number) => void;
+  hasPointerCapture: (pointerId?: number) => boolean;
   setAttribute: (k: string, v: string) => void;
   removeAttribute: (k: string) => void;
+  getAttribute?: (k: string) => string | null;
+  style: Record<string, any>;
+  dataset: Record<string, string>;
   clientWidth: number;
   clientHeight: number;
+  offsetWidth: number;
+  offsetHeight: number;
   scrollWidth: number;
   scrollHeight: number;
   scrollLeft: number;
@@ -84,8 +98,8 @@ interface __RnPointerEvent {
   ctrlKey?: boolean;
   metaKey?: boolean;
   shiftKey?: boolean;
-  currentTarget: any;
-  target: any;
+  currentTarget: __RnElement;
+  target: __RnElement;
   preventDefault: () => void;
   stopPropagation: () => void;
 }
@@ -121,6 +135,81 @@ interface __RnLucideProps {
   __inheritCls?: string | Array<string | undefined | false | null>;
 }
 
+const __DUMMY_RN_ELEMENT: __RnElement = {
+  getBoundingClientRect: () => ({
+    left: 0,
+    top: 0,
+    right: 320,
+    bottom: 186,
+    width: 320,
+    height: 186,
+    x: 0,
+    y: 0,
+  }),
+  focus: () => {},
+  blur: () => {},
+  click: () => {},
+  select: () => {},
+  setSelectionRange: () => {},
+  contains: () => true,
+  closest: () => null,
+  scrollTo: () => {},
+  scrollBy: () => {},
+  scrollIntoView: () => {},
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  hasPointerCapture: () => false,
+  setAttribute: () => {},
+  removeAttribute: () => {},
+  getAttribute: () => null,
+  style: {},
+  dataset: {},
+  clientWidth: 320,
+  clientHeight: 186,
+  offsetWidth: 320,
+  offsetHeight: 186,
+  scrollWidth: 320,
+  scrollHeight: 186,
+  scrollLeft: 0,
+  scrollTop: 0,
+};
+
+function __synthRnEvent(e?: any, hostNode?: any): __RnPointerEvent {
+  const ne = e?.nativeEvent;
+  const el: __RnElement = hostNode || __DUMMY_RN_ELEMENT;
+  const cx =
+    typeof ne?.locationX === 'number'
+      ? ne.locationX
+      : typeof ne?.pageX === 'number'
+        ? ne.pageX
+        : 0;
+  const cy =
+    typeof ne?.locationY === 'number'
+      ? ne.locationY
+      : typeof ne?.pageY === 'number'
+        ? ne.pageY
+        : 0;
+  const px = typeof ne?.pageX === 'number' ? ne.pageX : cx;
+  const py = typeof ne?.pageY === 'number' ? ne.pageY : cy;
+  return {
+    clientX: cx,
+    clientY: cy,
+    pageX: px,
+    pageY: py,
+    button: 0,
+    buttons: 1,
+    pointerId: ne?.identifier ?? 1,
+    altKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    shiftKey: false,
+    currentTarget: el,
+    target: el,
+    preventDefault: () => {},
+    stopPropagation: () => {},
+  };
+}
+
 function __callRnHandler(fn: ((e: any) => any) | undefined | null, evt?: any) {
   if (typeof fn === 'function') fn(evt);
 }
@@ -145,15 +234,44 @@ function __createRnRef(init?: any) {
     focus: () => ref.__host?.focus?.(),
     blur: () => ref.__host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
-    scrollTo: (opts?: any) => ref.__host?.scrollTo?.(opts),
+    closest: () => null,
+    scrollTo: (optsOrX?: any, y?: number) => {
+      if (typeof optsOrX === 'number') {
+        node.scrollLeft = optsOrX;
+        node.scrollTop = Number(y || 0);
+        ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+      } else {
+        if (typeof optsOrX?.left === 'number') node.scrollLeft = optsOrX.left;
+        if (typeof optsOrX?.top === 'number') node.scrollTop = optsOrX.top;
+        ref.__host?.scrollTo?.(optsOrX);
+      }
+    },
+    scrollBy: (optsOrX?: any, y?: number) => {
+      const dx = typeof optsOrX === 'number' ? optsOrX : Number(optsOrX?.left || 0);
+      const dy = typeof optsOrX === 'number' ? Number(y || 0) : Number(optsOrX?.top || 0);
+      node.scrollLeft = Math.max(0, (node.scrollLeft || 0) + dx);
+      node.scrollTop = Math.max(0, (node.scrollTop || 0) + dy);
+      ref.__host?.scrollTo?.({ x: node.scrollLeft, y: node.scrollTop, animated: true });
+    },
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       ref.__host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 320,
     clientHeight: 186,
+    offsetWidth: 320,
+    offsetHeight: 186,
     scrollWidth: 320,
     scrollHeight: 186,
     scrollLeft: 0,
@@ -171,6 +289,8 @@ function __createRnRef(init?: any) {
       ref.__h = l.height;
       node.clientWidth = l.width;
       node.clientHeight = l.height;
+      node.offsetWidth = l.width;
+      node.offsetHeight = l.height;
       node.scrollWidth = l.width;
       node.scrollHeight = l.height;
     }
@@ -198,15 +318,28 @@ function __bindRnCallbackRef(cb: any, host: any) {
     focus: () => host?.focus?.(),
     blur: () => host?.blur?.(),
     click: () => {},
+    select: () => {},
+    setSelectionRange: () => {},
     contains: () => true,
+    closest: () => null,
     scrollTo: (opts?: any) => host?.scrollTo?.(opts),
+    scrollBy: () => {},
+    scrollIntoView: () => {},
+    setPointerCapture: () => {},
+    releasePointerCapture: () => {},
+    hasPointerCapture: () => false,
     setAttribute: (k: string, v: string) => {
       const n = Number(v);
       host?.setNativeProps?.({ [k]: Number.isNaN(n) ? v : n });
     },
     removeAttribute: () => {},
+    getAttribute: () => null,
+    style: {},
+    dataset: {},
     clientWidth: 240,
     clientHeight: 40,
+    offsetWidth: 240,
+    offsetHeight: 40,
     scrollWidth: 240,
     scrollHeight: 40,
     scrollLeft: 0,
@@ -744,6 +877,92 @@ function __svgAnimProps(anim?: Record<string, any>, classHint?: string): Record<
   return out;
 }
 
+function __rnNow(): number {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+function __createCubicBezier(
+  p1x: number,
+  p1y: number,
+  p2x: number,
+  p2y: number
+): (x: number) => number {
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDerivX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t2 = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sampleX(t2) - x;
+      if (Math.abs(err) < 1e-6) return sampleY(t2);
+      const d = sampleDerivX(t2);
+      if (Math.abs(d) < 1e-6) break;
+      t2 -= err / d;
+    }
+    let t0 = 0;
+    let t1 = 1;
+    t2 = x;
+    for (let i = 0; i < 14 && t0 < t1; i++) {
+      const x2 = sampleX(t2);
+      if (Math.abs(x2 - x) < 1e-6) return sampleY(t2);
+      if (x > x2) t0 = t2;
+      else t1 = t2;
+      t2 = (t1 - t0) * 0.5 + t0;
+    }
+    return sampleY(t2);
+  };
+}
+
+// cubic-bezier(0.22, 1, 0.36, 1)
+const __easeSilky = __createCubicBezier(0.22, 1, 0.36, 1);
+
+function __useRollingNumber(target: number, durationMs = 300): number {
+  const currRef = useRef<number>(target);
+  const [display, setDisplay] = useState<number>(target);
+  useEffect(() => {
+    if (!Number.isFinite(target)) {
+      currRef.current = target;
+      setDisplay(target);
+      return undefined;
+    }
+    const from = Number.isFinite(currRef.current) ? currRef.current : target;
+    if (Math.abs(from - target) < 1e-6) {
+      currRef.current = target;
+      setDisplay((prev) => (prev === target ? prev : target));
+      return undefined;
+    }
+    const startTs = __rnNow();
+    let raf = 0;
+    const tick = () => {
+      const elapsed = __rnNow() - startTs;
+      const t = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = __easeSilky(t);
+      const next = from + (target - from) * eased;
+      currRef.current = next;
+      if (t >= 1) {
+        currRef.current = target;
+        setDisplay(target);
+        return;
+      }
+      setDisplay(next);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return display;
+}
+
 function __resolveLucideProps(
   sizeProp: number | string | undefined,
   colorProp: string | undefined,
@@ -806,35 +1025,9 @@ function cn(...inputs: any[]): string {
   return out.join(' ');
 }
 
-const EASE_AFFECTUI: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_OUT_FAST: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const TRANSITION_EXIT = { duration: 0.14 };
 
-function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
-function prefersReducedMotion(): boolean { return false; }
-function opticalDuration(distancePx: number, areaFraction = 0.15): number {
-  const distTerm = Math.min(1, Math.max(0, distancePx) / 480) * 140;
-  const areaTerm = Math.min(1, Math.max(0, areaFraction)) * 90;
-  return Math.round(Math.min(340, Math.max(110, 120 + distTerm + areaTerm)));
-}
-function projectVelocity(velocityPxPerSec: number, decelerationRate = 0.998): number {
-  return ((velocityPxPerSec / 1000) * decelerationRate) / (1 - decelerationRate);
-}
-function rubberBandClamp(value: number, min: number, max: number, dimension: number, resistance = 0.55): number {
-  if (value >= min && value <= max) return value;
-  const d = Math.max(1, dimension);
-  const over = value < min ? min - value : value - max;
-  const damp = (over * d * resistance) / (d + resistance * over);
-  return value < min ? min - damp : max + damp;
-}
-function laggedStagger(index: number, total: number, options?: { lagRatio?: number; itemDuration?: number; maxTotalDelay?: number }) {
-  const lagRatio = options?.lagRatio ?? 0.14;
-  const itemDuration = options?.itemDuration ?? 0.28;
-  const maxTotalDelay = options?.maxTotalDelay ?? 0.36;
-  if (total <= 1) return { delay: 0, duration: itemDuration };
-  const step = Math.min(itemDuration * lagRatio, maxTotalDelay / Math.max(1, total - 1));
-  return { delay: Number((index * step).toFixed(4)), duration: itemDuration };
-}
 function staggerFrom(index: number, total: number, options?: { from?: 'first' | 'last' | 'center' | 'edges'; step?: number; maxDelay?: number }): number {
   const from = options?.from ?? 'first';
   const step = options?.step ?? 0.035;
@@ -850,25 +1043,121 @@ function staggerFrom(index: number, total: number, options?: { from?: 'first' | 
 
 const AnimatePresence: React.FC<{ children?: React.ReactNode; [k: string]: any }> = ({ children }) => <>{children}</>;
 
-const AnimatedCount: React.FC<{ value: number; suffix?: string; className?: string }> = ({ value, suffix = '', className }) => {
+const AnimatedCount: React.FC<{
+  value: number;
+  suffix?: string;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ value, suffix = '', className, __inheritCls }) => {
+  const rolling = __useRollingNumber(value, 300);
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const formatted = Number.isFinite(value) ? Number(value).toLocaleString('en-US') : String(value);
+  const fracDigits = (() => {
+    if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+    const parts = String(value).split('.');
+    return parts[1] ? Math.min(4, parts[1].length) : 0;
+  })();
+  const sample = fracDigits === 0 ? Math.round(rolling) : Number(rolling.toFixed(fracDigits));
+  const formatted = Number.isFinite(sample)
+    ? sample.toLocaleString('en-US', {
+        minimumFractionDigits: fracDigits,
+        maximumFractionDigits: fracDigits,
+      })
+    : String(value);
   return (
-    <Text style={[tokens.typography.tabular, { color: tokens.colors.fgStrong }, tw.textStyle]}>
+    <Text
+      style={[
+        tokens.typography.tabular,
+        { color: tokens.colors.fgStrong },
+        inhTw ? inhTw.textStyle : null,
+        tw.textStyle,
+      ]}
+    >
       {formatted}{suffix}
     </Text>
   );
 };
 
-const BlurSwapLabel: React.FC<{ text: string; shimmer?: boolean; className?: string }> = ({ text, shimmer, className }) => {
+const BlurSwapLabel: React.FC<{
+  text: string;
+  shimmer?: boolean;
+  className?: string;
+  __inheritCls?: string | Array<string | undefined | false | null>;
+}> = ({ text, shimmer = false, className, __inheritCls }) => {
+  const ctxColor = React.useContext(__RnColorCtx);
+  const [current, setCurrent] = useState<string>(text);
+  const [prev, setPrev] = useState<string | null>(null);
+  const swapProgress = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (text === current) return undefined;
+    setPrev(current);
+    setCurrent(text);
+    swapProgress.setValue(0);
+    const anim = Animated.timing(swapProgress, {
+      toValue: 1,
+      duration: 240,
+      easing: tokens.easings.silky,
+      useNativeDriver: true,
+    });
+    anim.start(({ finished }) => {
+      if (finished) setPrev(null);
+    });
+    return () => anim.stop();
+  }, [text, current, swapProgress]);
+
+  const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
+  const enterTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [5, 0],
+  });
+  const exitOpacity = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
+  });
+  const exitTranslateY = swapProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  });
+  const baseColor =
+    shimmer
+      ? tokens.colors.blueText
+      : ctxColor && ctxColor !== tokens.colors.fg
+        ? ctxColor
+        : tokens.colors.fgMuted;
+  const resolvedTextStyle: StyleProp<TextStyle> = [
+    { fontSize: 11.5, color: baseColor },
+    inhTw ? inhTw.textStyle : null,
+    tw.textStyle,
+    shimmer ? { color: tokens.colors.blueText } : null,
+  ];
+
   return (
-    <Text
-      numberOfLines={1}
-      style={[{ fontSize: 11.5, color: shimmer ? tokens.colors.blueText : tokens.colors.fgMuted }, tw.textStyle]}
-    >
-      {text}
-    </Text>
+    <View style={[{ position: 'relative', overflow: 'hidden', justifyContent: 'center' }, tw.viewStyle]}>
+      <Animated.View style={{ opacity: swapProgress, transform: [{ translateY: enterTranslateY }] }}>
+        <Text numberOfLines={1} style={resolvedTextStyle}>
+          {current}
+        </Text>
+      </Animated.View>
+      {prev !== null ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              justifyContent: 'center',
+              opacity: exitOpacity,
+              transform: [{ translateY: exitTranslateY }],
+            },
+          ]}
+        >
+          <Text numberOfLines={1} style={resolvedTextStyle}>
+            {prev}
+          </Text>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 };
 
@@ -1028,7 +1317,7 @@ export const CohortRetentionGrid: React.FC<{ className?: string }> = ({ classNam
 <View style={__tw("h-2.5 w-2.5 rounded-[3px] bg-emerald-500/18 dark:bg-emerald-400/18").viewStyle} />
 <View style={__tw("h-2.5 w-2.5 rounded-[3px] bg-emerald-500/32 dark:bg-emerald-400/32").viewStyle} /></View>
 <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex items-center gap-1.5 text-[10.5px] text-[var(--fg-subtle)]"])}>99%</Text></View></View>
-<View accessibilityLabel={"Prompt evaluation pass-rate matrix"} style={__tw("overflow-x-auto").viewStyle}><View style={__tw("min-w-[360px]").viewStyle}><View style={__tw("mb-1.5 grid grid-cols-[62px_repeat(5,minmax(0,1fr))_46px] items-center gap-1.5").viewStyle}><View style={__tw("px-1 text-[10.5px] font-medium tracking-[0.02em] text-[var(--fg-subtle)] uppercase").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "px-1 text-[10.5px] font-medium tracking-[0.02em] text-[var(--fg-subtle)] uppercase"])}>Prompt</Text></View>
+<View accessibilityLabel={"Prompt evaluation pass-rate matrix"} style={__tw("overflow-x-auto").viewStyle}><View style={__tw("min-w-[360px]").viewStyle}><View style={__tw("mb-1.5 grid grid-cols-[62px_repeat(5,minmax(0,1fr))_46px] items-center gap-1.5").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("px-1 text-[10.5px] font-medium tracking-[0.02em] text-[var(--fg-subtle)] uppercase").viewStyle]}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "px-1 text-[10.5px] font-medium tracking-[0.02em] text-[var(--fg-subtle)] uppercase"])}>Prompt</Text></View>
 {SUITES.map((suite, colIdx) => {
               const colActive = active?.col === colIdx;
               return (
@@ -1061,10 +1350,10 @@ export const CohortRetentionGrid: React.FC<{ className?: string }> = ({ classNam
                 <View key={cohort.version} style={__tw("grid grid-cols-[62px_repeat(5,minmax(0,1fr))_46px] items-center gap-1.5").viewStyle}><View style={__tw(cn(
                       'flex items-center gap-1 rounded-[7px] px-1.5 py-2 transition-colors duration-150',
                       rowActive ? 'bg-[var(--surface-hover)]' : ''
-                    )).viewStyle}><View style={__tw(cn(
+                    )).viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                         'font-mono-code text-[11.5px] font-medium',
                         rowActive ? 'text-[var(--fg)]' : 'text-[var(--fg-muted)]'
-                      )).viewStyle}>{__rnTextWrap(cohort.version, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+                      )).viewStyle]}>{__rnTextWrap(cohort.version, __twText([cn('surface-frame flex flex-col p-5', className), cn(
                       'flex items-center gap-1 rounded-[7px] px-1.5 py-2 transition-colors duration-150',
                       rowActive ? 'bg-[var(--surface-hover)]' : ''
                     ), cn(
@@ -1080,14 +1369,14 @@ export const CohortRetentionGrid: React.FC<{ className?: string }> = ({ classNam
                     const flatIdx = rowIdx * SUITES.length + colIdx;
 
                     return (
-                      <Pressable key={`${cohort.version}-${SUITES[colIdx]}`} accessibilityLabel={`${cohort.version} ${SUITES[colIdx]}: ${cell.passRate}% pass rate`} accessibilityRole="button" onPress={() => __callRnHandler(() =>
+                      <Pressable key={`${cohort.version}-${SUITES[colIdx]}`} accessibilityLabel={`${cohort.version} ${SUITES[colIdx]}: ${cell.passRate}% pass rate`} accessibilityRole="button" ref={(el) => __bindRnCallbackRef((el) => {
+                          cellRefs.current[`${rowIdx}-${colIdx}`] = el;
+                        }, el)} onPress={(e) => __callRnHandler(() =>
                           setPinned((prev) =>
                             prev && prev.row === rowIdx && prev.col === colIdx
                               ? null
                               : { row: rowIdx, col: colIdx }
-                          ), { preventDefault: () => {}, stopPropagation: () => {}, currentTarget: null, target: null })} onPressIn={() => __callRnHandler(() => setHovered({ row: rowIdx, col: colIdx }), { preventDefault: () => {}, stopPropagation: () => {} })} ref={(el) => __bindRnCallbackRef((el) => {
-                          cellRefs.current[`${rowIdx}-${colIdx}`] = el;
-                        }, el)} style={__tw(cn(
+                          ), __synthRnEvent(e))} onPressIn={(e) => __callRnHandler(() => setHovered({ row: rowIdx, col: colIdx }), __synthRnEvent(e))} style={__tw(cn(
                           'font-mono-num relative flex h-[36px] cursor-pointer items-center justify-center rounded-[7px] text-[12px] font-medium transition-[box-shadow,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40',
                           getCellTone(cell.passRate),
                           isExact
@@ -1131,18 +1420,16 @@ export const CohortRetentionGrid: React.FC<{ className?: string }> = ({ classNam
                     )])}>{rowAvg.toFixed(1)}%</Text></View></View>
               );
             })}</View></View></View>
-<SurfaceInset style={__tw("surface-inset mt-3.5 min-h-[54px] px-3.5 py-2.5").viewStyle}><View style={__tw("flex flex-wrap items-center justify-between gap-2 text-[11.5px]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-medium text-[var(--fg)]"])}>
-            <BlurSwapLabel text={readoutTitle} />
-          </Text>
+<SurfaceInset style={__tw("surface-inset mt-3.5 min-h-[54px] px-3.5 py-2.5").viewStyle}><View style={__tw("flex flex-wrap items-center justify-between gap-2 text-[11.5px]").viewStyle}><View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw("font-medium text-[var(--fg)]").viewStyle]}><BlurSwapLabel text={readoutTitle} __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-medium text-[var(--fg)]"]} /></View>
 {(activeCell ? <View style={__tw("font-mono-num flex items-center gap-2 text-[11px]").viewStyle}><Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num flex items-center gap-2 text-[11px]", "text-[var(--fg-muted)]"])}>
                 {activeCell.passed}/{activeCell.total} passed
               </Text>
-{(Boolean(activeCell.delta !== null) && <View style={__tw(cn(
+{(Boolean(activeCell.delta !== null) && <View style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
                     'rounded-full px-1.5 py-[1px] font-medium',
                     activeCell.delta >= 0
                       ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
                       : 'bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300'
-                  )).viewStyle}>{(activeCell.delta >= 0 ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num flex items-center gap-2 text-[11px]", cn(
+                  )).viewStyle]}>{(activeCell.delta >= 0 ? <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num flex items-center gap-2 text-[11px]", cn(
                     'rounded-full px-1.5 py-[1px] font-medium',
                     activeCell.delta >= 0
                       ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
@@ -1153,12 +1440,12 @@ export const CohortRetentionGrid: React.FC<{ className?: string }> = ({ classNam
                       ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
                       : 'bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300'
                   )])}>{`${activeCell.delta}%`}</Text>)}</View>)}</View> : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num text-[11px] font-medium text-emerald-600 dark:text-emerald-400"])}>
-              <AnimatedCount value={latestAvg} suffix="%" /> mean (+10.6pp vs v9)
+              <AnimatedCount value={latestAvg} suffix="%" __inheritCls={[cn('surface-frame flex flex-col p-5', className), "flex flex-wrap items-center justify-between gap-2 text-[11.5px]", "font-mono-num text-[11px] font-medium text-emerald-600 dark:text-emerald-400"]} /> mean (+10.6pp vs v9)
             </Text>)}</View>
-<AnimatePresence mode="wait" initial={false}><View key={activeCohort && activeSuite ? `${activeCohort.version}-${activeSuite}` : 'overview'} style={__tw(cn(
+<AnimatePresence mode="wait" initial={false}><View key={activeCohort && activeSuite ? `${activeCohort.version}-${activeSuite}` : 'overview'} style={[{ flexDirection: "row", flexWrap: "wrap", alignItems: "center" }, __tw(cn(
               'mt-0.5 text-[11.5px] leading-[1.45]',
               activeCell ? 'text-[var(--fg-muted)]' : 'text-[var(--fg-subtle)]'
-            ), undefined, { opacity: 1, y: 0, transition: { duration: 0.15, ease: EASE_OUT_FAST } }).viewStyle}>{(activeCell ? __rnTextWrap(activeCell.note, __twText([cn('surface-frame flex flex-col p-5', className), cn(
+            ), undefined, { opacity: 1, y: 0, transition: { duration: 0.15, ease: EASE_OUT_FAST } }).viewStyle]}>{(activeCell ? __rnTextWrap(activeCell.note, __twText([cn('surface-frame flex flex-col p-5', className), cn(
               'mt-0.5 text-[11.5px] leading-[1.45]',
               activeCell ? 'text-[var(--fg-muted)]' : 'text-[var(--fg-subtle)]'
             )])) : <Text style={__twText([cn('surface-frame flex flex-col p-5', className), cn(

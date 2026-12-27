@@ -118,7 +118,7 @@ export const TimelineMilestoneRail: React.FC<{ className?: string }> = ({ classN
   const selectedStatus = getMilestoneStatus(selectedIdx);
 
   // Spine extends smoothly from node 0 center to the active (or final) node center
-  const spineProgress = Math.min(1, completedCount / (MILESTONES.length - 1));
+  const spineProgress = Math.min(1, completedCount / Math.max(1, MILESTONES.length - 1));
 
   return (
     <LayoutGroup id={`timeline-milestone-rail-${uid}`}>
