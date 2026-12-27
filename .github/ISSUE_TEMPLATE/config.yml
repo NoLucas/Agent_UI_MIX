@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Interactive Gallery (2,202 Components)
+    url: https://agentuimix.dev
+    about: Preview all 79 Free MIT components and 2,123 Pro components live in the browser.
+  - name: Remote MCP & AI Agent Documentation (llms.txt)
+    url: https://agentuimix.dev/llms.txt
+    about: Connect Claude Code, Cursor, Codex, or Antigravity via Streamable HTTP MCP.
+  - name: Security Policy
+    url: https://github.com/NoLucas/Agent_UI_MIX/security
+    about: Report security vulnerabilities privately.

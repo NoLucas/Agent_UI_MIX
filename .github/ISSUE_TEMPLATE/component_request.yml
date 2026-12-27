@@ -1,0 +1,36 @@
+name: Component or framework request
+description: Suggest a new AI agent UI pattern, micro-interaction, or native framework port
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: component-name
+    attributes:
+      label: Component or pattern name
+      placeholder: "e.g. Streaming Tool Approval Bar"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Agent Orchestration
+        - Tool Calling & Execution
+        - Reasoning & Transparency
+        - Streaming & Generative
+        - Data & Analytics
+        - Motion & Micro-Interactions
+        - Prompts & Inputs
+        - Workspace & Layout
+        - Collaboration & Presence
+        - Spatial & Canvas
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case & motion behavior
+      description: Describe the user interaction, spring physics / state transitions, and target frameworks.
+    validations:
+      required: true

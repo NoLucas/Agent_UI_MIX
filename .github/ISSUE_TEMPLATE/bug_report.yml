@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a visual glitch, animation bug, TypeScript issue, or MCP server problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report an issue in Agent UI Mix!
+  - type: input
+    id: component
+    attributes:
+      label: Component ID or Surface
+      description: Which component ID (e.g. `agent-plan`, `token-cost-meter`) or MCP tool is affected?
+      placeholder: agent-plan / mcp server / vue port
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework / Language
+      options:
+        - React (TSX)
+        - React (JSX)
+        - Vue 3
+        - Svelte 5
+        - HTML / Vanilla JS
+        - Angular 19
+        - SolidJS
+        - React Native
+        - Flutter (Dart)
+        - SwiftUI (Swift)
+        - Remote MCP / Stdio MCP
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug, expected behavior, and reproduction steps.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, React/framework version, or MCP client (Claude Code, Cursor, Codex, etc.)
+      placeholder: "macOS 15 / Chrome 133 / React 19 / Claude Code"
