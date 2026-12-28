@@ -184,33 +184,34 @@ public struct DistributionDonutCardView: View {
                             .animation(AgentUI.Motion.snappy, value: (((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).doubleVal)
                         }
                         HStack(alignment: .center, spacing: 6) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_activeSlice).isTruthy {
-                                    Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_activeSlice)["color"], fallback: Color.clear))
+                                    return AnyView(Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_activeSlice)["color"], fallback: Color.clear))
                                     .frame(width: 6)
                                     .frame(height: 6)
-                                    .background(DistributionDonutCardView._agBackgroundView((v_activeSlice)["color"], cornerRadius: 999))
+                                    .background(DistributionDonutCardView._agBackgroundView((v_activeSlice)["color"], cornerRadius: 999)))
                                 }
-                            }
+                                return AnyView(EmptyView())
+                            })()
                             _AgBlurSwapLabelView(text: (((v_activeSlice).isTruthy ? ((v_activeSlice)["label"]) : (AgVal.str("Total calls")))).strVal)
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         }
                         .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_activeSlice).isTruthy {
-                                    DistributionDonutCardView._agRenderVal(AgVal.str((((v_activeSlice)["calls"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " runs"))
+                                    return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str((((v_activeSlice)["calls"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " runs"))
                                     .font(.system(size: 10, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    DistributionDonutCardView._agRenderVal(AgVal.str("Last 24h"))
+                                    return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str("Last 24h"))
                                     .font(.system(size: 10, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                     }
@@ -245,15 +246,16 @@ public struct DistributionDonutCardView: View {
                                             .font(.system(size: 12, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_isPinned).isTruthy {
-                                                Text("Pinned")
+                                                return AnyView(Text("Pinned")
                                                 .font(.system(size: 9.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     Spacer(minLength: 8)
                                     HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -2112,10 +2114,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

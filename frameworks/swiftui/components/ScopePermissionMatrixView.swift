@@ -145,9 +145,9 @@ public struct ScopePermissionMatrixView: View {
                             Text("Read-only")
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                        Group {
+                        ({ () -> AnyView in
                             if ((v_isDefault).agNot).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_matrix = _agResolveNext(s_matrix, ScopePermissionMatrixView.m_DEFAULT_MATRIX); return .null })()
                                         }).call([ScopePermissionMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
@@ -155,9 +155,10 @@ public struct ScopePermissionMatrixView: View {
                                         Text("Reset")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -2048,10 +2049,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

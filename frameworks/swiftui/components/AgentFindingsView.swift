@@ -104,17 +104,18 @@ public struct AgentFindingsView: View {
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 Spacer(minLength: 8)
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy {
-                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             HStack(spacing: 5) {
                                 AgLucideIcon(paths: AgentFindingsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                 Text("Reset")
                             }
                         }
-                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
             VStack(alignment: .leading, spacing: 0) {
@@ -164,21 +165,21 @@ public struct AgentFindingsView: View {
                                 .buttonStyle(.plain)
                                 Spacer(minLength: 10)
                                 HStack(alignment: .center, spacing: 6) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isResolved).isTruthy {
-                                            Group {
+                                            return AnyView(Group {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy {
-                                                            AgentFindingsView._agRenderVal(AgVal.str("PR drafted"))
+                                                            return AnyView(AgentFindingsView._agRenderVal(AgVal.str("PR drafted"))
                                                             .font(.system(size: 10.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
-                                                            AgentFindingsView._agRenderVal(AgVal.str("Dismissed"))
+                                                            return AnyView(AgentFindingsView._agRenderVal(AgVal.str("Dismissed"))
                                                             .font(.system(size: 10.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         }
-                                                    }
+                                                    })()
                                                 }
                                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -196,13 +197,13 @@ public struct AgentFindingsView: View {
                                                     .frame(height: 24)
                                                 }
                                                 .buttonStyle(.plain)
-                                            }
+                                            })
                                         } else {
-                                            AgLucideIcon(paths: AgentFindingsView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                            return AnyView(AgLucideIcon(paths: AgentFindingsView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                                             .rotationEffect(.degrees(180))
-                                            .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)] transition-transform duration-200"), (v_isOpen).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0))
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)] transition-transform duration-200"), (v_isOpen).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0)))
                                         }
-                                    }
+                                    })()
                                 }
                                 .fixedSize(horizontal: true, vertical: false)
                             }
@@ -2045,10 +2046,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

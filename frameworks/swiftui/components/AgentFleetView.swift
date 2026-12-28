@@ -139,32 +139,33 @@ public struct AgentFleetView: View {
                                             return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, v_id); return .null })()
                                         }).call([AgentFleetView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
-                                        Group {
+                                            return AnyView(EmptyView())
+                                        })()
+                                        ({ () -> AnyView in
                                             if (AgVal.bool((v_id).agEq(AgVal.str("all")))).isTruthy {
-                                                AgentFleetView._agRenderVal(AgVal.str("All"))
+                                                return AnyView(AgentFleetView._agRenderVal(AgVal.str("All"))
                                                 .font(.system(size: 12.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             } else {
-                                                Group {
+                                                return AnyView(({ () -> AnyView in
                                                     if (AgVal.bool((v_id).agEq(AgVal.str("running")))).isTruthy {
-                                                        AgentFleetView._agRenderVal(AgVal.str("Running"))
+                                                        return AnyView(AgentFleetView._agRenderVal(AgVal.str("Running"))
                                                         .font(.system(size: 12.5, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     } else {
-                                                        AgentFleetView._agRenderVal(AgVal.str("Needs you"))
+                                                        return AnyView(AgentFleetView._agRenderVal(AgVal.str("Needs you"))
                                                         .font(.system(size: 12.5, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     }
-                                                }
+                                                })())
                                             }
-                                        }
+                                        })()
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                     .modifier(_AgDynamicTwModifier(cls: (AgentFleetView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
@@ -233,28 +234,29 @@ public struct AgentFleetView: View {
                                     _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_toggleable).isTruthy {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_toggleRun).call([(v_run)["id"]])
                                                     }).call([AgentFleetView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(alignment: .center, spacing: 0) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (AgVal.bool(((v_run)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                                                            AgLucideIcon(paths: AgentFleetView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                            return AnyView(AgLucideIcon(paths: AgentFleetView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
                                                         } else {
-                                                            AgLucideIcon(paths: AgentFleetView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                            return AnyView(AgLucideIcon(paths: AgentFleetView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
                                                         }
-                                                    }
+                                                    })()
                                                 }
                                                 .frame(width: 24)
                                                 .frame(height: 24)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
                                             }
-                                            .buttonStyle(.plain)
+                                            .buttonStyle(.plain))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 .fixedSize(horizontal: true, vertical: false)
                             }
@@ -2042,10 +2044,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

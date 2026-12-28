@@ -92,14 +92,15 @@ public struct ComparisonDeltaCardsView: View {
                                             return ({ () -> AgVal in s_period = _agResolveNext(s_period, v_key); return .null })()
                                         }).call([ComparisonDeltaCardsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_selected).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
                                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                .allowsHitTesting(false)
+                                                .allowsHitTesting(false))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ComparisonDeltaCardsView._agRenderVal(((ComparisonDeltaCardsView.m_PERIOD_META)[v_key])["label"])
                                             .font(.system(size: 11, weight: .medium))
@@ -140,26 +141,26 @@ public struct ComparisonDeltaCardsView: View {
                                     }
                                     Spacer(minLength: 8)
                                     HStack(alignment: .center, spacing: 2) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_isPositiveNumber).isTruthy {
-                                                AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["ArrowUpRight"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                return AnyView(AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["ArrowUpRight"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
                                             } else {
-                                                AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["ArrowDownRight"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                return AnyView(AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["ArrowDownRight"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
                                             }
-                                        }
-                                        Group {
+                                        })()
+                                        ({ () -> AnyView in
                                             if (v_isPositiveNumber).isTruthy {
-                                                ComparisonDeltaCardsView._agRenderVal(AgVal.str("+"))
+                                                return AnyView(ComparisonDeltaCardsView._agRenderVal(AgVal.str("+"))
                                                 .font(.system(size: 10.5, weight: .medium))
                                                 .monospacedDigit()
-                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
                                             } else {
-                                                ComparisonDeltaCardsView._agRenderVal(AgVal.str(""))
+                                                return AnyView(ComparisonDeltaCardsView._agRenderVal(AgVal.str(""))
                                                 .font(.system(size: 10.5, weight: .medium))
                                                 .monospacedDigit()
-                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
                                             }
-                                        }
+                                        })()
                                         ComparisonDeltaCardsView._agRenderVal(((v_snap)["deltaPct"]).agInvoke("toFixed", [AgVal.num(1)]))
                                         .font(.system(size: 10.5, weight: .medium))
                                         .monospacedDigit()
@@ -176,45 +177,45 @@ public struct ComparisonDeltaCardsView: View {
                                 Spacer(minLength: 0)
                                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
-                                                Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: .num(2)))
+                                                return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: .num(2)))
                                                 .font(.system(size: 22, weight: .semibold))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .monospacedDigit()
                                                 .contentTransition(.numericText())
-                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal)
+                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal))
                                             } else {
-                                                Group {
+                                                return AnyView(({ () -> AnyView in
                                                     if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("percent")))).isTruthy {
-                                                        Text(((v_snap)["value"]).strVal + (AgVal.str("%")).strVal)
+                                                        return AnyView(Text(((v_snap)["value"]).strVal + (AgVal.str("%")).strVal)
                                                         .font(.system(size: 22, weight: .semibold))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                         .monospacedDigit()
                                                         .contentTransition(.numericText())
-                                                        .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal)
+                                                        .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal))
                                                     } else {
-                                                        Group {
+                                                        return AnyView(({ () -> AnyView in
                                                             if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("seconds")))).isTruthy {
-                                                                Text(((v_snap)["value"]).strVal + (AgVal.str("s")).strVal)
+                                                                return AnyView(Text(((v_snap)["value"]).strVal + (AgVal.str("s")).strVal)
                                                                 .font(.system(size: 22, weight: .semibold))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
                                                                 .contentTransition(.numericText())
-                                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal)
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal))
                                                             } else {
-                                                                Text(((v_snap)["value"]).strVal)
+                                                                return AnyView(Text(((v_snap)["value"]).strVal)
                                                                 .font(.system(size: 22, weight: .semibold))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
                                                                 .contentTransition(.numericText())
-                                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal)
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal))
                                                             }
-                                                        }
+                                                        })())
                                                     }
-                                                }
+                                                })())
                                             }
-                                        }
+                                        })()
                                     }
                                     Spacer(minLength: 8)
                                     Text(("prior " + ((v_snap)["priorLabel"]).strVal + " ").trimmingCharacters(in: .whitespaces))
@@ -2108,10 +2109,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

@@ -293,27 +293,28 @@ public struct AmbientCommandRailView: View {
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 6) {
                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_toggleAll).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_allSelected).isTruthy {
-                                AmbientCommandRailView._agRenderVal(AgVal.str("Clear all"))
+                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Clear all")))
                             } else {
-                                AmbientCommandRailView._agRenderVal(AgVal.str("Select all"))
+                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Select all")))
                             }
-                        }
+                        })()
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                     .disabled((AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy)
-                    Group {
+                    ({ () -> AnyView in
                         if (v_isMutated).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: AmbientCommandRailView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Reset")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -386,13 +387,14 @@ public struct AmbientCommandRailView: View {
                                     return AnyView(HStack(alignment: .center, spacing: 12) {
                                         HStack(alignment: .center, spacing: 10) {
                                             HStack(alignment: .center, spacing: 0) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (v_checked).isTruthy {
-                                                        AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                        return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                         .frame(width: 10)
-                                                        .frame(height: 10)
+                                                        .frame(height: 10))
                                                     }
-                                                }
+                                                    return AnyView(EmptyView())
+                                                })()
                                             }
                                             .frame(width: 16)
                                             .frame(height: 16)
@@ -485,9 +487,9 @@ public struct AmbientCommandRailView: View {
                                 })()
                             }
                         }
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                VStack(alignment: .center, spacing: 0) {
+                                return AnyView(VStack(alignment: .center, spacing: 0) {
                                     Text("All agent runs archived")
                                     .font(.system(size: 12.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
@@ -504,9 +506,10 @@ public struct AmbientCommandRailView: View {
                                     .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                                     .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                                 }
-                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
+                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -515,9 +518,9 @@ public struct AmbientCommandRailView: View {
             }
             HStack(alignment: .center, spacing: 0) {
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool((v_selectedCount).agGt(AgVal.num(0)))).isTruthy {
-                            HStack(alignment: .center, spacing: 4) {
+                            return AnyView(HStack(alignment: .center, spacing: 4) {
                                 HStack(alignment: .center, spacing: 6) {
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         Text((v_selectedCount).strVal)
@@ -549,23 +552,23 @@ public struct AmbientCommandRailView: View {
                                 .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handlePauseOrResume).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_allSelectedStopped).isTruthy {
-                                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
+                                                return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
                                             } else {
-                                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
+                                                return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
                                             }
-                                        }
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_allSelectedStopped).isTruthy {
-                                                    AmbientCommandRailView._agRenderVal(AgVal.str("Resume"))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Resume"))
+                                                    .foregroundStyle(AgentUI.ColorToken.fg))
                                                 } else {
-                                                    AmbientCommandRailView._agRenderVal(AgVal.str("Pause"))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Pause"))
+                                                    .foregroundStyle(AgentUI.ColorToken.fg))
                                                 }
-                                            }
+                                            })()
                                         }
                                         HStack(spacing: 2) {
                                             Text("P")
@@ -647,13 +650,14 @@ public struct AmbientCommandRailView: View {
                                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                                     }
                                                                     Spacer(minLength: 0)
-                                                                    Group {
+                                                                    ({ () -> AnyView in
                                                                         if (v_applied).isTruthy {
-                                                                            AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                            return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                             .frame(width: 12)
-                                                                            .frame(height: 12)
+                                                                            .frame(height: 12))
                                                                         }
-                                                                    }
+                                                                        return AnyView(EmptyView())
+                                                                    })()
                                                                 }
                                                                 .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -691,15 +695,15 @@ public struct AmbientCommandRailView: View {
                             .scaleEffect(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
                             .offset(x: 0, y: AmbientCommandRailView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         } else {
-                            Text("Select one or more runs (Shift+click for range) to lift the contextual command rail.")
+                            return AnyView(Text("Select one or more runs (Shift+click for range) to lift the contextual command rail.")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
-                    }
+                    })()
                 }
             }
             .frame(minHeight: 44)
@@ -2566,10 +2570,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

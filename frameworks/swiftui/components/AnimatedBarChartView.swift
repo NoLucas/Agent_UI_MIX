@@ -339,13 +339,14 @@ public struct AnimatedBarChartView: View {
                                             return AgVal.null
                                         }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AnimatedBarChartView._agRenderVal(v_key)
                                             .font(.system(size: 12.5, weight: .medium))
@@ -489,9 +490,9 @@ public struct AnimatedBarChartView: View {
                     }
                     .aspectRatio(AnimatedBarChartView._agSvgAspect((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                     .frame(maxWidth: .infinity)
-                    Group {
+                    ({ () -> AnyView in
                         if (v_activeCol).isTruthy {
-                            Group {
+                            return AnyView(Group {
                                 Rectangle().fill(Color.clear)
                                 .frame(width: 1)
                                 .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.4000), lineWidth: 1))
@@ -578,9 +579,10 @@ public struct AnimatedBarChartView: View {
                                 .frame(minWidth: 168, alignment: .leading)
                                 .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
                                 .allowsHitTesting(false)
-                            }
+                            })
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(GeometryReader { _g in Color.clear.onAppear { refSizes["plotRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["plotRef"] = _ns } })
@@ -621,19 +623,19 @@ public struct AnimatedBarChartView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 0) {
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_activeCol).isTruthy {
-                                    AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
+                                    return AnyView(AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    AnimatedBarChartView._agRenderVal(AgVal.str("Total runs · " + (s_range).strVal))
+                                    return AnyView(AnimatedBarChartView._agRenderVal(AgVal.str("Total runs · " + (s_range).strVal))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -2492,10 +2494,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

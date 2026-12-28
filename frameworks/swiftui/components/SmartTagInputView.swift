@@ -243,17 +243,18 @@ public struct SmartTagInputView: View {
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        Group {
+                        ({ () -> AnyView in
                             if ((v_isDefault).agNot).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
                                         AgLucideIcon(paths: SmartTagInputView._agIcons["RotateCcw"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
                                         Text("Reset")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
@@ -330,13 +331,14 @@ public struct SmartTagInputView: View {
                         .font(.system(size: 10.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         Spacer(minLength: 0)
-                        Group {
+                        ({ () -> AnyView in
                             if (((AgVal.bool(!((s_query).agInvoke("trim", [])).agEq(AgVal.str("")))).agAnd(AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0))))).agAnd((v_atLimit).agNot)).isTruthy {
-                                Text(("Press Enter to create \"" + ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal + "\" ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text(("Press Enter to create \"" + ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal + "\" ").trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
                     HStack(alignment: .center, spacing: 6) {
@@ -368,22 +370,23 @@ public struct SmartTagInputView: View {
                                 })()
                             }
                         }
-                        Group {
+                        ({ () -> AnyView in
                             if ((AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0)))).agAnd(AgVal.bool(((s_query).agInvoke("trim", [])).agEq(AgVal.str(""))))).isTruthy {
-                                Text("All preset capabilities assigned")
+                                return AnyView(Text("All preset capabilities assigned")
                                 .font(.system(size: 11, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .frame(minHeight: 26)
                 }
                 .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                 HStack(alignment: .center, spacing: 0) {
                     Group {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_armedTag).isTruthy {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     Text("Press")
                                     .font(.system(size: 11, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
@@ -410,9 +413,9 @@ public struct SmartTagInputView: View {
                                 }
                                 .offset(x: 0, y: SmartTagInputView._agKeyframeOffset(AgVal.num(0)))
                                 .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             } else {
-                                HStack(alignment: .center, spacing: 6) {
+                                return AnyView(HStack(alignment: .center, spacing: 6) {
                                     HStack(spacing: 2) {
                                         Text("Enter")
                                         .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -447,9 +450,9 @@ public struct SmartTagInputView: View {
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 }
                                 .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             }
-                        }
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
@@ -2232,10 +2235,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

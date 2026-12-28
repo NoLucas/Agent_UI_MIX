@@ -256,13 +256,14 @@ public struct LatencyHistogramView: View {
                                             return AgVal.null
                                         }).call([LatencyHistogramView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             LatencyHistogramView._agRenderVal(((LatencyHistogramView.m_METRIC_DATA)[v_key])["label"])
                                             .font(.system(size: 12.5, weight: .medium))
@@ -410,9 +411,9 @@ public struct LatencyHistogramView: View {
                         }
                         .aspectRatio(LatencyHistogramView._agSvgAspect((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                         .frame(maxWidth: .infinity)
-                        Group {
+                        ({ () -> AnyView in
                             if ((v_activeBar).agAnd(v_activeMeta)).isTruthy {
-                                Group {
+                                return AnyView(Group {
                                     Rectangle().fill(Color(.sRGB, red: 0.0000, green: 0.0000, blue: 0.0000, opacity: 0.1400))
                                     .frame(width: 1)
                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0000, green: 0.0000, blue: 0.0000, opacity: 0.1400)))
@@ -423,9 +424,9 @@ public struct LatencyHistogramView: View {
                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
                                     .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(LatencyHistogramView._agColorFromVal((v_activeMeta)["colorVar"], fallback: AgentUI.ColorToken.hairline), lineWidth: 1))
                                     .allowsHitTesting(false)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool(!(s_hoveredIdx).agEq(AgVal.null))).isTruthy {
-                                            VStack(alignment: .leading, spacing: 0) {
+                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 8) {
                                                     Text((((v_activeBar)["minMs"]).strVal + "–" + ((v_activeBar)["maxMs"]).strVal + " ms ").trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 11.5, weight: .medium))
@@ -477,12 +478,14 @@ public struct LatencyHistogramView: View {
                                             .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                                             .frame(minWidth: 178, alignment: .leading)
                                             .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
-                                            .allowsHitTesting(false)
+                                            .allowsHitTesting(false))
                                         }
-                                    }
-                                }
+                                        return AnyView(EmptyView())
+                                    })()
+                                })
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((AgVal.arr([AgVal.dict(["key": AgVal.str("p50"), "label": AgVal.str("P50"), "leftPct": (v_markerX).call([((v_stats)["p50"])["plotFraction"]]), "color": AgVal.str("var(--fg-subtle)"), "lineCls": AgVal.str("border-zinc-400/50 dark:border-zinc-500/55")]), AgVal.dict(["key": AgVal.str("p95"), "label": AgVal.str("P95"), "leftPct": (v_markerX).call([((v_stats)["p95"])["plotFraction"]]), "color": AgVal.str("var(--chart-blue)"), "lineCls": AgVal.str("border-sky-500/45 dark:border-sky-400/50")]), AgVal.dict(["key": AgVal.str("p99"), "label": AgVal.str("P99"), "leftPct": (v_markerX).call([((v_stats)["p99"])["plotFraction"]]), "color": AgVal.str("var(--chart-amber)"), "lineCls": AgVal.str("border-amber-500/55 dark:border-amber-400/55")])])).agItems.enumerated()), id: \.offset) { _fi20, _fe21 in
@@ -540,19 +543,19 @@ public struct LatencyHistogramView: View {
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_activeBar).isTruthy {
-                                    LatencyHistogramView._agRenderVal(AgVal.str("Bucket"))
+                                    return AnyView(LatencyHistogramView._agRenderVal(AgVal.str("Bucket"))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    LatencyHistogramView._agRenderVal(AgVal.str("Peak bucket"))
+                                    return AnyView(LatencyHistogramView._agRenderVal(AgVal.str("Peak bucket"))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                         Text((((v_inspectedBar)["minMs"]).strVal + "–" + ((v_inspectedBar)["maxMs"]).strVal + " ms ").trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11.5, weight: .medium))
@@ -2358,10 +2361,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

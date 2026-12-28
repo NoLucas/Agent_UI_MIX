@@ -87,7 +87,7 @@ jobs:
           cache: true
       - name: Assemble Flutter Analysis Package & Run `flutter analyze`
         run: |
-          mkdir -p /tmp/fl_check/lib
+          mkdir -p /tmp/fl_check/lib/foundation /tmp/fl_check/lib/components
           cat << 'EOF' > /tmp/fl_check/pubspec.yaml
           name: agent_ui_mix_free_check
           description: Real Flutter SDK static analysis check
@@ -98,11 +98,11 @@ jobs:
             flutter:
               sdk: flutter
           EOF
-          cp frameworks/flutter/foundation/*.dart /tmp/fl_check/lib/
-          cp frameworks/flutter/components/agent-plan.dart /tmp/fl_check/lib/
-          cp frameworks/flutter/components/token-cost-meter.dart /tmp/fl_check/lib/
-          cp frameworks/flutter/components/agent_handoff.dart /tmp/fl_check/lib/
-          cp frameworks/flutter/components/agent_branches.dart /tmp/fl_check/lib/
+          cp frameworks/flutter/foundation/*.dart /tmp/fl_check/lib/foundation/
+          cp frameworks/flutter/components/agent-plan.dart /tmp/fl_check/lib/components/
+          cp frameworks/flutter/components/token-cost-meter.dart /tmp/fl_check/lib/components/
+          cp frameworks/flutter/components/agent_handoff.dart /tmp/fl_check/lib/components/
+          cp frameworks/flutter/components/agent_branches.dart /tmp/fl_check/lib/components/
           cd /tmp/fl_check
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings

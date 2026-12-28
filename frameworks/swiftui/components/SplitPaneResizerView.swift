@@ -218,17 +218,18 @@ public struct SplitPaneResizerView: View {
                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                     .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                     .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("font-mono-num inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-150"), ((s_isDragging).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
-                    Group {
+                    ({ () -> AnyView in
                         if ((v_isDefault).agNot).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_snapToDefault).call([SplitPaneResizerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_snapToDefault).call([SplitPaneResizerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: SplitPaneResizerView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("50/50")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -325,9 +326,9 @@ public struct SplitPaneResizerView: View {
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
                             .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("h-full w-px transition-colors duration-150"), ((s_isDragging).isTruthy ? (AgVal.str("bg-sky-500/80")) : (AgVal.str("bg-[var(--hairline-strong)] group-hover:bg-sky-500/60 group-focus-visible:bg-sky-500")))])).strVal, cornerRadius: 0))
                             Group {
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_isDragging).isTruthy {
-                                        Text(((v_leftPct).strVal + " / " + (v_rightPct).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        return AnyView(Text(((v_leftPct).strVal + " / " + (v_rightPct).strVal + " ").trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
@@ -338,9 +339,10 @@ public struct SplitPaneResizerView: View {
                                         .offset(x: 0, y: SplitPaneResizerView._agKeyframeOffset(AgVal.num(0)))
                                         .opacity(SplitPaneResizerView._agKeyframeScalar(AgVal.num(1)))
                                         .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                        .allowsHitTesting(false)
+                                        .allowsHitTesting(false))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                         }
                         Rectangle().fill(AgentUI.ColorToken.surface)
@@ -2267,10 +2269,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

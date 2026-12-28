@@ -160,17 +160,17 @@ public struct AgentRetryBackoffView: View {
                                 .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))) }) : (((AgVal.bool((v_state).agEq(AgVal.str("active")))).isTruthy ? (AgVal.makeView { AnyView(HStack(alignment: .center, spacing: 4) {
                                     AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isBackoff).isTruthy {
-                                            AgentRetryBackoffView._agRenderVal(AgVal.str(((v_remainingSec).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s"))
+                                            return AnyView(AgentRetryBackoffView._agRenderVal(AgVal.str(((v_remainingSec).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s"))
                                             .font(.system(size: 10, weight: .medium))
-                                            .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
+                                            .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000)))
                                         } else {
-                                            AgentRetryBackoffView._agRenderVal(AgVal.str("Calling"))
+                                            return AnyView(AgentRetryBackoffView._agRenderVal(AgVal.str("Calling"))
                                             .font(.system(size: 10, weight: .medium))
-                                            .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
+                                            .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000)))
                                         }
-                                    }
+                                    })()
                                 }
                                 .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))) }) : (((AgVal.bool((v_state).agEq(AgVal.str("failed")))).isTruthy ? (AgVal.makeView { AnyView(HStack(alignment: .center, spacing: 4) {
@@ -220,19 +220,19 @@ public struct AgentRetryBackoffView: View {
                                             VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 8) {
                                                     VStack(alignment: .leading, spacing: 0) {
-                                                        Group {
+                                                        ({ () -> AnyView in
                                                             if (AgVal.bool((v_state).agEq(AgVal.str("active")))).isTruthy {
-                                                                HStack(spacing: 0) {
+                                                                return AnyView(HStack(spacing: 0) {
                                                                     AgentRetryBackoffView._agRenderVal((v_row)["label"])
                                                                     .font(.system(size: 12.5, weight: .medium))
                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
-                                                                }
+                                                                })
                                                             } else {
-                                                                AgentRetryBackoffView._agRenderVal((v_row)["label"])
+                                                                return AnyView(AgentRetryBackoffView._agRenderVal((v_row)["label"])
                                                                 .font(.system(size: 12.5, weight: .medium))
-                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                .foregroundStyle(AgentUI.ColorToken.fg))
                                                             }
-                                                        }
+                                                        })()
                                                     }
                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                         AgentRetryBackoffView._agRenderVal((v_row)["model"])
@@ -269,9 +269,9 @@ public struct AgentRetryBackoffView: View {
                                     .modifier(_AgDynamicTwModifier(cls: (AgentRetryBackoffView._agCn([AgVal.str("flex w-full items-center justify-between gap-2 text-left outline-none"), ((AgVal.bool(!(v_state).agEq(AgVal.str("pending")))).isTruthy ? (AgVal.str("cursor-pointer")) : (AgVal.str("cursor-default")))])).strVal, cornerRadius: 0))
                                 }
                                 .buttonStyle(.plain)
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isBackoff).isTruthy {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                             VStack(alignment: .leading, spacing: 0) {
                                                 Rectangle().fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
                                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
@@ -285,9 +285,10 @@ public struct AgentRetryBackoffView: View {
                                             .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 22, bottom: 0, trailing: 0))
-                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                                 Group {
                                     if (v_isExpanded).isTruthy {
                                         VStack(alignment: .leading, spacing: 0) {
@@ -321,17 +322,17 @@ public struct AgentRetryBackoffView: View {
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_recovered).isTruthy {
-                                AgentRetryBackoffView._agRenderVal(AgVal.str("Zero context lost · fallback circuit verified"))
+                                return AnyView(AgentRetryBackoffView._agRenderVal(AgVal.str("Zero context lost · fallback circuit verified"))
                                 .font(.system(size: 11, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                             } else {
-                                AgentRetryBackoffView._agRenderVal(AgVal.str("Automatic fallback armed after 1 primary retry"))
+                                return AnyView(AgentRetryBackoffView._agRenderVal(AgVal.str("Automatic fallback armed after 1 primary retry"))
                                 .font(.system(size: 11, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                             }
-                        }
+                        })()
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -2200,10 +2201,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

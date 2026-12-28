@@ -125,17 +125,18 @@ public struct AgentCheckpointsView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     Spacer(minLength: 8)
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(!(s_previousHeadIdx).agEq(AgVal.null))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_undoRestore).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_undoRestore).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: AgentCheckpointsView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Undo restore")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
                 ZStack(alignment: .topLeading) {
@@ -153,12 +154,13 @@ public struct AgentCheckpointsView: View {
                                         }).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     VStack(alignment: .center, spacing: 0) {
                                         HStack(alignment: .center, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isSelected).isTruthy {
-                                                    Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))
-                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500)))
+                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))
+                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                             Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
                                             .frame(width: 10)
                                             .frame(height: 10)
@@ -210,18 +212,19 @@ public struct AgentCheckpointsView: View {
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 }
                                 Spacer(minLength: 8)
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isViewingPast).isTruthy {
-                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreSelected).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreSelected).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                             HStack(spacing: 5) {
                                                 AgLucideIcon(paths: AgentCheckpointsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                                 Text("Restore")
                                                 AgentCheckpointsView._agRenderVal((v_selected)["tag"])
                                             }
                                         }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
+                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true)))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             .frame(minHeight: 24)
                             VStack(alignment: .leading, spacing: 0) {
@@ -246,14 +249,15 @@ public struct AgentCheckpointsView: View {
                                                 .font(.system(size: 11, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (AgVal.bool(((v_f)["removed"]).agGt(AgVal.num(0)))).isTruthy {
-                                                        Text(("-" + ((v_f)["removed"]).strVal).trimmingCharacters(in: .whitespaces))
+                                                        return AnyView(Text(("-" + ((v_f)["removed"]).strVal).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
-                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
                                                     }
-                                                }
+                                                    return AnyView(EmptyView())
+                                                })()
                                             }
                                             .fixedSize(horizontal: true, vertical: false)
                                         }
@@ -2099,10 +2103,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

@@ -274,14 +274,15 @@ public struct MagneticDockView: View {
                     .opacity(0.65)
                 }) }).strVal)
             HStack(alignment: .center, spacing: 0) {
-                Group {
+                ({ () -> AnyView in
                     if (v_isActive).isTruthy {
-                        Rectangle().fill(Color.clear)
+                        return AnyView(Rectangle().fill(Color.clear)
                         .frame(width: 4)
                         .frame(height: 4)
-                        .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("h-1 w-1 rounded-full"), (v_tool)["dotColor"]])).strVal, cornerRadius: 999))
+                        .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("h-1 w-1 rounded-full"), (v_tool)["dotColor"]])).strVal, cornerRadius: 999)))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
             }
             .frame(height: 6)
             .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
@@ -2057,10 +2058,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

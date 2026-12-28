@@ -149,9 +149,9 @@ public struct AgentEscalationView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 6) {
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_resolution).agEq(AgVal.null))).isTruthy {
-                                HStack(alignment: .center, spacing: 4) {
+                                return AnyView(HStack(alignment: .center, spacing: 4) {
                                     AgLucideIcon(paths: AgentEscalationView._agIcons["Clock"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
                                     Text("SLA")
                                     .font(.system(size: 11, weight: .medium))
@@ -164,24 +164,24 @@ public struct AgentEscalationView: View {
                                 }
                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1000)))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentEscalationView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium transition-colors duration-200"), ((v_isUrgent).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (AgVal.str("bg-amber-500/10 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")))])).strVal, cornerRadius: 5))
+                                .modifier(_AgDynamicTwModifier(cls: (AgentEscalationView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium transition-colors duration-200"), ((v_isUrgent).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (AgVal.str("bg-amber-500/10 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")))])).strVal, cornerRadius: 5)))
                             } else {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([AgentEscalationView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([AgentEscalationView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
                                         AgLucideIcon(paths: AgentEscalationView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         Text("Replay")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool((s_resolution).agEq(AgVal.null))).isTruthy {
-                            VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .top, spacing: 8) {
                                     HStack(alignment: .center, spacing: 8) {
                                         _AgToolBadgeClusterView(tools: (AgVal.arr([AgVal.str("stripe"), AgVal.str("crm")])).agItems.map { $0.strVal }, iconMap: AgentEscalationView._agIcons)
@@ -249,15 +249,16 @@ public struct AgentEscalationView: View {
                                                                 .font(.system(size: 12, weight: .medium))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                             }
-                                                            Group {
+                                                            ({ () -> AnyView in
                                                                 if ((v_opt)["recommended"]).isTruthy {
-                                                                    Text("Suggested")
+                                                                    return AnyView(Text("Suggested")
                                                                     .font(.system(size: 10, weight: .medium))
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                                                     .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
+                                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000))))
                                                                 }
-                                                            }
+                                                                return AnyView(EmptyView())
+                                                            })()
                                                         }
                                                         VStack(alignment: .leading, spacing: 0) {
                                                             AgentEscalationView._agRenderVal((v_opt)["detail"])
@@ -334,9 +335,9 @@ public struct AgentEscalationView: View {
                             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                             .offset(x: 0, y: AgentEscalationView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentEscalationView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         } else {
-                            VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .top, spacing: 12) {
                                     HStack(alignment: .top, spacing: 10) {
                                         AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(20)).cgFloat, tint: AgentUI.ColorToken.blue)
@@ -377,9 +378,9 @@ public struct AgentEscalationView: View {
                             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                             .offset(x: 0, y: AgentEscalationView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentEscalationView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
-                    }
+                    })()
                 }
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
@@ -2195,10 +2196,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

@@ -139,14 +139,15 @@ public struct AgentRouterFlowView: View {
                                         return ({ () -> AgVal in s_selectedIdx = _agResolveNext(s_selectedIdx, v_idx); return .null })()
                                     }).call([AgentRouterFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 VStack(alignment: .leading, spacing: 0) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isSelected).isTruthy {
-                                            Rectangle().fill(AgentUI.ColorToken.surface)
+                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
                                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .allowsHitTesting(false)
+                                            .allowsHitTesting(false))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         AgentRouterFlowView._agRenderVal((v_query)["shortLabel"])
                                         .font(.system(size: 10, weight: .medium))
@@ -168,28 +169,28 @@ public struct AgentRouterFlowView: View {
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 6) {
-                        Group {
+                        ({ () -> AnyView in
                             if (s_classifying).isTruthy {
-                                AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
+                                return AnyView(AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue))
                             } else {
-                                Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                                return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                                 .frame(width: 6)
                                 .frame(height: 6)
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                             }
-                        }
+                        })()
                         HStack(spacing: 0) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (s_classifying).isTruthy {
-                                    AgentRouterFlowView._agRenderVal(AgVal.str("Scoring intent vectors…"))
+                                    return AnyView(AgentRouterFlowView._agRenderVal(AgVal.str("Scoring intent vectors…"))
                                     .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    AgentRouterFlowView._agRenderVal(AgVal.str("Confidence gate · threshold ≥ 70%"))
+                                    return AnyView(AgentRouterFlowView._agRenderVal(AgVal.str("Confidence gate · threshold ≥ 70%"))
                                     .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                     }
                     Spacer(minLength: 8)
@@ -232,9 +233,9 @@ public struct AgentRouterFlowView: View {
                                     }
                                     Spacer(minLength: 8)
                                     HStack(alignment: .center, spacing: 8) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_isWinner).isTruthy {
-                                                HStack(alignment: .center, spacing: 4) {
+                                                return AnyView(HStack(alignment: .center, spacing: 4) {
                                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
                                                     Text("Routed")
@@ -242,9 +243,10 @@ public struct AgentRouterFlowView: View {
                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                 }
                                                 .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000)))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000))))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             Text((v_score).strVal + (AgVal.str("%")).strVal)
                                             .font(.system(size: 11.5, weight: .medium))
@@ -2097,10 +2099,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

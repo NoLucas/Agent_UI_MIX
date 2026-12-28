@@ -135,13 +135,13 @@ public struct AgentBudgetGuardView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_isFrozen).isTruthy {
-                                AgLucideIcon(paths: AgentBudgetGuardView._agIcons["ShieldOff"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000))
+                                return AnyView(AgLucideIcon(paths: AgentBudgetGuardView._agIcons["ShieldOff"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
                             } else {
-                                AgLucideIcon(paths: AgentBudgetGuardView._agIcons["Shield"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                return AnyView(AgLucideIcon(paths: AgentBudgetGuardView._agIcons["Shield"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted))
                             }
-                        }
+                        })()
                         Text("Budget Guard")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -155,17 +155,18 @@ public struct AgentBudgetGuardView: View {
                         .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (((v_isWarning).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")))))])).strVal, cornerRadius: 5))
                     }
                     Spacer(minLength: 8)
-                    Group {
+                    ({ () -> AnyView in
                         if (((AgVal.bool(!(s_spend).agEq(AgentBudgetGuardView.m_INITIAL_SPEND))).agOr(s_breakerFrozen)).agOr(AgVal.bool(!(s_cap).agEq(AgVal.num(10))))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([AgentBudgetGuardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([AgentBudgetGuardView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: AgentBudgetGuardView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Reset")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -185,33 +186,33 @@ public struct AgentBudgetGuardView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isFrozen).isTruthy {
-                                    Group {
+                                    return AnyView(({ () -> AnyView in
                                         if (v_isOverCap).isTruthy {
-                                            AgentBudgetGuardView._agRenderVal(AgVal.str("Ceiling reached · Tool & LLM spend halted"))
+                                            return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Ceiling reached · Tool & LLM spend halted"))
                                             .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                         } else {
-                                            AgentBudgetGuardView._agRenderVal(AgVal.str("Manual freeze active · No tokens billed"))
+                                            return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Manual freeze active · No tokens billed"))
                                             .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                         }
-                                    }
+                                    })())
                                 } else {
-                                    Group {
+                                    return AnyView(({ () -> AnyView in
                                         if (v_isWarning).isTruthy {
-                                            AgentBudgetGuardView._agRenderVal(AgVal.str("Crossed 80% soft warning · " + (v_remainingMinutes).strVal + "m runway left"))
+                                            return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Crossed 80% soft warning · " + (v_remainingMinutes).strVal + "m runway left"))
                                             .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                         } else {
-                                            AgentBudgetGuardView._agRenderVal(AgVal.str("Est. " + (((AgVal.bool((v_remainingMinutes).agGte(AgVal.num(60)))).isTruthy ? (AgVal.str((AgVal.mathCall("floor", [(v_remainingMinutes).agDiv(AgVal.num(60))])).strVal + "h " + ((v_remainingMinutes).agMod(AgVal.num(60))).strVal + "m")) : (AgVal.str((v_remainingMinutes).strVal + "m")))).strVal + " runway at current pace"))
+                                            return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Est. " + (((AgVal.bool((v_remainingMinutes).agGte(AgVal.num(60)))).isTruthy ? (AgVal.str((AgVal.mathCall("floor", [(v_remainingMinutes).agDiv(AgVal.num(60))])).strVal + "h " + ((v_remainingMinutes).agMod(AgVal.num(60))).strVal + "m")) : (AgVal.str((v_remainingMinutes).strVal + "m")))).strVal + " runway at current pace"))
                                             .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                         }
-                                    }
+                                    })())
                                 }
-                            }
+                            })()
                         }
                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                     }
@@ -298,13 +299,14 @@ public struct AgentBudgetGuardView: View {
                                             return (v_handleSelectCap).call([v_option])
                                         }).call([AgentBudgetGuardView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         Text(("$" + (v_option).strVal).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11.5, weight: .medium))
                                         .monospacedDigit()
@@ -327,33 +329,33 @@ public struct AgentBudgetGuardView: View {
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isFrozen).isTruthy {
-                                    AgentBudgetGuardView._agRenderVal(AgVal.str("Engaged · Toggle off to resume spend"))
+                                    return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Engaged · Toggle off to resume spend"))
                                     .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    AgentBudgetGuardView._agRenderVal(AgVal.str("Standby · Flip to freeze all agent spend"))
+                                    return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Standby · Flip to freeze all agent spend"))
                                     .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                     }
                     Spacer(minLength: 12)
                     HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isFrozen).isTruthy {
-                                    AgentBudgetGuardView._agRenderVal(AgVal.str("Frozen"))
+                                    return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Frozen"))
                                     .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    AgentBudgetGuardView._agRenderVal(AgVal.str("Live"))
+                                    return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Live"))
                                     .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                         .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("text-[11px] font-medium"), ((v_isFrozen).isTruthy ? (AgVal.str("text-rose-600 dark:text-rose-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
                         _AgSpringSwitchView(checked: (v_isFrozen).isTruthy) { _next in
@@ -2202,10 +2204,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

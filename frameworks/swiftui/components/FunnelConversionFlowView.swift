@@ -124,9 +124,9 @@ public struct FunnelConversionFlowView: View {
                         let v_delay: AgVal = _db4["delay"]
                         let v_duration: AgVal = _db4["duration"]
                         return AnyView(Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool(!((v_stage)["stepRate"]).agEq(AgVal.null))).isTruthy {
-                                    HStack(alignment: .center, spacing: 0) {
+                                    return AnyView(HStack(alignment: .center, spacing: 0) {
                                         HStack(alignment: .center, spacing: 8) {
                                             Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
                                             .frame(width: 1)
@@ -158,9 +158,10 @@ public struct FunnelConversionFlowView: View {
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8)))
                                 }
-                            }
+                                return AnyView(EmptyView())
+                            })()
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.makeFn { _args in
                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -179,15 +180,16 @@ public struct FunnelConversionFlowView: View {
                                                 .font(.system(size: 12.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                             }
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (AgVal.bool((s_pinnedId).agEq((v_stage)["id"]))).isTruthy {
-                                                    Text("Pinned")
+                                                    return AnyView(Text("Pinned")
                                                     .font(.system(size: 9.5, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                         }
                                         Spacer(minLength: 8)
                                         HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -208,12 +210,13 @@ public struct FunnelConversionFlowView: View {
                                     }
                                     VStack(alignment: .leading, spacing: 0) {
                                         VStack(alignment: .leading, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (AgVal.bool((s_replayNonce).agGt(AgVal.num(0)))).isTruthy {
-                                                    Rectangle().fill(Color.clear)
-                                                    .allowsHitTesting(false)
+                                                    return AnyView(Rectangle().fill(Color.clear)
+                                                    .allowsHitTesting(false))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
@@ -301,43 +304,43 @@ public struct FunnelConversionFlowView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_activeStage).isTruthy {
-                                Group {
+                                return AnyView(({ () -> AnyView in
                                     if (AgVal.bool(!((v_activeStage)["stepRate"]).agEq(AgVal.null))).isTruthy {
-                                        FunnelConversionFlowView._agRenderVal(AgVal.str((((v_activeStage)["stepRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% step retention · p50 " + ((v_activeStage)["medianLatency"]).strVal))
+                                        return AnyView(FunnelConversionFlowView._agRenderVal(AgVal.str((((v_activeStage)["stepRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% step retention · p50 " + ((v_activeStage)["medianLatency"]).strVal))
                                         .font(.system(size: 11, weight: .regular))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        FunnelConversionFlowView._agRenderVal(AgVal.str("Intake baseline · p50 " + ((v_activeStage)["medianLatency"]).strVal))
+                                        return AnyView(FunnelConversionFlowView._agRenderVal(AgVal.str("Intake baseline · p50 " + ((v_activeStage)["medianLatency"]).strVal))
                                         .font(.system(size: 11, weight: .regular))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
-                                }
+                                })())
                             } else {
-                                FunnelConversionFlowView._agRenderVal(AgVal.str("1,064 / 1,240 verified · 176 dropped"))
+                                return AnyView(FunnelConversionFlowView._agRenderVal(AgVal.str("1,064 / 1,240 verified · 176 dropped"))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                        })()
                     }
                 }
                 Group {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_activeStage).isTruthy {
-                                FunnelConversionFlowView._agRenderVal((v_activeStage)["insight"])
+                                return AnyView(FunnelConversionFlowView._agRenderVal((v_activeStage)["insight"])
                                 .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             } else {
-                                FunnelConversionFlowView._agRenderVal(AgVal.str("Hover or click any stage to inspect drop-off root causes and median gate latency."))
+                                return AnyView(FunnelConversionFlowView._agRenderVal(AgVal.str("Hover or click any stage to inspect drop-off root causes and median gate latency."))
                                 .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                        })()
                     }
                     .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("mt-0.5 text-[11.5px] leading-[1.45]"), ((v_activeStage).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
                     .offset(x: 0, y: FunnelConversionFlowView._agKeyframeOffset(AgVal.num(0)))
@@ -2124,10 +2127,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

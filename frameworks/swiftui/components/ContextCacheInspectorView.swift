@@ -195,35 +195,35 @@ public struct ContextCacheInspectorView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         Group {
                             HStack(alignment: .center, spacing: 4) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_isWarming).isTruthy {
-                                        Group {
+                                        return AnyView(Group {
                                             AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
                                             HStack(spacing: 0) {
                                                 Text("Warming prefix")
                                                 .font(.system(size: 10.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
-                                        }
+                                        })
                                     } else {
-                                        Group {
+                                        return AnyView(({ () -> AnyView in
                                             if (AgVal.bool((s_cachedPrefixCount).agGt(AgVal.num(0)))).isTruthy {
-                                                Group {
+                                                return AnyView(Group {
                                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
                                                     Text(("TTL " + (ContextCacheInspectorView._agFormatDuration(s_ttlSec)).strVal).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
+                                                })
                                             } else {
-                                                ContextCacheInspectorView._agRenderVal(AgVal.str("Cold miss"))
+                                                return AnyView(ContextCacheInspectorView._agRenderVal(AgVal.str("Cold miss"))
                                                 .font(.system(size: 10.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             }
-                                        }
+                                        })())
                                     }
-                                }
+                                })()
                             }
                             .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
@@ -235,42 +235,43 @@ public struct ContextCacheInspectorView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 6) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_isFullyWarm).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleInvalidate).call([ContextCacheInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleInvalidate).call([ContextCacheInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
                                         AgLucideIcon(paths: ContextCacheInspectorView._agIcons["Flame"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         Text("Invalidate")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                             } else {
-                                Group {
-                                    Group {
+                                return AnyView(Group {
+                                    ({ () -> AnyView in
                                         if ((AgVal.bool((s_cachedPrefixCount).agGt(AgVal.num(0)))).agAnd((s_isWarming).agNot)).isTruthy {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleInvalidate).call([ContextCacheInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleInvalidate).call([ContextCacheInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 Text("Invalidate")
                                             }
-                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleWarm).call([ContextCacheInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(spacing: 5) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (s_isWarming).isTruthy {
-                                                    AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
                                                 } else {
-                                                    AgLucideIcon(paths: ContextCacheInspectorView._agIcons["Zap"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    return AnyView(AgLucideIcon(paths: ContextCacheInspectorView._agIcons["Zap"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
                                                 }
-                                            }
+                                            })()
                                             Text("Warm cache")
                                         }
                                     }
                                     .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                                     .disabled((s_isWarming).isTruthy)
-                                }
+                                })
                             }
-                        }
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
@@ -434,28 +435,28 @@ public struct ContextCacheInspectorView: View {
                                 VStack(alignment: .leading, spacing: 0) {
                                     HStack(alignment: .center, spacing: 4) {
                                         HStack(alignment: .center, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isCached).isTruthy {
-                                                    ContextCacheInspectorView._agRenderVal(AgVal.str("Hit"))
+                                                    return AnyView(ContextCacheInspectorView._agRenderVal(AgVal.str("Hit"))
                                                     .font(.system(size: 9.5, weight: .medium))
                                                     .textCase(.uppercase)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 } else {
-                                                    Group {
+                                                    return AnyView(({ () -> AnyView in
                                                         if ((v_block)["cacheable"]).isTruthy {
-                                                            ContextCacheInspectorView._agRenderVal(AgVal.str("Miss"))
+                                                            return AnyView(ContextCacheInspectorView._agRenderVal(AgVal.str("Miss"))
                                                             .font(.system(size: 9.5, weight: .medium))
                                                             .textCase(.uppercase)
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
-                                                            ContextCacheInspectorView._agRenderVal(AgVal.str("Live"))
+                                                            return AnyView(ContextCacheInspectorView._agRenderVal(AgVal.str("Live"))
                                                             .font(.system(size: 9.5, weight: .medium))
                                                             .textCase(.uppercase)
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         }
-                                                    }
+                                                    })())
                                                 }
-                                            }
+                                            })()
                                         }
                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
@@ -2388,10 +2389,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

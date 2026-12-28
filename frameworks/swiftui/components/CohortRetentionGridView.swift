@@ -223,14 +223,15 @@ public struct CohortRetentionGridView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         }
                                         .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-code text-[11.5px] font-medium"), ((v_rowActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 0))
-                                        Group {
+                                        ({ () -> AnyView in
                                             if ((v_cohort)["latest"]).isTruthy {
-                                                Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                                                return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                                                 .frame(width: 6)
                                                 .frame(height: 6)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
                                     .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
@@ -352,38 +353,39 @@ public struct CohortRetentionGridView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                     }
                     Spacer(minLength: 8)
-                    Group {
+                    ({ () -> AnyView in
                         if (v_activeCell).isTruthy {
-                            HStack(alignment: .center, spacing: 8) {
+                            return AnyView(HStack(alignment: .center, spacing: 8) {
                                 Text((((v_activeCell)["passed"]).strVal + "/" + ((v_activeCell)["total"]).strVal + " passed ").trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                Group {
+                                ({ () -> AnyView in
                                     if (AgVal.bool(!((v_activeCell)["delta"]).agEq(AgVal.null))).isTruthy {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Group {
+                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            ({ () -> AnyView in
                                                 if (AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy {
-                                                    CohortRetentionGridView._agRenderVal(AgVal.str("+" + ((v_activeCell)["delta"]).strVal + "%"))
+                                                    return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("+" + ((v_activeCell)["delta"]).strVal + "%"))
                                                     .font(.system(size: 11, weight: .medium))
                                                     .monospacedDigit()
-                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
                                                 } else {
-                                                    CohortRetentionGridView._agRenderVal(AgVal.str(((v_activeCell)["delta"]).strVal + "%"))
+                                                    return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str(((v_activeCell)["delta"]).strVal + "%"))
                                                     .font(.system(size: 11, weight: .medium))
                                                     .monospacedDigit()
-                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
                                                 }
-                                            }
+                                            })()
                                         }
                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1000)))
-                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] font-medium"), ((AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")) : (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")))])).strVal, cornerRadius: 999))
+                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] font-medium"), ((AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")) : (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")))])).strVal, cornerRadius: 999)))
                                     }
-                                }
-                            }
+                                    return AnyView(EmptyView())
+                                })()
+                            })
                         } else {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Text((v_latestAvg).strVal + (AgVal.str("%")).strVal)
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
@@ -394,23 +396,23 @@ public struct CohortRetentionGridView: View {
                                 .font(.system(size: 11, weight: .medium))
                                 .monospacedDigit()
                                 .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                            }
+                            })
                         }
-                    }
+                    })()
                 }
                 Group {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_activeCell).isTruthy {
-                                CohortRetentionGridView._agRenderVal((v_activeCell)["note"])
+                                return AnyView(CohortRetentionGridView._agRenderVal((v_activeCell)["note"])
                                 .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             } else {
-                                CohortRetentionGridView._agRenderVal(AgVal.str("Hover, click, or use arrow keys on any cell to lock crosshairs and inspect suite notes."))
+                                return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("Hover, click, or use arrow keys on any cell to lock crosshairs and inspect suite notes."))
                                 .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                        })()
                     }
                     .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("mt-0.5 text-[11.5px] leading-[1.45]"), ((v_activeCell).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
                     .offset(x: 0, y: CohortRetentionGridView._agKeyframeOffset(AgVal.num(0)))
@@ -2197,10 +2199,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

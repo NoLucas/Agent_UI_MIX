@@ -237,13 +237,13 @@ public struct KillSwitchBannerView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
-                        Group {
+                        ({ () -> AnyView in
                             if (s_halted).isTruthy {
-                                AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000))
+                                return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
                             } else {
-                                AgLucideIcon(paths: KillSwitchBannerView._agIcons["ShieldAlert"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
+                                return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["ShieldAlert"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
                             }
-                        }
+                        })()
                         Text("Fleet Kill Switch")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -255,47 +255,48 @@ public struct KillSwitchBannerView: View {
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if ((s_halted).agNot).isTruthy {
-                            VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 Button(action: {  }) {
                                     ZStack(alignment: .topLeading) {
                                         HStack(alignment: .center, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if ((s_holding).agAnd(AgVal.bool((s_progress).agGt(AgVal.num(0.01))))).isTruthy {
-                                                    Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000))
+                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000))
                                                     .frame(width: 1.5)
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000)))
-                                                    .allowsHitTesting(false)
+                                                    .allowsHitTesting(false))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                             Spacer(minLength: 0)
                                             HStack(alignment: .center, spacing: 8) {
                                                 AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (s_holding).isTruthy {
-                                                        HStack(spacing: 0) {
+                                                        return AnyView(HStack(spacing: 0) {
                                                             Text("Keep holding to confirm halt…")
                                                             .font(.system(size: 12.5, weight: .medium))
                                                             .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
-                                                        }
+                                                        })
                                                     } else {
-                                                        KillSwitchBannerView._agRenderVal(AgVal.str("Hold to halt " + ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal + " agents"))
+                                                        return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Hold to halt " + ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal + " agents"))
                                                         .font(.system(size: 12.5, weight: .medium))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
                                                     }
-                                                }
+                                                })()
                                             }
                                             Spacer(minLength: 0)
                                             HStack(alignment: .center, spacing: 6) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (s_holding).isTruthy {
-                                                        Text((((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s").trimmingCharacters(in: .whitespaces))
+                                                        return AnyView(Text((((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s").trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .medium))
                                                         .monospacedDigit()
-                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000))
+                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000)))
                                                     } else {
-                                                        Group {
+                                                        return AnyView(Group {
                                                             HStack(spacing: 2) {
                                                                 Text("Space")
                                                                 .font(.system(size: 10, weight: .medium, design: .monospaced))
@@ -312,9 +313,9 @@ public struct KillSwitchBannerView: View {
                                                             .font(.system(size: 11, weight: .medium))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        }
+                                                        })
                                                     }
-                                                }
+                                                })()
                                             }
                                         }
                                         Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800))
@@ -365,9 +366,9 @@ public struct KillSwitchBannerView: View {
                             }
                             .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         } else {
-                            HStack(alignment: .center, spacing: 12) {
+                            return AnyView(HStack(alignment: .center, spacing: 12) {
                                 HStack(alignment: .top, spacing: 10) {
                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
@@ -402,9 +403,9 @@ public struct KillSwitchBannerView: View {
                             .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                             .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
-                    }
+                    })()
                 }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 2), alignment: .leading, spacing: 8) {
                     ForEach(Array((KillSwitchBannerView.m_ACTIVE_AGENTS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
@@ -412,17 +413,17 @@ public struct KillSwitchBannerView: View {
                             let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
                             let v_agent: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
                             return AnyView(HStack(alignment: .center, spacing: 8) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_halted).isTruthy {
-                                        Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
+                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
                                         .frame(width: 6)
                                         .frame(height: 6)
                                         .fixedSize(horizontal: true, vertical: false)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000)))
+                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))))
                                     } else {
-                                        AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
+                                        return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
                                     }
-                                }
+                                })()
                                 VStack(alignment: .leading, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         KillSwitchBannerView._agRenderVal((v_agent)["name"])
@@ -432,21 +433,21 @@ public struct KillSwitchBannerView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (s_halted).isTruthy {
-                                                KillSwitchBannerView._agRenderVal(AgVal.str("Suspended"))
+                                                return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Suspended"))
                                                 .font(.system(size: 10, weight: .regular))
                                                 .lineLimit(1)
                                                 .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             } else {
-                                                KillSwitchBannerView._agRenderVal((v_agent)["task"])
+                                                return AnyView(KillSwitchBannerView._agRenderVal((v_agent)["task"])
                                                 .font(.system(size: 10, weight: .regular))
                                                 .lineLimit(1)
                                                 .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             }
-                                        }
+                                        })()
                                     }
                                 }
                             }
@@ -2275,10 +2276,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

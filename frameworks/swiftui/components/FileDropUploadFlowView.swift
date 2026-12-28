@@ -271,15 +271,16 @@ public struct FileDropUploadFlowView: View {
                             .animation(AgentUI.Motion.snappy, value: (v_totalIndexedTokens).doubleVal)
                         }
                     }
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(((s_files)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleClearAll).call([FileDropUploadFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleClearAll).call([FileDropUploadFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 Text("Clear")
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -298,17 +299,17 @@ public struct FileDropUploadFlowView: View {
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
                 .animation(AgentUI.Motion.snappy, value: ((s_isDragging).isTruthy ? ((AgVal.num(2)).agNeg) : (AgVal.num(0))))
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Group {
+                    ({ () -> AnyView in
                         if (s_isDragging).isTruthy {
-                            FileDropUploadFlowView._agRenderVal(AgVal.str("Release to ingest into agent context"))
+                            return AnyView(FileDropUploadFlowView._agRenderVal(AgVal.str("Release to ingest into agent context"))
                             .font(.system(size: 12.5, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            .foregroundStyle(AgentUI.ColorToken.fg))
                         } else {
-                            FileDropUploadFlowView._agRenderVal(AgVal.str("Drop files here or click to browse"))
+                            return AnyView(FileDropUploadFlowView._agRenderVal(AgVal.str("Drop files here or click to browse"))
                             .font(.system(size: 12.5, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            .foregroundStyle(AgentUI.ColorToken.fg))
                         }
-                    }
+                    })()
                 }
                 Text("PDF, SQL, JSON, or Markdown · chunked and tokenized locally")
                 .font(.system(size: 11, weight: .regular))
@@ -362,9 +363,9 @@ public struct FileDropUploadFlowView: View {
             .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
             Group {
                 VStack(alignment: .leading, spacing: 0) {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(((s_files)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 Group {
                                     ForEach(Array((s_files).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                                         ({ () -> AnyView in
@@ -415,9 +416,9 @@ public struct FileDropUploadFlowView: View {
                                                     }
                                                     Spacer(minLength: 10)
                                                     HStack(alignment: .center, spacing: 8) {
-                                                        Group {
+                                                        ({ () -> AnyView in
                                                             if (v_isUploading).isTruthy {
-                                                                HStack(alignment: .center, spacing: 6) {
+                                                                return AnyView(HStack(alignment: .center, spacing: 6) {
                                                                     AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
                                                                     Text(((AgVal.mathCall("round", [(v_file)["progress"]])).strVal + "%").trimmingCharacters(in: .whitespaces))
                                                                     .font(.system(size: 11, weight: .medium))
@@ -425,9 +426,9 @@ public struct FileDropUploadFlowView: View {
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                                                                 }
                                                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800))))
                                                             } else {
-                                                                HStack(alignment: .center, spacing: 4) {
+                                                                return AnyView(HStack(alignment: .center, spacing: 4) {
                                                                     AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                     .frame(width: 10)
                                                                     .frame(height: 10)
@@ -436,21 +437,21 @@ public struct FileDropUploadFlowView: View {
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                                 }
                                                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
                                                             }
-                                                        }
+                                                        })()
                                                         Group {
                                                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                         return (v_handleRemoveFile).call([(v_file)["id"]])
                                                                     }).call([FileDropUploadFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                 HStack(alignment: .center, spacing: 0) {
-                                                                    Group {
+                                                                    ({ () -> AnyView in
                                                                         if (v_isUploading).isTruthy {
-                                                                            AgLucideIcon(paths: FileDropUploadFlowView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                            return AnyView(AgLucideIcon(paths: FileDropUploadFlowView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle))
                                                                         } else {
-                                                                            AgLucideIcon(paths: FileDropUploadFlowView._agIcons["Trash2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                            return AnyView(AgLucideIcon(paths: FileDropUploadFlowView._agIcons["Trash2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle))
                                                                         }
-                                                                    }
+                                                                    })()
                                                                 }
                                                                 .frame(width: 24)
                                                                 .frame(height: 24)
@@ -493,14 +494,14 @@ public struct FileDropUploadFlowView: View {
                                         })()
                                     }
                                 }
-                            }
+                            })
                         } else {
-                            Text("No files attached yet. Drop a file or click a sample above.")
+                            return AnyView(Text("No files attached yet. Drop a file or click a sample above.")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .padding(EdgeInsets(top: 16, leading: 12, bottom: 16, trailing: 12))
+                            .padding(EdgeInsets(top: 16, leading: 12, bottom: 16, trailing: 12)))
                         }
-                    }
+                    })()
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
@@ -518,17 +519,17 @@ public struct FileDropUploadFlowView: View {
                                 FileDropUploadFlowView._agRenderVal(v_uploadingCount)
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                Group {
+                                ({ () -> AnyView in
                                     if (AgVal.bool((v_uploadingCount).agEq(AgVal.num(1)))).isTruthy {
-                                        FileDropUploadFlowView._agRenderVal(AgVal.str("file"))
+                                        return AnyView(FileDropUploadFlowView._agRenderVal(AgVal.str("file"))
                                         .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        FileDropUploadFlowView._agRenderVal(AgVal.str("files"))
+                                        return AnyView(FileDropUploadFlowView._agRenderVal(AgVal.str("files"))
                                         .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
-                                }
+                                })()
                                 Text("into vector cache…")
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -2379,10 +2380,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

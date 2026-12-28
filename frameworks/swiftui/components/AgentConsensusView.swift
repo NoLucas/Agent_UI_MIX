@@ -150,61 +150,62 @@ public struct AgentConsensusView: View {
                                         .font(.system(size: 12.5, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isReady).isTruthy {
-                                            HStack(alignment: .center, spacing: 4) {
-                                                Group {
+                                            return AnyView(HStack(alignment: .center, spacing: 4) {
+                                                ({ () -> AnyView in
                                                     if (v_isApprove).isTruthy {
-                                                        AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                        return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                         .frame(width: 10)
-                                                        .frame(height: 10)
+                                                        .frame(height: 10))
                                                     } else {
-                                                        AgLucideIcon(paths: AgentConsensusView._agIcons["Minus"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                        return AnyView(AgLucideIcon(paths: AgentConsensusView._agIcons["Minus"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                                     }
-                                                }
-                                                Group {
+                                                })()
+                                                ({ () -> AnyView in
                                                     if (v_isApprove).isTruthy {
-                                                        AgentConsensusView._agRenderVal(AgVal.str("Approve"))
+                                                        return AnyView(AgentConsensusView._agRenderVal(AgVal.str("Approve"))
                                                         .font(.system(size: 10.5, weight: .medium))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                                     } else {
-                                                        AgentConsensusView._agRenderVal(AgVal.str("Caution"))
+                                                        return AnyView(AgentConsensusView._agRenderVal(AgVal.str("Caution"))
                                                         .font(.system(size: 10.5, weight: .medium))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                                     }
-                                                }
+                                                })()
                                             }
                                             .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1200)))
                                             .modifier(_AgDynamicTwModifier(cls: (AgentConsensusView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), ((v_isApprove).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-amber-500/12 text-amber-700 dark:text-amber-300")))])).strVal, cornerRadius: 5))
                                             .scaleEffect(AgentConsensusView._agKeyframeScalar(AgVal.num(1)))
                                             .opacity(AgentConsensusView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         } else {
-                                            HStack(alignment: .center, spacing: 6) {
+                                            return AnyView(HStack(alignment: .center, spacing: 6) {
                                                 AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
                                                 HStack(spacing: 0) {
                                                     Text("Evaluating")
                                                     .font(.system(size: 11, weight: .regular))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
-                                            }
+                                            })
                                         }
-                                    }
+                                    })()
                                 }
                                 Spacer(minLength: 8)
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isReady).isTruthy {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             Text(((v_vote)["confidence"]).strVal + (AgVal.str("%")).strVal)
                                             .font(.system(size: 11, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .monospacedDigit()
                                             .contentTransition(.numericText())
                                             .animation(AgentUI.Motion.snappy, value: ((v_vote)["confidence"]).doubleVal)
-                                        }
+                                        })
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             Group {
                                 if (v_isReady).isTruthy {
@@ -241,27 +242,27 @@ public struct AgentConsensusView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_done).isTruthy {
-                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                             } else {
-                                AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue)
+                                return AnyView(AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue))
                             }
-                        }
+                        })()
                         Group {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_done).isTruthy {
-                                        AgentConsensusView._agRenderVal(AgVal.str("Proceed with statement_timeout guard adopted"))
+                                        return AnyView(AgentConsensusView._agRenderVal(AgVal.str("Proceed with statement_timeout guard adopted"))
                                         .font(.system(size: 11.5, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                        .foregroundStyle(AgentUI.ColorToken.fg))
                                     } else {
-                                        AgentConsensusView._agRenderVal(AgVal.str("Collecting independent verdicts…"))
+                                        return AnyView(AgentConsensusView._agRenderVal(AgVal.str("Collecting independent verdicts…"))
                                         .font(.system(size: 11.5, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                        .foregroundStyle(AgentUI.ColorToken.fg))
                                     }
-                                }
+                                })()
                             }
                             .offset(x: 0, y: AgentConsensusView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentConsensusView._agKeyframeScalar(AgVal.num(1)))
@@ -2126,10 +2127,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

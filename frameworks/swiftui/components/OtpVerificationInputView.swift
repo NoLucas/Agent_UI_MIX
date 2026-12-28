@@ -322,9 +322,9 @@ public struct OtpVerificationInputView: View {
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(!(s_status).agEq(AgVal.str("verified")))).isTruthy {
-                            VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 Text("Enter the 6-digit pairing code shown on your local agent daemon to authorize this device.")
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -335,15 +335,16 @@ public struct OtpVerificationInputView: View {
                                             let v_digit: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                             let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
                                             return AnyView(Group {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (AgVal.bool((v_idx).agEq(AgVal.num(3)))).isTruthy {
-                                                        Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
+                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
                                                         .frame(width: 8)
                                                         .frame(height: 1.5)
                                                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                                                        .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+                                                        .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2)))
                                                     }
-                                                }
+                                                    return AnyView(EmptyView())
+                                                })()
                                                 TextField((.str("")).strVal, text: Binding<String>(
                                                 get: { (v_digit).strVal },
                                                 set: { _nv in
@@ -374,9 +375,9 @@ public struct OtpVerificationInputView: View {
                                 .modifier(_AgDynamicMotionModifier(anim: OtpVerificationInputView._agResolveMotionAnim((((AgVal.bool((s_shakeCount).agGt(AgVal.num(0)))).agAnd(AgVal.bool((s_status).agEq(AgVal.str("error"))))).isTruthy ? (AgVal.dict(["x": AgVal.arr([AgVal.num(0), (AgVal.num(7)).agNeg, AgVal.num(6), (AgVal.num(4)).agNeg, AgVal.num(3), (AgVal.num(1)).agNeg, AgVal.num(0)])])) : (AgVal.dict(["x": AgVal.num(0)]))), variants: AgVal.null, custom: AgVal.null)))
                                 HStack(alignment: .center, spacing: 8) {
                                     Group {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool((s_status).agEq(AgVal.str("verifying")))).isTruthy {
-                                                HStack(alignment: .center, spacing: 6) {
+                                                return AnyView(HStack(alignment: .center, spacing: 6) {
                                                     AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
                                                     HStack(spacing: 0) {
                                                         Text("Verifying handshake…")
@@ -385,11 +386,11 @@ public struct OtpVerificationInputView: View {
                                                     }
                                                 }
                                                 .opacity(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                             } else {
-                                                Group {
+                                                return AnyView(({ () -> AnyView in
                                                     if (AgVal.bool((s_status).agEq(AgVal.str("error")))).isTruthy {
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             Text("Invalid code — expected")
                                                             .font(.system(size: 11, weight: .medium))
                                                             .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
@@ -402,9 +403,9 @@ public struct OtpVerificationInputView: View {
                                                         }
                                                         .offset(x: 0, y: OtpVerificationInputView._agKeyframeOffset(AgVal.num(0)))
                                                         .opacity(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
-                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                                     } else {
-                                                        VStack(alignment: .leading, spacing: 0) {
+                                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                             Text("Demo code:")
                                                             .font(.system(size: 11, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -424,25 +425,26 @@ public struct OtpVerificationInputView: View {
                                                             .buttonStyle(.plain)
                                                         }
                                                         .opacity(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
-                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                                     }
-                                                }
+                                                })())
                                             }
-                                        }
+                                        })()
                                     }
                                     Spacer(minLength: 8)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if ((v_hasAnyDigit).agAnd(AgVal.bool(!(s_status).agEq(AgVal.str("verifying"))))).isTruthy {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleClear).call([OtpVerificationInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleClear).call([OtpVerificationInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(alignment: .center, spacing: 0) {
                                                     Text("Clear")
                                                     .font(.system(size: 11, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                             }
-                                            .buttonStyle(.plain)
+                                            .buttonStyle(.plain))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                 .frame(minHeight: 22)
@@ -450,9 +452,9 @@ public struct OtpVerificationInputView: View {
                             }
                             .offset(x: 0, y: OtpVerificationInputView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         } else {
-                            ZStack(alignment: .topLeading) {
+                            return AnyView(ZStack(alignment: .topLeading) {
                                 VStack(alignment: .center, spacing: 0) {
                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(34)).cgFloat, tint: AgentUI.ColorToken.blue)
                                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
@@ -483,9 +485,9 @@ public struct OtpVerificationInputView: View {
                             .scaleEffect(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
                             .offset(x: 0, y: OtpVerificationInputView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(OtpVerificationInputView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
-                    }
+                    })()
                 }
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
@@ -2297,10 +2299,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

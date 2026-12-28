@@ -148,23 +148,23 @@ public struct AgentHandoffView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
                                         Spacer(minLength: 6)
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_isDone).isTruthy {
-                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                                             } else {
-                                                Group {
+                                                return AnyView(({ () -> AnyView in
                                                     if (v_isActive).isTruthy {
-                                                        AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue))
                                                     } else {
-                                                        Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
+                                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
                                                         .frame(width: 8)
                                                         .frame(height: 8)
-                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000)))
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))))
                                                     }
-                                                }
+                                                })())
                                             }
-                                        }
+                                        })()
                                     }
                                     VStack(alignment: .leading, spacing: 0) {
                                         AgentHandoffView._agRenderVal((v_stage)["model"])
@@ -188,9 +188,9 @@ public struct AgentHandoffView: View {
                                         }
                                     }
                                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isActive).isTruthy {
-                                            HStack(alignment: .center, spacing: 4) {
+                                            return AnyView(HStack(alignment: .center, spacing: 4) {
                                                 AgLucideIcon(paths: AgentHandoffView._agIcons["Package"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                                 Text("Holding context")
                                                 .font(.system(size: 10, weight: .medium))
@@ -198,25 +198,25 @@ public struct AgentHandoffView: View {
                                             }
                                             .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                                         } else {
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                Group {
+                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
                                                     if (v_isDone).isTruthy {
-                                                        AgentHandoffView._agRenderVal(AgVal.str("Passed →"))
+                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Passed →"))
                                                         .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     } else {
-                                                        AgentHandoffView._agRenderVal(AgVal.str("Waiting"))
+                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Waiting"))
                                                         .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     }
-                                                }
+                                                })()
                                             }
                                             .frame(height: 19)
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                                         }
-                                    }
+                                    })()
                                 }
                                 .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("relative flex cursor-pointer flex-col rounded-[8px] p-3 text-left transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.4)]")) : (AgVal.str("surface-inset hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
@@ -238,18 +238,19 @@ public struct AgentHandoffView: View {
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool((s_activeIdx).agLt(((AgentHandoffView.m_STAGES)["length"]).agSub(AgVal.num(1))))).isTruthy {
-                                            Group {
+                                            return AnyView(Group {
                                                 AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentHandoffView._agRenderVal(((AgentHandoffView.m_STAGES)[(s_activeIdx).agAdd(AgVal.num(1))])["agent"])
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                 }
-                                            }
+                                            })
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 Spacer(minLength: 8)
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -2129,10 +2130,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

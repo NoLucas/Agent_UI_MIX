@@ -195,9 +195,9 @@ public struct McpServerStatusView: View {
                         }
                         .padding(EdgeInsets(top: 2.5, leading: 8, bottom: 2.5, trailing: 8))
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        Group {
+                        ({ () -> AnyView in
                             if (v_hasDegraded).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ((s_servers).agInvoke("filter", [AgVal.makeFn { _args in
                                                 let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return ((v_s)["enabled"]).agAnd(AgVal.bool(((v_s)["health"]).agEq(AgVal.str("degraded"))))
@@ -212,9 +212,10 @@ public struct McpServerStatusView: View {
                                         Text("Heal degraded")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -237,61 +238,61 @@ public struct McpServerStatusView: View {
                                         }
                                         Group {
                                             HStack(alignment: .center, spacing: 4) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (v_isReconnecting).isTruthy {
-                                                        AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue))
                                                     } else {
-                                                        Group {
+                                                        return AnyView(({ () -> AnyView in
                                                             if (v_isReconnected).isTruthy {
-                                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(11)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(11)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                                                             } else {
-                                                                Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                                                                return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                                                                 .frame(width: 6)
                                                                 .frame(height: 6)
                                                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                                .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), ((((v_server)["enabled"]).agNot).isTruthy ? (AgVal.str("bg-zinc-400")) : (((v_isDegraded).isTruthy ? (AgVal.str("bg-amber-500")) : (AgVal.str("bg-emerald-500")))))])).strVal, cornerRadius: 999))
+                                                                .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), ((((v_server)["enabled"]).agNot).isTruthy ? (AgVal.str("bg-zinc-400")) : (((v_isDegraded).isTruthy ? (AgVal.str("bg-amber-500")) : (AgVal.str("bg-emerald-500")))))])).strVal, cornerRadius: 999)))
                                                             }
-                                                        }
+                                                        })())
                                                     }
-                                                }
-                                                Group {
+                                                })()
+                                                ({ () -> AnyView in
                                                     if (v_isReconnecting).isTruthy {
-                                                        HStack(spacing: 0) {
+                                                        return AnyView(HStack(spacing: 0) {
                                                             Text("Reconnecting")
                                                             .font(.system(size: 10, weight: .medium))
                                                             .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                        }
+                                                        })
                                                     } else {
-                                                        Group {
+                                                        return AnyView(({ () -> AnyView in
                                                             if (((v_server)["enabled"]).agNot).isTruthy {
-                                                                McpServerStatusView._agRenderVal(AgVal.str("Disabled"))
+                                                                return AnyView(McpServerStatusView._agRenderVal(AgVal.str("Disabled"))
                                                                 .font(.system(size: 10, weight: .medium))
-                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                             } else {
-                                                                Group {
+                                                                return AnyView(({ () -> AnyView in
                                                                     if (v_isReconnected).isTruthy {
-                                                                        McpServerStatusView._agRenderVal(AgVal.str("Synced"))
+                                                                        return AnyView(McpServerStatusView._agRenderVal(AgVal.str("Synced"))
                                                                         .font(.system(size: 10, weight: .medium))
-                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                     } else {
-                                                                        Group {
+                                                                        return AnyView(({ () -> AnyView in
                                                                             if (v_isDegraded).isTruthy {
-                                                                                McpServerStatusView._agRenderVal(AgVal.str("High latency"))
+                                                                                return AnyView(McpServerStatusView._agRenderVal(AgVal.str("High latency"))
                                                                                 .font(.system(size: 10, weight: .medium))
-                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                             } else {
-                                                                                McpServerStatusView._agRenderVal(AgVal.str("Connected"))
+                                                                                return AnyView(McpServerStatusView._agRenderVal(AgVal.str("Connected"))
                                                                                 .font(.system(size: 10, weight: .medium))
-                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                             }
-                                                                        }
+                                                                        })())
                                                                     }
-                                                                }
+                                                                })())
                                                             }
-                                                        }
+                                                        })())
                                                     }
-                                                }
+                                                })()
                                             }
                                             .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
@@ -379,21 +380,21 @@ public struct McpServerStatusView: View {
                                                 }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: McpServerStatusView._agIcons)
                                         }
                                         VStack(alignment: .trailing, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (((v_server)["enabled"]).agNot).isTruthy {
-                                                    Text("—")
+                                                    return AnyView(Text("—")
                                                     .font(.system(size: 11.5, weight: .regular))
                                                     .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 } else {
-                                                    Group {
+                                                    return AnyView(({ () -> AnyView in
                                                         if (v_isReconnecting).isTruthy {
-                                                            Text("···")
+                                                            return AnyView(Text("···")
                                                             .font(.system(size: 11.5, weight: .regular))
                                                             .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 Text(((v_server)["latencyMs"]).strVal + (AgVal.str("ms")).strVal)
                                                                 .font(.system(size: 11.5, weight: .medium))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
@@ -401,11 +402,11 @@ public struct McpServerStatusView: View {
                                                                 .contentTransition(.numericText())
                                                                 .animation(AgentUI.Motion.snappy, value: ((v_server)["latencyMs"]).doubleVal)
                                                             }
-                                                            .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("font-medium"), ((v_isDegraded).isTruthy ? (AgVal.str("text-amber-600 dark:text-amber-400")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
+                                                            .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("font-medium"), ((v_isDegraded).isTruthy ? (AgVal.str("text-amber-600 dark:text-amber-400")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0)))
                                                         }
-                                                    }
+                                                    })())
                                                 }
-                                            }
+                                            })()
                                         }
                                         .frame(width: 50)
                                     }
@@ -416,13 +417,13 @@ public struct McpServerStatusView: View {
                                                         return (v_reconnectServer).call([(v_server)["id"]])
                                                     }).call([McpServerStatusView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(spacing: 5) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (v_isReconnecting).isTruthy {
-                                                            AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                            return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
                                                         } else {
-                                                            AgLucideIcon(paths: McpServerStatusView._agIcons["RefreshCw"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                            return AnyView(AgLucideIcon(paths: McpServerStatusView._agIcons["RefreshCw"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted))
                                                         }
-                                                    }
+                                                    })()
                                                     Text("Reconnect")
                                                 }
                                             }
@@ -2312,10 +2313,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

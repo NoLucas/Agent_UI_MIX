@@ -128,18 +128,19 @@ public struct AgentActivityLogView: View {
                         Text("Activity Log")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        Group {
+                        ({ () -> AnyView in
                             if (s_paused).isTruthy {
-                                HStack(alignment: .center, spacing: 4) {
+                                return AnyView(HStack(alignment: .center, spacing: 4) {
                                     AgLucideIcon(paths: AgentActivityLogView._agIcons["Pause"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
                                     Text("Paused")
                                     .font(.system(size: 10, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 }
                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 0) {
@@ -152,13 +153,14 @@ public struct AgentActivityLogView: View {
                                             return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, (v_f)["id"]); return .null })()
                                         }).call([AgentActivityLogView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         AgentActivityLogView._agRenderVal((v_f)["label"])
                                         .font(.system(size: 12.5, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -186,17 +188,17 @@ public struct AgentActivityLogView: View {
                                         Text("new")
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool(((s_buffered)["length"]).agEq(AgVal.num(1)))).isTruthy {
-                                                AgentActivityLogView._agRenderVal(AgVal.str("event"))
+                                                return AnyView(AgentActivityLogView._agRenderVal(AgVal.str("event"))
                                                 .font(.system(size: 11, weight: .medium))
-                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000)))
                                             } else {
-                                                AgentActivityLogView._agRenderVal(AgVal.str("events"))
+                                                return AnyView(AgentActivityLogView._agRenderVal(AgVal.str("events"))
                                                 .font(.system(size: 11, weight: .medium))
-                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000)))
                                             }
-                                        }
+                                        })()
                                         Text("buffered")
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
@@ -2153,10 +2155,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

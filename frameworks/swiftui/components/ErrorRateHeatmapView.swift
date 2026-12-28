@@ -178,13 +178,14 @@ public struct ErrorRateHeatmapView: View {
                                             return AgVal.null
                                         }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ErrorRateHeatmapView._agRenderVal((v_opt)["label"])
                                             .font(.system(size: 11, weight: .medium))
@@ -215,19 +216,19 @@ public struct ErrorRateHeatmapView: View {
                                 let v__: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
                                 let v_slotIdx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
                                 return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool(((v_slotIdx).agMod(AgVal.num(2))).agEq(AgVal.num(0)))).isTruthy {
-                                            ErrorRateHeatmapView._agRenderVal(AgVal.str(((AgVal.str(((v_slotIdx).agMul(AgVal.num(2))).strVal)).agInvoke("padStart", [AgVal.num(2), AgVal.str("0")])).strVal + "h"))
+                                            return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(((AgVal.str(((v_slotIdx).agMul(AgVal.num(2))).strVal)).agInvoke("padStart", [AgVal.num(2), AgVal.str("0")])).strVal + "h"))
                                             .font(.system(size: 9.5, weight: .medium))
                                             .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            .foregroundStyle(AgentUI.ColorToken.fg))
                                         } else {
-                                            ErrorRateHeatmapView._agRenderVal(AgVal.str(""))
+                                            return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(""))
                                             .font(.system(size: 9.5, weight: .medium))
                                             .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            .foregroundStyle(AgentUI.ColorToken.fg))
                                         }
-                                    }
+                                    })()
                                 }
                                 .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("text-center transition-colors duration-150"), (AgVal.bool(((v_activeCell)["slotIndex"]).agEq(v_slotIdx))).agAnd(AgVal.str("font-medium text-[var(--fg)]"))])).strVal, cornerRadius: 0)))
                             })()
@@ -425,9 +426,9 @@ public struct ErrorRateHeatmapView: View {
             .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
             .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
             HStack(alignment: .center, spacing: 8) {
-                Group {
+                ({ () -> AnyView in
                     if (v_activeCell).isTruthy {
-                        Group {
+                        return AnyView(Group {
                             HStack(alignment: .center, spacing: 6) {
                                 Text((((v_activeCell)["dayLabel"]).strVal + " · " + ((v_activeCell)["windowLabel"]).strVal + " ").trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11.5, weight: .medium))
@@ -450,9 +451,9 @@ public struct ErrorRateHeatmapView: View {
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .fixedSize(horizontal: true, vertical: false)
-                        }
+                        })
                     } else {
-                        Group {
+                        return AnyView(Group {
                             HStack(alignment: .center, spacing: 6) {
                                 Text("Lowest:")
                                 .font(.system(size: 11.5, weight: .regular))
@@ -489,9 +490,9 @@ public struct ErrorRateHeatmapView: View {
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
+                        })
                     }
-                }
+                })()
             }
             .frame(minHeight: 26)
             .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
@@ -2270,10 +2271,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

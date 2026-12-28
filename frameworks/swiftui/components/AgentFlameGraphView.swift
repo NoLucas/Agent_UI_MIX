@@ -86,9 +86,9 @@ public struct AgentFlameGraphView: View {
                 }
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 10) {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(!(s_zoomSpanId).agEq(AgVal.str("root")))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_zoomSpanId = _agResolveNext(s_zoomSpanId, AgVal.str("root")); return .null })()
                                     }).call([AgentFlameGraphView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
@@ -96,9 +96,10 @@ public struct AgentFlameGraphView: View {
                                     Text("Reset zoom")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                     VStack(alignment: .center, spacing: 10) {
                         HStack(alignment: .center, spacing: 4) {
                             Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.7000))
@@ -182,15 +183,16 @@ public struct AgentFlameGraphView: View {
                                                 .truncationMode(.tail)
                                             }
                                             Spacer(minLength: 6)
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (AgVal.bool((v_widthPct).agGt(AgVal.num(18)))).isTruthy {
-                                                    Text((((v_span)["durationMs"]).strVal + "ms ").trimmingCharacters(in: .whitespaces))
+                                                    return AnyView(Text((((v_span)["durationMs"]).strVal + "ms ").trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10, weight: .medium))
                                                     .monospacedDigit()
                                                     .fixedSize(horizontal: true, vertical: false)
-                                                    .opacity(0.65)
+                                                    .opacity(0.65))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
                                         .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
@@ -2044,10 +2046,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

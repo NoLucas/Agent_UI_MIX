@@ -417,17 +417,17 @@ public struct DelegateBoardView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                             }
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_autoAssign).isTruthy {
-                                        DelegateBoardView._agRenderVal(AgVal.str("New tasks route to the first free agent"))
+                                        return AnyView(DelegateBoardView._agRenderVal(AgVal.str("New tasks route to the first free agent"))
                                         .font(.system(size: 12, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        DelegateBoardView._agRenderVal(AgVal.str("Drag tasks onto or between agents"))
+                                        return AnyView(DelegateBoardView._agRenderVal(AgVal.str("Drag tasks onto or between agents"))
                                         .font(.system(size: 12, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
-                                }
+                                })()
                             }
                         }
                         Spacer(minLength: 8)
@@ -461,31 +461,31 @@ public struct DelegateBoardView: View {
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
                             VStack(alignment: .leading, spacing: 8) {
                                 Group {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool(((v_unassigned)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                            VStack(alignment: .center, spacing: 0) {
+                                            return AnyView(VStack(alignment: .center, spacing: 0) {
                                                 AgLucideIcon(paths: DelegateBoardView._agIcons["CheckCircle2"] ?? [], size: 16, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000))
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (v_returningToUnassigned).isTruthy {
-                                                            DelegateBoardView._agRenderVal(AgVal.str("Drop to unassign"))
+                                                            return AnyView(DelegateBoardView._agRenderVal(AgVal.str("Drop to unassign"))
                                                             .font(.system(size: 12, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
-                                                            DelegateBoardView._agRenderVal(AgVal.str("Everything is handed out"))
+                                                            return AnyView(DelegateBoardView._agRenderVal(AgVal.str("Everything is handed out"))
                                                             .font(.system(size: 12, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         }
-                                                    }
+                                                    })()
                                                 }
                                             }
                                             .padding(EdgeInsets(top: 32, leading: 0, bottom: 32, trailing: 0))
                                             .frame(maxWidth: .infinity, alignment: .center)
                                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairlineStrong, lineWidth: 1))
                                             .opacity(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         } else {
-                                            ForEach(Array((v_unassigned).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                            return AnyView(ForEach(Array((v_unassigned).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                                 ({ () -> AnyView in
                                                     let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                                     let v_task: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
@@ -501,15 +501,15 @@ public struct DelegateBoardView: View {
                                                         return AgVal.null
                                                     })]))))
                                                 })()
-                                            }
+                                            })
                                         }
-                                    }
+                                    })()
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_effectiveAddTask).isTruthy {
-                                    HStack(alignment: .center, spacing: 6) {
+                                    return AnyView(HStack(alignment: .center, spacing: 6) {
                                         TextField((AgVal.str("+ New task...")).strVal, text: Binding<String>(
                                         get: { (s_newTaskTitle).strVal },
                                         set: { _nv in
@@ -526,9 +526,9 @@ public struct DelegateBoardView: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
                                         .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                        Group {
+                                        ({ () -> AnyView in
                                             if ((s_newTaskTitle).agInvoke("trim", [])).isTruthy {
-                                                Button(action: {  }) {
+                                                return AnyView(Button(action: {  }) {
                                                     HStack(alignment: .center, spacing: 0) {
                                                         AgLucideIcon(paths: DelegateBoardView._agIcons["Plus"] ?? [], size: 14, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                                                     }
@@ -537,14 +537,16 @@ public struct DelegateBoardView: View {
                                                     .fixedSize(horizontal: true, vertical: false)
                                                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
                                                 }
-                                                .buttonStyle(.plain)
+                                                .buttonStyle(.plain))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                    .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleAddSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                                    .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleAddSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } })
                                 }
-                            }
+                                return AnyView(EmptyView())
+                            })()
                         }
                         .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
                         .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -588,13 +590,13 @@ public struct DelegateBoardView: View {
                 .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
                 .modifier(_AgDynamicTwModifier(cls: (DelegateBoardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if (s_activeDrag).isTruthy {
-                            AnyView(sub_TaskCardView(AgVal.buildDict([.pair(.str("task"), (s_activeDrag)["task"]), .pair(.str("formatCost"), v_formatCost), .pair(.str("isOverlay"), AgVal.bool(true))])))
+                            return AnyView(AnyView(sub_TaskCardView(AgVal.buildDict([.pair(.str("task"), (s_activeDrag)["task"]), .pair(.str("formatCost"), v_formatCost), .pair(.str("isOverlay"), AgVal.bool(true))]))))
                         } else {
-                            EmptyView()
+                            return AnyView(EmptyView())
                         }
-                    }
+                    })()
                 }
             }
         }
@@ -639,9 +641,9 @@ public struct DelegateBoardView: View {
                             }
                         }
                         Spacer(minLength: 8)
-                        Group {
+                        ({ () -> AnyView in
                             if (((v_isOverlay).agNot).agAnd(v_onToggleQuick)).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                             _ = (v_e).agInvoke("stopPropagation", [])
                                             _ = (v_onToggleQuick).call([])
@@ -656,9 +658,10 @@ public struct DelegateBoardView: View {
                                     .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                     .opacity(0)
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
                 }
@@ -667,9 +670,9 @@ public struct DelegateBoardView: View {
             Group {
                 if (AgVal.bool((((((v_isOverlay).agNot).agAnd(v_quickOpen)).agAnd(v_agents)).agAnd(v_onQuickAssign)).isTruthy)).isTruthy {
                     VStack(alignment: .leading, spacing: 0) {
-                        Group {
+                        ({ () -> AnyView in
                             if ((v_agents).agAnd(v_onQuickAssign)).isTruthy {
-                                HStack(alignment: .center, spacing: 4) {
+                                return AnyView(HStack(alignment: .center, spacing: 4) {
                                     ForEach(Array((v_agents).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
                                         ({ () -> AnyView in
                                             let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
@@ -694,9 +697,10 @@ public struct DelegateBoardView: View {
                                 }
                                 .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .clipped()
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -748,9 +752,9 @@ public struct DelegateBoardView: View {
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
             }
-            Group {
+            ({ () -> AnyView in
                 if (v_onUnassign).isTruthy {
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                 let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                 _ = (v_e).agInvoke("stopPropagation", [])
                                 _ = (v_onUnassign).call([])
@@ -762,9 +766,10 @@ public struct DelegateBoardView: View {
                         .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
                         .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 0))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
@@ -818,38 +823,38 @@ public struct DelegateBoardView: View {
                     }
                 }
                 Spacer(minLength: 8)
-                Group {
+                ({ () -> AnyView in
                     if ((v_highlighted).agAnd(v_draggingTask)).isTruthy {
-                        Text(("+" + ((v_formatCost).call([(v_draggingTask)["estimatedCost"]])).strVal + " · until" + (AgVal.str(" ")).strVal + " " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_previewBusyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        return AnyView(Text(("+" + ((v_formatCost).call([(v_draggingTask)["estimatedCost"]])).strVal + " · until" + (AgVal.str(" ")).strVal + " " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_previewBusyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                         .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
+                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200))))
                     } else {
-                        Group {
+                        return AnyView(({ () -> AnyView in
                             if (v_isFree).isTruthy {
-                                Text("Free")
+                                return AnyView(Text("Free")
                                 .font(.system(size: 10.5, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000)))
+                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000))))
                             } else {
-                                Text(("Busy until " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_busyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text(("Busy until " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_busyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                        })())
                     }
-                }
+                })()
             }
-            Group {
+            ({ () -> AnyView in
                 if ((((v_agent)["activeTask"]).agOr(AgVal.bool((((v_agent)["queuedTasks"])["length"]).agGt(AgVal.num(0))))).agOr(v_highlighted)).isTruthy {
-                    HStack(alignment: .center, spacing: 6) {
-                        Group {
+                    return AnyView(HStack(alignment: .center, spacing: 6) {
+                        ({ () -> AnyView in
                             if ((v_agent)["activeTask"]).isTruthy {
-                                HStack(alignment: .center, spacing: 6) {
+                                return AnyView(HStack(alignment: .center, spacing: 6) {
                                     AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                     .frame(width: 10)
                                     .frame(height: 10)
@@ -860,9 +865,10 @@ public struct DelegateBoardView: View {
                                     }
                                 }
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))
+                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800))))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                         Group {
                             ForEach(Array(((v_agent)["queuedTasks"]).agItems.enumerated()), id: \.offset) { _fi20, _fe21 in
                                 ({ () -> AnyView in
@@ -874,9 +880,9 @@ public struct DelegateBoardView: View {
                                 })()
                             }
                         }
-                        Group {
+                        ({ () -> AnyView in
                             if ((v_highlighted).agAnd(v_draggingTask)).isTruthy {
-                                Text(("+ " + ((v_draggingTask)["title"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text(("+ " + ((v_draggingTask)["title"]).strVal + " ").trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
@@ -884,13 +890,15 @@ public struct DelegateBoardView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 0.7000), lineWidth: 1))
                                 .scaleEffect(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
                                 .opacity(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
-                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
         .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -2667,10 +2675,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

@@ -198,9 +198,9 @@ public struct PromptComposerView: View {
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        Group {
+                        ({ () -> AnyView in
                             if (s_showMentions).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     ForEach(Array((PromptComposerView.m_MENTIONS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
                                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -236,13 +236,14 @@ public struct PromptComposerView: View {
                                 .scaleEffect(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
                                 .offset(x: 0, y: PromptComposerView._agKeyframeOffset(AgVal.num(0)))
                                 .opacity(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(((s_attachments)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            HStack(alignment: .center, spacing: 6) {
+                            return AnyView(HStack(alignment: .center, spacing: 6) {
                                 Group {
                                     ForEach(Array((s_attachments).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                         ({ () -> AnyView in
@@ -280,9 +281,10 @@ public struct PromptComposerView: View {
                                     }
                                 }
                             }
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                     TextField((AgVal.str("Ask an agent, @mention a specialist, or /run a workflow...")).strVal, text: Binding<String>(
                     get: { (s_value).strVal },
                     set: { _nv in _ = (AgVal.makeFn { _args in
@@ -356,13 +358,13 @@ public struct PromptComposerView: View {
                             .buttonStyle(.plain)
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSend).call([PromptComposerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (s_sending).isTruthy {
-                                            AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue)
+                                            return AnyView(AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue))
                                         } else {
-                                            AgLucideIcon(paths: PromptComposerView._agIcons["ArrowUp"] ?? [], size: 14, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                                            return AnyView(AgLucideIcon(paths: PromptComposerView._agIcons["ArrowUp"] ?? [], size: 14, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000)))
                                         }
-                                    }
+                                    })()
                                 }
                                 .frame(width: 28)
                                 .frame(height: 28)
@@ -2178,10 +2180,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

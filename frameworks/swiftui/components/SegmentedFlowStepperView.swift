@@ -134,17 +134,18 @@ public struct SegmentedFlowStepperView: View {
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_step).agGt(AgVal.num(0)))).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
                                         AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         Text("Reset")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
@@ -163,18 +164,19 @@ public struct SegmentedFlowStepperView: View {
                                         return AgVal.null
                                     }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 6) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isActive).isTruthy {
-                                            Rectangle().fill(AgentUI.ColorToken.surface)
+                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                         }
-                                    }
-                                    Group {
+                                        return AnyView(EmptyView())
+                                    })()
+                                    ({ () -> AnyView in
                                         if (v_isCompleted).isTruthy {
-                                            AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                            return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
                                         } else {
-                                            HStack(alignment: .center, spacing: 0) {
+                                            return AnyView(HStack(alignment: .center, spacing: 0) {
                                                 SegmentedFlowStepperView._agRenderVal(((v_s)["index"]).agAdd(AgVal.num(1)))
                                                 .font(.system(size: 9.5, weight: .medium))
                                                 .monospacedDigit()
@@ -184,9 +186,9 @@ public struct SegmentedFlowStepperView: View {
                                             .frame(height: 15)
                                             .fixedSize(horizontal: true, vertical: false)
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-full text-[9.5px] transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 999))
+                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-full text-[9.5px] transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 999)))
                                         }
-                                    }
+                                    })()
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         SegmentedFlowStepperView._agRenderVal((v_s)["label"])
                                         .font(.system(size: 11.5, weight: .medium))
@@ -209,9 +211,9 @@ public struct SegmentedFlowStepperView: View {
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_step).agEq(AgVal.num(0)))).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .center, spacing: 6) {
                                             AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Server"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
@@ -319,12 +321,13 @@ public struct SegmentedFlowStepperView: View {
                                     .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                                     .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
                                 }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction))))
                             }
-                        }
-                        Group {
+                            return AnyView(EmptyView())
+                        })()
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_step).agEq(AgVal.num(1)))).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     HStack(alignment: .center, spacing: 12) {
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text("Require human approval for writes")
@@ -434,12 +437,13 @@ public struct SegmentedFlowStepperView: View {
                                     }
                                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                 }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction))))
                             }
-                        }
-                        Group {
+                            return AnyView(EmptyView())
+                        })()
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     HStack(alignment: .center, spacing: 0) {
                                         Text("Deployment Manifest")
                                         .font(.system(size: 12, weight: .medium))
@@ -505,9 +509,9 @@ public struct SegmentedFlowStepperView: View {
                                     }
                                     HStack(alignment: .center, spacing: 6) {
                                         AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool(((v_enabledGuardrails)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                                ForEach(Array((v_enabledGuardrails).agItems.enumerated()), id: \.offset) { _fi16, _fe17 in
+                                                return AnyView(ForEach(Array((v_enabledGuardrails).agItems.enumerated()), id: \.offset) { _fi16, _fe17 in
                                                     ({ () -> AnyView in
                                                         let _fa18: [AgVal] = [_fe17, .num(Double(_fi16))]
                                                         let v_g: AgVal = (0 < _fa18.count ? _fa18[0] : AgVal.null)
@@ -520,23 +524,24 @@ public struct SegmentedFlowStepperView: View {
                                                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
                                                         .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                                     })()
-                                                }
+                                                })
                                             } else {
-                                                Text("No guardrails enabled")
+                                                return AnyView(Text("No guardrails enabled")
                                                 .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000))
+                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
                                             }
-                                        }
+                                        })()
                                     }
                                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                     .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
                                 }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction))))
                             }
-                        }
-                        Group {
+                            return AnyView(EmptyView())
+                        })()
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_step).agEq(AgVal.num(3)))).isTruthy {
-                                VStack(alignment: .center, spacing: 0) {
+                                return AnyView(VStack(alignment: .center, spacing: 0) {
                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(30)).cgFloat, tint: AgentUI.ColorToken.blue)
                                     Text(("Agent live in " + ((s_config)["env"]).strVal + " ").trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 12.5, weight: .medium))
@@ -622,9 +627,10 @@ public struct SegmentedFlowStepperView: View {
                                     .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
                                 }
                                 .frame(minHeight: 180)
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction))))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
@@ -633,9 +639,9 @@ public struct SegmentedFlowStepperView: View {
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 HStack(alignment: .center, spacing: 0) {
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool((s_step).agLt(AgVal.num(3)))).isTruthy {
-                            Group {
+                            return AnyView(Group {
                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return (v_goTo).call([(s_step).agSub(AgVal.num(1))])
                                         }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -649,24 +655,24 @@ public struct SegmentedFlowStepperView: View {
                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return (v_goTo).call([(s_step).agAdd(AgVal.num(1))])
                                         }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
-                                            Group {
+                                            return AnyView(Group {
                                                 AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                                                 Text("Deploy Agent")
-                                            }
+                                            })
                                         } else {
-                                            Group {
+                                            return AnyView(Group {
                                                 Text("Next")
                                                 AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ArrowRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                                            }
+                                            })
                                         }
-                                    }
+                                    })()
                                 }
                                 .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
-                            }
+                            })
                         } else {
-                            Group {
+                            return AnyView(Group {
                                 Text("dep_9f4a2c · healthy")
                                 .font(.system(size: 11, weight: .regular, design: .monospaced))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -677,9 +683,9 @@ public struct SegmentedFlowStepperView: View {
                                     }
                                 }
                                 .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                            }
+                            })
                         }
-                    }
+                    })()
                 }
                 .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
             }
@@ -2510,10 +2516,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

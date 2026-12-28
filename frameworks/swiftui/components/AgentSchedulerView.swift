@@ -221,51 +221,53 @@ public struct AgentSchedulerView: View {
                                         HStack(alignment: .center, spacing: 0) {
                                             Group {
                                                 HStack(alignment: .center, spacing: 4) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (v_isRunning).isTruthy {
-                                                            AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                            return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
                                                         }
-                                                    }
-                                                    Group {
+                                                        return AnyView(EmptyView())
+                                                    })()
+                                                    ({ () -> AnyView in
                                                         if (v_justRan).isTruthy {
-                                                            AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                            return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                             .frame(width: 10)
-                                                            .frame(height: 10)
+                                                            .frame(height: 10))
                                                         }
-                                                    }
-                                                    Group {
+                                                        return AnyView(EmptyView())
+                                                    })()
+                                                    ({ () -> AnyView in
                                                         if (v_isRunning).isTruthy {
-                                                            HStack(spacing: 0) {
+                                                            return AnyView(HStack(spacing: 0) {
                                                                 Text("Running")
                                                                 .font(.system(size: 11, weight: .medium))
                                                                 .monospacedDigit()
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
+                                                            })
                                                         } else {
-                                                            Group {
+                                                            return AnyView(({ () -> AnyView in
                                                                 if (v_justRan).isTruthy {
-                                                                    AgentSchedulerView._agRenderVal(AgVal.str("Ran just now"))
+                                                                    return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Ran just now"))
                                                                     .font(.system(size: 11, weight: .medium))
                                                                     .monospacedDigit()
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                                 } else {
-                                                                    Group {
+                                                                    return AnyView(({ () -> AnyView in
                                                                         if ((v_job)["enabled"]).isTruthy {
-                                                                            AgentSchedulerView._agRenderVal((v_job)["nextRunRelative"])
+                                                                            return AnyView(AgentSchedulerView._agRenderVal((v_job)["nextRunRelative"])
                                                                             .font(.system(size: 11, weight: .medium))
                                                                             .monospacedDigit()
-                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                                         } else {
-                                                                            AgentSchedulerView._agRenderVal(AgVal.str("Paused"))
+                                                                            return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Paused"))
                                                                             .font(.system(size: 11, weight: .medium))
                                                                             .monospacedDigit()
-                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                                         }
-                                                                    }
+                                                                    })())
                                                                 }
-                                                            }
+                                                            })())
                                                         }
-                                                    }
+                                                    })()
                                                 }
                                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 1.0000)))
@@ -282,13 +284,13 @@ public struct AgentSchedulerView: View {
                                                         return (v_runJobNow).call([(v_job)["id"]])
                                                     }).call([AgentSchedulerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(spacing: 5) {
-                                                    Group {
+                                                    ({ () -> AnyView in
                                                         if (v_isRunning).isTruthy {
-                                                            AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                            return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
                                                         } else {
-                                                            AgLucideIcon(paths: AgentSchedulerView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                            return AnyView(AgLucideIcon(paths: AgentSchedulerView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted))
                                                         }
-                                                    }
+                                                    })()
                                                     Text("Run now")
                                                 }
                                             }
@@ -2118,10 +2120,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

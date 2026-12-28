@@ -150,9 +150,9 @@ public struct NotificationStackView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 6) {
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_pinnedOpen = _agResolveNext(s_pinnedOpen, AgVal.makeFn { _args in
                                                     let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                     return (v_p).agNot
@@ -162,38 +162,40 @@ public struct NotificationStackView: View {
                                         AgLucideIcon(paths: NotificationStackView._agIcons["ChevronDown"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         .rotationEffect(.degrees(180))
                                         .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("h-3 w-3 transition-transform duration-150"), (v_isExpanded).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0))
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (s_pinnedOpen).isTruthy {
-                                                NotificationStackView._agRenderVal(AgVal.str("Collapse"))
+                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Collapse")))
                                             } else {
-                                                NotificationStackView._agRenderVal(AgVal.str("Fan out"))
+                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Fan out")))
                                             }
-                                        }
+                                        })()
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
-                        Group {
+                            return AnyView(EmptyView())
+                        })()
+                        ({ () -> AnyView in
                             if ((AgVal.bool(((s_items)["length"]).agLt((NotificationStackView.m_INITIAL_NOTIFICATIONS)["length"]))).agAnd(AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0))))).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetStack).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetStack).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
                                         AgLucideIcon(paths: NotificationStackView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         Text("Restore")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
                 VStack(alignment: .center, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                    VStack(alignment: .center, spacing: 0) {
+                                    return AnyView(VStack(alignment: .center, spacing: 0) {
                                         AgLucideIcon(paths: NotificationStackView._agIcons["Inbox"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
                                         Text("All caught up")
                                         .font(.system(size: 12, weight: .medium))
@@ -218,9 +220,9 @@ public struct NotificationStackView: View {
                                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                     .scaleEffect(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
                                     .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 } else {
-                                    ForEach(Array((s_items).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                    return AnyView(ForEach(Array((s_items).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
                                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                             let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
@@ -309,9 +311,9 @@ public struct NotificationStackView: View {
                                             .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
                                             .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         })()
-                                    }
+                                    })
                                 }
-                            }
+                            })()
                         }
                     }
                     .frame(height: Swift.max(0, (v_containerHeight).cgFloat))
@@ -360,32 +362,33 @@ public struct NotificationStackView: View {
                             }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                         }
                     })
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Group {
+                            return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                ({ () -> AnyView in
                                     if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(1)))).isTruthy {
-                                        NotificationStackView._agRenderVal(AgVal.str("Dismiss the last notification to view empty state"))
+                                        return AnyView(NotificationStackView._agRenderVal(AgVal.str("Dismiss the last notification to view empty state"))
                                         .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        Group {
+                                        return AnyView(({ () -> AnyView in
                                             if (v_isExpanded).isTruthy {
-                                                NotificationStackView._agRenderVal(AgVal.str("Click × to dismiss individually · Leave or click to collapse"))
+                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Click × to dismiss individually · Leave or click to collapse"))
                                                 .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             } else {
-                                                NotificationStackView._agRenderVal(AgVal.str("Hover or click the stack to fan out notifications"))
+                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Hover or click the stack to fan out notifications"))
                                                 .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                             }
-                                        }
+                                        })())
                                     }
-                                }
+                                })()
                             }
-                            .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
                 .frame(minHeight: 272)
@@ -2233,10 +2236,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

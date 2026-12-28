@@ -231,9 +231,9 @@ public struct InlineEditableTableView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 8) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_isModified).isTruthy {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_rows = _agResolveNext(s_rows, InlineEditableTableView.m_INITIAL_ROWS); return .null })()
                                             _ = ({ () -> AgVal in s_editingId = _agResolveNext(s_editingId, AgVal.null); return .null })()
                                             return AgVal.null
@@ -243,9 +243,10 @@ public struct InlineEditableTableView: View {
                                         Text("Reset")
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                         HStack(alignment: .center, spacing: 2) {
                             ForEach(Array((v_tabs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
@@ -256,13 +257,14 @@ public struct InlineEditableTableView: View {
                                                 return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, (v_tab)["id"]); return .null })()
                                             }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 6) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isActive).isTruthy {
-                                                    Rectangle().fill(AgentUI.ColorToken.surface)
+                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                                 }
-                                            }
+                                                return AnyView(EmptyView())
+                                            })()
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 InlineEditableTableView._agRenderVal((v_tab)["label"])
                                                 .font(.system(size: 12.5, weight: .medium))
@@ -330,9 +332,9 @@ public struct InlineEditableTableView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         VStack(alignment: .leading, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isEditing).isTruthy {
-                                                    TextField((.str("")).strVal, text: Binding<String>(
+                                                    return AnyView(TextField((.str("")).strVal, text: Binding<String>(
                                                     get: { (s_draftTitle).strVal },
                                                     set: { _nv in
                                                         _ = (AgVal.makeFn { _args in
@@ -357,9 +359,9 @@ public struct InlineEditableTableView: View {
                                                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                                 } else {
-                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                 return (v_startEdit).call([v_row])
                                                             }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                         HStack(alignment: .center, spacing: 6) {
@@ -376,9 +378,9 @@ public struct InlineEditableTableView: View {
                                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
                                                         .frame(maxWidth: .infinity, alignment: .leading)
                                                     }
-                                                    .buttonStyle(.plain)
+                                                    .buttonStyle(.plain))
                                                 }
-                                            }
+                                            })()
                                         }
                                         VStack(alignment: .leading, spacing: 0) {
                                             Group {
@@ -439,11 +441,12 @@ public struct InlineEditableTableView: View {
                                                                                 }
                                                                             }
                                                                             Spacer(minLength: 0)
-                                                                            Group {
+                                                                            ({ () -> AnyView in
                                                                                 if (v_isSelected).isTruthy {
-                                                                                    AgLucideIcon(paths: InlineEditableTableView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fg)
+                                                                                    return AnyView(AgLucideIcon(paths: InlineEditableTableView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fg))
                                                                                 }
-                                                                            }
+                                                                                return AnyView(EmptyView())
+                                                                            })()
                                                                         }
                                                                         .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
                                                                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -483,9 +486,9 @@ public struct InlineEditableTableView: View {
                                 })()
                             }
                         }
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool(((v_visibleRows)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                VStack(alignment: .center, spacing: 0) {
+                                return AnyView(VStack(alignment: .center, spacing: 0) {
                                     Text("No tasks match the")
                                     .font(.system(size: 12, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -501,9 +504,10 @@ public struct InlineEditableTableView: View {
                                     .font(.system(size: 12, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 }
-                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
+                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
                 }
@@ -2341,10 +2345,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

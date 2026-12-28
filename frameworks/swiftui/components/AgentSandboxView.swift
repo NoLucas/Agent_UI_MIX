@@ -275,38 +275,38 @@ public struct AgentSandboxView: View {
                     HStack(alignment: .center, spacing: 6) {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestart).call([AgentSandboxView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             HStack(spacing: 5) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_isRestarting).isTruthy {
-                                        AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
+                                        return AnyView(AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue))
                                     } else {
-                                        AgLucideIcon(paths: AgentSandboxView._agIcons["RotateCw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                        return AnyView(AgLucideIcon(paths: AgentSandboxView._agIcons["RotateCw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
                                     }
-                                }
-                                Group {
+                                })()
+                                ({ () -> AnyView in
                                     if (s_isRestarting).isTruthy {
-                                        AgentSandboxView._agRenderVal(AgVal.str("Restarting"))
+                                        return AnyView(AgentSandboxView._agRenderVal(AgVal.str("Restarting")))
                                     } else {
-                                        AgentSandboxView._agRenderVal(AgVal.str("Restart"))
+                                        return AnyView(AgentSandboxView._agRenderVal(AgVal.str("Restart")))
                                     }
-                                }
+                                })()
                             }
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                         .disabled((s_isRestarting).isTruthy)
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleStopOrStart).call([AgentSandboxView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy {
-                                    Group {
+                                    return AnyView(Group {
                                         AgLucideIcon(paths: AgentSandboxView._agIcons["Square"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
                                         Text("Stop")
-                                    }
+                                    })
                                 } else {
-                                    Group {
+                                    return AnyView(Group {
                                         AgLucideIcon(paths: AgentSandboxView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                         Text("Start")
-                                    }
+                                    })
                                 }
-                            }
+                            })()
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: AgentSandboxView._agButtonVariant(((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("danger")) : (AgVal.str("sky")))), compact: true))
                         .disabled((s_isRestarting).isTruthy)
@@ -328,19 +328,19 @@ public struct AgentSandboxView: View {
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy {
-                                    AgentSandboxView._agRenderVal(AgVal.str("up " + (AgentSandboxView._agFormatDuration(s_uptimeSec)).strVal))
+                                    return AnyView(AgentSandboxView._agRenderVal(AgVal.str("up " + (AgentSandboxView._agFormatDuration(s_uptimeSec)).strVal))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 } else {
-                                    AgentSandboxView._agRenderVal(AgVal.str("halted"))
+                                    return AnyView(AgentSandboxView._agRenderVal(AgVal.str("halted"))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                 }
-                            }
+                            })()
                         }
                     }
                     Spacer(minLength: 8)
@@ -348,24 +348,24 @@ public struct AgentSandboxView: View {
                         Group {
                             Button(action: {  }) {
                                 HStack(alignment: .center, spacing: 6) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy {
-                                            AgLucideIcon(paths: AgentSandboxView._agIcons["Lock"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                            return AnyView(AgLucideIcon(paths: AgentSandboxView._agIcons["Lock"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                         } else {
-                                            AgLucideIcon(paths: AgentSandboxView._agIcons["Globe"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                            return AnyView(AgLucideIcon(paths: AgentSandboxView._agIcons["Globe"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                         }
-                                    }
-                                    Group {
+                                    })()
+                                    ({ () -> AnyView in
                                         if (AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy {
-                                            AgentSandboxView._agRenderVal(AgVal.str("Egress locked"))
+                                            return AnyView(AgentSandboxView._agRenderVal(AgVal.str("Egress locked"))
                                             .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                         } else {
-                                            AgentSandboxView._agRenderVal(AgVal.str("Allowlisted"))
+                                            return AnyView(AgentSandboxView._agRenderVal(AgVal.str("Allowlisted"))
                                             .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000)))
                                         }
-                                    }
+                                    })()
                                 }
                                 .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
@@ -472,19 +472,19 @@ public struct AgentSandboxView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy {
-                                        AgentSandboxView._agRenderVal(AgVal.str("throttled 0%"))
+                                        return AnyView(AgentSandboxView._agRenderVal(AgVal.str("throttled 0%"))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        AgentSandboxView._agRenderVal(AgVal.str("idle"))
+                                        return AnyView(AgentSandboxView._agRenderVal(AgVal.str("idle"))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
-                                }
+                                })()
                             }
                         }
                         .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
@@ -554,31 +554,31 @@ public struct AgentSandboxView: View {
                         Spacer(minLength: 0)
                         HStack(alignment: .center, spacing: 8) {
                             VStack(alignment: .leading, spacing: 0) {
-                                Group {
+                                ({ () -> AnyView in
                                     if ((AgVal.bool((s_state).agEq(AgVal.str("running")))).agAnd((s_isRestarting).agNot)).isTruthy {
-                                        HStack(spacing: 0) {
+                                        return AnyView(HStack(spacing: 0) {
                                             Text("streaming")
                                             .font(.system(size: 10, weight: .regular))
                                             .monospacedDigit()
-                                        }
+                                        })
                                     } else {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Group {
+                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            ({ () -> AnyView in
                                                 if (s_isRestarting).isTruthy {
-                                                    AgentSandboxView._agRenderVal(AgVal.str("restarting"))
+                                                    return AnyView(AgentSandboxView._agRenderVal(AgVal.str("restarting"))
                                                     .font(.system(size: 10, weight: .regular))
                                                     .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 } else {
-                                                    AgentSandboxView._agRenderVal(AgVal.str("paused"))
+                                                    return AnyView(AgentSandboxView._agRenderVal(AgVal.str("paused"))
                                                     .font(.system(size: 10, weight: .regular))
                                                     .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 }
-                                            }
-                                        }
+                                            })()
+                                        })
                                     }
-                                }
+                                })()
                             }
                             AgentCopyChip(text: (v_stdoutText).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                         }
@@ -2554,10 +2554,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

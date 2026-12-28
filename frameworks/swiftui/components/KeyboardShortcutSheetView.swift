@@ -124,9 +124,9 @@ public struct KeyboardShortcutSheetView: View {
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 0) {
                         Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (s_lastTriggered).isTruthy {
-                                    HStack(alignment: .center, spacing: 6) {
+                                    return AnyView(HStack(alignment: .center, spacing: 6) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             KeyboardShortcutSheetView._agRenderVal((s_lastTriggered)["label"])
                                             .font(.system(size: 11, weight: .medium))
@@ -165,15 +165,15 @@ public struct KeyboardShortcutSheetView: View {
                                     .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] transition-colors duration-200"), ((AgVal.bool((s_litId).agEq((s_lastTriggered)["id"]))).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
                                     .offset(x: 0, y: KeyboardShortcutSheetView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 } else {
-                                    Text("Try P · A · J · /")
+                                    return AnyView(Text("Try P · A · J · /")
                                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 }
-                            }
+                            })()
                         }
                     }
                     .frame(height: 24)
@@ -189,14 +189,15 @@ public struct KeyboardShortcutSheetView: View {
                                         return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, v_tab); return .null })()
                                     }).call([KeyboardShortcutSheetView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_active).isTruthy {
-                                            Rectangle().fill(AgentUI.ColorToken.surface)
+                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
                                             .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .allowsHitTesting(false)
+                                            .allowsHitTesting(false))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         KeyboardShortcutSheetView._agRenderVal(v_tab)
                                         .font(.system(size: 11, weight: .medium))
@@ -2133,10 +2134,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

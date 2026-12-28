@@ -170,17 +170,18 @@ public struct GuardrailPolicyPanelView: View {
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                     }
                     Spacer(minLength: 8)
-                    Group {
+                    ({ () -> AnyView in
                         if (v_isModified).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetPolicies).call([GuardrailPolicyPanelView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetPolicies).call([GuardrailPolicyPanelView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: GuardrailPolicyPanelView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Reset")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 VStack(alignment: .leading, spacing: 0) {
@@ -198,15 +199,16 @@ public struct GuardrailPolicyPanelView: View {
                                             .font(.system(size: 12.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_triggered).isTruthy {
-                                                Text("Matched")
+                                                return AnyView(Text("Matched")
                                                 .font(.system(size: 10, weight: .medium))
                                                 .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
                                                 .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1200)))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1200))))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         GuardrailPolicyPanelView._agRenderVal((v_rule)["description"])
@@ -240,24 +242,24 @@ public struct GuardrailPolicyPanelView: View {
                         Spacer(minLength: 8)
                         Group {
                             HStack(alignment: .center, spacing: 4) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isBlocked).isTruthy {
-                                        Group {
+                                        return AnyView(Group {
                                             AgLucideIcon(paths: GuardrailPolicyPanelView._agIcons["Ban"] ?? [], size: 10, color: Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                             Text("Blocked")
                                             .font(.system(size: 10.5, weight: .medium))
                                             .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                        }
+                                        })
                                     } else {
-                                        Group {
+                                        return AnyView(Group {
                                             AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
                                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
                                             Text("Allowed")
                                             .font(.system(size: 10.5, weight: .medium))
                                             .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                        }
+                                        })
                                     }
-                                }
+                                })()
                             }
                             .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))
@@ -310,9 +312,9 @@ public struct GuardrailPolicyPanelView: View {
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isBlocked).isTruthy {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                                         Text((((((v_violations)[AgVal.num(0)])["rule"])["label"]).strVal + ":").trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -322,35 +324,36 @@ public struct GuardrailPolicyPanelView: View {
                                         GuardrailPolicyPanelView._agRenderVal(((v_violations)[AgVal.num(0)])["reason"])
                                         .font(.system(size: 11, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool(((v_violations)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                                Text(("+" + (((v_violations)["length"]).agSub(AgVal.num(1))).strVal + " more ").trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text(("+" + (((v_violations)["length"]).agSub(AgVal.num(1))).strVal + " more ").trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0))
+                                                .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     .opacity(GuardrailPolicyPanelView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 } else {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        Group {
+                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool((v_activeCount).agEq(AgVal.num(0)))).isTruthy {
-                                                GuardrailPolicyPanelView._agRenderVal(AgVal.str("All safety rules disabled · Payload passes unchecked"))
+                                                return AnyView(GuardrailPolicyPanelView._agRenderVal(AgVal.str("All safety rules disabled · Payload passes unchecked"))
                                                 .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                             } else {
-                                                GuardrailPolicyPanelView._agRenderVal(AgVal.str("Cleared " + (v_activeCount).strVal + " active policy check" + (((AgVal.bool((v_activeCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("")) : (AgVal.str("s")))).strVal + " · Ready for dispatch"))
+                                                return AnyView(GuardrailPolicyPanelView._agRenderVal(AgVal.str("Cleared " + (v_activeCount).strVal + " active policy check" + (((AgVal.bool((v_activeCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("")) : (AgVal.str("s")))).strVal + " · Ready for dispatch"))
                                                 .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                             }
-                                        }
+                                        })()
                                     }
                                     .opacity(GuardrailPolicyPanelView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 }
-                            }
+                            })()
                         }
                     }
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
@@ -2135,10 +2138,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

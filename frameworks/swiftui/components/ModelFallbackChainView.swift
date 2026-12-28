@@ -141,37 +141,37 @@ public struct ModelFallbackChainView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         Group {
                             HStack(alignment: .center, spacing: 4) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_switching).isTruthy {
-                                        Group {
+                                        return AnyView(Group {
                                             AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
                                             HStack(spacing: 0) {
                                                 Text("Rerouting…")
                                                 .font(.system(size: 10, weight: .medium))
                                                 .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                             }
-                                        }
+                                        })
                                     } else {
-                                        Group {
+                                        return AnyView(({ () -> AnyView in
                                             if (v_isFailoverActive).isTruthy {
-                                                Group {
+                                                return AnyView(Group {
                                                     Text("Failover → #")
                                                     .font(.system(size: 10, weight: .medium))
                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                     ModelFallbackChainView._agRenderVal((v_activeIndex).agAdd(AgVal.num(1)))
                                                     .font(.system(size: 10, weight: .medium))
                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                }
+                                                })
                                             } else {
-                                                Group {
+                                                return AnyView(Group {
                                                     Text("Primary healthy")
                                                     .font(.system(size: 10, weight: .medium))
                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                }
+                                                })
                                             }
-                                        }
+                                        })())
                                     }
-                                }
+                                })()
                             }
                             .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
@@ -183,19 +183,19 @@ public struct ModelFallbackChainView: View {
                     }
                     Spacer(minLength: 8)
                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_togglePrimaryOutage).call([ModelFallbackChainView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool(!(s_outageModelId).agEq(AgVal.null))).isTruthy {
-                                Group {
+                                return AnyView(Group {
                                     AgLucideIcon(paths: ModelFallbackChainView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Restore primary")
-                                }
+                                })
                             } else {
-                                Group {
+                                return AnyView(Group {
                                     AgLucideIcon(paths: ModelFallbackChainView._agIcons["AlertTriangle"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Simulate outage")
-                                }
+                                })
                             }
-                        }
+                        })()
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: ModelFallbackChainView._agButtonVariant(((AgVal.bool(!(s_outageModelId).agEq(AgVal.null))).isTruthy ? (AgVal.str("sky")) : (AgVal.str("amber")))), compact: true))
                 }
@@ -266,62 +266,62 @@ public struct ModelFallbackChainView: View {
                                     Spacer(minLength: 12)
                                     HStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .center, spacing: 0) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isOutage).isTruthy {
-                                                    HStack(alignment: .center, spacing: 4) {
+                                                    return AnyView(HStack(alignment: .center, spacing: 4) {
                                                         AgLucideIcon(paths: ModelFallbackChainView._agIcons["AlertTriangle"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
                                                         Text("503 Outage")
                                                         .font(.system(size: 10, weight: .medium))
                                                         .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
                                                     }
                                                     .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1000)))
+                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1000))))
                                                 } else {
-                                                    Group {
+                                                    return AnyView(({ () -> AnyView in
                                                         if (v_isReceivingTraffic).isTruthy {
-                                                            HStack(alignment: .center, spacing: 4) {
-                                                                Group {
+                                                            return AnyView(HStack(alignment: .center, spacing: 4) {
+                                                                ({ () -> AnyView in
                                                                     if (s_switching).isTruthy {
-                                                                        AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue))
                                                                     } else {
-                                                                        AgentCheckCircle(checked: (v_isServing).isTruthy, size: (AgVal.num(11)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                        return AnyView(AgentCheckCircle(checked: (v_isServing).isTruthy, size: (AgVal.num(11)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                         .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                                        .modifier(_AgDynamicTwModifier(cls: (((v_isFailoverActive).isTruthy ? (AgVal.str("bg-[var(--chart-blue)]")) : (AgVal.str("bg-emerald-500 dark:bg-emerald-500")))).strVal, cornerRadius: 0))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (((v_isFailoverActive).isTruthy ? (AgVal.str("bg-[var(--chart-blue)]")) : (AgVal.str("bg-emerald-500 dark:bg-emerald-500")))).strVal, cornerRadius: 0)))
                                                                     }
-                                                                }
-                                                                Group {
+                                                                })()
+                                                                ({ () -> AnyView in
                                                                     if (v_isServing).isTruthy {
-                                                                        Group {
+                                                                        return AnyView(({ () -> AnyView in
                                                                             if (v_isFailoverActive).isTruthy {
-                                                                                ModelFallbackChainView._agRenderVal(AgVal.str("Failover 100%"))
+                                                                                return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("Failover 100%"))
                                                                                 .font(.system(size: 10, weight: .medium))
-                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                             } else {
-                                                                                ModelFallbackChainView._agRenderVal(AgVal.str("Serving 100%"))
+                                                                                return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("Serving 100%"))
                                                                                 .font(.system(size: 10, weight: .medium))
-                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                             }
-                                                                        }
+                                                                        })())
                                                                     } else {
-                                                                        ModelFallbackChainView._agRenderVal(AgVal.str("Acquiring"))
+                                                                        return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("Acquiring"))
                                                                         .font(.system(size: 10, weight: .medium))
-                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000)))
                                                                     }
-                                                                }
+                                                                })()
                                                             }
                                                             .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
                                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                            .modifier(_AgDynamicTwModifier(cls: (ModelFallbackChainView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-2 py-[1.5px] text-[10px] font-medium whitespace-nowrap"), ((v_isFailoverActive).isTruthy ? (AgVal.str("bg-sky-500/[0.11] text-sky-700 dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-emerald-500/[0.1] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")))])).strVal, cornerRadius: 5))
+                                                            .modifier(_AgDynamicTwModifier(cls: (ModelFallbackChainView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-2 py-[1.5px] text-[10px] font-medium whitespace-nowrap"), ((v_isFailoverActive).isTruthy ? (AgVal.str("bg-sky-500/[0.11] text-sky-700 dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-emerald-500/[0.1] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")))])).strVal, cornerRadius: 5)))
                                                         } else {
-                                                            Text("Standby")
+                                                            return AnyView(Text("Standby")
                                                             .font(.system(size: 10, weight: .medium))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                             .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                                         }
-                                                    }
+                                                    })())
                                                 }
-                                            }
+                                            })()
                                         }
                                         .frame(minWidth: 100, alignment: .trailing)
                                         HStack(alignment: .center, spacing: 2) {
@@ -359,29 +359,30 @@ public struct ModelFallbackChainView: View {
                                     }
                                     .fixedSize(horizontal: true, vertical: false)
                                 }
-                                Group {
+                                ({ () -> AnyView in
                                     if (AgVal.bool((v_idx).agLt(((s_chain)["length"]).agSub(AgVal.num(1))))).isTruthy {
-                                        HStack(alignment: .center, spacing: 6) {
+                                        return AnyView(HStack(alignment: .center, spacing: 6) {
                                             AgLucideIcon(paths: ModelFallbackChainView._agIcons["ArrowDown"] ?? [], size: 10, color: Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.6000))
                                             .modifier(_AgDynamicTwModifier(cls: (ModelFallbackChainView._agCn([AgVal.str("h-2.5 w-2.5 transition-colors duration-200"), (((v_isOutage).agAnd(AgVal.bool(((v_idx).agAdd(AgVal.num(1))).agEq(v_activeIndex)))).isTruthy ? (AgVal.str("text-sky-500")) : (AgVal.str("text-[var(--fg-subtle)]/60")))])).strVal, cornerRadius: 0))
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if ((v_isOutage).agAnd(AgVal.bool(((v_idx).agAdd(AgVal.num(1))).agEq(v_activeIndex)))).isTruthy {
-                                                        ModelFallbackChainView._agRenderVal(AgVal.str("Failover triggered on HTTP 503"))
+                                                        return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("Failover triggered on HTTP 503"))
                                                         .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     } else {
-                                                        ModelFallbackChainView._agRenderVal(AgVal.str("On 429 / 5xx or timeout > 1.5s"))
+                                                        return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("On 429 / 5xx or timeout > 1.5s"))
                                                         .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                     }
-                                                }
+                                                })()
                                             }
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 0))
-                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.7000)))
@@ -403,9 +404,9 @@ public struct ModelFallbackChainView: View {
                     }
                     Spacer(minLength: 8)
                     VStack(alignment: .leading, spacing: 0) {
-                        Group {
+                        ({ () -> AnyView in
                             if (v_isFailoverActive).isTruthy {
-                                Group {
+                                return AnyView(Group {
                                     Text("Switchover")
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
@@ -420,14 +421,14 @@ public struct ModelFallbackChainView: View {
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                }
+                                })
                             } else {
-                                ModelFallbackChainView._agRenderVal(AgVal.str("2 retries · exp backoff"))
+                                return AnyView(ModelFallbackChainView._agRenderVal(AgVal.str("2 retries · exp backoff"))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
-                        }
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
@@ -2238,10 +2239,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

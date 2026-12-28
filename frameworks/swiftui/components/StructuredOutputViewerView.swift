@@ -177,13 +177,14 @@ public struct StructuredOutputViewerView: View {
                                             return ({ () -> AgVal in s_view = _agResolveNext(s_view, v_id); return .null })()
                                         }).call([StructuredOutputViewerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 6) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         StructuredOutputViewerView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("relative z-10 h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: StructuredOutputViewerView._agIcons)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             StructuredOutputViewerView._agRenderVal(v_label)
@@ -210,9 +211,9 @@ public struct StructuredOutputViewerView: View {
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        Group {
+                        ({ () -> AnyView in
                             if (AgVal.bool((s_view).agEq(AgVal.str("formatted")))).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     HStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .center, spacing: 8) {
                                             Text("verdict")
@@ -377,9 +378,9 @@ public struct StructuredOutputViewerView: View {
                                 }
                                 .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
                                 .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             } else {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         ForEach(Array((v_jsonLines).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
                                             ({ () -> AnyView in
@@ -408,9 +409,9 @@ public struct StructuredOutputViewerView: View {
                                 .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                                 .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
                                 .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             }
-                        }
+                        })()
                     }
                 }
                 .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
@@ -2190,10 +2191,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

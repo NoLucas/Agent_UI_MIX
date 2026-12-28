@@ -110,22 +110,22 @@ public struct LiveDiffReviewView: View {
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: LiveDiffReviewView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Reset")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         } else {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_acceptAll).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_acceptAll).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 Text("Accept all")
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                         }
-                    }
+                    })()
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
@@ -149,24 +149,26 @@ public struct LiveDiffReviewView: View {
                                             .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_isAccepted).isTruthy {
-                                                Text("Applied")
+                                                return AnyView(Text("Applied")
                                                 .font(.system(size: 10, weight: .medium))
                                                 .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000)))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000))))
                                             }
-                                        }
-                                        Group {
+                                            return AnyView(EmptyView())
+                                        })()
+                                        ({ () -> AnyView in
                                             if (v_isRejected).isTruthy {
-                                                Text("Skipped")
+                                                return AnyView(Text("Skipped")
                                                 .font(.system(size: 10, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         LiveDiffReviewView._agRenderVal((v_hunk)["rationale"])
@@ -200,25 +202,25 @@ public struct LiveDiffReviewView: View {
                                                 return (v_setOne).call([(v_hunk)["id"], AgVal.str("accepted")])
                                             }).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 4) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (v_isAccepted).isTruthy {
-                                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(13)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                    return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(13)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
                                                 } else {
-                                                    AgLucideIcon(paths: LiveDiffReviewView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
+                                                    return AnyView(AgLucideIcon(paths: LiveDiffReviewView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
                                                 }
-                                            }
-                                            Group {
+                                            })()
+                                            ({ () -> AnyView in
                                                 if (v_isAccepted).isTruthy {
-                                                    LiveDiffReviewView._agRenderVal(AgVal.str("Accepted"))
+                                                    return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str("Accepted"))
                                                     .font(.system(size: 11, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    .foregroundStyle(AgentUI.ColorToken.fg))
                                                 } else {
-                                                    LiveDiffReviewView._agRenderVal(AgVal.str("Accept"))
+                                                    return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str("Accept"))
                                                     .font(.system(size: 11, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    .foregroundStyle(AgentUI.ColorToken.fg))
                                                 }
-                                            }
+                                            })()
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
                                         .frame(height: 24)
@@ -238,25 +240,25 @@ public struct LiveDiffReviewView: View {
                                         let v_i: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
                                         return AnyView(HStack(alignment: .center, spacing: 0) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).isTruthy {
-                                                        LiveDiffReviewView._agRenderVal(AgVal.str("+"))
+                                                        return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str("+"))
                                                         .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                     } else {
-                                                        Group {
+                                                        return AnyView(({ () -> AnyView in
                                                             if (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("del")))).isTruthy {
-                                                                LiveDiffReviewView._agRenderVal(AgVal.str("-"))
+                                                                return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str("-"))
                                                                 .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                             } else {
-                                                                LiveDiffReviewView._agRenderVal(AgVal.str(" "))
+                                                                return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str(" "))
                                                                 .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                             }
-                                                        }
+                                                        })())
                                                     }
-                                                }
+                                                })()
                                             }
                                             .frame(width: 16)
                                             .fixedSize(horizontal: true, vertical: false)
@@ -2060,10 +2062,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

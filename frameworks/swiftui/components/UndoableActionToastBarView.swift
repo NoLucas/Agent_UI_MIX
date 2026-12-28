@@ -204,9 +204,9 @@ public struct UndoableActionToastBarView: View {
                     }
                     Spacer(minLength: 8)
                     Group {
-                        Group {
+                        ({ () -> AnyView in
                             if ((AgVal.bool((v_archivedTotal).agGt(AgVal.num(0)))).agOr(AgVal.bool((s_committedCount).agGt(AgVal.num(0))))).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(spacing: 5) {
                                             AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
@@ -217,18 +217,19 @@ public struct UndoableActionToastBarView: View {
                                 }
                                 .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
                                 .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool(((s_runs)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                    ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                    return AnyView(ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
                                         ({ () -> AnyView in
                                             let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
                                             let v_run: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
@@ -309,9 +310,9 @@ public struct UndoableActionToastBarView: View {
                                             .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
                                             .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         })()
-                                    }
+                                    })
                                 } else {
-                                    VStack(alignment: .center, spacing: 8) {
+                                    return AnyView(VStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .center, spacing: 0) {
                                             AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
                                         }
@@ -340,22 +341,23 @@ public struct UndoableActionToastBarView: View {
                                     .frame(maxWidth: .infinity, alignment: .center)
                                     .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 }
-                            }
+                            })()
                         }
                     }
                     .frame(minHeight: 216)
                 }
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                 Group {
-                    Group {
+                    ({ () -> AnyView in
                         if (s_pending).isTruthy {
-                            AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(.str("agent"), ((s_pending)["item"])["agent"]), .pair(.str("onUndo"), v_handleUndo), .pair(.str("onCommit"), AgVal.makeFn { _args in
+                            return AnyView(AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(.str("agent"), ((s_pending)["item"])["agent"]), .pair(.str("onUndo"), v_handleUndo), .pair(.str("onCommit"), AgVal.makeFn { _args in
                                 return (v_commitPending).call([(s_pending)["toastKey"]])
-                            })])))
+                            })]))))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 HStack(alignment: .center, spacing: 0) {
                     Text("Archive any row to trigger the 5s contextual undo bar")
@@ -2295,10 +2297,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

@@ -184,17 +184,17 @@ public struct AgentThroughputGaugeView: View {
                                     }); return .null })()
                             }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
                         HStack(alignment: .center, spacing: 6) {
-                            Group {
+                            ({ () -> AnyView in
                                 if (s_live).isTruthy {
-                                    Group {
+                                    return AnyView(Group {
                                         AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
                                         Text("Live")
                                         .font(.system(size: 10.5, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Pause"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                    }
+                                    })
                                 } else {
-                                    Group {
+                                    return AnyView(Group {
                                         Rectangle().fill(AgentUI.ColorToken.fgSubtle)
                                         .frame(width: 6)
                                         .frame(height: 6)
@@ -203,9 +203,9 @@ public struct AgentThroughputGaugeView: View {
                                         .font(.system(size: 10.5, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                    }
+                                    })
                                 }
-                            }
+                            })()
                         }
                         .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -226,13 +226,14 @@ public struct AgentThroughputGaugeView: View {
                                             return AgVal.null
                                         }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (v_active).isTruthy {
-                                                Rectangle().fill(AgentUI.ColorToken.surface)
+                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                             }
-                                        }
+                                            return AnyView(EmptyView())
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentThroughputGaugeView._agRenderVal((v_opt)["label"])
                                             .font(.system(size: 11, weight: .medium))
@@ -297,17 +298,17 @@ public struct AgentThroughputGaugeView: View {
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).doubleVal)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_activeZoneDef).isTruthy {
-                                        AgentThroughputGaugeView._agRenderVal(AgVal.str(((v_activeZoneDef)["label"]).strVal + " ceiling"))
+                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str(((v_activeZoneDef)["label"]).strVal + " ceiling"))
                                         .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     } else {
-                                        AgentThroughputGaugeView._agRenderVal(AgVal.str("tok / sec"))
+                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str("tok / sec"))
                                         .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
-                                }
+                                })()
                             }
                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                             HStack(alignment: .center, spacing: 6) {
@@ -315,19 +316,19 @@ public struct AgentThroughputGaugeView: View {
                                 .frame(width: 6)
                                 .frame(height: 6)
                                 .background(AgentThroughputGaugeView._agBackgroundView(v_pillDotColor, cornerRadius: 999))
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_activeZoneDef).isTruthy {
-                                        AgentThroughputGaugeView._agRenderVal((v_activeZoneDef)["bandRangePct"])
+                                        return AnyView(AgentThroughputGaugeView._agRenderVal((v_activeZoneDef)["bandRangePct"])
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                     } else {
-                                        AgentThroughputGaugeView._agRenderVal(AgVal.str((v_utilizationPct).strVal + "% capacity"))
+                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str((v_utilizationPct).strVal + "% capacity"))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                     }
-                                }
+                                })()
                             }
                             .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -2404,10 +2405,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

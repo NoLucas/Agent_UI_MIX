@@ -203,17 +203,18 @@ public struct AgentMemoryBankView: View {
                         }
                     }
                     Spacer(minLength: 8)
-                    Group {
+                    ({ () -> AnyView in
                         if (AgVal.bool(((s_forgottenStack)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreAll).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreAll).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: AgentMemoryBankView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Restore all")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), alignment: .leading, spacing: 4) {
@@ -226,13 +227,14 @@ public struct AgentMemoryBankView: View {
                                         return ({ () -> AgVal in s_activeTab = _agResolveNext(s_activeTab, (v_tab)["id"]); return .null })()
                                     }).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 6) {
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isActive).isTruthy {
-                                            Rectangle().fill(AgentUI.ColorToken.surface)
+                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
                                             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         AgentMemoryBankView._agRenderVal((v_tab)["label"])
                                         .font(.system(size: 11.5, weight: .medium))
@@ -270,15 +272,16 @@ public struct AgentMemoryBankView: View {
                                     .lineLimit(1)
                                     .truncationMode(.tail)
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (AgVal.bool(((s_forgottenStack)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                            Text(("(+" + (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal + ") ").trimmingCharacters(in: .whitespaces))
+                                            return AnyView(Text(("(+" + (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal + ") ").trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            .fixedSize(horizontal: true, vertical: false)
+                                            .fixedSize(horizontal: true, vertical: false))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 Spacer(minLength: 8)
                                 HStack(alignment: .center, spacing: 4) {
@@ -312,9 +315,9 @@ public struct AgentMemoryBankView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            Group {
+                            ({ () -> AnyView in
                                 if (AgVal.bool(((v_visibleMemories)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                    ForEach(Array((v_visibleMemories).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
+                                    return AnyView(ForEach(Array((v_visibleMemories).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                                         ({ () -> AnyView in
                                             let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
                                             let v_entry: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
@@ -351,13 +354,13 @@ public struct AgentMemoryBankView: View {
                                                                         return (v_togglePin).call([(v_entry)["id"]])
                                                                     }).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                 HStack(alignment: .center, spacing: 0) {
-                                                                    Group {
+                                                                    ({ () -> AnyView in
                                                                         if ((v_entry)["pinned"]).isTruthy {
-                                                                            AgLucideIcon(paths: AgentMemoryBankView._agIcons["PinOff"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                            return AnyView(AgLucideIcon(paths: AgentMemoryBankView._agIcons["PinOff"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle))
                                                                         } else {
-                                                                            AgLucideIcon(paths: AgentMemoryBankView._agIcons["Pin"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                            return AnyView(AgLucideIcon(paths: AgentMemoryBankView._agIcons["Pin"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle))
                                                                         }
-                                                                    }
+                                                                    })()
                                                                 }
                                                                 .frame(width: 24)
                                                                 .frame(height: 24)
@@ -421,32 +424,32 @@ public struct AgentMemoryBankView: View {
                                             .opacity(AgentMemoryBankView._agKeyframeScalar(AgVal.num(1)))
                                             .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         })()
-                                    }
+                                    })
                                 } else {
-                                    VStack(alignment: .center, spacing: 0) {
+                                    return AnyView(VStack(alignment: .center, spacing: 0) {
                                         Text(("No " + (((AgVal.bool((s_activeTab).agEq(AgVal.str("all")))).isTruthy ? (AgVal.str("")) : (AgVal.str((s_activeTab).strVal + " ")))).strVal + "memories in view ").trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Group {
+                                            ({ () -> AnyView in
                                                 if (AgVal.bool((s_activeTab).agEq(AgVal.str("pinned")))).isTruthy {
-                                                    AgentMemoryBankView._agRenderVal(AgVal.str("Pin any entry from All to keep it prioritized in prompt context."))
+                                                    return AnyView(AgentMemoryBankView._agRenderVal(AgVal.str("Pin any entry from All to keep it prioritized in prompt context."))
                                                     .font(.system(size: 11, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 } else {
-                                                    AgentMemoryBankView._agRenderVal(AgVal.str("Use Restore all or switch categories to inspect stored entries."))
+                                                    return AnyView(AgentMemoryBankView._agRenderVal(AgVal.str("Use Restore all or switch categories to inspect stored entries."))
                                                     .font(.system(size: 11, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 }
-                                            }
+                                            })()
                                         }
                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                     }
                                     .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
                                     .opacity(AgentMemoryBankView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 }
-                            }
+                            })()
                         }
                     }
                 }
@@ -2229,10 +2232,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px

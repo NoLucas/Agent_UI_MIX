@@ -218,25 +218,27 @@ public struct HandoffInboxQueueView: View {
                 }
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 8) {
-                    Group {
+                    ({ () -> AnyView in
                         if ((AgVal.bool(((s_stats)["approved"]).agGt(AgVal.num(0)))).agOr(AgVal.bool(((s_stats)["snoozed"]).agGt(AgVal.num(0))))).isTruthy {
-                            Text((((s_stats)["approved"]).strVal + " approved · " + ((s_stats)["snoozed"]).strVal + " snoozed ").trimmingCharacters(in: .whitespaces))
+                            return AnyView(Text((((s_stats)["approved"]).strVal + " approved · " + ((s_stats)["snoozed"]).strVal + " snoozed ").trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                         }
-                    }
-                    Group {
+                        return AnyView(EmptyView())
+                    })()
+                    ({ () -> AnyView in
                         if (AgVal.bool(((v_openItems)["length"]).agLt((HandoffInboxQueueView.m_INITIAL_QUEUE)["length"]))).isTruthy {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: HandoffInboxQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                     Text("Reset")
                                 }
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                         }
-                    }
+                        return AnyView(EmptyView())
+                    })()
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -382,40 +384,40 @@ public struct HandoffInboxQueueView: View {
             Group {
                 if (AgVal.bool(!(s_lastAction).agEq(AgVal.null))).isTruthy {
                     VStack(alignment: .leading, spacing: 0) {
-                        Group {
+                        ({ () -> AnyView in
                             if (s_displayedAction).isTruthy {
-                                HStack(alignment: .center, spacing: 8) {
+                                return AnyView(HStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .center, spacing: 8) {
-                                        Group {
+                                        ({ () -> AnyView in
                                             if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
-                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
                                             } else {
-                                                HStack(alignment: .center, spacing: 0) {
+                                                return AnyView(HStack(alignment: .center, spacing: 0) {
                                                     AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Clock"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
                                                 }
                                                 .frame(width: 16)
                                                 .frame(height: 16)
                                                 .fixedSize(horizontal: true, vertical: false)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                             }
-                                        }
+                                        })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
-                                                        HandoffInboxQueueView._agRenderVal(AgVal.str("Approved"))
+                                                        return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Approved"))
                                                         .font(.system(size: 11.5, weight: .medium))
                                                         .lineLimit(1)
                                                         .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        .foregroundStyle(AgentUI.ColorToken.fg))
                                                     } else {
-                                                        HandoffInboxQueueView._agRenderVal(AgVal.str("Snoozed 30m"))
+                                                        return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Snoozed 30m"))
                                                         .font(.system(size: 11.5, weight: .medium))
                                                         .lineLimit(1)
                                                         .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        .foregroundStyle(AgentUI.ColorToken.fg))
                                                     }
-                                                }
+                                                })()
                                             }
                                             HandoffInboxQueueView._agRenderVal(AgVal.str(" · "))
                                             .font(.system(size: 11.5, weight: .regular))
@@ -453,9 +455,10 @@ public struct HandoffInboxQueueView: View {
                                     .fixedSize(horizontal: true, vertical: false)
                                 }
                                 .surfaceInset(cornerRadius: 9, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                             }
-                        }
+                            return AnyView(EmptyView())
+                        })()
                     }
                     .clipped()
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -2272,10 +2275,10 @@ private struct AgCssClipShape: Shape, Animatable {
                 self.cornerRadius = cr.px
             }
             let toks = _agSplitCssTokens(beforeRound)
-            let td = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (0, 0)
-            let rd = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
-            let bd = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
-            let ld = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
+            let td: (pct: CGFloat, px: CGFloat) = toks.count >= 1 ? _agParseCssLinearDim(toks[0]) : (pct: 0, px: 0)
+            let rd: (pct: CGFloat, px: CGFloat) = toks.count >= 2 ? _agParseCssLinearDim(toks[1]) : td
+            let bd: (pct: CGFloat, px: CGFloat) = toks.count >= 3 ? _agParseCssLinearDim(toks[2]) : td
+            let ld: (pct: CGFloat, px: CGFloat) = toks.count >= 4 ? _agParseCssLinearDim(toks[3]) : rd
             self.a0 = td.pct; self.a1 = td.px
             self.a2 = rd.pct; self.a3 = rd.px
             self.b0 = bd.pct; self.b1 = bd.px
