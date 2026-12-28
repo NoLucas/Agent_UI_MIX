@@ -457,7 +457,7 @@ public struct SegmentedFlowStepperView: View {
                                                             Text("Hourly spend cap")
                                                             .font(.system(size: 11.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .medium))
                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                             .monospacedDigit()
@@ -572,7 +572,7 @@ public struct SegmentedFlowStepperView: View {
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                 ({ () -> AnyView in
                                                                     let _sub = VStack(alignment: .leading, spacing: 0) {
-                                                                        Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                                        Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                                         .font(.system(size: 11.5, weight: .medium))
                                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                                         .monospacedDigit()
@@ -708,7 +708,7 @@ public struct SegmentedFlowStepperView: View {
                                                             Text("Spend Cap")
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .medium))
                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                             .monospacedDigit()

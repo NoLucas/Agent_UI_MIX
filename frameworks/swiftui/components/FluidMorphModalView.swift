@@ -256,7 +256,7 @@ public struct FluidMorphModalView: View {
                                                                         .frame(height: 20)
                                                                         Spacer(minLength: 8)
                                                                         VStack(alignment: .leading, spacing: 0) {
-                                                                            _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                            _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                             }
                                                                         }
@@ -289,7 +289,7 @@ public struct FluidMorphModalView: View {
                                                                 _AgToolBadgeClusterView(tools: ((v_card)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
                                                                 Spacer(minLength: 0)
                                                                 HStack(alignment: .center, spacing: 4) {
-                                                                    Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: .num(2)))
+                                                                    Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: AgVal.num(2)))
                                                                     .font(.system(size: 11, weight: .regular))
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                     .monospacedDigit()
@@ -353,7 +353,7 @@ public struct FluidMorphModalView: View {
                                                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                                                         }
                                                                                         VStack(alignment: .leading, spacing: 0) {
-                                                                                            _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                            _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                                             }
                                                                                         }
@@ -411,7 +411,7 @@ public struct FluidMorphModalView: View {
                                                                                                 return AnyView(_sub)
                                                                                             })()
                                                                                             Spacer(minLength: 12)
-                                                                                            _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                            _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                                             }
                                                                                         }
@@ -434,7 +434,7 @@ public struct FluidMorphModalView: View {
                                                                                     .frame(width: 1)
                                                                                     .frame(height: 12)
                                                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                                                                                    Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: .num(2)))
+                                                                                    Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: AgVal.num(2)))
                                                                                     .font(.system(size: 12, weight: .medium))
                                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                                                     .monospacedDigit()

@@ -240,7 +240,7 @@ public struct CanvasNodeInspectorView: View {
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                     }
                                                     Spacer(minLength: 8)
-                                                    _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (.bool(false)).isTruthy) {
+                                                    _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
                                                 }
@@ -273,7 +273,7 @@ public struct CanvasNodeInspectorView: View {
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
-                                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_smoothScale).agInvoke("toFixed", [AgVal.num(4)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_smoothScale).agInvoke("toFixed", [AgVal.num(4)])).strVal + ")")).strVal, origin: (AgVal.str("center")).strVal))
                                         .opacity(CanvasNodeInspectorView._agKeyframeScalar(v_smoothOpacity))
                                         return AnyView(_sub)
                                     })()
@@ -504,7 +504,7 @@ public struct CanvasNodeInspectorView: View {
                     Spacer(minLength: 8)
                     ({ () -> AnyView in
                         let _sub = HStack(alignment: .center, spacing: 2) {
-                            TextField((.str("")).strVal, text: Binding<String>(
+                            TextField((AgVal.str("")).strVal, text: Binding<String>(
                             get: { (v_value).strVal },
                             set: { _nv in
                                 _ = (AgVal.makeFn { _args in
@@ -549,7 +549,7 @@ public struct CanvasNodeInspectorView: View {
             .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
             .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
             .modifier(_AgDynamicTwModifier(cls: (CanvasNodeInspectorView._agCn([AgVal.str("relative flex items-center justify-between gap-2 overflow-hidden rounded-[5px] px-2.5 py-1.5 transition-[background-color,box-shadow] duration-150 select-none will-change-transform"), ((v_scrubbing).isTruthy ? (((v_atBoundaryTension).isTruthy ? (AgVal.str("bg-sky-500/[0.09] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.48)]")) : (AgVal.str("bg-sky-500/[0.06] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.34)]")))) : (AgVal.str("bg-[var(--surface)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 5))
-            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (.str("center")).strVal))
+            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (AgVal.str("center")).strVal))
             return AnyView(_sub)
         })())
     }

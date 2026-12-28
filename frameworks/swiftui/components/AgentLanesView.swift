@@ -462,7 +462,7 @@ public struct AgentLanesView: View {
                                                                                                 })()
                                                                                                 ({ () -> AnyView in
                                                                                                     if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                                                                                                        return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                                                                         .frame(width: 10)
                                                                                                         .frame(height: 10)
                                                                                                         .fixedSize(horizontal: true, vertical: false))
@@ -669,7 +669,7 @@ public struct AgentLanesView: View {
                                                                                     .font(.system(size: 11, weight: .regular))
                                                                                     .monospacedDigit()
                                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                                    Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: .num(2)))
+                                                                                    Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: AgVal.num(2)))
                                                                                     .font(.system(size: 11, weight: .regular))
                                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                     .monospacedDigit()

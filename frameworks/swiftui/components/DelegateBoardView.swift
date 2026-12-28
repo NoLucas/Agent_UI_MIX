@@ -586,18 +586,21 @@ public struct DelegateBoardView: View {
                                                 .font(.system(size: 11.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                 Spacer(minLength: 0)
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(DelegateBoardView._agFormatCurrency(v_totalQueueCost, decimals: .num(2)))
-                                                    .font(.system(size: 11.5, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: (v_totalQueueCost).doubleVal)
-                                                    Text("in queues")
-                                                    .font(.system(size: 11.5, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        Text(DelegateBoardView._agFormatCurrency(v_totalQueueCost, decimals: AgVal.num(2)))
+                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .monospacedDigit()
+                                                        .contentTransition(.numericText())
+                                                        .animation(AgentUI.Motion.snappy, value: (v_totalQueueCost).doubleVal)
+                                                        Text("in queues")
+                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
                                             }
                                             .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
@@ -940,7 +943,7 @@ public struct DelegateBoardView: View {
                                     if ((v_agent)["activeTask"]).isTruthy {
                                         return AnyView(({ () -> AnyView in
                                             let _sub = HStack(alignment: .center, spacing: 6) {
-                                                AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                 .frame(width: 10)
                                                 .frame(height: 10)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {

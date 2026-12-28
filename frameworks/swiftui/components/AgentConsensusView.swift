@@ -170,7 +170,7 @@ public struct AgentConsensusView: View {
                                                                     let _sub = HStack(alignment: .center, spacing: 4) {
                                                                         ({ () -> AnyView in
                                                                             if (v_isApprove).isTruthy {
-                                                                                return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                 .frame(width: 10)
                                                                                 .frame(height: 10))
                                                                             } else {

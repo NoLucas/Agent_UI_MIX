@@ -344,7 +344,7 @@ public struct AgentRetryBackoffView: View {
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                 }
                                                                 Spacer(minLength: 8)
-                                                                AgentCopyChip(text: ((v_row)["traceHeader"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                AgentCopyChip(text: ((v_row)["traceHeader"]).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                             }
                                                             .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))

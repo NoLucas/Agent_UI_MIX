@@ -254,7 +254,7 @@ public struct KillSwitchBannerView: View {
                                 return AnyView(_sub)
                             })()
                             Spacer(minLength: 8)
-                            _AgStatusPillView(status: (((s_halted).isTruthy ? (AgVal.str("stopped")) : (AgVal.str("running")))).strVal, interactive: (.bool(false)).isTruthy) {
+                            _AgStatusPillView(status: (((s_halted).isTruthy ? (AgVal.str("stopped")) : (AgVal.str("running")))).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                             }
                         }
@@ -335,7 +335,7 @@ public struct KillSwitchBannerView: View {
                                                     }
                                                     Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800))
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800)))
-                                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + (s_progress).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + (s_progress).strVal + ")")).strVal, origin: (AgVal.str("center")).strVal))
                                                     .allowsHitTesting(false)
                                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                                                 }

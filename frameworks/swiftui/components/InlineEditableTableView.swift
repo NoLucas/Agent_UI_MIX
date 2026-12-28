@@ -354,7 +354,7 @@ public struct InlineEditableTableView: View {
                                                             let _sub = VStack(alignment: .leading, spacing: 0) {
                                                                 ({ () -> AnyView in
                                                                     if (v_isEditing).isTruthy {
-                                                                        return AnyView(TextField((.str("")).strVal, text: Binding<String>(
+                                                                        return AnyView(TextField((AgVal.str("")).strVal, text: Binding<String>(
                                                                         get: { (s_draftTitle).strVal },
                                                                         set: { _nv in
                                                                             _ = (AgVal.makeFn { _args in
@@ -514,7 +514,7 @@ public struct InlineEditableTableView: View {
                                                             .help((AgVal.str("Click to cycle status")).strVal)
                                                         }
                                                         VStack(alignment: .trailing, spacing: 0) {
-                                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: .num(2)))
+                                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                             .monospacedDigit()
@@ -576,7 +576,7 @@ public struct InlineEditableTableView: View {
                                 Text("Visible spend")
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: .num(2)))
+                                Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: AgVal.num(2)))
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()

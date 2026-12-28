@@ -351,7 +351,7 @@ public struct OtpVerificationInputView: View {
                                                                 }
                                                                 return AnyView(EmptyView())
                                                             })()
-                                                            TextField((.str("")).strVal, text: Binding<String>(
+                                                            TextField((AgVal.str("")).strVal, text: Binding<String>(
                                                             get: { (v_digit).strVal },
                                                             set: { _nv in
                                                                 _ = (AgVal.makeFn { _args in

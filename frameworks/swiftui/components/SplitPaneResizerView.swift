@@ -444,8 +444,8 @@ public struct SplitPaneResizerView: View {
                                         }
                                         Spacer(minLength: 8)
                                         HStack(alignment: .center, spacing: 6) {
-                                            AgentCopyChip(text: (SplitPaneResizerView.m_OUTPUT_SUMMARY_JSON).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
-                                            _AgStatusPillView(status: (AgVal.str("done")).strVal, interactive: (.bool(false)).isTruthy) {
+                                            AgentCopyChip(text: (SplitPaneResizerView.m_OUTPUT_SUMMARY_JSON).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                                            _AgStatusPillView(status: (AgVal.str("done")).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                             }
                                         }

@@ -287,7 +287,7 @@ public struct VoiceWaveformBarView: View {
                                 ({ () -> AnyView in
                                     let _sub = HStack(alignment: .center, spacing: 0) {
                                         Canvas { _ctx, _sz in
-                                            let _vb = VoiceWaveformBarView._agParseViewBox((AgVal.str("0 0 " + (VoiceWaveformBarView.m_SVG_WIDTH).strVal + " " + (VoiceWaveformBarView.m_SVG_HEIGHT).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(44)).cgFloat)
+                                            let _vb = VoiceWaveformBarView._agParseViewBox((AgVal.str("0 0 " + (VoiceWaveformBarView.m_SVG_WIDTH).strVal + " " + (VoiceWaveformBarView.m_SVG_HEIGHT).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (.num(44)).cgFloat)
                                             let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                             let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                             var _grads: [String: AgSvgFill] = [:]
@@ -295,7 +295,7 @@ public struct VoiceWaveformBarView: View {
                                                 let _sa6: [AgVal] = [_se5, .num(Double(_si4))]
                                                 let v__: AgVal = (0 < _sa6.count ? _sa6[0] : AgVal.null)
                                                 let v_i: AgVal = (1 < _sa6.count ? _sa6[1] : AgVal.null)
-                                                VoiceWaveformBarView._agDrawSvgShape(&_ctx, path: VoiceWaveformBarView._agRectPath((v_i).agMul((VoiceWaveformBarView.m_BAR_WIDTH).agAdd(VoiceWaveformBarView.m_BAR_GAP)), ((VoiceWaveformBarView.m_SVG_HEIGHT).agSub(AgVal.num(4))).agDiv(AgVal.num(2)), VoiceWaveformBarView.m_BAR_WIDTH, AgVal.num(4), (VoiceWaveformBarView.m_BAR_WIDTH).agDiv(AgVal.num(2)), _vb, _sx, _sy), size: _sz, fill: .str("currentColor"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                                VoiceWaveformBarView._agDrawSvgShape(&_ctx, path: VoiceWaveformBarView._agRectPath((v_i).agMul((VoiceWaveformBarView.m_BAR_WIDTH).agAdd(VoiceWaveformBarView.m_BAR_GAP)), ((VoiceWaveformBarView.m_SVG_HEIGHT).agSub(AgVal.num(4))).agDiv(AgVal.num(2)), VoiceWaveformBarView.m_BAR_WIDTH, AgVal.num(4), (VoiceWaveformBarView.m_BAR_WIDTH).agDiv(AgVal.num(2)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("currentColor"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                             }
                                         }
                                         .frame(maxWidth: .infinity).frame(height: 44)

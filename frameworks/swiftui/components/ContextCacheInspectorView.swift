@@ -362,7 +362,7 @@ public struct ContextCacheInspectorView: View {
                                             .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Text(ContextCacheInspectorView._agFormatCurrency(v_savedPerTurn, decimals: .num(2)))
+                                                Text(ContextCacheInspectorView._agFormatCurrency(v_savedPerTurn, decimals: AgVal.num(2)))
                                                 .font(.system(size: 15, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .monospacedDigit()
@@ -377,7 +377,7 @@ public struct ContextCacheInspectorView: View {
                                     })()
                                     ({ () -> AnyView in
                                         let _sub = VStack(alignment: .leading, spacing: 0) {
-                                            Text(ContextCacheInspectorView._agFormatCurrency(v_effectiveCost, decimals: .num(2)))
+                                            Text(ContextCacheInspectorView._agFormatCurrency(v_effectiveCost, decimals: AgVal.num(2)))
                                             .font(.system(size: 11, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .monospacedDigit()

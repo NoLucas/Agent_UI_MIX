@@ -123,7 +123,7 @@ public struct AgentFleetView: View {
                                         .font(.system(size: 11.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Text(AgentFleetView._agFormatCurrency(v_totalSpend, decimals: .num(2)))
+                                        Text(AgentFleetView._agFormatCurrency(v_totalSpend, decimals: AgVal.num(2)))
                                         .font(.system(size: 11.5, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .monospacedDigit()
@@ -220,7 +220,7 @@ public struct AgentFleetView: View {
                                                             .font(.system(size: 11, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            Text(AgentFleetView._agFormatCurrency((v_run)["cost"], decimals: .num(2)))
+                                                            Text(AgentFleetView._agFormatCurrency((v_run)["cost"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                             .monospacedDigit()
@@ -256,7 +256,7 @@ public struct AgentFleetView: View {
                                             Spacer(minLength: 12)
                                             ({ () -> AnyView in
                                                 let _sub = HStack(alignment: .center, spacing: 8) {
-                                                    _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                    _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
                                                     ({ () -> AnyView in

@@ -224,7 +224,7 @@ public struct CommentThreadInlineView: View {
                                         .font(.system(size: 10.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        AgentCopyChip(text: ((s_highlightedLine).agInvoke("trim", [])).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                        AgentCopyChip(text: ((s_highlightedLine).agInvoke("trim", [])).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                     }
                                 }
                                 .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))

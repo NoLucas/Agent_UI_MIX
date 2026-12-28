@@ -309,7 +309,7 @@ public struct StackedCardCarouselView: View {
                                                                         return AnyView(_sub)
                                                                     })()
                                                                     Spacer(minLength: 10)
-                                                                    _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                    _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                     }
                                                                 }
@@ -349,7 +349,7 @@ public struct StackedCardCarouselView: View {
                                                                                 .monospacedDigit()
                                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                             }
-                                                                            AgentCopyChip(text: (AgVal.str(((v_card)["workflow"]).strVal + " (" + ((v_card)["agent"]).strVal + "): " + ((v_card)["summary"]).strVal)).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                            AgentCopyChip(text: (AgVal.str(((v_card)["workflow"]).strVal + " (" + ((v_card)["agent"]).strVal + "): " + ((v_card)["summary"]).strVal)).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                         }
                                                                         return AnyView(_sub)
                                                                     })()

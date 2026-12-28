@@ -312,7 +312,7 @@ public struct AgentActivityLogView: View {
                                                                     }
                                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                                     Spacer(minLength: 8)
-                                                                    AgentCopyChip(text: ((v_entry)["payload"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                    AgentCopyChip(text: ((v_entry)["payload"]).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                 }
                                                                 .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))

@@ -281,7 +281,7 @@ public struct MagneticDockView: View {
                                     HStack(alignment: .center, spacing: 0) {
                                         MagneticDockView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-[17px] w-[17px]"))]), size: 17, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                                     }
-                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_iconScale).agInvoke("toFixed", [AgVal.num(3)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_iconScale).agInvoke("toFixed", [AgVal.num(3)])).strVal + ")")).strVal, origin: (AgVal.str("center")).strVal))
                                 }
                                 .frame(width: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
                                 .frame(height: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
@@ -289,7 +289,7 @@ public struct MagneticDockView: View {
                                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("relative flex shrink-0 cursor-pointer items-center justify-center rounded-[8px] transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.95] will-change-transform"), ((v_isActive).isTruthy ? (MagneticDockView._agCn([(v_tool)["activeTint"], AgVal.str("shadow-[var(--shadow-hairline)]")])) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
-                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(0, " + ((v_liftY).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
+                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(0, " + ((v_liftY).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0)")).strVal, origin: (AgVal.str("center")).strVal))
                                 .frame(width: MagneticDockView._agResolveBarWidth(AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px"), total: _barGeo.size.width), alignment: .leading)
                                 .frame(maxHeight: .infinity)
                             }

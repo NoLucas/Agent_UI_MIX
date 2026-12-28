@@ -326,7 +326,7 @@ public struct AgentCursorsView: View {
                     let _sx = _sz.width / Swift.max(1.0, _vb.w)
                     let _sy = _sz.height / Swift.max(1.0, _vb.h)
                     var _grads: [String: AgSvgFill] = [:]
-                    AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: .num(1), stroke: AgVal.str("white"), strokeOp: .num(1), strokeW: AgVal.str("1.4"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                    AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: AgVal.num(1), stroke: AgVal.str("white"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.4"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                 }
                 .frame(width: Swift.max(1, (AgVal.str("15")).cgFloat), height: Swift.max(1, (AgVal.str("15")).cgFloat))
                 ({ () -> AnyView in
@@ -347,7 +347,7 @@ public struct AgentCursorsView: View {
                     return AnyView(_sub)
                 })()
             }
-            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
+            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (AgVal.str("center")).strVal))
             .allowsHitTesting(false)
             return AnyView(_sub)
         })())

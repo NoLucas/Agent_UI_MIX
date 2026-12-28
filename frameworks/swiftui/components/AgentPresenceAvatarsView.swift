@@ -483,7 +483,7 @@ public struct AgentPresenceAvatarsView: View {
                                                                                     ({ () -> AnyView in
                                                                                         if (v_isFollowing).isTruthy {
                                                                                             return AnyView(Group {
-                                                                                                AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                                 .frame(width: 10)
                                                                                                 .frame(height: 10)
                                                                                                 Text("Following cursor")

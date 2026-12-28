@@ -307,7 +307,7 @@ public struct UndoableActionToastBarView: View {
                                                                 Spacer(minLength: 10)
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 6) {
-                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                             withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                         }
                                                                         Group {

@@ -264,12 +264,12 @@ public struct SteppedRangeSliderView: View {
                                                 })()
                                             }
                                             .frame(width: 0)
-                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (AgVal.str("center")).strVal))
                                             return AnyView(_sub)
                                         })()
                                         .position(
                                         x: SteppedRangeSliderView._agResolveCoord(AgVal.str((v_clampedSmooth).strVal + "%"), span: _pGeo.size.width),
-                                        y: SteppedRangeSliderView._agResolveCoord(.str("0px"), span: _pGeo.size.height)
+                                        y: SteppedRangeSliderView._agResolveCoord(AgVal.str("0px"), span: _pGeo.size.height)
                                         )
                                     }
                                 }
@@ -307,7 +307,7 @@ public struct SteppedRangeSliderView: View {
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                             .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + (((v_overscrollPx).agMul(AgVal.num(0.35))).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + (((v_overscrollPx).agMul(AgVal.num(0.35))).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (AgVal.str("center")).strVal))
                                             return AnyView(_sub)
                                         })()
                                     }
@@ -332,7 +332,7 @@ public struct SteppedRangeSliderView: View {
                                             }
                                             .frame(width: 18)
                                             .frame(height: 18)
-                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (AgVal.str("center")).strVal))
                                             .allowsHitTesting(false)
                                             return AnyView(_sub)
                                         })()

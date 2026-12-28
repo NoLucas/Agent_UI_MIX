@@ -319,7 +319,7 @@ public struct LiveLeaderboardCardView: View {
                                                                     })()
                                                                     ({ () -> AnyView in
                                                                         if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                                            return AnyView(Text(LiveLeaderboardCardView._agFormatCurrency((v_model)["costPerRun"], decimals: .num(2)))
+                                                                            return AnyView(Text(LiveLeaderboardCardView._agFormatCurrency((v_model)["costPerRun"], decimals: AgVal.num(2)))
                                                                             .font(.system(size: 14, weight: .medium))
                                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                                             .monospacedDigit()

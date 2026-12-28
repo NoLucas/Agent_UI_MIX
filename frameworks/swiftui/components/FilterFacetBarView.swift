@@ -483,7 +483,7 @@ public struct FilterFacetBarView: View {
                                                             let _sub = HStack(alignment: .center, spacing: 8) {
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 10) {
-                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                             withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                         }
                                                                         ({ () -> AnyView in

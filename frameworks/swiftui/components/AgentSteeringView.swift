@@ -304,7 +304,7 @@ public struct AgentSteeringView: View {
                                         if (AgVal.bool((v_status).agEq(AgVal.str("running")))).isTruthy {
                                             return AnyView(({ () -> AnyView in
                                                 let _sub = HStack(alignment: .center, spacing: 6) {
-                                                    AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                    AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                     .frame(width: 10)
                                                     .frame(height: 10)
                                                     HStack(spacing: 0) {
@@ -327,7 +327,7 @@ public struct AgentSteeringView: View {
                                                 let _sub = HStack(alignment: .center, spacing: 8) {
                                                     ({ () -> AnyView in
                                                         let _sub = HStack(alignment: .center, spacing: 6) {
-                                                            AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                            AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                             .frame(width: 10)
                                                             .frame(height: 10)
                                                             Text("Done ·")
@@ -393,7 +393,7 @@ public struct AgentSteeringView: View {
                                                                         } else {
                                                                             return AnyView(({ () -> AnyView in
                                                                                 if (v_isRunning).isTruthy {
-                                                                                    return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                                                     .frame(width: 14)
                                                                                     .frame(height: 14)
                                                                                     .fixedSize(horizontal: true, vertical: false))
@@ -477,7 +477,7 @@ public struct AgentSteeringView: View {
                                                                                         } else {
                                                                                             return AnyView(({ () -> AnyView in
                                                                                                 let _sub = HStack(alignment: .center, spacing: 2) {
-                                                                                                    AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                                     .frame(width: 10)
                                                                                                     .frame(height: 10)
                                                                                                     Text("Picked up")

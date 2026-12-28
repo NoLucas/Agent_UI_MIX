@@ -270,7 +270,7 @@ public struct AgentSandboxView: View {
                                     Text("Agent Sandbox")
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
-                                    _AgStatusPillView(status: (((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("running")) : (AgVal.str("stopped")))).strVal, interactive: (.bool(false)).isTruthy) {
+                                    _AgStatusPillView(status: (((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("running")) : (AgVal.str("stopped")))).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
                                 }

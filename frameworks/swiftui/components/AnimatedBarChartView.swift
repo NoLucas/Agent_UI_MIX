@@ -455,7 +455,7 @@ public struct AnimatedBarChartView: View {
                     ({ () -> AnyView in
                         let _sub = VStack(alignment: .leading, spacing: 0) {
                             Canvas { _ctx, _sz in
-                                let _vb = AnimatedBarChartView._agParseViewBox((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                let _vb = AnimatedBarChartView._agParseViewBox((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
                                 let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                 let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                 var _grads: [String: AgSvgFill] = [:]
@@ -468,12 +468,12 @@ public struct AnimatedBarChartView: View {
                                     let v_y: AgVal = (AnimatedBarChartView.m_BASELINE_Y).agSub(((v_val).agDiv((v_stats)["niceCeiling"])).agMul(AnimatedBarChartView.m_PLOT_H))
                                     do {
                                         var _gCtx9 = _ctx
-                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx9, path: AnimatedBarChartView._agLinePath((AnimatedBarChartView.m_PAD)["left"], v_y, (AnimatedBarChartView.m_W).agSub((AnimatedBarChartView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                        AnimatedBarChartView._agDrawSvgText(&_gCtx9, text: (v_val).strVal, x: ((AnimatedBarChartView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx9, path: AnimatedBarChartView._agLinePath((AnimatedBarChartView.m_PAD)["left"], v_y, (AnimatedBarChartView.m_W).agSub((AnimatedBarChartView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: AgVal.num(1), strokeW: AgVal.str("1"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                        AnimatedBarChartView._agDrawSvgText(&_gCtx9, text: (v_val).strVal, x: ((AnimatedBarChartView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                                     }
                                 }
                                 if (s_showTrend).isTruthy {
-                                    AnimatedBarChartView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_layout)["trendAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_trendFillId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                    AnimatedBarChartView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_layout)["trendAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_trendFillId).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                 }
                                 do {
                                     var _gCtx10 = _ctx
@@ -490,16 +490,16 @@ public struct AnimatedBarChartView: View {
                                         let v_appOpacity: AgVal = ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("autonomous")))).isTruthy ? (AgVal.num(0.16)) : (((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (((v_isHovered).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.88)))))))
                                         do {
                                             var _gCtx15 = _gCtx10
-                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["autoX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_autoGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["appX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_appGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["autoX"], AgVal.num(0), (v_layout)["barW"], AgVal.num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_autoGradId).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["appX"], AgVal.num(0), (v_layout)["barW"], AgVal.num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_appGradId).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                         }
                                     }
                                 }
                                 if (s_showTrend).isTruthy {
                                     do {
                                         var _gCtx16 = _ctx
-                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-slate-line)"), strokeOp: .num(1), strokeW: AgVal.str("1.65"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--surface)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("4"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-slate-line)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.65"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                     }
                                 }
                                 for (_si17, _se18) in ((v_layout)["cols"]).agItems.enumerated() {
@@ -511,10 +511,10 @@ public struct AnimatedBarChartView: View {
                                     if (((v_showLabel).agNot).agAnd((v_isHovered).agNot)).isTruthy {
                                         return AnyView(EmptyView())
                                     }
-                                    AnimatedBarChartView._agDrawSvgText(&_ctx, text: ((v_col)["shortLabel"]).strVal, x: (v_col)["centerX"], y: (AnimatedBarChartView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("middle"), fill: ((v_isHovered).isTruthy ? (AgVal.str("var(--fg-strong)")) : (AgVal.str("var(--fg-subtle)"))), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                    AnimatedBarChartView._agDrawSvgText(&_ctx, text: ((v_col)["shortLabel"]).strVal, x: (v_col)["centerX"], y: (AnimatedBarChartView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("middle"), fill: ((v_isHovered).isTruthy ? (AgVal.str("var(--fg-strong)")) : (AgVal.str("var(--fg-subtle)"))), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                                 }
                             }
-                            .aspectRatio(AnimatedBarChartView._agSvgAspect((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                            .aspectRatio(AnimatedBarChartView._agSvgAspect((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
                             .frame(maxWidth: .infinity)
                             ({ () -> AnyView in
                                 if (v_activeCol).isTruthy {
@@ -619,7 +619,7 @@ public struct AnimatedBarChartView: View {
                                             }
                                             .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                                             .frame(minWidth: 168, alignment: .leading)
-                                            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
+                                            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (AgVal.str("center")).strVal))
                                             .allowsHitTesting(false)
                                             return AnyView(_sub)
                                         })()

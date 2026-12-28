@@ -427,10 +427,10 @@ public struct AgentSwarmGridView: View {
                                                         Spacer(minLength: 8)
                                                         ({ () -> AnyView in
                                                             let _sub = HStack(alignment: .center, spacing: 6) {
-                                                                _AgStatusPillView(status: ((AgentSwarmGridView.m_mapToNodeStatus).call([(v_selectedWorker)["state"]])).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                _AgStatusPillView(status: ((AgentSwarmGridView.m_mapToNodeStatus).call([(v_selectedWorker)["state"]])).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                 }
-                                                                AgentCopyChip(text: (AgVal.str(((v_selectedWorker)["id"]).strVal + ":" + ((v_selectedWorker)["shard"]).strVal)).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                AgentCopyChip(text: (AgVal.str(((v_selectedWorker)["id"]).strVal + ":" + ((v_selectedWorker)["shard"]).strVal)).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                             return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
                                                                         }).call([AgentSwarmGridView._agMakePointerEvent(.zero, size: nil)]) } }) {

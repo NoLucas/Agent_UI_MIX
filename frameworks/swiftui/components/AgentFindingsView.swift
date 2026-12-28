@@ -249,7 +249,7 @@ public struct AgentFindingsView: View {
                                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                 }
                                                                 Spacer(minLength: 8)
-                                                                AgentCopyChip(text: ((v_item)["snippet"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                AgentCopyChip(text: ((v_item)["snippet"]).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                             }
                                                             VStack(alignment: .leading, spacing: 0) {
                                                                 AgentFindingsView._agRenderVal((v_item)["snippet"])

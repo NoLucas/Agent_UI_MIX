@@ -311,7 +311,7 @@ public struct AgentPipelineStageView: View {
                                                     return AnyView(_sub)
                                                 })()
                                                 Spacer(minLength: 8)
-                                                _AgStatusPillView(status: (v_currentStatus).strVal, interactive: (.bool(false)).isTruthy) {
+                                                _AgStatusPillView(status: (v_currentStatus).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                 }
                                             }

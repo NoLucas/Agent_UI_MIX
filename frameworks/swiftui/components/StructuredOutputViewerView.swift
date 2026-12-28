@@ -149,7 +149,7 @@ public struct StructuredOutputViewerView: View {
                                     Group {
                                         ({ () -> AnyView in
                                             let _sub = HStack(alignment: .center, spacing: 4) {
-                                                AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                 .frame(width: 10)
                                                 .frame(height: 10)
                                                 Text("Schema valid")

@@ -410,7 +410,7 @@ public struct McpServerStatusView: View {
                                                                                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                                 Spacer(minLength: 8)
-                                                                                                AgentCopyChip(text: (AgVal.str(((v_server)["id"]).strVal + "." + (v_tool).strVal + "()")).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                                                AgentCopyChip(text: (AgVal.str(((v_server)["id"]).strVal + "." + (v_tool).strVal + "()")).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                                             }
                                                                                             .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                                                                                             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))

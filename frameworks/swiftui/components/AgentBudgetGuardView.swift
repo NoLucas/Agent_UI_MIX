@@ -186,7 +186,7 @@ public struct AgentBudgetGuardView: View {
                                     ({ () -> AnyView in
                                         let _sub = HStack(alignment: .firstTextBaseline, spacing: 6) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Text(AgentBudgetGuardView._agFormatCurrency(s_spend, decimals: .num(2)))
+                                                Text(AgentBudgetGuardView._agFormatCurrency(s_spend, decimals: AgVal.num(2)))
                                                 .font(.system(size: 22, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .monospacedDigit()
@@ -243,7 +243,7 @@ public struct AgentBudgetGuardView: View {
                                         let _sub = HStack(alignment: .center, spacing: 4) {
                                             AgLucideIcon(paths: AgentBudgetGuardView._agIcons["Flame"] ?? [], size: 12, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
                                             .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("h-3 w-3 transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-amber-500")))])).strVal, cornerRadius: 0))
-                                            Text(AgentBudgetGuardView._agFormatCurrency(v_burnRatePerHour, decimals: .num(2)))
+                                            Text(AgentBudgetGuardView._agFormatCurrency(v_burnRatePerHour, decimals: AgVal.num(2)))
                                             .font(.system(size: 13.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             .monospacedDigit()
@@ -256,7 +256,7 @@ public struct AgentBudgetGuardView: View {
                                         return AnyView(_sub)
                                     })()
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Text(AgentBudgetGuardView._agFormatCurrency(v_remainingUsd, decimals: .num(2)))
+                                        Text(AgentBudgetGuardView._agFormatCurrency(v_remainingUsd, decimals: AgVal.num(2)))
                                         .font(.system(size: 11, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .monospacedDigit()

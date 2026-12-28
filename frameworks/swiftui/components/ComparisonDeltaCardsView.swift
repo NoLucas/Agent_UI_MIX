@@ -205,7 +205,7 @@ public struct ComparisonDeltaCardsView: View {
                                                         let _sub = VStack(alignment: .leading, spacing: 0) {
                                                             ({ () -> AnyView in
                                                                 if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
-                                                                    return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: .num(2)))
+                                                                    return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: AgVal.num(2)))
                                                                     .font(.system(size: 22, weight: .semibold))
                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                                     .monospacedDigit()

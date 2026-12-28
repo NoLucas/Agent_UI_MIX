@@ -285,7 +285,7 @@ public struct AgentEvalMatrixView: View {
                                                                     let _sub = HStack(alignment: .center, spacing: 0) {
                                                                         ({ () -> AnyView in
                                                                             let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                                Text(AgentEvalMatrixView._agFormatCurrency((v_row)["avgCost"], decimals: .num(2)))
+                                                                                Text(AgentEvalMatrixView._agFormatCurrency((v_row)["avgCost"], decimals: AgVal.num(2)))
                                                                                 .font(.system(size: 12, weight: .medium))
                                                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                 .monospacedDigit()

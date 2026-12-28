@@ -150,7 +150,7 @@ public struct TokenProbabilityBarView: View {
                                             })())
                                         }
                                     })()
-                                    AgentCopyChip(text: (v_decodedSentence).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                    AgentCopyChip(text: (v_decodedSentence).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                 }
                                 return AnyView(_sub)
                             })()

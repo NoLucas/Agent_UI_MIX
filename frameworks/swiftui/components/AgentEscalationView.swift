@@ -213,7 +213,7 @@ public struct AgentEscalationView: View {
                                                     return AnyView(_sub)
                                                 })()
                                                 Spacer(minLength: 8)
-                                                _AgStatusPillView(status: (AgVal.str("needs-you")).strVal, interactive: (.bool(false)).isTruthy) {
+                                                _AgStatusPillView(status: (AgVal.str("needs-you")).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                 }
                                             }
@@ -409,7 +409,7 @@ public struct AgentEscalationView: View {
                                                     return AnyView(_sub)
                                                 })()
                                                 Spacer(minLength: 12)
-                                                _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (.bool(false)).isTruthy) {
+                                                _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                 }
                                             }

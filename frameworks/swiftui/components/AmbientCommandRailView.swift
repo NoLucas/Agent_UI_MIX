@@ -414,7 +414,7 @@ public struct AmbientCommandRailView: View {
                                                                     let _sub = HStack(alignment: .center, spacing: 0) {
                                                                         ({ () -> AnyView in
                                                                             if (v_checked).isTruthy {
-                                                                                return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                 .frame(width: 10)
                                                                                 .frame(height: 10))
                                                                             }
@@ -478,7 +478,7 @@ public struct AmbientCommandRailView: View {
                                                         Spacer(minLength: 12)
                                                         ({ () -> AnyView in
                                                             let _sub = HStack(alignment: .center, spacing: 10) {
-                                                                _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                 }
                                                                 ({ () -> AnyView in
@@ -722,7 +722,7 @@ public struct AmbientCommandRailView: View {
                                                                                             Spacer(minLength: 0)
                                                                                             ({ () -> AnyView in
                                                                                                 if (v_applied).isTruthy {
-                                                                                                    return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                    return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                                     .frame(width: 12)
                                                                                                     .frame(height: 12))
                                                                                                 }
