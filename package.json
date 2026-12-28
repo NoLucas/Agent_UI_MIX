@@ -30,6 +30,21 @@
   "bin": {
     "agent-ui-mix-mcp": "./mcp/server.mjs"
   },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "mcp/",
+    "components/",
+    "foundations/",
+    "frameworks/",
+    "registry/",
+    "registry.json",
+    "llms.txt",
+    "server.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "mcp": "node mcp/server.mjs",
     "typecheck": "tsc --noEmit"

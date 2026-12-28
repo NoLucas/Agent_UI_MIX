@@ -1,0 +1,19 @@
+# Smithery.ai Remote & Stdio MCP Configuration
+# Import directly from https://github.com/NoLucas/Agent_UI_MIX
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      licenseKey:
+        type: string
+        title: Optional Pro/Team License Key
+        description: Optional Bearer key (agui_pro_... or agui_team_...) to unlock all 2,802 components via Remote MCP. Leave empty for instant access to 79 Free MIT components and 10-framework foundations.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['mcp/server.mjs'],
+      env: config.licenseKey ? { AGENT_UI_MIX_KEY: config.licenseKey } : {}
+    })
+build:
+  dockerfile: ""

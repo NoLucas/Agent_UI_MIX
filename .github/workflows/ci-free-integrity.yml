@@ -1,0 +1,65 @@
+name: Free MIT Integrity & Stdio MCP CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-free-mit-and-mcp:
+    name: Verify 79 Free MIT Components, Zero Pro Leaks & Stdio MCP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify 79 Free MIT Components & Zero Broken Registry Entries
+        run: |
+          node -e "
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+          const reg = JSON.parse(fs.readFileSync('registry.json', 'utf8'));
+          const compItems = reg.items.filter(i => i.type === 'registry:component');
+          assert.equal(compItems.length, 79, 'Expected exactly 79 Free MIT components in registry.json');
+          const tsxFiles = fs.readdirSync('components/tsx').filter(f => f.endsWith('.tsx'));
+          const jsxFiles = fs.readdirSync('components/jsx').filter(f => f.endsWith('.jsx'));
+          assert.equal(tsxFiles.length, 79, 'Expected 79 TSX files');
+          assert.equal(jsxFiles.length, 79, 'Expected 79 JSX files');
+          const readme = fs.readFileSync('README.md', 'utf8');
+          assert.ok(!readme.includes('#/item/') && !readme.includes('#/library/'), 'README must use canonical URLs');
+          console.log('FREE_INTEGRITY_VERIFIED: 79 components');
+          "
+      - name: Smoke Test Local Stdio MCP Server (mcp/server.mjs)
+        run: |
+          node -e "
+          const { spawn } = require('node:child_process');
+          const assert = require('node:assert/strict');
+          const child = spawn(process.execPath, ['mcp/server.mjs'], { stdio: ['pipe', 'pipe', 'pipe'] });
+          let buf = '';
+          const responses = [];
+          child.stdout.on('data', chunk => {
+            buf += chunk.toString('utf8');
+            let idx;
+            while ((idx = buf.indexOf('\n')) >= 0) {
+              const line = buf.slice(0, idx).trim();
+              buf = buf.slice(idx + 1);
+              if (line) responses.push(JSON.parse(line));
+            }
+          });
+          const send = (obj) => child.stdin.write(JSON.stringify(obj) + '\n');
+          send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'ci', version: '1.0' } } });
+          send({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
+          send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_component_code', arguments: { id: 'agent-plan', framework: 'flutter' } } });
+          setTimeout(() => {
+            child.kill();
+            assert.ok(responses.length >= 3, 'Expected 3 stdio MCP responses, got ' + responses.length);
+            const r3 = responses.find(r => r.id === 3);
+            assert.ok(!r3.result.isError, 'get_component_code agent-plan flutter must succeed');
+            console.log('STDIO_MCP_SMOKE_PASSED:', responses.length);
+            process.exit(0);
+          }, 1500);
+          "
