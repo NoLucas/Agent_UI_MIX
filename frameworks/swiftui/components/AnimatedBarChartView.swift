@@ -512,7 +512,7 @@ public struct AnimatedBarChartView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         Spacer(minLength: 8)
-                                        Text((((v_activeCol)["autoPct"]).strVal + "% auto ").trimmingCharacters(in: .whitespaces))
+                                        Text(([((v_activeCol)["autoPct"]).strVal, "% auto "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
@@ -675,7 +675,7 @@ public struct AnimatedBarChartView: View {
                                 .animation(AgentUI.Motion.snappy, value: (v_displayAuto).doubleVal)
                             }
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text((v_displayAutoPct).strVal + (AgVal.str("%")).strVal)
+                                Text([(v_displayAutoPct).strVal, (AgVal.str("%")).strVal].joined())
                                 .font(.system(size: 10.5, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                 .monospacedDigit()

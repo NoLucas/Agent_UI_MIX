@@ -349,7 +349,7 @@ public struct FilterFacetBarView: View {
                                             .font(.system(size: 11.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             Spacer(minLength: 0)
-                                            Text((((s_facets)["length"]).strVal + " active ").trimmingCharacters(in: .whitespaces))
+                                            Text(([((s_facets)["length"]).strVal, " active "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)

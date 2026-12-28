@@ -291,7 +291,7 @@ public struct KillSwitchBannerView: View {
                                             HStack(alignment: .center, spacing: 6) {
                                                 ({ () -> AnyView in
                                                     if (s_holding).isTruthy {
-                                                        return AnyView(Text((((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s").trimmingCharacters(in: .whitespaces))
+                                                        return AnyView(Text(([((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .medium))
                                                         .monospacedDigit()
                                                         .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000)))
@@ -351,18 +351,19 @@ public struct KillSwitchBannerView: View {
                                     withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([_ev]) }
                                     return .handled
                                 }
-                                Group {
+                                ({ () -> AnyView in
                                     if (s_tapHint).isTruthy {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                             Text("Tap ignored — press and hold 1.1s to halt active agents.")
                                             .font(.system(size: 11, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                             .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                                         }
                                         .clipped()
-                                        .transition(.opacity.combined(with: .move(edge: .top)))
+                                        .transition(.opacity.combined(with: .move(edge: .top))))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
@@ -375,7 +376,7 @@ public struct KillSwitchBannerView: View {
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                     VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .center, spacing: 8) {
-                                            Text(("All " + ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal + " agents halted ").trimmingCharacters(in: .whitespaces))
+                                            Text((["All ", ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal, " agents halted "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 12.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             Text("Safeguarded")
@@ -384,7 +385,7 @@ public struct KillSwitchBannerView: View {
                                             .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1200)))
                                         }
-                                        Text(("Stopped at " + (s_haltedAt).strVal + " · Checkpoints preserved ").trimmingCharacters(in: .whitespaces))
+                                        Text((["Stopped at ", (s_haltedAt).strVal, " · Checkpoints preserved "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)

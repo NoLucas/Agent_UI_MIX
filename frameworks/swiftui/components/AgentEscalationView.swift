@@ -345,7 +345,7 @@ public struct AgentEscalationView: View {
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text("Handed back to agent")
                                             .font(.system(size: 13, weight: .medium))
-                                            Text(("“" + ((s_resolution)["instruction"]).strVal + "” ").trimmingCharacters(in: .whitespaces))
+                                            Text((["“", ((s_resolution)["instruction"]).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 12, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                             .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
@@ -364,7 +364,7 @@ public struct AgentEscalationView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
                                     Spacer(minLength: 8)
-                                    Text(("Resolved in " + ((s_resolution)["respondedInSec"]).strVal + "s · SLA met ").trimmingCharacters(in: .whitespaces))
+                                    Text((["Resolved in ", ((s_resolution)["respondedInSec"]).strVal, "s · SLA met "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)

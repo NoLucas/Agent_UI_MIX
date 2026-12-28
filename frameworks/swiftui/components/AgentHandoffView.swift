@@ -254,7 +254,7 @@ public struct AgentHandoffView: View {
                                 }
                                 Spacer(minLength: 8)
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text(((v_current)["contextTokens"]).strVal + (AgVal.str(" ctx tokens")).strVal)
+                                    Text([((v_current)["contextTokens"]).strVal, (AgVal.str(" ctx tokens")).strVal].joined())
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()

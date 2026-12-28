@@ -188,7 +188,7 @@ public struct ComparisonDeltaCardsView: View {
                                             } else {
                                                 return AnyView(({ () -> AnyView in
                                                     if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("percent")))).isTruthy {
-                                                        return AnyView(Text(((v_snap)["value"]).strVal + (AgVal.str("%")).strVal)
+                                                        return AnyView(Text([((v_snap)["value"]).strVal, (AgVal.str("%")).strVal].joined())
                                                         .font(.system(size: 22, weight: .semibold))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                         .monospacedDigit()
@@ -197,7 +197,7 @@ public struct ComparisonDeltaCardsView: View {
                                                     } else {
                                                         return AnyView(({ () -> AnyView in
                                                             if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("seconds")))).isTruthy {
-                                                                return AnyView(Text(((v_snap)["value"]).strVal + (AgVal.str("s")).strVal)
+                                                                return AnyView(Text([((v_snap)["value"]).strVal, (AgVal.str("s")).strVal].joined())
                                                                 .font(.system(size: 22, weight: .semibold))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
@@ -218,7 +218,7 @@ public struct ComparisonDeltaCardsView: View {
                                         })()
                                     }
                                     Spacer(minLength: 8)
-                                    Text(("prior " + ((v_snap)["priorLabel"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                    Text((["prior ", ((v_snap)["priorLabel"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 10.5, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)

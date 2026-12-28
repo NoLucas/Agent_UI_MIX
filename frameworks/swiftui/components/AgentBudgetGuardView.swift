@@ -180,7 +180,7 @@ public struct AgentBudgetGuardView: View {
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (s_spend).doubleVal)
                             }
-                            Text(("/ $" + ((s_cap).agInvoke("toFixed", [AgVal.num(0)])).strVal + " cap (" + (v_usedPctDisplay).strVal + "%) ").trimmingCharacters(in: .whitespaces))
+                            Text((["/ $", ((s_cap).agInvoke("toFixed", [AgVal.num(0)])).strVal, " cap (", (v_usedPctDisplay).strVal, "%) "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 12, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -307,7 +307,7 @@ public struct AgentBudgetGuardView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                        Text(("$" + (v_option).strVal).trimmingCharacters(in: .whitespaces))
+                                        Text((["$", (v_option).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

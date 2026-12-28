@@ -333,7 +333,7 @@ public struct SmartTagInputView: View {
                         Spacer(minLength: 0)
                         ({ () -> AnyView in
                             if (((AgVal.bool(!((s_query).agInvoke("trim", [])).agEq(AgVal.str("")))).agAnd(AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0))))).agAnd((v_atLimit).agNot)).isTruthy {
-                                return AnyView(Text(("Press Enter to create \"" + ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal + "\" ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text((["Press Enter to create \"", ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal, "\" "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted))
                             }

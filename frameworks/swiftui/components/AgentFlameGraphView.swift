@@ -79,7 +79,7 @@ public struct AgentFlameGraphView: View {
                     Text("Agent Flame Graph")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(("· " + (v_viewDur).strVal + "ms view ").trimmingCharacters(in: .whitespaces))
+                    Text((["· ", (v_viewDur).strVal, "ms view "].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11.5, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -133,17 +133,17 @@ public struct AgentFlameGraphView: View {
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
             HStack(alignment: .center, spacing: 0) {
-                Text(((v_viewStart).strVal + "ms").trimmingCharacters(in: .whitespaces))
+                Text(([(v_viewStart).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 Spacer(minLength: 0)
-                Text(((AgVal.mathCall("round", [(v_viewStart).agAdd((v_viewDur).agMul(AgVal.num(0.5)))])).strVal + "ms").trimmingCharacters(in: .whitespaces))
+                Text(([(AgVal.mathCall("round", [(v_viewStart).agAdd((v_viewDur).agMul(AgVal.num(0.5)))])).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 Spacer(minLength: 0)
-                Text((((v_viewStart).agAdd(v_viewDur)).strVal + "ms").trimmingCharacters(in: .whitespaces))
+                Text(([((v_viewStart).agAdd(v_viewDur)).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -185,7 +185,7 @@ public struct AgentFlameGraphView: View {
                                             Spacer(minLength: 6)
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((v_widthPct).agGt(AgVal.num(18)))).isTruthy {
-                                                    return AnyView(Text((((v_span)["durationMs"]).strVal + "ms ").trimmingCharacters(in: .whitespaces))
+                                                    return AnyView(Text(([((v_span)["durationMs"]).strVal, "ms "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10, weight: .medium))
                                                     .monospacedDigit()
                                                     .fixedSize(horizontal: true, vertical: false)
@@ -262,7 +262,7 @@ public struct AgentFlameGraphView: View {
                     }
                 }
                 Spacer(minLength: 8)
-                Text((((v_inspected)["durationMs"]).strVal + "ms (" + (v_pctOfTotal).strVal + "%) ").trimmingCharacters(in: .whitespaces))
+                Text(([((v_inspected)["durationMs"]).strVal, "ms (", (v_pctOfTotal).strVal, "%) "].joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 11, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)

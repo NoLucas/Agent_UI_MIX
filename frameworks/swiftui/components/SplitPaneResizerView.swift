@@ -200,7 +200,7 @@ public struct SplitPaneResizerView: View {
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 6) {
                     HStack(alignment: .center, spacing: 6) {
-                        Text(((v_leftPct).strVal + "%").trimmingCharacters(in: .whitespaces))
+                        Text(([(v_leftPct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -208,7 +208,7 @@ public struct SplitPaneResizerView: View {
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text(((v_rightPct).strVal + "%").trimmingCharacters(in: .whitespaces))
+                        Text(([(v_rightPct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -328,7 +328,7 @@ public struct SplitPaneResizerView: View {
                             Group {
                                 ({ () -> AnyView in
                                     if (s_isDragging).isTruthy {
-                                        return AnyView(Text(((v_leftPct).strVal + " / " + (v_rightPct).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        return AnyView(Text(([(v_leftPct).strVal, " / ", (v_rightPct).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))

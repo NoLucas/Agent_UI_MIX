@@ -367,7 +367,7 @@ public struct RadialContextMenuView: View {
                                                     .fixedSize(horizontal: true, vertical: false)
                                                     .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px]"), (v_selectedAction)["tintBg"], (v_selectedAction)["tintFg"]])).strVal, cornerRadius: 6))
                                                     VStack(alignment: .leading, spacing: 0) {
-                                                        Text((((v_selectedAction)["label"]).strVal + " dispatched ").trimmingCharacters(in: .whitespaces))
+                                                        Text(([((v_selectedAction)["label"]).strVal, " dispatched "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 12, weight: .medium))
                                                         .lineLimit(1)
                                                         .truncationMode(.tail)

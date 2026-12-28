@@ -246,7 +246,7 @@ public struct UndoableActionToastBarView: View {
                                                         _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: UndoableActionToastBarView._agIcons)
                                                     }
                                                     HStack(alignment: .center, spacing: 8) {
-                                                        Group {
+                                                        AnyView(Group {
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 UndoableActionToastBarView._agRenderVal((v_run)["agent"])
                                                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -273,14 +273,14 @@ public struct UndoableActionToastBarView: View {
                                                             Text("·")
                                                             .font(.system(size: 11, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                        Group {
+                                                        })
+                                                        AnyView(Group {
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 UndoableActionToastBarView._agRenderVal((v_run)["finishedAgo"])
                                                                 .font(.system(size: 11, weight: .regular))
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                             }
-                                                        }
+                                                        })
                                                     }
                                                     .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                                                 }
@@ -364,7 +364,7 @@ public struct UndoableActionToastBarView: View {
                     .font(.system(size: 11, weight: .regular))
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     Spacer(minLength: 0)
-                    Text(((s_committedCount).strVal + " archived").trimmingCharacters(in: .whitespaces))
+                    Text(([(s_committedCount).strVal, " archived"].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)

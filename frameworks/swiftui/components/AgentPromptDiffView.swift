@@ -201,7 +201,7 @@ public struct AgentPromptDiffView: View {
                             Text("Traffic split")
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
-                            Text(("v12 " + (v_stablePct).strVal + "% · v13 " + (s_candidatePct).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                            Text((["v12 ", (v_stablePct).strVal, "% · v13 ", (s_candidatePct).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11.5, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -225,7 +225,7 @@ public struct AgentPromptDiffView: View {
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                            Text(((v_pct).strVal + "%").trimmingCharacters(in: .whitespaces))
+                                            Text(([(v_pct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 11, weight: .medium))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -317,7 +317,7 @@ public struct AgentPromptDiffView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
                                 })()
-                                Text((v_evalDelta).strVal + (AgVal.str("%")).strVal)
+                                Text([(v_evalDelta).strVal, (AgVal.str("%")).strVal].joined())
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .monospacedDigit()
@@ -327,7 +327,7 @@ public struct AgentPromptDiffView: View {
                             .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_evalDelta).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
                         }
                         VStack(alignment: .leading, spacing: 0) {
-                            Text((v_evalPass).strVal + (AgVal.str("%")).strVal)
+                            Text([(v_evalPass).strVal, (AgVal.str("%")).strVal].joined())
                             .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -357,7 +357,7 @@ public struct AgentPromptDiffView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
                                 })()
-                                Text((v_latencySavedMs).strVal + (AgVal.str("ms")).strVal)
+                                Text([(v_latencySavedMs).strVal, (AgVal.str("ms")).strVal].joined())
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .monospacedDigit()
@@ -367,7 +367,7 @@ public struct AgentPromptDiffView: View {
                             .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_latencySavedMs).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
                         }
                         VStack(alignment: .leading, spacing: 0) {
-                            Text((v_latencyMs).strVal + (AgVal.str("ms")).strVal)
+                            Text([(v_latencyMs).strVal, (AgVal.str("ms")).strVal].joined())
                             .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()

@@ -263,7 +263,7 @@ public struct AgentPipelineStageView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             HStack(alignment: .center, spacing: 8) {
                                 HStack(alignment: .center, spacing: 8) {
-                                    Text((((v_current)["label"]).strVal + " · " + ((v_current)["agent"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                    Text(([((v_current)["label"]).strVal, " · ", ((v_current)["agent"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 12.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {

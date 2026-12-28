@@ -262,15 +262,15 @@ public struct CommentThreadInlineView: View {
                     .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
                 }
                 .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                Group {
+                ({ () -> AnyView in
                     if (s_resolved).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             HStack(alignment: .center, spacing: 8) {
                                 HStack(alignment: .center, spacing: 8) {
                                     AgentCheckCircle(checked: (s_resolved).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                     Text("Thread resolved")
                                     .font(.system(size: 12, weight: .medium))
-                                    Text(("· " + ((s_comments)["length"]).strVal + " comments collapsed ").trimmingCharacters(in: .whitespaces))
+                                    Text((["· ", ((s_comments)["length"]).strVal, " comments collapsed "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 }
@@ -291,12 +291,13 @@ public struct CommentThreadInlineView: View {
                             .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
-                Group {
+                    return AnyView(EmptyView())
+                })()
+                ({ () -> AnyView in
                     if ((s_resolved).agNot).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .leading, spacing: 0) {
                                 VStack(alignment: .leading, spacing: 0) {
                                     Group {
@@ -337,7 +338,7 @@ public struct CommentThreadInlineView: View {
                                                             }
                                                             return AnyView(EmptyView())
                                                         })()
-                                                        Text(("· " + ((v_comment)["timestamp"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                        Text((["· ", ((v_comment)["timestamp"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 10.5, weight: .regular))
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     }
@@ -450,9 +451,10 @@ public struct CommentThreadInlineView: View {
                             .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (CommentThreadInlineView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))

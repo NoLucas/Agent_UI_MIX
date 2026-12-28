@@ -240,7 +240,7 @@ public struct AgentSubtaskQueueView: View {
                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text((v_pct).strVal + (AgVal.str("%")).strVal)
+                        Text([(v_pct).strVal, (AgVal.str("%")).strVal].joined())
                         .font(.system(size: 10.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()
@@ -419,7 +419,7 @@ public struct AgentSubtaskQueueView: View {
                     })()
                     ({ () -> AnyView in
                         if (v_hasVisibleChildren).isTruthy {
-                            return AnyView(Text((((v_rollup)["done"]).strVal + "/" + ((v_rollup)["total"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                            return AnyView(Text(([((v_rollup)["done"]).strVal, "/", ((v_rollup)["total"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -434,9 +434,9 @@ public struct AgentSubtaskQueueView: View {
             }
             .padding(EdgeInsets(top: 10, leading: 8, bottom: 10, trailing: 8))
             .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("group flex items-center justify-between gap-2 rounded-[8px] px-2 py-2 transition-colors duration-150 hover:bg-[var(--surface-hover)]"), (AgVal.bool((v_depth).agEq(AgVal.num(0)))).agAnd(AgVal.str("py-2.5"))])).strVal, cornerRadius: 8))
-            Group {
+            ({ () -> AnyView in
                 if ((v_hasVisibleChildren).agAnd((v_isCollapsed).agNot)).isTruthy {
-                    VStack(alignment: .leading, spacing: 0) {
+                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                         VStack(alignment: .leading, spacing: 0) {
                             ForEach(Array((v_visibleChildren).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                 ({ () -> AnyView in
@@ -451,9 +451,10 @@ public struct AgentSubtaskQueueView: View {
                         .padding(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 0))
                     }
                     .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.opacity.combined(with: .move(edge: .top))))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .offset(x: 0, y: AgentSubtaskQueueView._agKeyframeOffset(AgVal.num(0)))
         .opacity(AgentSubtaskQueueView._agKeyframeScalar(AgVal.num(1)))

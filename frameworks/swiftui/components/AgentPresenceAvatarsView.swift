@@ -135,7 +135,7 @@ public struct AgentPresenceAvatarsView: View {
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: ((s_members)["length"]).doubleVal)
-                            Text(("online · " + (v_humanCount).strVal + "H / " + (v_agentCount).strVal + "A ").trimmingCharacters(in: .whitespaces))
+                            Text((["online · ", (v_humanCount).strVal, "H / ", (v_agentCount).strVal, "A "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         }
@@ -148,7 +148,7 @@ public struct AgentPresenceAvatarsView: View {
                             if (v_followingMember).isTruthy {
                                 return AnyView(HStack(alignment: .center, spacing: 6) {
                                     AgLucideIcon(paths: AgentPresenceAvatarsView._agIcons["Eye"] ?? [], size: 12, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                    Text(("Following " + ((v_followingMember)["name"]).strVal).trimmingCharacters(in: .whitespaces))
+                                    Text((["Following ", ((v_followingMember)["name"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -376,7 +376,7 @@ public struct AgentPresenceAvatarsView: View {
                                                             }
                                                         }
                                                         Spacer(minLength: 8)
-                                                        Text(("L" + ((v_member)["line"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                        Text((["L", ((v_member)["line"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 10, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)

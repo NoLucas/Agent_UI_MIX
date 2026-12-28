@@ -319,7 +319,7 @@ public struct AgentCursorsView: View {
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                 }
-                Text(("· " + ((v_agent)["action"]).strVal).trimmingCharacters(in: .whitespaces))
+                Text((["· ", ((v_agent)["action"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                 .opacity(0.75)

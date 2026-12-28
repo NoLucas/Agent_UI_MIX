@@ -289,9 +289,9 @@ public struct AgentRetryBackoffView: View {
                                     }
                                     return AnyView(EmptyView())
                                 })()
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isExpanded).isTruthy {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                             HStack(alignment: .center, spacing: 8) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentRetryBackoffView._agRenderVal((v_row)["traceHeader"])
@@ -308,9 +308,10 @@ public struct AgentRetryBackoffView: View {
                                             .padding(EdgeInsets(top: 8, leading: 22, bottom: 0, trailing: 0))
                                         }
                                         .clipped()
-                                        .transition(.opacity.combined(with: .move(edge: .top)))
+                                        .transition(.opacity.combined(with: .move(edge: .top))))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
@@ -340,7 +341,7 @@ public struct AgentRetryBackoffView: View {
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text((((v_recovered).isTruthy ? (AgVal.num(1422)) : (((AgVal.bool((v_currentIdx).agGte(AgVal.num(3)))).isTruthy ? (AgVal.num(1110)) : (AgVal.num(142)))))).strVal + (AgVal.str("ms")).strVal)
+                        Text([(((v_recovered).isTruthy ? (AgVal.num(1422)) : (((AgVal.bool((v_currentIdx).agGte(AgVal.num(3)))).isTruthy ? (AgVal.num(1110)) : (AgVal.num(142)))))).strVal, (AgVal.str("ms")).strVal].joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()

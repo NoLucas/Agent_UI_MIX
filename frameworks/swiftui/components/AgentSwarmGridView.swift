@@ -358,9 +358,9 @@ public struct AgentSwarmGridView: View {
                         })()
                     }
                 }
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool(!(v_selectedWorker).agEq(AgVal.null))).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
                                 if (v_selectedWorker).isTruthy {
                                     return AnyView(VStack(alignment: .leading, spacing: 0) {
@@ -409,7 +409,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(((v_selectedWorker)["load"]).strVal + (AgVal.str("%")).strVal)
+                                                    Text([((v_selectedWorker)["load"]).strVal, (AgVal.str("%")).strVal].joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -422,7 +422,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(((v_selectedWorker)["tokSec"]).strVal + (AgVal.str(" t/s")).strVal)
+                                                    Text([((v_selectedWorker)["tokSec"]).strVal, (AgVal.str(" t/s")).strVal].joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -435,7 +435,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(((v_selectedWorker)["latencyMs"]).strVal + (AgVal.str(" ms")).strVal)
+                                                    Text([((v_selectedWorker)["latencyMs"]).strVal, (AgVal.str(" ms")).strVal].joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -468,9 +468,10 @@ public struct AgentSwarmGridView: View {
                             })()
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 12) {
                         HStack(alignment: .center, spacing: 6) {
@@ -521,7 +522,7 @@ public struct AgentSwarmGridView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(((v_counts)["totalTokSec"]).strVal + (AgVal.str(" tok/s")).strVal)
+                        Text([((v_counts)["totalTokSec"]).strVal, (AgVal.str(" tok/s")).strVal].joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()

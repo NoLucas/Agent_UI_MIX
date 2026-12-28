@@ -196,7 +196,7 @@ public struct AgentConsensusView: View {
                                 ({ () -> AnyView in
                                     if (v_isReady).isTruthy {
                                         return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Text(((v_vote)["confidence"]).strVal + (AgVal.str("%")).strVal)
+                                            Text([((v_vote)["confidence"]).strVal, (AgVal.str("%")).strVal].joined())
                                             .font(.system(size: 11, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .monospacedDigit()
@@ -207,9 +207,9 @@ public struct AgentConsensusView: View {
                                     return AnyView(EmptyView())
                                 })()
                             }
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isReady).isTruthy {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentConsensusView._agRenderVal((v_vote)["rationale"])
                                             .font(.system(size: 11.5, weight: .regular))
@@ -218,9 +218,10 @@ public struct AgentConsensusView: View {
                                         .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
                                     }
                                     .clipped()
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                                    .transition(.opacity.combined(with: .move(edge: .top))))
                                 }
-                            }
+                                return AnyView(EmptyView())
+                            })()
                         }
                         .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
                         .offset(x: 0, y: AgentConsensusView._agKeyframeOffset(AgVal.num(0)))
@@ -271,7 +272,7 @@ public struct AgentConsensusView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text((v_quorumPct).strVal + (AgVal.str("% agree")).strVal)
+                        Text([(v_quorumPct).strVal, (AgVal.str("% agree")).strVal].joined())
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()

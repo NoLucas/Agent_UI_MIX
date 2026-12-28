@@ -445,7 +445,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(((v_sample)["streams"]).strVal + (AgVal.str(" active")).strVal)
+                        Text([((v_sample)["streams"]).strVal, (AgVal.str(" active")).strVal].joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()
@@ -466,7 +466,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(((v_sample)["ttftMs"]).strVal + (AgVal.str(" ms")).strVal)
+                        Text([((v_sample)["ttftMs"]).strVal, (AgVal.str(" ms")).strVal].joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()
@@ -487,7 +487,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(((v_sample)["queueDepth"]).strVal + (AgVal.str(" req")).strVal)
+                        Text([((v_sample)["queueDepth"]).strVal, (AgVal.str(" req")).strVal].joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()

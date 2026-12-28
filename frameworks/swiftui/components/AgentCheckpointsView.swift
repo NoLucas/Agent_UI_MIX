@@ -120,7 +120,7 @@ public struct AgentCheckpointsView: View {
                         Text("Agent Checkpoints")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text(("· HEAD at " + (((AgentCheckpointsView.m_CHECKPOINTS)[s_activeHeadIdx])["tag"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        Text((["· HEAD at ", (((AgentCheckpointsView.m_CHECKPOINTS)[s_activeHeadIdx])["tag"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular, design: .monospaced))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
@@ -245,13 +245,13 @@ public struct AgentCheckpointsView: View {
                                             }
                                             Spacer(minLength: 0)
                                             VStack(alignment: .leading, spacing: 0) {
-                                                Text(("+" + ((v_f)["added"]).strVal).trimmingCharacters(in: .whitespaces))
+                                                Text((["+", ((v_f)["added"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
                                                 ({ () -> AnyView in
                                                     if (AgVal.bool(((v_f)["removed"]).agGt(AgVal.num(0)))).isTruthy {
-                                                        return AnyView(Text(("-" + ((v_f)["removed"]).strVal).trimmingCharacters(in: .whitespaces))
+                                                        return AnyView(Text((["-", ((v_f)["removed"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))

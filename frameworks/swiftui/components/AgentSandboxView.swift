@@ -442,7 +442,7 @@ public struct AgentSandboxView: View {
                             }
                             Spacer(minLength: 0)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text((s_cpuPct).strVal + (AgVal.str("%")).strVal)
+                                Text([(s_cpuPct).strVal, (AgVal.str("%")).strVal].joined())
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
@@ -502,7 +502,7 @@ public struct AgentSandboxView: View {
                             }
                             Spacer(minLength: 0)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text((s_ramMb).strVal + (AgVal.str(" MB")).strVal)
+                                Text([(s_ramMb).strVal, (AgVal.str(" MB")).strVal].joined())
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
@@ -527,11 +527,11 @@ public struct AgentSandboxView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                         .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                         HStack(alignment: .center, spacing: 0) {
-                            Text(((AgentSandboxView.m_RAM_LIMIT_MB).strVal + " MB cap").trimmingCharacters(in: .whitespaces))
+                            Text(([(AgentSandboxView.m_RAM_LIMIT_MB).strVal, " MB cap"].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
-                            Text(((v_ramPct).strVal + "% allocated").trimmingCharacters(in: .whitespaces))
+                            Text(([(v_ramPct).strVal, "% allocated"].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -599,7 +599,7 @@ public struct AgentSandboxView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         .fixedSize(horizontal: true, vertical: false)
-                                        Text(("[" + ((v_line)["tag"]).strVal + "] ").trimmingCharacters(in: .whitespaces))
+                                        Text((["[", ((v_line)["tag"]).strVal, "] "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .fixedSize(horizontal: true, vertical: false)

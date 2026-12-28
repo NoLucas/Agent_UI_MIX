@@ -318,7 +318,7 @@ public struct FluidMorphModalView: View {
                                                                 }
                                                             }
                                                         }
-                                                        Text((((v_selectedCard)["subtitle"]).strVal + " · " + ((v_selectedCard)["duration"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                        Text(([((v_selectedCard)["subtitle"]).strVal, " · ", ((v_selectedCard)["duration"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11.5, weight: .regular))
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     }

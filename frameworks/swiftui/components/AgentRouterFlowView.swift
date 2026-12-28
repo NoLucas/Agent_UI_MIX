@@ -110,7 +110,7 @@ public struct AgentRouterFlowView: View {
                             .font(.system(size: 11.5, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(((v_activeQuery)["latencyMs"]).strVal + (AgVal.str("ms")).strVal)
+                            Text([((v_activeQuery)["latencyMs"]).strVal, (AgVal.str("ms")).strVal].joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
@@ -154,7 +154,7 @@ public struct AgentRouterFlowView: View {
                                         .textCase(.uppercase)
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    Text(("“" + ((v_query)["text"]).strVal + "” ").trimmingCharacters(in: .whitespaces))
+                                    Text((["“", ((v_query)["text"]).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
@@ -248,7 +248,7 @@ public struct AgentRouterFlowView: View {
                                             return AnyView(EmptyView())
                                         })()
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Text((v_score).strVal + (AgVal.str("%")).strVal)
+                                            Text([(v_score).strVal, (AgVal.str("%")).strVal].joined())
                                             .font(.system(size: 11.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .monospacedDigit()
@@ -283,7 +283,7 @@ public struct AgentRouterFlowView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text((((v_winningRoute)["label"]).strVal + ":").trimmingCharacters(in: .whitespaces))
+                            Text(([((v_winningRoute)["label"]).strVal, ":"].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             AgentRouterFlowView._agRenderVal((v_activeQuery)["rationale"])

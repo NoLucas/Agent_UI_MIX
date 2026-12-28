@@ -106,7 +106,7 @@ public struct LiveDiffReviewView: View {
                 }
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 6) {
-                    Text(((v_acceptedCount).strVal + "/" + ((LiveDiffReviewView.m_HUNKS)["length"]).strVal + " accepted ").trimmingCharacters(in: .whitespaces))
+                    Text(([(v_acceptedCount).strVal, "/", ((LiveDiffReviewView.m_HUNKS)["length"]).strVal, " accepted "].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)

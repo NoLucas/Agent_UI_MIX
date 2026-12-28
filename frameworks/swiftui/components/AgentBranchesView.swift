@@ -198,7 +198,7 @@ public struct AgentBranchesView: View {
                                                 .font(.system(size: 12.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                             }
-                                            Text((((v_branch)["label"]).strVal + " · " + ((v_branch)["model"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                            Text(([((v_branch)["label"]).strVal, " · ", ((v_branch)["model"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
@@ -216,7 +216,7 @@ public struct AgentBranchesView: View {
                                                 .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200))))
                                             } else {
-                                                return AnyView(Text((((v_branch)["score"]).strVal + "/100 ").trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text(([((v_branch)["score"]).strVal, "/100 "].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 10.5, weight: .medium))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)

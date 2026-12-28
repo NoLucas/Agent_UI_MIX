@@ -269,7 +269,7 @@ public struct MagneticDockView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         MagneticDockView._agRenderVal((v_tool)["label"])
                     }
-                    Text(("⌘" + ((v_tool)["shortcut"]).strVal).trimmingCharacters(in: .whitespaces))
+                    Text((["⌘", ((v_tool)["shortcut"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 10, weight: .regular, design: .monospaced))
                     .opacity(0.65)
                 }) }).strVal)

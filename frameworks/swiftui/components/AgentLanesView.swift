@@ -211,7 +211,7 @@ public struct AgentLanesView: View {
                         .font(.system(size: 13, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(((v_summary)["running"]).strVal + (AgVal.str(" running")).strVal)
+                            Text([((v_summary)["running"]).strVal, (AgVal.str(" running")).strVal].joined())
                             .font(.system(size: 12, weight: .regular))
                             .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                             .monospacedDigit()
@@ -225,7 +225,7 @@ public struct AgentLanesView: View {
                                     .font(.system(size: 13, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        Text(((v_summary)["needsYou"]).strVal + (AgVal.str(" needs you")).strVal)
+                                        Text([((v_summary)["needsYou"]).strVal, (AgVal.str(" needs you")).strVal].joined())
                                         .font(.system(size: 12, weight: .regular))
                                         .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000))
                                         .monospacedDigit()
@@ -289,7 +289,7 @@ public struct AgentLanesView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 0) {
-                            Text(("Last " + (((AgVal.bool((v_windowMinutes).agEq(AgVal.num(60)))).isTruthy ? (AgVal.str("1h")) : (AgVal.str((v_windowMinutes).strVal + "m")))).strVal + " ").trimmingCharacters(in: .whitespaces))
+                            Text((["Last ", (((AgVal.bool((v_windowMinutes).agEq(AgVal.num(60)))).isTruthy ? (AgVal.str("1h")) : (AgVal.str((v_windowMinutes).strVal + "m")))).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
@@ -466,7 +466,7 @@ public struct AgentLanesView: View {
                                                                 }
                                                                 Text("·")
                                                                 .opacity(0.55)
-                                                                Text(((v_durMin).strVal + "m").trimmingCharacters(in: .whitespaces))
+                                                                Text(([(v_durMin).strVal, "m"].joined()).trimmingCharacters(in: .whitespaces))
                                                                 .monospacedDigit()
                                                                 .opacity(0.8)
                                                                 ({ () -> AnyView in
@@ -563,9 +563,9 @@ public struct AgentLanesView: View {
                         }
                     })
                 }
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool((s_selected).isTruthy)).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
                                 if (s_selected).isTruthy {
                                     return AnyView(HStack(alignment: .center, spacing: 12) {
@@ -578,7 +578,7 @@ public struct AgentLanesView: View {
                                                         .font(.system(size: 12, weight: .medium))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                     }
-                                                    Text(((((s_selected)["lane"])["name"]).strVal + " · " + (((s_selected)["lane"])["model"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                    Text(([(((s_selected)["lane"])["name"]).strVal, " · ", (((s_selected)["lane"])["model"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 11, weight: .regular))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
@@ -700,9 +700,10 @@ public struct AgentLanesView: View {
                             })()
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 .modifier(_AgDynamicTwModifier(cls: (((s_selected).isTruthy ? (AgVal.str("mt-3")) : (AgVal.str("mt-0")))).strVal, cornerRadius: 0))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))

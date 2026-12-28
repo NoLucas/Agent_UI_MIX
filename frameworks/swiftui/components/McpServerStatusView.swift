@@ -174,7 +174,7 @@ public struct McpServerStatusView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(((v_enabledServers)["length"]).strVal + (AgVal.str("/" + ((s_servers)["length"]).strVal + " online")).strVal)
+                            Text([((v_enabledServers)["length"]).strVal, (AgVal.str("/" + ((s_servers)["length"]).strVal + " online")).strVal].joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
@@ -186,7 +186,7 @@ public struct McpServerStatusView: View {
                     HStack(alignment: .center, spacing: 6) {
                         HStack(alignment: .center, spacing: 4) {
                             AgLucideIcon(paths: McpServerStatusView._agIcons["Wrench"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                            Text((v_exposedTools).strVal + (AgVal.str(" tools")).strVal)
+                            Text([(v_exposedTools).strVal, (AgVal.str(" tools")).strVal].joined())
                             .font(.system(size: 10.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -350,11 +350,11 @@ public struct McpServerStatusView: View {
                                             }
                                             McpServerStatusView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                                     HStack(alignment: .center, spacing: 0) {
-                                                        Text((((v_server)["name"]).strVal + " schema ").trimmingCharacters(in: .whitespaces))
+                                                        Text(([((v_server)["name"]).strVal, " schema "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .medium))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                         Spacer(minLength: 0)
-                                                        Text((((v_server)["toolCount"]).strVal + " total ").trimmingCharacters(in: .whitespaces))
+                                                        Text(([((v_server)["toolCount"]).strVal, " total "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -366,7 +366,7 @@ public struct McpServerStatusView: View {
                                                                 let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                                                 let v_tool: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                                                 return AnyView(HStack(alignment: .center, spacing: 8) {
-                                                                    Text(((v_tool).strVal + "() ").trimmingCharacters(in: .whitespaces))
+                                                                    Text(([(v_tool).strVal, "() "].joined()).trimmingCharacters(in: .whitespaces))
                                                                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                     Spacer(minLength: 8)
@@ -395,7 +395,7 @@ public struct McpServerStatusView: View {
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
                                                             return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                Text(((v_server)["latencyMs"]).strVal + (AgVal.str("ms")).strVal)
+                                                                Text([((v_server)["latencyMs"]).strVal, (AgVal.str("ms")).strVal].joined())
                                                                 .font(.system(size: 11.5, weight: .medium))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()

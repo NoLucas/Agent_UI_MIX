@@ -194,7 +194,7 @@ public struct AgentMemoryBankView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(((s_memories)["length"]).strVal + (AgVal.str(" stored")).strVal)
+                            Text([((s_memories)["length"]).strVal, (AgVal.str(" stored")).strVal].joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
@@ -258,23 +258,23 @@ public struct AgentMemoryBankView: View {
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                Group {
+                ({ () -> AnyView in
                     if (v_undoOpen).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             HStack(alignment: .center, spacing: 8) {
                                 HStack(alignment: .center, spacing: 6) {
                                     Text("Forgot")
                                     .font(.system(size: 11.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                     .fixedSize(horizontal: true, vertical: false)
-                                    Text(("“" + ((((v_latestForgotten)["entry"])["content"]).agCoal(s_lastNoticeText)).strVal + "” ").trimmingCharacters(in: .whitespaces))
+                                    Text((["“", ((((v_latestForgotten)["entry"])["content"]).agCoal(s_lastNoticeText)).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .lineLimit(1)
                                     .truncationMode(.tail)
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                     ({ () -> AnyView in
                                         if (AgVal.bool(((s_forgottenStack)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                            return AnyView(Text(("(+" + (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal + ") ").trimmingCharacters(in: .whitespaces))
+                                            return AnyView(Text((["(+", (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal, ") "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -309,9 +309,10 @@ public struct AgentMemoryBankView: View {
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
@@ -411,7 +412,7 @@ public struct AgentMemoryBankView: View {
                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                                     .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                                    Text((((v_entry)["relevance"]).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                                    Text(([((v_entry)["relevance"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -427,7 +428,7 @@ public struct AgentMemoryBankView: View {
                                     })
                                 } else {
                                     return AnyView(VStack(alignment: .center, spacing: 0) {
-                                        Text(("No " + (((AgVal.bool((s_activeTab).agEq(AgVal.str("all")))).isTruthy ? (AgVal.str("")) : (AgVal.str((s_activeTab).strVal + " ")))).strVal + "memories in view ").trimmingCharacters(in: .whitespaces))
+                                        Text((["No ", (((AgVal.bool((s_activeTab).agEq(AgVal.str("all")))).isTruthy ? (AgVal.str("")) : (AgVal.str((s_activeTab).strVal + " ")))).strVal, "memories in view "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {

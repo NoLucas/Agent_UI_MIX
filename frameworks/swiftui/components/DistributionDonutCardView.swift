@@ -176,7 +176,7 @@ public struct DistributionDonutCardView: View {
                     }
                     VStack(alignment: .center, spacing: 0) {
                         VStack(alignment: .leading, spacing: 0) {
-                            Text((((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).strVal + (((v_activeSlice).isTruthy ? (AgVal.str("%")) : (AgVal.str("")))).strVal)
+                            Text([(((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).strVal, (((v_activeSlice).isTruthy ? (AgVal.str("%")) : (AgVal.str("")))).strVal].joined())
                             .font(.system(size: 21, weight: .semibold))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -259,11 +259,11 @@ public struct DistributionDonutCardView: View {
                                     }
                                     Spacer(minLength: 8)
                                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                        Text((((v_slice)["avgMs"]).strVal + "ms ").trimmingCharacters(in: .whitespaces))
+                                        Text(([((v_slice)["avgMs"]).strVal, "ms "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Text((((v_slice)["pct"]).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                        Text(([((v_slice)["pct"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 12, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fg)

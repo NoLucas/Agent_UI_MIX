@@ -211,7 +211,7 @@ public struct ContextCacheInspectorView: View {
                                                 return AnyView(Group {
                                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                    Text(("TTL " + (ContextCacheInspectorView._agFormatDuration(s_ttlSec)).strVal).trimmingCharacters(in: .whitespaces))
+                                                    Text((["TTL ", (ContextCacheInspectorView._agFormatDuration(s_ttlSec)).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -279,7 +279,7 @@ public struct ContextCacheInspectorView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text((v_hitRatePct).strVal + (AgVal.str("%")).strVal)
+                                Text([(v_hitRatePct).strVal, (AgVal.str("%")).strVal].joined())
                                 .font(.system(size: 22, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
@@ -296,7 +296,7 @@ public struct ContextCacheInspectorView: View {
                                 .frame(width: 6)
                                 .frame(height: 6)
                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                Text((AgVal.num((((v_cachedTokens).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).doubleVal)).strVal + (AgVal.str("k cached")).strVal)
+                                Text([(AgVal.num((((v_cachedTokens).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).doubleVal)).strVal, (AgVal.str("k cached")).strVal].joined())
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 .monospacedDigit()
@@ -312,7 +312,7 @@ public struct ContextCacheInspectorView: View {
                                 .frame(width: 6)
                                 .frame(height: 6)
                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000)))
-                                Text((AgVal.num((((v_uncachedTokens).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).doubleVal)).strVal + (AgVal.str("k uncached")).strVal)
+                                Text([(AgVal.num((((v_uncachedTokens).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).doubleVal)).strVal, (AgVal.str("k uncached")).strVal].joined())
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .monospacedDigit()
@@ -462,7 +462,7 @@ public struct ContextCacheInspectorView: View {
                                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                         .modifier(_AgDynamicTwModifier(cls: (ContextCacheInspectorView._agCn([AgVal.str("inline-flex items-center rounded-[5px] px-1.5 py-[1px] text-[9.5px] font-medium tracking-[0.02em] uppercase"), ((v_isCached).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400")) : ((((v_block)["cacheable"]).isTruthy ? (AgVal.str("bg-amber-500/[0.12] text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))))])).strVal, cornerRadius: 5))
                                         Spacer(minLength: 4)
-                                        Text(("#" + ((v_block)["hash"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        Text((["#", ((v_block)["hash"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 9.5, weight: .regular, design: .monospaced))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
@@ -474,7 +474,7 @@ public struct ContextCacheInspectorView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
                                     .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                                    Text((((((v_block)["tokens"]).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal + "k tok ").trimmingCharacters(in: .whitespaces))
+                                    Text(([((((v_block)["tokens"]).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal, "k tok "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)

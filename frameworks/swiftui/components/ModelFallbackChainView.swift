@@ -212,7 +212,7 @@ public struct ModelFallbackChainView: View {
                             return AnyView(VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .center, spacing: 12) {
                                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                        Text(("0" + ((v_idx).agAdd(AgVal.num(1))).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        Text((["0", ((v_idx).agAdd(AgVal.num(1))).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -233,7 +233,7 @@ public struct ModelFallbackChainView: View {
                                                 }
                                             }
                                             HStack(alignment: .center, spacing: 8) {
-                                                Text(("TTFT " + ((v_model)["ttftMs"]).strVal + "ms").trimmingCharacters(in: .whitespaces))
+                                                Text((["TTFT ", ((v_model)["ttftMs"]).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 10.5, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -241,7 +241,7 @@ public struct ModelFallbackChainView: View {
                                                 .font(.system(size: 10.5, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                Text((((v_model)["contextWindow"]).strVal + " ctx").trimmingCharacters(in: .whitespaces))
+                                                Text(([((v_model)["contextWindow"]).strVal, " ctx"].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 10.5, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -411,7 +411,7 @@ public struct ModelFallbackChainView: View {
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text((s_failoverMs).strVal + (AgVal.str("ms")).strVal)
+                                    Text([(s_failoverMs).strVal, (AgVal.str("ms")).strVal].joined())
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()

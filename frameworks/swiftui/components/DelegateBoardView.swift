@@ -625,7 +625,7 @@ public struct DelegateBoardView: View {
                     HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .center, spacing: 6) {
                             _AgToolBadgeClusterView(tools: ((v_task)["tools"]).agItems.map { $0.strVal }, iconMap: DelegateBoardView._agIcons)
-                            Text(("~" + ((v_task)["estimatedMin"]).strVal + "m").trimmingCharacters(in: .whitespaces))
+                            Text((["~", ((v_task)["estimatedMin"]).strVal, "m"].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -667,9 +667,9 @@ public struct DelegateBoardView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Group {
+            ({ () -> AnyView in
                 if (AgVal.bool((((((v_isOverlay).agNot).agAnd(v_quickOpen)).agAnd(v_agents)).agAnd(v_onQuickAssign)).isTruthy)).isTruthy {
-                    VStack(alignment: .leading, spacing: 0) {
+                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                         ({ () -> AnyView in
                             if ((v_agents).agAnd(v_onQuickAssign)).isTruthy {
                                 return AnyView(HStack(alignment: .center, spacing: 4) {
@@ -703,9 +703,10 @@ public struct DelegateBoardView: View {
                         })()
                     }
                     .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.opacity.combined(with: .move(edge: .top))))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
         .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surface))
@@ -825,7 +826,7 @@ public struct DelegateBoardView: View {
                 Spacer(minLength: 8)
                 ({ () -> AnyView in
                     if ((v_highlighted).agAnd(v_draggingTask)).isTruthy {
-                        return AnyView(Text(("+" + ((v_formatCost).call([(v_draggingTask)["estimatedCost"]])).strVal + " · until" + (AgVal.str(" ")).strVal + " " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_previewBusyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        return AnyView(Text((["+", ((v_formatCost).call([(v_draggingTask)["estimatedCost"]])).strVal, " · until", (AgVal.str(" ")).strVal, " ", ((DelegateBoardView.m_formatFinishClock).call([v_now, v_previewBusyMin])).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
@@ -840,7 +841,7 @@ public struct DelegateBoardView: View {
                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000))))
                             } else {
-                                return AnyView(Text(("Busy until " + ((DelegateBoardView.m_formatFinishClock).call([v_now, v_busyMin])).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text((["Busy until ", ((DelegateBoardView.m_formatFinishClock).call([v_now, v_busyMin])).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle))
@@ -882,7 +883,7 @@ public struct DelegateBoardView: View {
                         }
                         ({ () -> AnyView in
                             if ((v_highlighted).agAnd(v_draggingTask)).isTruthy {
-                                return AnyView(Text(("+ " + ((v_draggingTask)["title"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                return AnyView(Text((["+ ", ((v_draggingTask)["title"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))

@@ -391,7 +391,7 @@ public struct StackedCardCarouselView: View {
                                                 .frame(maxHeight: .infinity)
                                             }
                                             .frame(height: 6)
-                                            Text(("Card " + ((v_idx).agAdd(AgVal.num(1))).strVal).trimmingCharacters(in: .whitespaces))
+                                            Text((["Card ", ((v_idx).agAdd(AgVal.num(1))).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                                         .frame(height: 16)

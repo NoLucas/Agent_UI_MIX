@@ -165,7 +165,7 @@ public struct CopyableCodeBlockView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
                         Spacer(minLength: 0)
-                        Text(((((v_current)["lines"])["length"]).strVal + " lines · " + ((v_rawText)["length"]).strVal + " B ").trimmingCharacters(in: .whitespaces))
+                        Text(([(((v_current)["lines"])["length"]).strVal, " lines · ", ((v_rawText)["length"]).strVal, " B "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

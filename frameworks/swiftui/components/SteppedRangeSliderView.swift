@@ -412,7 +412,7 @@ public struct SteppedRangeSliderView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgStrong)
                         }
                         Spacer(minLength: 8)
-                        Text(("top_p " + ((v_active)["topP"]).strVal + " · reasoning " + (((v_active)["effort"]).agInvoke("toLowerCase", [])).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        Text((["top_p ", ((v_active)["topP"]).strVal, " · reasoning ", (((v_active)["effort"]).agInvoke("toLowerCase", [])).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

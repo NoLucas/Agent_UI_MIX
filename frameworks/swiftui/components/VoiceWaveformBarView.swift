@@ -417,7 +417,7 @@ public struct VoiceWaveformBarView: View {
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text((v_smoothDb).strVal + (AgVal.str(" dB")).strVal)
+                        Text([(v_smoothDb).strVal, (AgVal.str(" dB")).strVal].joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()

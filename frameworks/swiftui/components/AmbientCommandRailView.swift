@@ -318,9 +318,9 @@ public struct AmbientCommandRailView: View {
                 }
             }
             .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            Group {
+            ({ () -> AnyView in
                 if (AgVal.bool((s_undoState).isTruthy)).isTruthy {
-                    VStack(alignment: .leading, spacing: 0) {
+                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 8) {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 AmbientCommandRailView._agRenderVal(((s_undoState)["message"]).agCoal(s_lastUndoMsg))
@@ -371,9 +371,10 @@ public struct AmbientCommandRailView: View {
                         .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
                     }
                     .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.opacity.combined(with: .move(edge: .top))))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
             Group {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
@@ -609,7 +610,7 @@ public struct AmbientCommandRailView: View {
                                     AmbientCommandRailView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("center")), .pair(.str("side"), AgVal.str("top")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                             VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 0) {
-                                                    Text(("Toggle tag on " + (v_selectedCount).strVal + " " + (((AgVal.bool((v_selectedCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("run")) : (AgVal.str("runs")))).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                    Text((["Toggle tag on ", (v_selectedCount).strVal, " ", (((AgVal.bool((v_selectedCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("run")) : (AgVal.str("runs")))).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 11, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     Spacer(minLength: 0)

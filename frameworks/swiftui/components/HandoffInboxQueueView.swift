@@ -220,7 +220,7 @@ public struct HandoffInboxQueueView: View {
                 HStack(alignment: .center, spacing: 8) {
                     ({ () -> AnyView in
                         if ((AgVal.bool(((s_stats)["approved"]).agGt(AgVal.num(0)))).agOr(AgVal.bool(((s_stats)["snoozed"]).agGt(AgVal.num(0))))).isTruthy {
-                            return AnyView(Text((((s_stats)["approved"]).strVal + " approved · " + ((s_stats)["snoozed"]).strVal + " snoozed ").trimmingCharacters(in: .whitespaces))
+                            return AnyView(Text(([((s_stats)["approved"]).strVal, " approved · ", ((s_stats)["snoozed"]).strVal, " snoozed "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
@@ -257,9 +257,9 @@ public struct HandoffInboxQueueView: View {
                         if (v_isOpenRow).isTruthy {
                             v_firstVisibleSeen = AgVal.bool(true)
                         }
-                        return AnyView(Group {
+                        return AnyView(({ () -> AnyView in
                             if (v_isOpenRow).isTruthy {
-                                VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 10) {
                                         HStack(alignment: .top, spacing: 10) {
                                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -287,7 +287,7 @@ public struct HandoffInboxQueueView: View {
                                                     }
                                                     .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                                     .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] text-[10px] font-medium"), (v_urgency)["cls"]])).strVal, cornerRadius: 999))
-                                                    Text(("· " + ((v_item)["waiting"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                    Text((["· ", ((v_item)["waiting"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .regular))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -346,21 +346,22 @@ public struct HandoffInboxQueueView: View {
                                     .opacity(0.45)
                                 }
                                 .clipped()
-                                .transition(.opacity.combined(with: .move(edge: .top)))
+                                .transition(.opacity.combined(with: .move(edge: .top))))
                             }
-                        })
+                            return AnyView(EmptyView())
+                        })())
                     })()
                 }
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .center, spacing: 0) {
                                 AgentCheckCircle(checked: (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy, size: (AgVal.num(24)).cgFloat, tint: AgentUI.ColorToken.blue)
                                 Text("All handoffs triaged")
                                 .font(.system(size: 12.5, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                Text((((s_stats)["approved"]).strVal + " approved and handed back · " + ((s_stats)["snoozed"]).strVal + " snoozed for 30m ").trimmingCharacters(in: .whitespaces))
+                                Text(([((s_stats)["approved"]).strVal, " approved and handed back · ", ((s_stats)["snoozed"]).strVal, " snoozed for 30m "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
@@ -376,14 +377,15 @@ public struct HandoffInboxQueueView: View {
                             .padding(EdgeInsets(top: 28, leading: 16, bottom: 28, trailing: 16))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
             }
             .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-            Group {
+            ({ () -> AnyView in
                 if (AgVal.bool(!(s_lastAction).agEq(AgVal.null))).isTruthy {
-                    VStack(alignment: .leading, spacing: 0) {
+                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                         ({ () -> AnyView in
                             if (s_displayedAction).isTruthy {
                                 return AnyView(HStack(alignment: .center, spacing: 8) {
@@ -461,9 +463,10 @@ public struct HandoffInboxQueueView: View {
                         })()
                     }
                     .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.opacity.combined(with: .move(edge: .top))))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))

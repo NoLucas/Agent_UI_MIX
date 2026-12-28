@@ -98,7 +98,7 @@ public struct AgentFindingsView: View {
                     Text("Agent Findings")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(("· " + (v_openCount).strVal + " open" + (((AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str(" · " + (v_resolvedCount).strVal + " resolved")) : (AgVal.str("")))).strVal + " ").trimmingCharacters(in: .whitespaces))
+                    Text((["· ", (v_openCount).strVal, " open", (((AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str(" · " + (v_resolvedCount).strVal + " resolved")) : (AgVal.str("")))).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11.5, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -207,9 +207,9 @@ public struct AgentFindingsView: View {
                                 }
                                 .fixedSize(horizontal: true, vertical: false)
                             }
-                            Group {
+                            ({ () -> AnyView in
                                 if (v_isOpen).isTruthy {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                                         VStack(alignment: .leading, spacing: 0) {
                                             HStack(alignment: .center, spacing: 8) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -259,9 +259,10 @@ public struct AgentFindingsView: View {
                                         .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                     }
                                     .clipped()
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                                    .transition(.opacity.combined(with: .move(edge: .top))))
                                 }
-                            }
+                                return AnyView(EmptyView())
+                            })()
                         }
                         .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
                         .offset(x: 0, y: AgentFindingsView._agKeyframeOffset(AgVal.num(0)))

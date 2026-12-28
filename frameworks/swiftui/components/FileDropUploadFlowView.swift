@@ -263,7 +263,7 @@ public struct FileDropUploadFlowView: View {
                 HStack(alignment: .center, spacing: 10) {
                     VStack(alignment: .trailing, spacing: 0) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text((v_totalIndexedTokens).strVal + (AgVal.str(" tok")).strVal)
+                            Text([(v_totalIndexedTokens).strVal, (AgVal.str(" tok")).strVal].joined())
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -420,7 +420,7 @@ public struct FileDropUploadFlowView: View {
                                                             if (v_isUploading).isTruthy {
                                                                 return AnyView(HStack(alignment: .center, spacing: 6) {
                                                                     AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue)
-                                                                    Text(((AgVal.mathCall("round", [(v_file)["progress"]])).strVal + "%").trimmingCharacters(in: .whitespaces))
+                                                                    Text(([(AgVal.mathCall("round", [(v_file)["progress"]])).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
                                                                     .font(.system(size: 11, weight: .medium))
                                                                     .monospacedDigit()
                                                                     .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
@@ -462,9 +462,9 @@ public struct FileDropUploadFlowView: View {
                                                     }
                                                     .fixedSize(horizontal: true, vertical: false)
                                                 }
-                                                Group {
+                                                ({ () -> AnyView in
                                                     if (v_isUploading).isTruthy {
-                                                        VStack(alignment: .leading, spacing: 0) {
+                                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                             VStack(alignment: .leading, spacing: 0) {
                                                                 GeometryReader { _barGeo in
                                                                     Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8500))
@@ -483,9 +483,10 @@ public struct FileDropUploadFlowView: View {
                                                             .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                                                         }
                                                         .clipped()
-                                                        .transition(.opacity.combined(with: .move(edge: .top)))
+                                                        .transition(.opacity.combined(with: .move(edge: .top))))
                                                     }
-                                                }
+                                                    return AnyView(EmptyView())
+                                                })()
                                             }
                                             .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                                             .offset(x: 0, y: FileDropUploadFlowView._agKeyframeOffset(AgVal.num(0)))
@@ -508,9 +509,9 @@ public struct FileDropUploadFlowView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
             }
-            Group {
+            ({ () -> AnyView in
                 if (AgVal.bool((v_uploadingCount).agGt(AgVal.num(0)))).isTruthy {
-                    VStack(alignment: .leading, spacing: 0) {
+                    return AnyView(VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 0) {
                             HStack(spacing: 0) {
                                 Text("Indexing")
@@ -543,9 +544,10 @@ public struct FileDropUploadFlowView: View {
                         .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                     }
                     .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.opacity.combined(with: .move(edge: .top))))
                 }
-            }
+                return AnyView(EmptyView())
+            })()
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (FileDropUploadFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))

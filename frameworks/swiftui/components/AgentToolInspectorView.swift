@@ -167,7 +167,7 @@ public struct AgentToolInspectorView: View {
                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text((v_currentLatency).strVal + (AgVal.str("ms")).strVal)
+                        Text([(v_currentLatency).strVal, (AgVal.str("ms")).strVal].joined())
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()
@@ -301,7 +301,7 @@ public struct AgentToolInspectorView: View {
                             .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        Text((((v_selectedCall)["payloadSize"]).strVal + " · Run #" + (v_currentRuns).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        Text(([((v_selectedCall)["payloadSize"]).strVal, " · Run #", (v_currentRuns).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

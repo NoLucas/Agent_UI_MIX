@@ -204,7 +204,7 @@ public struct LiveLeaderboardCardView: View {
                                                 })()
                                             }
                                             HStack(alignment: .center, spacing: 8) {
-                                                Group {
+                                                AnyView(Group {
                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                         LiveLeaderboardCardView._agRenderVal((v_model)["provider"])
                                                         .font(.system(size: 10.5, weight: .regular))
@@ -217,7 +217,7 @@ public struct LiveLeaderboardCardView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     ({ () -> AnyView in
                                                         if (AgVal.bool(!(s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                            return AnyView(Text(((((v_model)["successPct"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% pass").trimmingCharacters(in: .whitespaces))
+                                                            return AnyView(Text(([(((v_model)["successPct"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% pass"].joined()).trimmingCharacters(in: .whitespaces))
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
@@ -226,7 +226,7 @@ public struct LiveLeaderboardCardView: View {
                                                     })()
                                                     ({ () -> AnyView in
                                                         if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                            return AnyView(Text(("p50 " + (((v_model)["latencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s").trimmingCharacters(in: .whitespaces))
+                                                            return AnyView(Text((["p50 ", (((v_model)["latencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"].joined()).trimmingCharacters(in: .whitespaces))
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
@@ -239,25 +239,25 @@ public struct LiveLeaderboardCardView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     ({ () -> AnyView in
                                                         if (AgVal.bool(!(s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                            return AnyView(Text(("$" + (((v_model)["costPerRun"]).agInvoke("toFixed", [AgVal.num(2)])).strVal + "/run").trimmingCharacters(in: .whitespaces))
+                                                            return AnyView(Text((["$", (((v_model)["costPerRun"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "/run"].joined()).trimmingCharacters(in: .whitespaces))
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         }
                                                         return AnyView(EmptyView())
                                                     })()
-                                                }
-                                                Group {
+                                                })
+                                                AnyView(Group {
                                                     ({ () -> AnyView in
                                                         if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                            return AnyView(Text((((v_model)["speedTokSec"]).strVal + " tok/s").trimmingCharacters(in: .whitespaces))
+                                                            return AnyView(Text(([((v_model)["speedTokSec"]).strVal, " tok/s"].joined()).trimmingCharacters(in: .whitespaces))
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         }
                                                         return AnyView(EmptyView())
                                                     })()
-                                                }
+                                                })
                                             }
                                             .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                         }
@@ -267,7 +267,7 @@ public struct LiveLeaderboardCardView: View {
                                         VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                    return AnyView(Text(((v_model)["successPct"]).strVal + (AgVal.str("%")).strVal)
+                                                    return AnyView(Text([((v_model)["successPct"]).strVal, (AgVal.str("%")).strVal].joined())
                                                     .font(.system(size: 14, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -278,7 +278,7 @@ public struct LiveLeaderboardCardView: View {
                                             })()
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((s_metric).agEq(AgVal.str("speed")))).isTruthy {
-                                                    return AnyView(Text(((v_model)["speedTokSec"]).strVal + (AgVal.str(" tok/s")).strVal)
+                                                    return AnyView(Text([((v_model)["speedTokSec"]).strVal, (AgVal.str(" tok/s")).strVal].joined())
                                                     .font(.system(size: 14, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()

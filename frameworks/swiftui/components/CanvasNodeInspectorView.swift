@@ -154,7 +154,7 @@ public struct CanvasNodeInspectorView: View {
                     .foregroundStyle(AgentUI.ColorToken.fg)
                     ({ () -> AnyView in
                         if (v_isDirty).isTruthy {
-                            return AnyView(Text(((v_modifiedCount).strVal + " edited ").trimmingCharacters(in: .whitespaces))
+                            return AnyView(Text(([(v_modifiedCount).strVal, " edited "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10.5, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
@@ -199,14 +199,14 @@ public struct CanvasNodeInspectorView: View {
                             ({ () -> AnyView in
                                 if (s_showGuides).isTruthy {
                                     return AnyView(Group {
-                                        Text(("r " + ((s_values)["radius"]).strVal + "px · p " + ((s_values)["padding"]).strVal + "px ").trimmingCharacters(in: .whitespaces))
+                                        Text((["r ", ((s_values)["radius"]).strVal, "px · p ", ((s_values)["padding"]).strVal, "px "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 9.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
                                         .allowsHitTesting(false)
-                                        Text((((((s_values)["scale"]).agDiv(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(2)])).strVal + "× · " + ((s_values)["opacity"]).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                        Text(([((((s_values)["scale"]).agDiv(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(2)])).strVal, "× · ", ((s_values)["opacity"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 9.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -307,7 +307,7 @@ public struct CanvasNodeInspectorView: View {
                         .font(.system(size: 10.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         Spacer(minLength: 0)
-                        Text(("inner r=" + (v_innerRadius).strVal + "px").trimmingCharacters(in: .whitespaces))
+                        Text((["inner r=", (v_innerRadius).strVal, "px"].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

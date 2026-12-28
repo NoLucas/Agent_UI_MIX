@@ -287,7 +287,7 @@ public struct AgentSteeringView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                             }
                         }
-                        Text(((v_model).strVal + " · Step " + (v_currentStepNum).strVal + " of " + ((v_steps)["length"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        Text(([(v_model).strVal, " · Step ", (v_currentStepNum).strVal, " of ", ((v_steps)["length"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
@@ -395,7 +395,7 @@ public struct AgentSteeringView: View {
                                         Spacer(minLength: 12)
                                         ({ () -> AnyView in
                                             if ((AgVal.bool(!((v_step)["durationSec"]).agEq(AgVal.null))).agAnd((v_isDone).agOr(v_isRunning))).isTruthy {
-                                                return AnyView(Text(((((v_step)["durationSec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s ").trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text(([(((v_step)["durationSec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -470,9 +470,9 @@ public struct AgentSteeringView: View {
                 }
                 .padding(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool(((v_queuedNotes)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text("Queued for next step")
                                 .font(.system(size: 10, weight: .medium))
@@ -527,9 +527,10 @@ public struct AgentSteeringView: View {
                             .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 .modifier(_AgDynamicTwModifier(cls: (((AgVal.bool(((v_queuedNotes)["length"]).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("mx-5 mt-3")) : (AgVal.str("mx-5 mt-0")))).strVal, cornerRadius: 0))
                 .padding(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
                 VStack(alignment: .leading, spacing: 0) {

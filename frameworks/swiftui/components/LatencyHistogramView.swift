@@ -232,12 +232,12 @@ public struct LatencyHistogramView: View {
                             .font(.system(size: 13, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                            Text(("· " + (((v_stats)["total"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " reqs ").trimmingCharacters(in: .whitespaces))
+                            Text((["· ", (((v_stats)["total"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        Text((((v_dataset)["fullLabel"]).strVal + " · SLA ≤ " + ((v_dataset)["targetMs"]).strVal + " ms ").trimmingCharacters(in: .whitespaces))
+                        Text(([((v_dataset)["fullLabel"]).strVal, " · SLA ≤ ", ((v_dataset)["targetMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -312,7 +312,7 @@ public struct LatencyHistogramView: View {
                                         }
                                     }
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Text(((v_chip)["value"]).strVal + (AgVal.str(" ms")).strVal)
+                                        Text([((v_chip)["value"]).strVal, (AgVal.str(" ms")).strVal].joined())
                                         .font(.system(size: 15, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                         .monospacedDigit()
@@ -428,7 +428,7 @@ public struct LatencyHistogramView: View {
                                         if (AgVal.bool(!(s_hoveredIdx).agEq(AgVal.null))).isTruthy {
                                             return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 8) {
-                                                    Text((((v_activeBar)["minMs"]).strVal + "–" + ((v_activeBar)["maxMs"]).strVal + " ms ").trimmingCharacters(in: .whitespaces))
+                                                    Text(([((v_activeBar)["minMs"]).strVal, "–", ((v_activeBar)["maxMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 11.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgStrong)
@@ -467,7 +467,7 @@ public struct LatencyHistogramView: View {
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         Spacer(minLength: 12)
-                                                        Text((((v_activeBar)["sharePct"]).strVal + "% · " + ((v_activeBar)["cdfPct"]).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                                        Text(([((v_activeBar)["sharePct"]).strVal, "% · ", ((v_activeBar)["cdfPct"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -557,7 +557,7 @@ public struct LatencyHistogramView: View {
                                 }
                             })()
                         }
-                        Text((((v_inspectedBar)["minMs"]).strVal + "–" + ((v_inspectedBar)["maxMs"]).strVal + " ms ").trimmingCharacters(in: .whitespaces))
+                        Text(([((v_inspectedBar)["minMs"]).strVal, "–", ((v_inspectedBar)["maxMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11.5, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
@@ -571,11 +571,11 @@ public struct LatencyHistogramView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 8) {
-                        Text(((((v_inspectedBar)["count"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " reqs ").trimmingCharacters(in: .whitespaces))
+                        Text(([(((v_inspectedBar)["count"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        Text(("(" + ((v_inspectedBar)["sharePct"]).strVal + "% · P" + (AgVal.mathCall("round", [(v_inspectedBar)["cdfPct"]])).strVal + ") ").trimmingCharacters(in: .whitespaces))
+                        Text((["(", ((v_inspectedBar)["sharePct"]).strVal, "% · P", (AgVal.mathCall("round", [(v_inspectedBar)["cdfPct"]])).strVal, ") "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)

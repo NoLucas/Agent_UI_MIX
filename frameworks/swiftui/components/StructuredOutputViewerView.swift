@@ -203,7 +203,7 @@ public struct StructuredOutputViewerView: View {
                     .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                     Spacer(minLength: 8)
-                    Text((((StructuredOutputViewerView.m_PAYLOAD)["schema"]).strVal + " · " + ((StructuredOutputViewerView.m_PAYLOAD)["latency_ms"]).strVal + "ms ").trimmingCharacters(in: .whitespaces))
+                    Text(([((StructuredOutputViewerView.m_PAYLOAD)["schema"]).strVal, " · ", ((StructuredOutputViewerView.m_PAYLOAD)["latency_ms"]).strVal, "ms "].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -281,7 +281,7 @@ public struct StructuredOutputViewerView: View {
                                             .font(.system(size: 11, weight: .regular, design: .monospaced))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             Spacer(minLength: 0)
-                                            Text(("Issue[" + (((StructuredOutputViewerView.m_PAYLOAD)["issues"])["length"]).strVal + "] ").trimmingCharacters(in: .whitespaces))
+                                            Text((["Issue[", (((StructuredOutputViewerView.m_PAYLOAD)["issues"])["length"]).strVal, "] "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10, weight: .regular, design: .monospaced))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
@@ -317,7 +317,7 @@ public struct StructuredOutputViewerView: View {
                                                                         .lineLimit(1)
                                                                         .truncationMode(.tail)
                                                                         .foregroundStyle(AgentUI.ColorToken.fg)
-                                                                        Text((":" + ((v_issue)["line"]).strVal).trimmingCharacters(in: .whitespaces))
+                                                                        Text(([":", ((v_issue)["line"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
                                                                         .font(.system(size: 11, weight: .regular, design: .monospaced))
                                                                         .lineLimit(1)
                                                                         .truncationMode(.tail)
@@ -336,9 +336,9 @@ public struct StructuredOutputViewerView: View {
                                                             .frame(maxWidth: .infinity, alignment: .leading)
                                                         }
                                                         .buttonStyle(.plain)
-                                                        Group {
+                                                        ({ () -> AnyView in
                                                             if (v_isOpen).isTruthy {
-                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                         StructuredOutputViewerView._agRenderVal((v_issue)["note"])
                                                                         .font(.system(size: 11.5, weight: .regular))
@@ -348,9 +348,10 @@ public struct StructuredOutputViewerView: View {
                                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
                                                                 }
                                                                 .clipped()
-                                                                .transition(.opacity.combined(with: .move(edge: .top)))
+                                                                .transition(.opacity.combined(with: .move(edge: .top))))
                                                             }
-                                                        }
+                                                            return AnyView(EmptyView())
+                                                        })()
                                                     }
                                                     .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([(AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row"))])).strVal, cornerRadius: 0)))
                                                 })()

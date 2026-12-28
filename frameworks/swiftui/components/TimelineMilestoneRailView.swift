@@ -278,7 +278,7 @@ public struct TimelineMilestoneRailView: View {
                                         .font(.system(size: 11, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    Text(("· " + ((v_selected)["owner"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                    Text((["· ", ((v_selected)["owner"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     _AgToolBadgeClusterView(tools: ((v_selected)["tools"]).agItems.map { $0.strVal }, iconMap: TimelineMilestoneRailView._agIcons)

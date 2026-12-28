@@ -206,7 +206,7 @@ public struct AgentEvalMatrixView: View {
                                                         .truncationMode(.tail)
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                     }
-                                                    Text((((v_row)["provider"]).strVal + " · " + ((v_row)["contextWindow"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                                    Text(([((v_row)["provider"]).strVal, " · ", ((v_row)["contextWindow"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .regular))
                                                     .lineLimit(1)
                                                     .truncationMode(.tail)
@@ -214,7 +214,7 @@ public struct AgentEvalMatrixView: View {
                                                 }
                                             }
                                             VStack(alignment: .trailing, spacing: 4) {
-                                                Text(((((v_row)["passRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                                Text(([(((v_row)["passRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 12, weight: .medium))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
@@ -238,7 +238,7 @@ public struct AgentEvalMatrixView: View {
                                                 .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                                             }
                                             HStack(alignment: .center, spacing: 0) {
-                                                Text(((((v_row)["p95LatencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "s ").trimmingCharacters(in: .whitespaces))
+                                                Text(([(((v_row)["p95LatencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 12, weight: .medium))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -264,9 +264,9 @@ public struct AgentEvalMatrixView: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                     }
                                     .buttonStyle(.plain)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isExpanded).isTruthy {
-                                            VStack(alignment: .leading, spacing: 0) {
+                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 VStack(alignment: .leading, spacing: 0) {
                                                     VStack(alignment: .leading, spacing: 12) {
                                                         VStack(alignment: .leading, spacing: 0) {
@@ -303,7 +303,7 @@ public struct AgentEvalMatrixView: View {
                                                         .font(.system(size: 10.5, weight: .regular))
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         Spacer(minLength: 0)
-                                                        Text(("Avg " + (((v_row)["avgTurns"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + " turns / run ").trimmingCharacters(in: .whitespaces))
+                                                        Text((["Avg ", (((v_row)["avgTurns"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, " turns / run "].joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 10.5, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -317,9 +317,10 @@ public struct AgentEvalMatrixView: View {
                                                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
                                             }
                                             .clipped()
-                                            .transition(.opacity.combined(with: .move(edge: .top)))
+                                            .transition(.opacity.combined(with: .move(edge: .top))))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("transition-colors duration-150"), ((v_isExpanded).isTruthy ? (AgVal.str("bg-[var(--surface)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0)))

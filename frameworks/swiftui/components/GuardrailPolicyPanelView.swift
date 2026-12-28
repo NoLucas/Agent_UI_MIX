@@ -159,7 +159,7 @@ public struct GuardrailPolicyPanelView: View {
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text((v_activeCount).strVal + (AgVal.str("/" + ((GuardrailPolicyPanelView.m_POLICY_RULES)["length"]).strVal + " active")).strVal)
+                            Text([(v_activeCount).strVal, (AgVal.str("/" + ((GuardrailPolicyPanelView.m_POLICY_RULES)["length"]).strVal + " active")).strVal].joined())
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -315,7 +315,7 @@ public struct GuardrailPolicyPanelView: View {
                             ({ () -> AnyView in
                                 if (v_isBlocked).isTruthy {
                                     return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        Text((((((v_violations)[AgVal.num(0)])["rule"])["label"]).strVal + ":").trimmingCharacters(in: .whitespaces))
+                                        Text(([((((v_violations)[AgVal.num(0)])["rule"])["label"]).strVal, ":"].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                         GuardrailPolicyPanelView._agRenderVal(AgVal.str(" "))
@@ -326,7 +326,7 @@ public struct GuardrailPolicyPanelView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         ({ () -> AnyView in
                                             if (AgVal.bool(((v_violations)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                                return AnyView(Text(("+" + (((v_violations)["length"]).agSub(AgVal.num(1))).strVal + " more ").trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text((["+", (((v_violations)["length"]).agSub(AgVal.num(1))).strVal, " more "].joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0)))

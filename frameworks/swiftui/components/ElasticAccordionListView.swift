@@ -249,9 +249,9 @@ public struct ElasticAccordionListView: View {
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                                 .buttonStyle(.plain)
-                                Group {
+                                ({ () -> AnyView in
                                     if (v_isOpen).isTruthy {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                                             VStack(alignment: .leading, spacing: 0) {
                                                 VStack(alignment: .leading, spacing: 0) {
                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -292,9 +292,10 @@ public struct ElasticAccordionListView: View {
                                             .padding(EdgeInsets(top: 2, leading: 14, bottom: 14, trailing: 14))
                                         }
                                         .clipped()
-                                        .transition(.opacity.combined(with: .move(edge: .top)))
+                                        .transition(.opacity.combined(with: .move(edge: .top))))
                                     }
-                                }
+                                    return AnyView(EmptyView())
+                                })()
                             }
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.6500)))
                             .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("transition-colors duration-150"), (AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row")), ((v_isOpen).isTruthy ? (AgVal.str("bg-[var(--surface)]/65")) : (AgVal.str("hover:bg-[var(--surface-hover)]/45")))])).strVal, cornerRadius: 0)))

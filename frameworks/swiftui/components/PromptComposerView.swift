@@ -148,9 +148,9 @@ public struct PromptComposerView: View {
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool((s_lastSent).isTruthy)).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -193,9 +193,10 @@ public struct PromptComposerView: View {
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
                         ({ () -> AnyView in

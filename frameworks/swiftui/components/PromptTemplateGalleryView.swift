@@ -141,7 +141,7 @@ public struct PromptTemplateGalleryView: View {
                                     ({ () -> AnyView in
                                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                         let v_k: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                        return AnyView(Text(((((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal + "/" + ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        return AnyView(Text(([(((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal, "/", ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -153,7 +153,7 @@ public struct PromptTemplateGalleryView: View {
                         }
                         .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            AnyView(Group {
                                 Text("Audit")
                                 .font(.system(size: 13.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
@@ -172,12 +172,12 @@ public struct PromptTemplateGalleryView: View {
                                 PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("budget")]))
                                 .font(.system(size: 13.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
-                            }
-                            Group {
+                            })
+                            AnyView(Group {
                                 Text(".")
                                 .font(.system(size: 13.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
-                            }
+                            })
                         }
                     }
                     .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
@@ -196,7 +196,7 @@ public struct PromptTemplateGalleryView: View {
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text((v_tokenCount).strVal + (AgVal.str(" tok")).strVal)
+                                    Text([(v_tokenCount).strVal, (AgVal.str(" tok")).strVal].joined())
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()
@@ -209,7 +209,7 @@ public struct PromptTemplateGalleryView: View {
                         .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
                         .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
                         VStack(alignment: .leading, spacing: 0) {
-                            Group {
+                            AnyView(Group {
                                 Text("Audit")
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -253,12 +253,12 @@ public struct PromptTemplateGalleryView: View {
                                     .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
                                     .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
                                 }
-                            }
-                            Group {
+                            })
+                            AnyView(Group {
                                 Text(". Prioritize concrete file paths, reproduction steps, and minimal patch diffs.")
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            }
+                            })
                         }
                         .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                     }

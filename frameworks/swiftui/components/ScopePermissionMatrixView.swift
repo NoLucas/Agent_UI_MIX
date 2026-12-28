@@ -246,7 +246,7 @@ public struct ScopePermissionMatrixView: View {
                         }
                         Spacer(minLength: 0)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text((v_grantedCount).strVal + (AgVal.str("/12")).strVal)
+                            Text([(v_grantedCount).strVal, (AgVal.str("/12")).strVal].joined())
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()

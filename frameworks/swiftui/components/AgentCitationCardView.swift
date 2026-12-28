@@ -161,7 +161,7 @@ public struct AgentCitationCardView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                        Text(("[" + ((v_src)["id"]).strVal + "]").trimmingCharacters(in: .whitespaces))
+                                        Text((["[", ((v_src)["id"]).strVal, "]"].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -236,7 +236,7 @@ public struct AgentCitationCardView: View {
                             VStack(alignment: .leading, spacing: 0) {
                                 VStack(alignment: .leading, spacing: 0) {
                                     HStack(alignment: .center, spacing: 6) {
-                                        Text(("[" + ((v_activeSource)["id"]).strVal + "] ").trimmingCharacters(in: .whitespaces))
+                                        Text((["[", ((v_activeSource)["id"]).strVal, "] "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
@@ -309,7 +309,7 @@ public struct AgentCitationCardView: View {
                     }
                     VStack(spacing: 0) { HStack(spacing: 0) { Spacer(minLength: 0); HStack(alignment: .center, spacing: 6) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    Text(((v_activeSource)["relevance"]).strVal + (AgVal.str("% match")).strVal)
+                                    Text([((v_activeSource)["relevance"]).strVal, (AgVal.str("% match")).strVal].joined())
                                     .font(.system(size: 10.5, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                     .monospacedDigit()

@@ -175,9 +175,9 @@ public struct AgentActivityLogView: View {
                     .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
                 }
                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                Group {
+                ({ () -> AnyView in
                     if (AgVal.bool(((s_buffered)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                        VStack(alignment: .leading, spacing: 0) {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_flushBuffer).call([AgentActivityLogView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 6) {
@@ -212,9 +212,10 @@ public struct AgentActivityLogView: View {
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
                         }
                         .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))))
                     }
-                }
+                    return AnyView(EmptyView())
+                })()
                 VStack(alignment: .leading, spacing: 0) {
                     Group {
                         ForEach(Array((v_visible).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
@@ -269,9 +270,9 @@ public struct AgentActivityLogView: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                     }
                                     .buttonStyle(.plain)
-                                    Group {
+                                    ({ () -> AnyView in
                                         if (v_isOpen).isTruthy {
-                                            VStack(alignment: .leading, spacing: 0) {
+                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 8) {
                                                     VStack(alignment: .leading, spacing: 0) {
                                                         AgentActivityLogView._agRenderVal((v_entry)["payload"])
@@ -287,9 +288,10 @@ public struct AgentActivityLogView: View {
                                                 .padding(EdgeInsets(top: 8, leading: 68, bottom: 0, trailing: 0))
                                             }
                                             .clipped()
-                                            .transition(.opacity.combined(with: .move(edge: .top)))
+                                            .transition(.opacity.combined(with: .move(edge: .top))))
                                         }
-                                    }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
                                 .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                                 .offset(x: 0, y: AgentActivityLogView._agKeyframeOffset(AgVal.num(0)))

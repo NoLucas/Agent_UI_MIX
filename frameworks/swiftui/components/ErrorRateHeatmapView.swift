@@ -157,7 +157,7 @@ public struct ErrorRateHeatmapView: View {
                     Text("Reliability Heatmap")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(((v_overallSuccess).strVal + "% ok ").trimmingCharacters(in: .whitespaces))
+                    Text(([(v_overallSuccess).strVal, "% ok "].joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 10.5, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -430,10 +430,10 @@ public struct ErrorRateHeatmapView: View {
                     if (v_activeCell).isTruthy {
                         return AnyView(Group {
                             HStack(alignment: .center, spacing: 6) {
-                                Text((((v_activeCell)["dayLabel"]).strVal + " · " + ((v_activeCell)["windowLabel"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                Text(([((v_activeCell)["dayLabel"]).strVal, " · ", ((v_activeCell)["windowLabel"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
-                                Text(((((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                Text(([(((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 10.5, weight: .medium))
                                 .monospacedDigit()
                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
@@ -446,7 +446,7 @@ public struct ErrorRateHeatmapView: View {
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 }
                             }
-                            Text((((v_activeCell)["retries"]).strVal + " retries ").trimmingCharacters(in: .whitespaces))
+                            Text(([((v_activeCell)["retries"]).strVal, " retries "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -486,7 +486,7 @@ public struct ErrorRateHeatmapView: View {
                                 }
                                 .buttonStyle(.plain)
                             }
-                            Text((((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " retries ").trimmingCharacters(in: .whitespaces))
+                            Text(([((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " retries "].joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)

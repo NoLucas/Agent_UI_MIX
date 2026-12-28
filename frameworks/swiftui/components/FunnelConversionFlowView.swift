@@ -82,7 +82,7 @@ public struct FunnelConversionFlowView: View {
                 Spacer(minLength: 8)
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 4) {
-                        Text((FunnelConversionFlowView.m_OVERALL_PCT).strVal + (AgVal.str("%")).strVal)
+                        Text([(FunnelConversionFlowView.m_OVERALL_PCT).strVal, (AgVal.str("%")).strVal].joined())
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                         .monospacedDigit()
@@ -147,13 +147,13 @@ public struct FunnelConversionFlowView: View {
                                             .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                             .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-full px-2 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 999))
-                                            Text(("−" + ((v_stage)["dropped"]).strVal + " dropped ").trimmingCharacters(in: .whitespaces))
+                                            Text((["−", ((v_stage)["dropped"]).strVal, " dropped "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         Spacer(minLength: 0)
-                                        Text(("p50 " + ((v_stage)["medianLatency"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                        Text((["p50 ", ((v_stage)["medianLatency"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -201,7 +201,7 @@ public struct FunnelConversionFlowView: View {
                                                 .contentTransition(.numericText())
                                                 .animation(AgentUI.Motion.snappy, value: ((v_stage)["count"]).doubleVal)
                                             }
-                                            Text((((v_totalSharePct).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                            Text(([((v_totalSharePct).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 11, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)

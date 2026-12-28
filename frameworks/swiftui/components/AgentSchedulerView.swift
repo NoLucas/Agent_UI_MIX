@@ -148,7 +148,7 @@ public struct AgentSchedulerView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text((v_activeCount).strVal + (AgVal.str(" of 4 active")).strVal)
+                            Text([(v_activeCount).strVal, (AgVal.str(" of 4 active")).strVal].joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
@@ -158,7 +158,7 @@ public struct AgentSchedulerView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text((s_runsToday).strVal + (AgVal.str(" runs today")).strVal)
+                        Text([(s_runsToday).strVal, (AgVal.str(" runs today")).strVal].joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()

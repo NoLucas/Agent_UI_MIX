@@ -130,7 +130,7 @@ public struct SegmentedFlowStepperView: View {
                     }
                     Spacer(minLength: 8)
                     HStack(alignment: .center, spacing: 8) {
-                        Text(("Step " + ((s_step).agAdd(AgVal.num(1))).strVal + " / " + ((SegmentedFlowStepperView.m_STEPS)["length"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                        Text((["Step ", ((s_step).agAdd(AgVal.num(1))).strVal, " / ", ((SegmentedFlowStepperView.m_STEPS)["length"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -543,12 +543,12 @@ public struct SegmentedFlowStepperView: View {
                             if (AgVal.bool((s_step).agEq(AgVal.num(3)))).isTruthy {
                                 return AnyView(VStack(alignment: .center, spacing: 0) {
                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(30)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                    Text(("Agent live in " + ((s_config)["env"]).strVal + " ").trimmingCharacters(in: .whitespaces))
+                                    Text((["Agent live in ", ((s_config)["env"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 12.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        Group {
+                                        AnyView(Group {
                                             Text("Serving")
                                             .font(.system(size: 11.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -571,12 +571,12 @@ public struct SegmentedFlowStepperView: View {
                                             SegmentedFlowStepperView._agRenderVal((v_enabledGuardrails)["length"])
                                             .font(.system(size: 11.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Group {
+                                        })
+                                        AnyView(Group {
                                             Text("active guardrails.")
                                             .font(.system(size: 11.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
+                                        })
                                     }
                                     .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                                     HStack(alignment: .center, spacing: 16) {
@@ -599,7 +599,7 @@ public struct SegmentedFlowStepperView: View {
                                             Text("Latency")
                                             .font(.system(size: 10.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Text((AgVal.num(38)).strVal + (AgVal.str("ms")).strVal)
+                                            Text([(AgVal.num(38)).strVal, (AgVal.str("ms")).strVal].joined())
                                             .font(.system(size: 11.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             .monospacedDigit()

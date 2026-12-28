@@ -305,7 +305,7 @@ public struct CohortRetentionGridView: View {
                                             })
                                         })()
                                     }
-                                    Text((((v_rowAvg).agInvoke("toFixed", [AgVal.num(1)])).strVal + "% ").trimmingCharacters(in: .whitespaces))
+                                    Text(([((v_rowAvg).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11.5, weight: .medium))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -356,7 +356,7 @@ public struct CohortRetentionGridView: View {
                     ({ () -> AnyView in
                         if (v_activeCell).isTruthy {
                             return AnyView(HStack(alignment: .center, spacing: 8) {
-                                Text((((v_activeCell)["passed"]).strVal + "/" + ((v_activeCell)["total"]).strVal + " passed ").trimmingCharacters(in: .whitespaces))
+                                Text(([((v_activeCell)["passed"]).strVal, "/", ((v_activeCell)["total"]).strVal, " passed "].joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -386,7 +386,7 @@ public struct CohortRetentionGridView: View {
                             })
                         } else {
                             return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text((v_latestAvg).strVal + (AgVal.str("%")).strVal)
+                                Text([(v_latestAvg).strVal, (AgVal.str("%")).strVal].joined())
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
                                 .monospacedDigit()

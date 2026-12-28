@@ -280,7 +280,7 @@ public struct LiveMetricSparkCardsView: View {
                                                     .contentTransition(.numericText())
                                                     .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
                                                 } else {
-                                                    return AnyView(Text((v_value).strVal + ((v_metric)["suffix"]).strVal)
+                                                    return AnyView(Text([(v_value).strVal, ((v_metric)["suffix"]).strVal].joined())
                                                     .font(.system(size: 20, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                                     .monospacedDigit()
