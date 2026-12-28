@@ -228,7 +228,7 @@ public struct ElasticAccordionListView: View {
                                                             let _sub = HStack(alignment: .center, spacing: 10) {
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 0) {
-                                                                        ElasticAccordionListView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgMuted, iconMap: ElasticAccordionListView._agIcons)
+                                                                        ElasticAccordionListView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgMuted, iconMap: ElasticAccordionListView._agIcons)
                                                                     }
                                                                     .frame(width: 24)
                                                                     .frame(height: 24)
@@ -305,7 +305,7 @@ public struct ElasticAccordionListView: View {
                                                                                 }
                                                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                                                                 Spacer(minLength: 8)
-                                                                                AgentCopyChip(text: ((v_item)["command"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                                AgentCopyChip(text: ((v_item)["command"]).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                             }
                                                                             .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                                             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
@@ -751,10 +751,10 @@ public struct ElasticAccordionListView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1219,11 +1219,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1744,10 +1744,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

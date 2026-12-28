@@ -240,7 +240,7 @@ public struct CanvasNodeInspectorView: View {
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                     }
                                                     Spacer(minLength: 8)
-                                                    _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (.bool(false)).isTruthy) {
+                                                    _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
                                                 }
@@ -273,7 +273,7 @@ public struct CanvasNodeInspectorView: View {
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
-                                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_smoothScale).agInvoke("toFixed", [AgVal.num(4)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_smoothScale).agInvoke("toFixed", [AgVal.num(4)])).strVal + ")")).strVal, origin: (AgVal.str("center")).strVal))
                                         .opacity(CanvasNodeInspectorView._agKeyframeScalar(v_smoothOpacity))
                                         return AnyView(_sub)
                                     })()
@@ -316,10 +316,10 @@ public struct CanvasNodeInspectorView: View {
                                                     ({ () -> AnyView in
                                                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                                         let v_spec: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                                        return AnyView(AnyView(sub_ScrubField(AgVal.buildDict([.pair(.str("spec"), v_spec), .pair(.str("value"), (s_values)[(v_spec)["key"]]), .pair(.str("defaultValue"), (CanvasNodeInspectorView.m_DEFAULTS)[(v_spec)["key"]]), .pair(.str("onChange"), AgVal.makeFn { _args in
+                                                        return AnyView(AnyView(sub_ScrubField(AgVal.buildDict([.pair(AgVal.("spec"), v_spec), .pair(AgVal.("value"), (s_values)[(v_spec)["key"]]), .pair(AgVal.("defaultValue"), (CanvasNodeInspectorView.m_DEFAULTS)[(v_spec)["key"]]), .pair(AgVal.("onChange"), AgVal.makeFn { _args in
                                                             let v_next: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                             return (v_updateField).call([(v_spec)["key"], v_next])
-                                                        }), .pair(.str("onElasticChange"), AgVal.makeFn { _args in
+                                                        }), .pair(AgVal.("onElasticChange"), AgVal.makeFn { _args in
                                                             let v_elastic: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                             return (v_updateElastic).call([(v_spec)["key"], v_elastic])
                                                         })]))))
@@ -436,7 +436,7 @@ public struct CanvasNodeInspectorView: View {
                 HStack(alignment: .center, spacing: 8) {
                     ({ () -> AnyView in
                         let _sub = HStack(alignment: .center, spacing: 6) {
-                            CanvasNodeInspectorView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), CanvasNodeInspectorView._agCn([AgVal.str("h-3 w-3 shrink-0 transition-colors duration-150"), ((v_scrubbing).isTruthy ? (AgVal.str("text-sky-500")) : (AgVal.str("text-[var(--fg-subtle)]")))]))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: CanvasNodeInspectorView._agIcons)
+                            CanvasNodeInspectorView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), CanvasNodeInspectorView._agCn([AgVal.str("h-3 w-3 shrink-0 transition-colors duration-150"), ((v_scrubbing).isTruthy ? (AgVal.str("text-sky-500")) : (AgVal.str("text-[var(--fg-subtle)]")))]))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: CanvasNodeInspectorView._agIcons)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 CanvasNodeInspectorView._agRenderVal((v_spec)["label"])
                                 .font(.system(size: 11.5, weight: .medium))
@@ -504,7 +504,7 @@ public struct CanvasNodeInspectorView: View {
                     Spacer(minLength: 8)
                     ({ () -> AnyView in
                         let _sub = HStack(alignment: .center, spacing: 2) {
-                            TextField((.str("")).strVal, text: Binding<String>(
+                            TextField((AgVal.str("")).strVal, text: Binding<String>(
                             get: { (v_value).strVal },
                             set: { _nv in
                                 _ = (AgVal.makeFn { _args in
@@ -549,7 +549,7 @@ public struct CanvasNodeInspectorView: View {
             .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
             .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
             .modifier(_AgDynamicTwModifier(cls: (CanvasNodeInspectorView._agCn([AgVal.str("relative flex items-center justify-between gap-2 overflow-hidden rounded-[5px] px-2.5 py-1.5 transition-[background-color,box-shadow] duration-150 select-none will-change-transform"), ((v_scrubbing).isTruthy ? (((v_atBoundaryTension).isTruthy ? (AgVal.str("bg-sky-500/[0.09] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.48)]")) : (AgVal.str("bg-sky-500/[0.06] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.34)]")))) : (AgVal.str("bg-[var(--surface)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 5))
-            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (.str("center")).strVal))
+            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (AgVal.str("center")).strVal))
             return AnyView(_sub)
         })())
     }
@@ -947,10 +947,10 @@ public struct CanvasNodeInspectorView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1415,11 +1415,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1940,10 +1940,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

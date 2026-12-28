@@ -119,7 +119,7 @@ public struct MagneticDockView: View {
                                             let _sub = HStack(alignment: .center, spacing: 12) {
                                                 ({ () -> AnyView in
                                                     let _sub = HStack(alignment: .center, spacing: 10) {
-                                                        MagneticDockView._agRenderDynamicTag(v_ActiveIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
+                                                        MagneticDockView._agRenderDynamicTag(v_ActiveIcon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                                                         ({ () -> AnyView in
                                                             let _sub = VStack(alignment: .leading, spacing: 0) {
                                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -179,7 +179,7 @@ public struct MagneticDockView: View {
                                                 ({ () -> AnyView in
                                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                                     let v_tool: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                                    return AnyView(AnyView(sub_DockItem(AgVal.buildDict([.pair(.str("tool"), v_tool), .pair(.str("pointerX"), s_pointerX), .pair(.str("isActive"), AgVal.bool(((v_tool)["id"]).agEq(s_activeId))), .pair(.str("onSelect"), AgVal.makeFn { _args in
+                                                    return AnyView(AnyView(sub_DockItem(AgVal.buildDict([.pair(AgVal.("tool"), v_tool), .pair(AgVal.("pointerX"), s_pointerX), .pair(AgVal.("isActive"), AgVal.bool(((v_tool)["id"]).agEq(s_activeId))), .pair(AgVal.("onSelect"), AgVal.makeFn { _args in
                                                         return ({ () -> AgVal in s_activeId = _agResolveNext(s_activeId, (v_tool)["id"]); return .null })()
                                                     })]))))
                                                 })()
@@ -279,9 +279,9 @@ public struct MagneticDockView: View {
                             GeometryReader { _barGeo in
                                 HStack(alignment: .center, spacing: 0) {
                                     HStack(alignment: .center, spacing: 0) {
-                                        MagneticDockView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-[17px] w-[17px]"))]), size: 17, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
+                                        MagneticDockView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-[17px] w-[17px]"))]), size: 17, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                                     }
-                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_iconScale).agInvoke("toFixed", [AgVal.num(3)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_iconScale).agInvoke("toFixed", [AgVal.num(3)])).strVal + ")")).strVal, origin: (AgVal.str("center")).strVal))
                                 }
                                 .frame(width: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
                                 .frame(height: Swift.max(0, (AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px")).cgFloat))
@@ -289,7 +289,7 @@ public struct MagneticDockView: View {
                                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("relative flex shrink-0 cursor-pointer items-center justify-center rounded-[8px] transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.95] will-change-transform"), ((v_isActive).isTruthy ? (MagneticDockView._agCn([(v_tool)["activeTint"], AgVal.str("shadow-[var(--shadow-hairline)]")])) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
-                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(0, " + ((v_liftY).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
+                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(0, " + ((v_liftY).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0)")).strVal, origin: (AgVal.str("center")).strVal))
                                 .frame(width: MagneticDockView._agResolveBarWidth(AgVal.str(((v_size).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px"), total: _barGeo.size.width), alignment: .leading)
                                 .frame(maxHeight: .infinity)
                             }
@@ -718,10 +718,10 @@ public struct MagneticDockView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1186,11 +1186,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1711,10 +1711,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -307,7 +307,7 @@ public struct UndoableActionToastBarView: View {
                                                                 Spacer(minLength: 10)
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 6) {
-                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                             withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                         }
                                                                         Group {
@@ -383,7 +383,7 @@ public struct UndoableActionToastBarView: View {
                     Group {
                         ({ () -> AnyView in
                             if (s_pending).isTruthy {
-                                return AnyView(AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(.str("agent"), ((s_pending)["item"])["agent"]), .pair(.str("onUndo"), v_handleUndo), .pair(.str("onCommit"), AgVal.makeFn { _args in
+                                return AnyView(AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(AgVal.("agent"), ((s_pending)["item"])["agent"]), .pair(AgVal.("onUndo"), v_handleUndo), .pair(AgVal.("onCommit"), AgVal.makeFn { _args in
                                     return (v_commitPending).call([(s_pending)["toastKey"]])
                                 })]))))
                             }
@@ -978,10 +978,10 @@ public struct UndoableActionToastBarView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1446,11 +1446,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1971,10 +1971,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

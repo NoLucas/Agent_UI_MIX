@@ -287,7 +287,7 @@ public struct VoiceWaveformBarView: View {
                                 ({ () -> AnyView in
                                     let _sub = HStack(alignment: .center, spacing: 0) {
                                         Canvas { _ctx, _sz in
-                                            let _vb = VoiceWaveformBarView._agParseViewBox((AgVal.str("0 0 " + (VoiceWaveformBarView.m_SVG_WIDTH).strVal + " " + (VoiceWaveformBarView.m_SVG_HEIGHT).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(44)).cgFloat)
+                                            let _vb = VoiceWaveformBarView._agParseViewBox((AgVal.str("0 0 " + (VoiceWaveformBarView.m_SVG_WIDTH).strVal + " " + (VoiceWaveformBarView.m_SVG_HEIGHT).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(44)).cgFloat)
                                             let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                             let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                             var _grads: [String: AgSvgFill] = [:]
@@ -295,7 +295,7 @@ public struct VoiceWaveformBarView: View {
                                                 let _sa6: [AgVal] = [_se5, .num(Double(_si4))]
                                                 let v__: AgVal = (0 < _sa6.count ? _sa6[0] : AgVal.null)
                                                 let v_i: AgVal = (1 < _sa6.count ? _sa6[1] : AgVal.null)
-                                                VoiceWaveformBarView._agDrawSvgShape(&_ctx, path: VoiceWaveformBarView._agRectPath((v_i).agMul((VoiceWaveformBarView.m_BAR_WIDTH).agAdd(VoiceWaveformBarView.m_BAR_GAP)), ((VoiceWaveformBarView.m_SVG_HEIGHT).agSub(AgVal.num(4))).agDiv(AgVal.num(2)), VoiceWaveformBarView.m_BAR_WIDTH, AgVal.num(4), (VoiceWaveformBarView.m_BAR_WIDTH).agDiv(AgVal.num(2)), _vb, _sx, _sy), size: _sz, fill: .str("currentColor"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                                VoiceWaveformBarView._agDrawSvgShape(&_ctx, path: VoiceWaveformBarView._agRectPath((v_i).agMul((VoiceWaveformBarView.m_BAR_WIDTH).agAdd(VoiceWaveformBarView.m_BAR_GAP)), ((VoiceWaveformBarView.m_SVG_HEIGHT).agSub(AgVal.num(4))).agDiv(AgVal.num(2)), VoiceWaveformBarView.m_BAR_WIDTH, AgVal.num(4), (VoiceWaveformBarView.m_BAR_WIDTH).agDiv(AgVal.num(2)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("currentColor"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                             }
                                         }
                                         .frame(maxWidth: .infinity).frame(height: 44)
@@ -673,7 +673,7 @@ public struct VoiceWaveformBarView: View {
             do {
                 var v_i: AgVal = AgVal.num(0)
                 while (AgVal.bool((v_i).agLt(VoiceWaveformBarView.m_BAR_COUNT))).isTruthy {
-                    defer { v_i = (v_i).agAdd(.num(1)) }
+                    defer { v_i = (v_i).agAdd(AgVal.(1)) }
                     let v_norm: AgVal = (v_i).agDiv(AgVal.mathCall("max", [AgVal.num(1), (VoiceWaveformBarView.m_BAR_COUNT).agSub(AgVal.num(1))]))
                     let v_centered: AgVal = (AgVal.mathCall("abs", [(v_norm).agSub(AgVal.num(0.5))])).agMul(AgVal.num(2))
                     let v_bell: AgVal = AgVal.mathCall("cos", [((v_centered).agMul(AgVal.num(Double.pi))).agDiv(AgVal.num(2))])
@@ -1199,10 +1199,10 @@ public struct VoiceWaveformBarView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1667,11 +1667,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2192,10 +2192,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

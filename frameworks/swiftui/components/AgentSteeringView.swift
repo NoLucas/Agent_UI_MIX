@@ -133,7 +133,7 @@ public struct AgentSteeringView: View {
                         let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                         return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                             let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                            return (((AgVal.bool(((v_s)["status"]).agEq(AgVal.str("running")))).agAnd(AgVal.bool(((v_s)["id"]).agEq(AgVal.str("st3"))))).isTruthy ? (AgVal.buildDict([.spread(v_s), .pair(.str("adaptedTitle"), AgVal.str("Write migration 0042 for Postgres 16"))])) : (v_s))
+                            return (((AgVal.bool(((v_s)["status"]).agEq(AgVal.str("running")))).agAnd(AgVal.bool(((v_s)["id"]).agEq(AgVal.str("st3"))))).isTruthy ? (AgVal.buildDict([.spread(v_s), .pair(AgVal.str("adaptedTitle"), AgVal.str("Write migration 0042 for Postgres 16"))])) : (v_s))
                         }])
                     }); return .null })()
             }
@@ -185,7 +185,7 @@ public struct AgentSteeringView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_n: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return ((AgVal.bool(((v_n)["id"]).agEq(v_noteId))).isTruthy ? (AgVal.buildDict([.spread(v_n), .pair(.str("state"), AgVal.str("picked-up")), .pair(.str("attachedStepId"), (v_running)["id"])])) : (v_n))
+                                return ((AgVal.bool(((v_n)["id"]).agEq(v_noteId))).isTruthy ? (AgVal.buildDict([.spread(v_n), .pair(AgVal.str("state"), AgVal.str("picked-up")), .pair(AgVal.str("attachedStepId"), (v_running)["id"])])) : (v_n))
                             }])
                         }); return .null })()
                 }
@@ -304,7 +304,7 @@ public struct AgentSteeringView: View {
                                         if (AgVal.bool((v_status).agEq(AgVal.str("running")))).isTruthy {
                                             return AnyView(({ () -> AnyView in
                                                 let _sub = HStack(alignment: .center, spacing: 6) {
-                                                    AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                    AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                     .frame(width: 10)
                                                     .frame(height: 10)
                                                     HStack(spacing: 0) {
@@ -327,7 +327,7 @@ public struct AgentSteeringView: View {
                                                 let _sub = HStack(alignment: .center, spacing: 8) {
                                                     ({ () -> AnyView in
                                                         let _sub = HStack(alignment: .center, spacing: 6) {
-                                                            AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                            AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                             .frame(width: 10)
                                                             .frame(height: 10)
                                                             Text("Done ·")
@@ -393,7 +393,7 @@ public struct AgentSteeringView: View {
                                                                         } else {
                                                                             return AnyView(({ () -> AnyView in
                                                                                 if (v_isRunning).isTruthy {
-                                                                                    return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                                                     .frame(width: 14)
                                                                                     .frame(height: 14)
                                                                                     .fixedSize(horizontal: true, vertical: false))
@@ -477,7 +477,7 @@ public struct AgentSteeringView: View {
                                                                                         } else {
                                                                                             return AnyView(({ () -> AnyView in
                                                                                                 let _sub = HStack(alignment: .center, spacing: 2) {
-                                                                                                    AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                                     .frame(width: 10)
                                                                                                     .frame(height: 10)
                                                                                                     Text("Picked up")
@@ -1111,10 +1111,10 @@ public struct AgentSteeringView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1579,11 +1579,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2104,10 +2104,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

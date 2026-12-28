@@ -92,7 +92,7 @@ public struct McpServerStatusView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_srv: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(.str("enabled"), AgVal.bool(true)), .pair(.str("health"), AgVal.str("reconnecting"))])) : (v_srv))
+                        return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(AgVal.str("enabled"), AgVal.bool(true)), .pair(AgVal.str("health"), AgVal.str("reconnecting"))])) : (v_srv))
                     }])
                 }); return .null })()
             let v_t1: AgVal = _timers.setTimeout((AgVal.num(920)).doubleVal) { _ = (AgVal.makeFn { _args in
@@ -100,7 +100,7 @@ public struct McpServerStatusView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_srv: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(.str("health"), AgVal.str("reconnected")), .pair(.str("latencyMs"), AgVal.mathCall("max", [AgVal.num(12), ((v_srv)["baseLatencyMs"]).agSub(AgVal.num(2))]))])) : (v_srv))
+                                return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(AgVal.str("health"), AgVal.str("reconnected")), .pair(AgVal.str("latencyMs"), AgVal.mathCall("max", [AgVal.num(12), ((v_srv)["baseLatencyMs"]).agSub(AgVal.num(2))]))])) : (v_srv))
                             }])
                         }); return .null })()
                     return AgVal.null
@@ -110,7 +110,7 @@ public struct McpServerStatusView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_srv: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return (((AgVal.bool(((v_srv)["id"]).agEq(v_id))).agAnd(AgVal.bool(((v_srv)["health"]).agEq(AgVal.str("reconnected"))))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(.str("health"), AgVal.str("connected")), .pair(.str("latencyMs"), (v_srv)["baseLatencyMs"])])) : (v_srv))
+                                return (((AgVal.bool(((v_srv)["id"]).agEq(v_id))).agAnd(AgVal.bool(((v_srv)["health"]).agEq(AgVal.str("reconnected"))))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(AgVal.str("health"), AgVal.str("connected")), .pair(AgVal.str("latencyMs"), (v_srv)["baseLatencyMs"])])) : (v_srv))
                             }])
                         }); return .null })()
                     _ = (r_timersRef.current).agInvoke("delete", [v_id])
@@ -128,7 +128,7 @@ public struct McpServerStatusView: View {
                         let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                         return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                             let v_srv: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                            return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(.str("enabled"), AgVal.bool(false)), .pair(.str("health"), AgVal.str("connected"))])) : (v_srv))
+                            return ((AgVal.bool(((v_srv)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_srv), .pair(AgVal.str("enabled"), AgVal.bool(false)), .pair(AgVal.str("health"), AgVal.str("connected"))])) : (v_srv))
                         }])
                     }); return .null })()
                 return AgVal.null
@@ -383,7 +383,7 @@ public struct McpServerStatusView: View {
                                                                         return AnyView(_sub)
                                                                     })()
                                                                 }
-                                                                McpServerStatusView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
+                                                                McpServerStatusView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(AgVal.("align"), AgVal.str("end")), .pair(AgVal.("children"), AgVal.makeView { AnyView(Group {
                                                                         ({ () -> AnyView in
                                                                             let _sub = HStack(alignment: .center, spacing: 0) {
                                                                                 Text(verbatim: (([((v_server)["name"]).strVal, " schema "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
@@ -410,7 +410,7 @@ public struct McpServerStatusView: View {
                                                                                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                                 Spacer(minLength: 8)
-                                                                                                AgentCopyChip(text: (AgVal.str(((v_server)["id"]).strVal + "." + (v_tool).strVal + "()")).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                                                AgentCopyChip(text: (AgVal.str(((v_server)["id"]).strVal + "." + (v_tool).strVal + "()")).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                                             }
                                                                                             .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                                                                                             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -596,7 +596,7 @@ public struct McpServerStatusView: View {
                             let v_wave: AgVal = (((v_tick).agAdd((v_idx).agMul(AgVal.num(3)))).agMod(AgVal.num(5))).agSub(AgVal.num(2))
                             let v_anchor: AgVal = ((AgVal.bool(((v_srv)["health"]).agEq(AgVal.str("degraded")))).isTruthy ? (AgVal.num(178)) : ((v_srv)["baseLatencyMs"]))
                             let v_nextLatency: AgVal = AgVal.mathCall("max", [AgVal.num(11), (v_anchor).agAdd((v_wave).agMul(((AgVal.bool(((v_srv)["health"]).agEq(AgVal.str("degraded")))).isTruthy ? (AgVal.num(6)) : (AgVal.num(2)))))])
-                            return AgVal.buildDict([.spread(v_srv), .pair(.str("latencyMs"), v_nextLatency)])
+                            return AgVal.buildDict([.spread(v_srv), .pair(AgVal.str("latencyMs"), v_nextLatency)])
                         }])
                     }); return .null })()
                 return AgVal.null
@@ -1000,10 +1000,10 @@ public struct McpServerStatusView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1468,11 +1468,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1993,10 +1993,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

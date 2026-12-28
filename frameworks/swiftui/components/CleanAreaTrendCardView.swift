@@ -62,7 +62,7 @@ public struct CleanAreaTrendCardView: View {
             let v_mapped: AgVal = ((v_series)["points"]).agInvoke("map", [AgVal.makeFn { _args in
                 let v_d: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                 let v_i: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
-                return AgVal.buildDict([.spread(v_d), .pair(.str("x"), ((CleanAreaTrendCardView.m_PAD)["left"]).agAdd(((v_i).agDiv(AgVal.mathCall("max", [AgVal.num(1), (((v_series)["points"])["length"]).agSub(AgVal.num(1))]))).agMul(CleanAreaTrendCardView.m_PW))), .pair(.str("y"), (((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)).agSub((((v_d)["value"]).agDiv(CleanAreaTrendCardView.m_Y_MAX)).agMul(CleanAreaTrendCardView.m_PH)))])
+                return AgVal.buildDict([.spread(v_d), .pair(AgVal.str("x"), ((CleanAreaTrendCardView.m_PAD)["left"]).agAdd(((v_i).agDiv(AgVal.mathCall("max", [AgVal.num(1), (((v_series)["points"])["length"]).agSub(AgVal.num(1))]))).agMul(CleanAreaTrendCardView.m_PW))), .pair(AgVal.str("y"), (((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)).agSub((((v_d)["value"]).agDiv(CleanAreaTrendCardView.m_Y_MAX)).agMul(CleanAreaTrendCardView.m_PH)))])
             }])
             let v_line: AgVal = CleanAreaTrendCardView.buildSmoothPath(v_mapped)
             let v_baseY: AgVal = ((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)
@@ -198,7 +198,7 @@ public struct CleanAreaTrendCardView: View {
                 ({ () -> AnyView in
                     let _sub = VStack(alignment: .leading, spacing: 0) {
                         Canvas { _ctx, _sz in
-                            let _vb = CleanAreaTrendCardView._agParseViewBox((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                            let _vb = CleanAreaTrendCardView._agParseViewBox((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
                             let _sx = _sz.width / Swift.max(1.0, _vb.w)
                             let _sy = _sz.height / Swift.max(1.0, _vb.h)
                             var _grads: [String: AgSvgFill] = [:]
@@ -209,26 +209,26 @@ public struct CleanAreaTrendCardView: View {
                                 let v_y: AgVal = (((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)).agSub(((v_t).agDiv(CleanAreaTrendCardView.m_Y_MAX)).agMul(CleanAreaTrendCardView.m_PH))
                                 do {
                                     var _gCtx8 = _ctx
-                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx8, path: CleanAreaTrendCardView._agLinePath((CleanAreaTrendCardView.m_PAD)["left"], v_y, (CleanAreaTrendCardView.m_W).agSub((CleanAreaTrendCardView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("0.75"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                    CleanAreaTrendCardView._agDrawSvgText(&_gCtx8, text: (((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("0")) : (AgVal.str((((v_t).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal + "k")))).strVal, x: ((CleanAreaTrendCardView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx8, path: CleanAreaTrendCardView._agLinePath((CleanAreaTrendCardView.m_PAD)["left"], v_y, (CleanAreaTrendCardView.m_W).agSub((CleanAreaTrendCardView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: AgVal.num(1), strokeW: AgVal.str("0.75"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                    CleanAreaTrendCardView._agDrawSvgText(&_gCtx8, text: (((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("0")) : (AgVal.str((((v_t).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal + "k")))).strVal, x: ((CleanAreaTrendCardView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-muted)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                                 }
                             }
-                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#clean-area-" + (AgVal.str("uid_uid")).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#clean-area-" + (AgVal.str("uid_uid")).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("2"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                             if (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).isTruthy {
                                 do {
                                     var _gCtx9 = _ctx
-                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agLinePath(v_smoothX, (CleanAreaTrendCardView.m_PAD)["top"], v_smoothX, ((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH), _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--hairline-strong)"), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: AgVal.str("2.5 2.5"), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agEllipsePath(v_smoothX, v_smoothY, AgVal.str("4"), AgVal.str("4"), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--chart-blue)"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agLinePath(v_smoothX, (CleanAreaTrendCardView.m_PAD)["top"], v_smoothX, ((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH), _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--hairline-strong)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1"), dash: AgVal.str("2.5 2.5"), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agEllipsePath(v_smoothX, v_smoothY, AgVal.str("4"), AgVal.str("4"), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--chart-blue)"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--surface)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("2"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                 }
                             }
                             for (_si10, _se11) in (AgVal.arr([AgVal.num(0), AgVal.mathCall("floor", [(((v_pts)["length"]).agSub(AgVal.num(1))).agDiv(AgVal.num(2))]), ((v_pts)["length"]).agSub(AgVal.num(1))])).agItems.enumerated() {
                                 let _sa12: [AgVal] = [_se11, .num(Double(_si10))]
                                 let v_idx: AgVal = (0 < _sa12.count ? _sa12[0] : AgVal.null)
-                                CleanAreaTrendCardView._agDrawSvgText(&_ctx, text: (((v_pts)[v_idx])["label"]).strVal, x: ((v_pts)[v_idx])["x"], y: (CleanAreaTrendCardView.m_H).agSub(AgVal.num(4)), fontSize: AgVal.str("10"), anchor: ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((AgVal.bool((v_idx).agEq(((v_pts)["length"]).agSub(AgVal.num(1))))).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                CleanAreaTrendCardView._agDrawSvgText(&_ctx, text: (((v_pts)[v_idx])["label"]).strVal, x: ((v_pts)[v_idx])["x"], y: (CleanAreaTrendCardView.m_H).agSub(AgVal.num(4)), fontSize: AgVal.str("10"), anchor: ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((AgVal.bool((v_idx).agEq(((v_pts)["length"]).agSub(AgVal.num(1))))).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-muted)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                             }
                         }
-                        .aspectRatio(CleanAreaTrendCardView._agSvgAspect((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                        .aspectRatio(CleanAreaTrendCardView._agSvgAspect((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
                         .frame(maxWidth: .infinity)
                     }
                     .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 10, bottom: 6, trailing: 10))
@@ -688,10 +688,10 @@ public struct CleanAreaTrendCardView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1156,11 +1156,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1681,10 +1681,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

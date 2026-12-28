@@ -62,7 +62,7 @@ public struct LatencyHistogramView: View {
         do {
             var v_i: AgVal = AgVal.num(0)
             while (AgVal.bool((v_i).agLt((v_buckets)["length"]))).isTruthy {
-                defer { v_i = (v_i).agAdd(.num(1)) }
+                defer { v_i = (v_i).agAdd(AgVal.(1)) }
                 let v_b: AgVal = (v_buckets)[v_i]
                 let v_next: AgVal = (v_cumulative).agAdd((v_b)["count"])
                 if (AgVal.bool((v_next).agGte(v_target))).isTruthy {
@@ -146,7 +146,7 @@ public struct LatencyHistogramView: View {
                 let v_x: AgVal = (v_centerX).agSub((v_barW).agDiv(AgVal.num(2)))
                 let v_barH: AgVal = AgVal.mathCall("max", [AgVal.num(3), (((v_b)["count"]).agDiv((v_stats)["niceCeiling"])).agMul(LatencyHistogramView.m_PLOT_H)])
                 let v_y: AgVal = (LatencyHistogramView.m_BASELINE_Y).agSub(v_barH)
-                return AgVal.buildDict([.spread(v_b), .pair(.str("i"), v_i), .pair(.str("x"), v_x), .pair(.str("y"), v_y), .pair(.str("barW"), v_barW), .pair(.str("barH"), v_barH), .pair(.str("centerX"), v_centerX), .pair(.str("sharePct"), ((((v_b)["count"]).agDiv((v_stats)["total"])).agMul(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(1)])), .pair(.str("cdfPct"), ((v_stats)["cumulativePcts"])[v_i])])
+                return AgVal.buildDict([.spread(v_b), .pair(AgVal.("i"), v_i), .pair(AgVal.("x"), v_x), .pair(AgVal.("y"), v_y), .pair(AgVal.("barW"), v_barW), .pair(AgVal.("barH"), v_barH), .pair(AgVal.("centerX"), v_centerX), .pair(AgVal.str("sharePct"), ((((v_b)["count"]).agDiv((v_stats)["total"])).agMul(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(1)])), .pair(AgVal.str("cdfPct"), ((v_stats)["cumulativePcts"])[v_i])])
             }])
             let v_curvePts: AgVal = (v_bars).agInvoke("map", [AgVal.makeFn { _args in
                 let v_b: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -392,7 +392,7 @@ public struct LatencyHistogramView: View {
                         let _sub = ZStack(alignment: .topLeading) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Canvas { _ctx, _sz in
-                                    let _vb = LatencyHistogramView._agParseViewBox((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                    let _vb = LatencyHistogramView._agParseViewBox((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
                                     let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                     let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                     var _grads: [String: AgSvgFill] = [:]
@@ -403,11 +403,11 @@ public struct LatencyHistogramView: View {
                                         let v_y: AgVal = (LatencyHistogramView.m_BASELINE_Y).agSub(((v_val).agDiv((v_stats)["niceCeiling"])).agMul(LatencyHistogramView.m_PLOT_H))
                                         do {
                                             var _gCtx11 = _ctx
-                                            LatencyHistogramView._agDrawSvgShape(&_gCtx11, path: LatencyHistogramView._agLinePath((LatencyHistogramView.m_PAD)["left"], v_y, (LatencyHistogramView.m_W).agSub((LatencyHistogramView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                            LatencyHistogramView._agDrawSvgText(&_gCtx11, text: ((LatencyHistogramView.m_formatCountTick).call([v_val])).strVal, x: ((LatencyHistogramView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                            LatencyHistogramView._agDrawSvgShape(&_gCtx11, path: LatencyHistogramView._agLinePath((LatencyHistogramView.m_PAD)["left"], v_y, (LatencyHistogramView.m_W).agSub((LatencyHistogramView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: AgVal.num(1), strokeW: AgVal.str("1"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                            LatencyHistogramView._agDrawSvgText(&_gCtx11, text: ((LatencyHistogramView.m_formatCountTick).call([v_val])).strVal, x: ((LatencyHistogramView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                                         }
                                     }
-                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_densityFillId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_densityFillId).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                     do {
                                         var _gCtx12 = _ctx
                                         for (_si13, _se14) in ((v_geometry)["bars"]).agItems.enumerated() {
@@ -421,21 +421,21 @@ public struct LatencyHistogramView: View {
                                             let _db16: AgVal = AgVal.num(0)
                                             let v_delay: AgVal = _db16["delay"]
                                             let v_duration: AgVal = _db16["duration"]
-                                            LatencyHistogramView._agDrawSvgShape(&_gCtx12, path: LatencyHistogramView._agRectPath((v_bar)["x"], .num(0), (v_bar)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: (v_meta)["colorVar"], fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            LatencyHistogramView._agDrawSvgShape(&_gCtx12, path: LatencyHistogramView._agRectPath((v_bar)["x"], AgVal.num(0), (v_bar)["barW"], AgVal.num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: (v_meta)["colorVar"], fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                         }
                                     }
-                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4.2"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: .num(1), strokeW: AgVal.str("1.75"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--surface)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("4.2"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                    LatencyHistogramView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_geometry)["densityPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.75"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
                                     for (_si17, _se18) in (v_xTickIndices).agItems.enumerated() {
                                         let _sa19: [AgVal] = [_se18, .num(Double(_si17))]
                                         let v_idx: AgVal = (0 < _sa19.count ? _sa19[0] : AgVal.null)
                                         let v_pos: AgVal = (1 < _sa19.count ? _sa19[1] : AgVal.null)
                                         let v_b: AgVal = ((v_geometry)["bars"])[v_idx]
                                         let v_isLast: AgVal = AgVal.bool((v_pos).agEq(((v_xTickIndices)["length"]).agSub(AgVal.num(1))))
-                                        LatencyHistogramView._agDrawSvgText(&_ctx, text: (((v_isLast).isTruthy ? (AgVal.str(((v_b)["maxMs"]).strVal + "ms")) : (AgVal.str(((v_b)["minMs"]).strVal + "ms")))).strVal, x: ((v_isLast).isTruthy ? ((LatencyHistogramView.m_W).agSub((LatencyHistogramView.m_PAD)["right"])) : (((AgVal.bool((v_pos).agEq(AgVal.num(0)))).isTruthy ? ((LatencyHistogramView.m_PAD)["left"]) : ((v_b)["centerX"])))), y: (LatencyHistogramView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: ((AgVal.bool((v_pos).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((v_isLast).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                        LatencyHistogramView._agDrawSvgText(&_ctx, text: (((v_isLast).isTruthy ? (AgVal.str(((v_b)["maxMs"]).strVal + "ms")) : (AgVal.str(((v_b)["minMs"]).strVal + "ms")))).strVal, x: ((v_isLast).isTruthy ? ((LatencyHistogramView.m_W).agSub((LatencyHistogramView.m_PAD)["right"])) : (((AgVal.bool((v_pos).agEq(AgVal.num(0)))).isTruthy ? ((LatencyHistogramView.m_PAD)["left"]) : ((v_b)["centerX"])))), y: (LatencyHistogramView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: ((AgVal.bool((v_pos).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((v_isLast).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-subtle)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
                                     }
                                 }
-                                .aspectRatio(LatencyHistogramView._agSvgAspect((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                                .aspectRatio(LatencyHistogramView._agSvgAspect((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
                                 .frame(maxWidth: .infinity)
                                 ({ () -> AnyView in
                                     if ((v_activeBar).agAnd(v_activeMeta)).isTruthy {
@@ -513,7 +513,7 @@ public struct LatencyHistogramView: View {
                                                         }
                                                         .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                                                         .frame(minWidth: 178, alignment: .leading)
-                                                        .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
+                                                        .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (AgVal.str("center")).strVal))
                                                         .allowsHitTesting(false)
                                                         return AnyView(_sub)
                                                     })())
@@ -1045,10 +1045,10 @@ public struct LatencyHistogramView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1513,11 +1513,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2038,10 +2038,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

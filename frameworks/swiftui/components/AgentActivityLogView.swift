@@ -46,7 +46,7 @@ public struct AgentActivityLogView: View {
             return ((AgentActivityLogView.m_STREAM_POOL).agInvoke("slice", [AgVal.num(0), AgVal.num(4)])).agInvoke("map", [AgVal.makeFn { _args in
                 let v_item: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                 let v_i: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
-                return AgVal.buildDict([.spread(v_item), .pair(.str("id"), AgVal.str("init-" + (v_i).strVal)), .pair(.str("ts"), AgVal.str("16:04:0" + ((v_i).agAdd(AgVal.num(2))).strVal))])
+                return AgVal.buildDict([.spread(v_item), .pair(AgVal.str("id"), AgVal.str("init-" + (v_i).strVal)), .pair(AgVal.str("ts"), AgVal.str("16:04:0" + ((v_i).agAdd(AgVal.num(2))).strVal))])
             }])
         })
         self._s_entries = State(initialValue: v_entries)
@@ -312,7 +312,7 @@ public struct AgentActivityLogView: View {
                                                                     }
                                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                                     Spacer(minLength: 8)
-                                                                    AgentCopyChip(text: ((v_entry)["payload"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                    AgentCopyChip(text: ((v_entry)["payload"]).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
                                                                 }
                                                                 .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -407,7 +407,7 @@ public struct AgentActivityLogView: View {
                 }
                 let v_template: AgVal = (AgentActivityLogView.m_STREAM_POOL)[(r_cursorRef.current).agMod((AgentActivityLogView.m_STREAM_POOL)["length"])]
                 r_cursorRef.current = (r_cursorRef.current).agAdd(AgVal.num(1))
-                let v_next: AgVal = AgVal.buildDict([.spread(v_template), .pair(.str("id"), AgVal.str("ev-" + (r_cursorRef.current).strVal)), .pair(.str("ts"), (AgentActivityLogView.m_nowStamp).call([]))])
+                let v_next: AgVal = AgVal.buildDict([.spread(v_template), .pair(AgVal.str("id"), AgVal.str("ev-" + (r_cursorRef.current).strVal)), .pair(AgVal.str("ts"), (AgentActivityLogView.m_nowStamp).call([]))])
                 if (s_paused).isTruthy {
                     _ = ({ () -> AgVal in s_buffered = _agResolveNext(s_buffered, AgVal.makeFn { _args in
                             let v_b: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -820,10 +820,10 @@ public struct AgentActivityLogView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1288,11 +1288,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1813,10 +1813,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

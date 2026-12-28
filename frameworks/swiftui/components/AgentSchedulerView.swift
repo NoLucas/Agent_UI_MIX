@@ -86,7 +86,7 @@ public struct AgentSchedulerView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_job: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(.str("enabled"), v_checked), .pair(.str("runState"), ((((v_checked).agNot).agAnd(AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("ran"))))).isTruthy ? (AgVal.str("idle")) : ((v_job)["runState"])))])) : (v_job))
+                        return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(AgVal.str("enabled"), v_checked), .pair(AgVal.str("runState"), ((((v_checked).agNot).agAnd(AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("ran"))))).isTruthy ? (AgVal.str("idle")) : ((v_job)["runState"])))])) : (v_job))
                     }])
                 }); return .null })()
             return AgVal.null
@@ -101,7 +101,7 @@ public struct AgentSchedulerView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_job: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(.str("runState"), AgVal.str("running"))])) : (v_job))
+                        return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(AgVal.str("runState"), AgVal.str("running"))])) : (v_job))
                     }])
                 }); return .null })()
             let v_finishTimer: AgVal = _timers.setTimeout((AgVal.num(1550)).doubleVal) { _ = (AgVal.makeFn { _args in
@@ -109,7 +109,7 @@ public struct AgentSchedulerView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_job: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(.str("runState"), AgVal.str("ran"))])) : (v_job))
+                                return ((AgVal.bool(((v_job)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_job), .pair(AgVal.str("runState"), AgVal.str("ran"))])) : (v_job))
                             }])
                         }); return .null })()
                     _ = ({ () -> AgVal in s_runsToday = _agResolveNext(s_runsToday, AgVal.makeFn { _args in
@@ -254,7 +254,7 @@ public struct AgentSchedulerView: View {
                                                                                 })()
                                                                                 ({ () -> AnyView in
                                                                                     if (v_justRan).isTruthy {
-                                                                                        return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                        return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                         .frame(width: 10)
                                                                                         .frame(height: 10))
                                                                                     }
@@ -786,10 +786,10 @@ public struct AgentSchedulerView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1254,11 +1254,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1779,10 +1779,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

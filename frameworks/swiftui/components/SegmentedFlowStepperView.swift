@@ -251,7 +251,7 @@ public struct SegmentedFlowStepperView: View {
                                                                             let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                                         return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                                                 let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                return AgVal.buildDict([.spread(v_c), .pair(.str("env"), v_env)])
+                                                                                                return AgVal.buildDict([.spread(v_c), .pair(AgVal.("env"), v_env)])
                                                                                             }); return .null })()
                                                                                     }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                                 HStack(alignment: .center, spacing: 0) {
@@ -296,7 +296,7 @@ public struct SegmentedFlowStepperView: View {
                                                                                     let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                                                 return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                                                         let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("region"), v_region)])
+                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(AgVal.("region"), v_region)])
                                                                                                     }); return .null })()
                                                                                             }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                                         HStack(alignment: .center, spacing: 0) {
@@ -339,7 +339,7 @@ public struct SegmentedFlowStepperView: View {
                                                                                     let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                                                 return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                                                         let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("model"), v_model)])
+                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(AgVal.("model"), v_model)])
                                                                                                     }); return .null })()
                                                                                             }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                                         HStack(alignment: .center, spacing: 0) {
@@ -395,7 +395,7 @@ public struct SegmentedFlowStepperView: View {
                                                                     let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                     return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                             let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("requireApproval"), v_v)])
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(AgVal.str("requireApproval"), v_v)])
                                                                         }); return .null })()
                                                                 }).call([.bool(_next)]) }
                                                         }
@@ -419,7 +419,7 @@ public struct SegmentedFlowStepperView: View {
                                                                     let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                     return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                             let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("sandboxNetwork"), v_v)])
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(AgVal.str("sandboxNetwork"), v_v)])
                                                                         }); return .null })()
                                                                 }).call([.bool(_next)]) }
                                                         }
@@ -443,7 +443,7 @@ public struct SegmentedFlowStepperView: View {
                                                                     let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                     return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                             let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("autoRollback"), v_v)])
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(AgVal.str("autoRollback"), v_v)])
                                                                         }); return .null })()
                                                                 }).call([.bool(_next)]) }
                                                         }
@@ -457,7 +457,7 @@ public struct SegmentedFlowStepperView: View {
                                                             Text("Hourly spend cap")
                                                             .font(.system(size: 11.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .medium))
                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                             .monospacedDigit()
@@ -475,7 +475,7 @@ public struct SegmentedFlowStepperView: View {
                                                                             let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                                         return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
                                                                                                 let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                return AgVal.buildDict([.spread(v_c), .pair(.str("spendCap"), v_cap)])
+                                                                                                return AgVal.buildDict([.spread(v_c), .pair(AgVal.str("spendCap"), v_cap)])
                                                                                             }); return .null })()
                                                                                     }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                                 HStack(alignment: .center, spacing: 0) {
@@ -572,7 +572,7 @@ public struct SegmentedFlowStepperView: View {
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                 ({ () -> AnyView in
                                                                     let _sub = VStack(alignment: .leading, spacing: 0) {
-                                                                        Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                                        Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                                         .font(.system(size: 11.5, weight: .medium))
                                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                                         .monospacedDigit()
@@ -708,7 +708,7 @@ public struct SegmentedFlowStepperView: View {
                                                             Text("Spend Cap")
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .medium))
                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                             .monospacedDigit()
@@ -1245,10 +1245,10 @@ public struct SegmentedFlowStepperView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1713,11 +1713,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2238,10 +2238,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -103,7 +103,7 @@ public struct AgentMemoryBankView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_item: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_item)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_item), .pair(.str("pinned"), ((v_item)["pinned"]).agNot)])) : (v_item))
+                        return ((AgVal.bool(((v_item)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_item), .pair(AgVal.str("pinned"), ((v_item)["pinned"]).agNot)])) : (v_item))
                     }])
                 }); return .null })()
             return AgVal.null
@@ -139,7 +139,7 @@ public struct AgentMemoryBankView: View {
             }
             let _db1: AgVal = s_forgottenStack
             let v_latest: AgVal = _db1[0]
-            let v_rest: AgVal = _db1.agSlice(.num(1))
+            let v_rest: AgVal = _db1.agSlice(AgVal.(1))
             _ = ({ () -> AgVal in s_forgottenStack = _agResolveNext(s_forgottenStack, v_rest); return .null })()
             _ = ({ () -> AgVal in s_memories = _agResolveNext(s_memories, AgVal.makeFn { _args in
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -923,10 +923,10 @@ public struct AgentMemoryBankView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1391,11 +1391,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1916,10 +1916,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -98,16 +98,16 @@ public struct FluidMorphModalView: View {
                             return v_card
                         }
                         if (AgVal.bool(((v_card)["status"]).agEq(AgVal.str("done")))).isTruthy {
-                            return AgVal.buildDict([.spread(v_card), .pair(.str("status"), AgVal.str("running")), .pair(.str("cost"), AgVal.num(((((v_card)["cost"]).agAdd(AgVal.num(0.14))).agInvoke("toFixed", [AgVal.num(2)])).doubleVal)), .pair(.str("agents"), ((v_card)["agents"]).agInvoke("map", [AgVal.makeFn { _args in
+                            return AgVal.buildDict([.spread(v_card), .pair(AgVal.str("status"), AgVal.str("running")), .pair(AgVal.str("cost"), AgVal.num(((((v_card)["cost"]).agAdd(AgVal.num(0.14))).agInvoke("toFixed", [AgVal.num(2)])).doubleVal)), .pair(AgVal.str("agents"), ((v_card)["agents"]).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                 let v_idx: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
-                                return ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("status"), AgVal.str("running")), .pair(.str("role"), AgVal.str("Re-running verification specs..."))])) : (v_a))
-                            }])), .pair(.str("actionLabel"), AgVal.str("Mark passed"))])
+                                return ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(AgVal.str("status"), AgVal.str("running")), .pair(AgVal.str("role"), AgVal.str("Re-running verification specs..."))])) : (v_a))
+                            }])), .pair(AgVal.str("actionLabel"), AgVal.str("Mark passed"))])
                         }
-                        return AgVal.buildDict([.spread(v_card), .pair(.str("status"), AgVal.str("done")), .pair(.str("agents"), ((v_card)["agents"]).agInvoke("map", [AgVal.makeFn { _args in
+                        return AgVal.buildDict([.spread(v_card), .pair(AgVal.str("status"), AgVal.str("done")), .pair(AgVal.str("agents"), ((v_card)["agents"]).agInvoke("map", [AgVal.makeFn { _args in
                             let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                            return AgVal.buildDict([.spread(v_a), .pair(.str("status"), AgVal.str("done"))])
-                        }])), .pair(.str("actionLabel"), AgVal.str("Re-run suite"))])
+                            return AgVal.buildDict([.spread(v_a), .pair(AgVal.str("status"), AgVal.str("done"))])
+                        }])), .pair(AgVal.str("actionLabel"), AgVal.str("Re-run suite"))])
                     }])
                 }); return .null })()
             return AgVal.null
@@ -250,13 +250,13 @@ public struct FluidMorphModalView: View {
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 8) {
                                                                         HStack(alignment: .center, spacing: 0) {
-                                                                            FluidMorphModalView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
+                                                                            FluidMorphModalView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
                                                                         }
                                                                         .frame(width: 20)
                                                                         .frame(height: 20)
                                                                         Spacer(minLength: 8)
                                                                         VStack(alignment: .leading, spacing: 0) {
-                                                                            _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                            _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                             }
                                                                         }
@@ -289,7 +289,7 @@ public struct FluidMorphModalView: View {
                                                                 _AgToolBadgeClusterView(tools: ((v_card)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
                                                                 Spacer(minLength: 0)
                                                                 HStack(alignment: .center, spacing: 4) {
-                                                                    Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: .num(2)))
+                                                                    Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: AgVal.num(2)))
                                                                     .font(.system(size: 11, weight: .regular))
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                     .monospacedDigit()
@@ -338,7 +338,7 @@ public struct FluidMorphModalView: View {
                                                                     ({ () -> AnyView in
                                                                         let _sub = HStack(alignment: .top, spacing: 10) {
                                                                             HStack(alignment: .center, spacing: 0) {
-                                                                                FluidMorphModalView._agRenderDynamicTag((v_selectedCard)["Icon"], props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-4 w-4"))]), size: 16, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
+                                                                                FluidMorphModalView._agRenderDynamicTag((v_selectedCard)["Icon"], props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-4 w-4"))]), size: 16, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
                                                                             }
                                                                             .frame(width: 20)
                                                                             .frame(height: 20)
@@ -353,7 +353,7 @@ public struct FluidMorphModalView: View {
                                                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                                                         }
                                                                                         VStack(alignment: .leading, spacing: 0) {
-                                                                                            _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                            _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                                             }
                                                                                         }
@@ -411,7 +411,7 @@ public struct FluidMorphModalView: View {
                                                                                                 return AnyView(_sub)
                                                                                             })()
                                                                                             Spacer(minLength: 12)
-                                                                                            _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                            _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
                                                                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                                             }
                                                                                         }
@@ -434,7 +434,7 @@ public struct FluidMorphModalView: View {
                                                                                     .frame(width: 1)
                                                                                     .frame(height: 12)
                                                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                                                                                    Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: .num(2)))
+                                                                                    Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: AgVal.num(2)))
                                                                                     .font(.system(size: 12, weight: .medium))
                                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                                                     .monospacedDigit()
@@ -939,10 +939,10 @@ public struct FluidMorphModalView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1407,11 +1407,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1932,10 +1932,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -271,10 +271,13 @@ public struct AgentSubtaskQueueView: View {
                                 ({ () -> AnyView in
                                     let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
                                     let v_root: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_root), .pair(.str("depth"), AgVal.num(0)), .pair(.str("step"), s_step), .pair(.str("isPlaying"), s_isPlaying), .pair(.str("manualDone"), s_manualDone), .pair(.str("collapsed"), s_collapsed), .pair(.str("onToggleDone"), v_handleToggleDone), .pair(.str("onToggleCollapse"), v_handleToggleCollapse)])))
-                                    }
-                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)))
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(AgVal.("node"), v_root), .pair(AgVal.("depth"), AgVal.num(0)), .pair(AgVal.("step"), s_step), .pair(AgVal.("isPlaying"), s_isPlaying), .pair(AgVal.("manualDone"), s_manualDone), .pair(AgVal.("collapsed"), s_collapsed), .pair(AgVal.("onToggleDone"), v_handleToggleDone), .pair(AgVal.("onToggleCollapse"), v_handleToggleCollapse)])))
+                                        }
+                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                        return AnyView(_sub)
+                                    })())
                                 })()
                             }
                         }
@@ -483,7 +486,7 @@ public struct AgentSubtaskQueueView: View {
                                         ({ () -> AnyView in
                                             let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
                                             let v_child: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                            return AnyView(AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_child), .pair(.str("depth"), (v_depth).agAdd(AgVal.num(1))), .pair(.str("step"), v_step), .pair(.str("isPlaying"), v_isPlaying), .pair(.str("manualDone"), v_manualDone), .pair(.str("collapsed"), v_collapsed), .pair(.str("onToggleDone"), v_onToggleDone), .pair(.str("onToggleCollapse"), v_onToggleCollapse)]))))
+                                            return AnyView(AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(AgVal.("node"), v_child), .pair(AgVal.("depth"), (v_depth).agAdd(AgVal.num(1))), .pair(AgVal.("step"), v_step), .pair(AgVal.("isPlaying"), v_isPlaying), .pair(AgVal.("manualDone"), v_manualDone), .pair(AgVal.("collapsed"), v_collapsed), .pair(AgVal.("onToggleDone"), v_onToggleDone), .pair(AgVal.("onToggleCollapse"), v_onToggleCollapse)]))))
                                         })()
                                     }
                                 }
@@ -899,10 +902,10 @@ public struct AgentSubtaskQueueView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1367,11 +1370,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1892,10 +1895,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -462,7 +462,7 @@ public struct AgentLanesView: View {
                                                                                                 })()
                                                                                                 ({ () -> AnyView in
                                                                                                     if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                                                                                                        return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                                                                         .frame(width: 10)
                                                                                                         .frame(height: 10)
                                                                                                         .fixedSize(horizontal: true, vertical: false))
@@ -669,7 +669,7 @@ public struct AgentLanesView: View {
                                                                                     .font(.system(size: 11, weight: .regular))
                                                                                     .monospacedDigit()
                                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                                    Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: .num(2)))
+                                                                                    Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: AgVal.num(2)))
                                                                                     .font(.system(size: 11, weight: .regular))
                                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                     .monospacedDigit()
@@ -736,9 +736,9 @@ public struct AgentLanesView: View {
                                                                                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                                                                                 let v_l: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                return ((AgVal.bool(!((v_l)["id"]).agEq(((s_selected)["lane"])["id"]))).isTruthy ? (v_l) : (AgVal.buildDict([.spread(v_l), .pair(.str("tasks"), ((v_l)["tasks"]).agInvoke("map", [AgVal.makeFn { _args in
+                                                                                                return ((AgVal.bool(!((v_l)["id"]).agEq(((s_selected)["lane"])["id"]))).isTruthy ? (v_l) : (AgVal.buildDict([.spread(v_l), .pair(AgVal.str("tasks"), ((v_l)["tasks"]).agInvoke("map", [AgVal.makeFn { _args in
                                                                                                     let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                                    return ((AgVal.bool(((v_t)["id"]).agEq(((s_selected)["task"])["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_t), .pair(.str("status"), AgVal.str("done")), .pair(.str("ask"), AgVal.null), .pair(.str("summary"), AgVal.str("Approved and verified with zero downtime."))])) : (v_t))
+                                                                                                    return ((AgVal.bool(((v_t)["id"]).agEq(((s_selected)["task"])["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_t), .pair(AgVal.str("status"), AgVal.str("done")), .pair(AgVal.str("ask"), AgVal.null), .pair(AgVal.str("summary"), AgVal.str("Approved and verified with zero downtime."))])) : (v_t))
                                                                                                 }]))])))
                                                                                             }])
                                                                                         }); return .null })()
@@ -1189,10 +1189,10 @@ public struct AgentLanesView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1657,11 +1657,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2182,10 +2182,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

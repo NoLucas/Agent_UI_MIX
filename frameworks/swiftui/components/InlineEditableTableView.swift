@@ -167,7 +167,7 @@ public struct InlineEditableTableView: View {
                         let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                         return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                             let v_r: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                            return ((AgVal.bool(((v_r)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_r), .pair(.str("title"), v_trimmed)])) : (v_r))
+                            return ((AgVal.bool(((v_r)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_r), .pair(AgVal.str("title"), v_trimmed)])) : (v_r))
                         }])
                     }); return .null })()
             }
@@ -185,7 +185,7 @@ public struct InlineEditableTableView: View {
                         }
                         let v_idx: AgVal = (InlineEditableTableView.m_STATUS_CYCLE).agInvoke("indexOf", [(v_r)["status"]])
                         let v_nextStatus: AgVal = (InlineEditableTableView.m_STATUS_CYCLE)[((v_idx).agAdd(AgVal.num(1))).agMod((InlineEditableTableView.m_STATUS_CYCLE)["length"])]
-                        return AgVal.buildDict([.spread(v_r), .pair(.str("status"), v_nextStatus)])
+                        return AgVal.buildDict([.spread(v_r), .pair(AgVal.str("status"), v_nextStatus)])
                     }])
                 }); return .null })()
             return AgVal.null
@@ -197,7 +197,7 @@ public struct InlineEditableTableView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_r: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_r)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_r), .pair(.str("priority"), v_priority)])) : (v_r))
+                        return ((AgVal.bool(((v_r)["id"]).agEq(v_id))).isTruthy ? (AgVal.buildDict([.spread(v_r), .pair(AgVal.("priority"), v_priority)])) : (v_r))
                     }])
                 }); return .null })()
             _ = ({ () -> AgVal in s_openPriorityRowId = _agResolveNext(s_openPriorityRowId, AgVal.null); return .null })()
@@ -354,7 +354,7 @@ public struct InlineEditableTableView: View {
                                                             let _sub = VStack(alignment: .leading, spacing: 0) {
                                                                 ({ () -> AnyView in
                                                                     if (v_isEditing).isTruthy {
-                                                                        return AnyView(TextField((.str("")).strVal, text: Binding<String>(
+                                                                        return AnyView(TextField((AgVal.str("")).strVal, text: Binding<String>(
                                                                         get: { (s_draftTitle).strVal },
                                                                         set: { _nv in
                                                                             _ = (AgVal.makeFn { _args in
@@ -414,7 +414,7 @@ public struct InlineEditableTableView: View {
                                                                         ({ () -> AnyView in
                                                                             let _sub = Button(action: {  }) {
                                                                                 HStack(alignment: .center, spacing: 6) {
-                                                                                    InlineEditableTableView._agRenderDynamicTag(v_PIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_pMeta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
+                                                                                    InlineEditableTableView._agRenderDynamicTag(v_PIcon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_pMeta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
                                                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                                         InlineEditableTableView._agRenderVal((v_pMeta)["label"])
                                                                                         .font(.system(size: 11.5, weight: .regular))
@@ -427,7 +427,7 @@ public struct InlineEditableTableView: View {
                                                                             return AnyView(_sub)
                                                                         })()
                                                                     }
-                                                                    InlineEditableTableView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("start")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
+                                                                    InlineEditableTableView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(AgVal.("align"), AgVal.str("start")), .pair(AgVal.("children"), AgVal.makeView { AnyView(Group {
                                                                             ({ () -> AnyView in
                                                                                 let _sub = HStack(alignment: .center, spacing: 0) {
                                                                                     Text("Set priority")
@@ -461,7 +461,7 @@ public struct InlineEditableTableView: View {
                                                                                                     HStack(alignment: .center, spacing: 0) {
                                                                                                         ({ () -> AnyView in
                                                                                                             let _sub = HStack(alignment: .center, spacing: 8) {
-                                                                                                                InlineEditableTableView._agRenderDynamicTag(v_LevelIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_meta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
+                                                                                                                InlineEditableTableView._agRenderDynamicTag(v_LevelIcon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_meta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
                                                                                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                                                                     VStack(alignment: .leading, spacing: 0) {
                                                                                                                         InlineEditableTableView._agRenderVal((v_meta)["label"])
@@ -514,7 +514,7 @@ public struct InlineEditableTableView: View {
                                                             .help((AgVal.str("Click to cycle status")).strVal)
                                                         }
                                                         VStack(alignment: .trailing, spacing: 0) {
-                                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: .num(2)))
+                                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: AgVal.num(2)))
                                                             .font(.system(size: 11.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                             .monospacedDigit()
@@ -576,7 +576,7 @@ public struct InlineEditableTableView: View {
                                 Text("Visible spend")
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: .num(2)))
+                                Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: AgVal.num(2)))
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
@@ -1026,10 +1026,10 @@ public struct InlineEditableTableView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(.str(head), fallback: .clear)
+            return _agColorFromVal(AgVal.(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(.str(firstTok), fallback: .clear)
+        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1494,11 +1494,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (.bool(let a), .bool(let b)): return a == b
-        case (.num(let a), .num(let b)): return a == b
-        case (.str(let a), .str(let b)): return a == b
-        case (.arr(let a), .arr(let b)): return a == b
-        case (.dict(let a), .dict(let b)): return a == b
+        case (AgVal.(let a), .bool(let b)): return a == b
+        case (AgVal.(let a), .num(let b)): return a == b
+        case (AgVal.(let a), .str(let b)): return a == b
+        case (AgVal.(let a), .arr(let b)): return a == b
+        case (AgVal.(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2019,10 +2019,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(.str(ns.substring(from: last)))
+                    parts.append(AgVal.(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }
