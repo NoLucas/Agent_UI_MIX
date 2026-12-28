@@ -166,7 +166,7 @@ public struct AgentToolInspectorView: View {
                         Spacer(minLength: 8)
                         ({ () -> AnyView in
                             let _sub = HStack(alignment: .center, spacing: 8) {
-                                _AgStatusPillView(status: (((v_isReplaying).isTruthy ? (AgVal.str("running")) : (AgVal.str("done")))).strVal, interactive: (AgVal.bool(false)).isTruthy) {
+                                _AgStatusPillView(status: (((v_isReplaying).isTruthy ? (AgVal.str("running")) : (AgVal.str("done")))).strVal, interactive: (.bool(false)).isTruthy) {
                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                 }
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -796,10 +796,10 @@ public struct AgentToolInspectorView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1264,11 +1264,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1789,10 +1789,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

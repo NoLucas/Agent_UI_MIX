@@ -105,7 +105,7 @@ public struct DistributionDonutCardView: View {
                 let v_targetOffset: AgVal = (DistributionDonutCardView.m_CIRCUMFERENCE).agSub(v_arcLength)
                 let v_innerR: AgVal = (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(1))
                 let v_outerR: AgVal = ((DistributionDonutCardView.m_RADIUS).agAdd((DistributionDonutCardView.m_STROKE_ACTIVE).agDiv(AgVal.num(2)))).agAdd(AgVal.num(2))
-                return AgVal.buildDict([.spread(v_slice), .pair(AgVal.("index"), v_index), .pair(AgVal.("startAngle"), v_startAngle), .pair(AgVal.("targetOffset"), v_targetOffset), .pair(AgVal.str("sepX1"), (DistributionDonutCardView.m_CENTER).agAdd((v_innerR).agMul(AgVal.mathCall("cos", [v_rad])))), .pair(AgVal.str("sepY1"), (DistributionDonutCardView.m_CENTER).agAdd((v_innerR).agMul(AgVal.mathCall("sin", [v_rad])))), .pair(AgVal.str("sepX2"), (DistributionDonutCardView.m_CENTER).agAdd((v_outerR).agMul(AgVal.mathCall("cos", [v_rad])))), .pair(AgVal.str("sepY2"), (DistributionDonutCardView.m_CENTER).agAdd((v_outerR).agMul(AgVal.mathCall("sin", [v_rad]))))])
+                return AgVal.buildDict([.spread(v_slice), .pair(.str("index"), v_index), .pair(.str("startAngle"), v_startAngle), .pair(.str("targetOffset"), v_targetOffset), .pair(.str("sepX1"), (DistributionDonutCardView.m_CENTER).agAdd((v_innerR).agMul(AgVal.mathCall("cos", [v_rad])))), .pair(.str("sepY1"), (DistributionDonutCardView.m_CENTER).agAdd((v_innerR).agMul(AgVal.mathCall("sin", [v_rad])))), .pair(.str("sepX2"), (DistributionDonutCardView.m_CENTER).agAdd((v_outerR).agMul(AgVal.mathCall("cos", [v_rad])))), .pair(.str("sepY2"), (DistributionDonutCardView.m_CENTER).agAdd((v_outerR).agMul(AgVal.mathCall("sin", [v_rad]))))])
             }])
         }).call([])
         return ["class\u{004E}ame": v_clsName, "activeId": v_activeId, "activeSlice": v_activeSlice, "segments": v_segments]
@@ -157,7 +157,7 @@ public struct DistributionDonutCardView: View {
                                         let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                         let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                         var _grads: [String: AgSvgFill] = [:]
-                                        DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: AgVal.num(1), strokeW: DistributionDonutCardView.m_STROKE_BASE, dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                        DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: DistributionDonutCardView.m_STROKE_BASE, dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                                         for (_si1, _se2) in (v_segments).agItems.enumerated() {
                                             let _sa3: [AgVal] = [_se2, .num(Double(_si1))]
                                             let v_seg: AgVal = (0 < _sa3.count ? _sa3[0] : AgVal.null)
@@ -165,17 +165,17 @@ public struct DistributionDonutCardView: View {
                                             let v_isDimmed: AgVal = (AgVal.bool(!(v_activeId).agEq(AgVal.null))).agAnd((v_isActive).agNot)
                                             let _db4: AgVal = AgVal.num(0)
                                             let v_delay: AgVal = _db4["delay"]
-                                            DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: (v_seg)["color"], strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: DistributionDonutCardView.m_CIRCUMFERENCE, dashOff: AgVal.num(0), cap: AgVal.str("butt"), opacity: AgVal.num(1), grads: _grads)
+                                            DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_seg)["color"], strokeOp: .num(1), strokeW: .num(1.5), dash: DistributionDonutCardView.m_CIRCUMFERENCE, dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
                                         }
                                         do {
                                             var _gCtx5 = _ctx
                                             for (_si6, _se7) in (v_segments).agItems.enumerated() {
                                                 let _sa8: [AgVal] = [_se7, .num(Double(_si6))]
                                                 let v_seg: AgVal = (0 < _sa8.count ? _sa8[0] : AgVal.null)
-                                                DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agLinePath((v_seg)["sepX1"], (v_seg)["sepY1"], (v_seg)["sepX2"], (v_seg)["sepY2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--surface)"), strokeOp: AgVal.num(1), strokeW: AgVal.num(2.75), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("butt"), opacity: AgVal.num(1), grads: _grads)
+                                                DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agLinePath((v_seg)["sepX1"], (v_seg)["sepY1"], (v_seg)["sepX2"], (v_seg)["sepY2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.num(2.75), dash: .str(""), dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
                                             }
-                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_INNER_KNOCKOUT_R, DistributionDonutCardView.m_INNER_KNOCKOUT_R, _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: AgVal.num(1), strokeW: AgVal.num(0.75), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_INNER_KNOCKOUT_R, DistributionDonutCardView.m_INNER_KNOCKOUT_R, _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: AgVal.num(0.75), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                                         }
                                     }
                                     .frame(width: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat), height: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat))
@@ -774,10 +774,10 @@ public struct DistributionDonutCardView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1242,11 +1242,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1767,10 +1767,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

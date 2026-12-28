@@ -182,7 +182,7 @@ public struct AgentSandboxView: View {
         let v_appendLog: AgVal = AgVal.makeFn { _args in
             let v_tag: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
             let v_text: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
-            let v_id: AgVal = ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(AgVal.(1)); return _old })()
+            let v_id: AgVal = ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(.num(1)); return _old })()
             let v_ts: AgVal = (AgentSandboxView.m_formatLogTs).call([r_uptimeRef.current, ((v_id).agMul(AgVal.num(29))).agMod(AgVal.num(97))])
             _ = ({ () -> AgVal in s_logs = _agResolveNext(s_logs, AgVal.makeFn { _args in
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -222,7 +222,7 @@ public struct AgentSandboxView: View {
                     _ = ({ () -> AgVal in s_uptimeSec = _agResolveNext(s_uptimeSec, AgVal.num(0)); return .null })()
                     _ = ({ () -> AgVal in s_cpuPct = _agResolveNext(s_cpuPct, AgVal.num(29)); return .null })()
                     _ = ({ () -> AgVal in s_ramMb = _agResolveNext(s_ramMb, AgVal.num(204)); return .null })()
-                    _ = ({ () -> AgVal in s_logs = _agResolveNext(s_logs, AgVal.arr([AgVal.dict(["id": ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(AgVal.(1)); return _old })(), "ts": AgVal.str("00:00.08"), "tag": AgVal.str("sys"), "text": AgVal.str("microVM snapshot sbx-9f4a2 booted cleanly (overlayfs)")]), AgVal.dict(["id": ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(AgVal.(1)); return _old })(), "ts": AgVal.str("00:00.24"), "tag": AgVal.str("net"), "text": ((AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy ? (AgVal.str("egress locked · all outbound sockets dropped")) : (AgVal.str("egress allowlisted · " + ((AgentSandboxView.m_ALLOWLIST_HOSTS).agInvoke("join", [AgVal.str(", ")])).strVal)))])])); return .null })()
+                    _ = ({ () -> AgVal in s_logs = _agResolveNext(s_logs, AgVal.arr([AgVal.dict(["id": ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(.num(1)); return _old })(), "ts": AgVal.str("00:00.08"), "tag": AgVal.str("sys"), "text": AgVal.str("microVM snapshot sbx-9f4a2 booted cleanly (overlayfs)")]), AgVal.dict(["id": ({ () -> AgVal in let _old = r_nextLogId.current; r_nextLogId.current = (r_nextLogId.current).agAdd(.num(1)); return _old })(), "ts": AgVal.str("00:00.24"), "tag": AgVal.str("net"), "text": ((AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy ? (AgVal.str("egress locked · all outbound sockets dropped")) : (AgVal.str("egress allowlisted · " + ((AgentSandboxView.m_ALLOWLIST_HOSTS).agInvoke("join", [AgVal.str(", ")])).strVal)))])])); return .null })()
                     r_restartTimerRef.current = AgVal.null
                     return AgVal.null
                 }).call([]) }
@@ -270,7 +270,7 @@ public struct AgentSandboxView: View {
                                     Text("Agent Sandbox")
                                     .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
-                                    _AgStatusPillView(status: (((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("running")) : (AgVal.str("stopped")))).strVal, interactive: (AgVal.bool(false)).isTruthy) {
+                                    _AgStatusPillView(status: (((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("running")) : (AgVal.str("stopped")))).strVal, interactive: (.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
                                 }
@@ -393,7 +393,7 @@ public struct AgentSandboxView: View {
                                         return AnyView(_sub)
                                     })()
                                 }
-                                AgentSandboxView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(AgVal.("align"), AgVal.str("end")), .pair(AgVal.("children"), AgVal.makeView { AnyView(Group {
+                                AgentSandboxView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                         Text("Sandbox Network Policy")
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -1259,10 +1259,10 @@ public struct AgentSandboxView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1727,11 +1727,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2252,10 +2252,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

@@ -78,10 +78,10 @@ public struct AgentFleetView: View {
                             return v_r
                         }
                         if (AgVal.bool(((v_r)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                            return AgVal.buildDict([.spread(v_r), .pair(AgVal.str("status"), AgVal.str("stopped"))])
+                            return AgVal.buildDict([.spread(v_r), .pair(.str("status"), AgVal.str("stopped"))])
                         }
                         if ((AgVal.bool(((v_r)["status"]).agEq(AgVal.str("stopped")))).agOr(AgVal.bool(((v_r)["status"]).agEq(AgVal.str("needs-you"))))).isTruthy {
-                            return AgVal.buildDict([.spread(v_r), .pair(AgVal.str("status"), AgVal.str("running"))])
+                            return AgVal.buildDict([.spread(v_r), .pair(.str("status"), AgVal.str("running"))])
                         }
                         return v_r
                     }])
@@ -123,7 +123,7 @@ public struct AgentFleetView: View {
                                         .font(.system(size: 11.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Text(AgentFleetView._agFormatCurrency(v_totalSpend, decimals: AgVal.num(2)))
+                                        Text(AgentFleetView._agFormatCurrency(v_totalSpend, decimals: .num(2)))
                                         .font(.system(size: 11.5, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .monospacedDigit()
@@ -220,7 +220,7 @@ public struct AgentFleetView: View {
                                                             .font(.system(size: 11, weight: .regular))
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            Text(AgentFleetView._agFormatCurrency((v_run)["cost"], decimals: AgVal.num(2)))
+                                                            Text(AgentFleetView._agFormatCurrency((v_run)["cost"], decimals: .num(2)))
                                                             .font(.system(size: 11, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                             .monospacedDigit()
@@ -256,7 +256,7 @@ public struct AgentFleetView: View {
                                             Spacer(minLength: 12)
                                             ({ () -> AnyView in
                                                 let _sub = HStack(alignment: .center, spacing: 8) {
-                                                    _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
+                                                    _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
                                                     ({ () -> AnyView in
@@ -704,10 +704,10 @@ public struct AgentFleetView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1172,11 +1172,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1697,10 +1697,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

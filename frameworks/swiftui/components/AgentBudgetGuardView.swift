@@ -186,7 +186,7 @@ public struct AgentBudgetGuardView: View {
                                     ({ () -> AnyView in
                                         let _sub = HStack(alignment: .firstTextBaseline, spacing: 6) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Text(AgentBudgetGuardView._agFormatCurrency(s_spend, decimals: AgVal.num(2)))
+                                                Text(AgentBudgetGuardView._agFormatCurrency(s_spend, decimals: .num(2)))
                                                 .font(.system(size: 22, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .monospacedDigit()
@@ -243,7 +243,7 @@ public struct AgentBudgetGuardView: View {
                                         let _sub = HStack(alignment: .center, spacing: 4) {
                                             AgLucideIcon(paths: AgentBudgetGuardView._agIcons["Flame"] ?? [], size: 12, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
                                             .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("h-3 w-3 transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-amber-500")))])).strVal, cornerRadius: 0))
-                                            Text(AgentBudgetGuardView._agFormatCurrency(v_burnRatePerHour, decimals: AgVal.num(2)))
+                                            Text(AgentBudgetGuardView._agFormatCurrency(v_burnRatePerHour, decimals: .num(2)))
                                             .font(.system(size: 13.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             .monospacedDigit()
@@ -256,7 +256,7 @@ public struct AgentBudgetGuardView: View {
                                         return AnyView(_sub)
                                     })()
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Text(AgentBudgetGuardView._agFormatCurrency(v_remainingUsd, decimals: AgVal.num(2)))
+                                        Text(AgentBudgetGuardView._agFormatCurrency(v_remainingUsd, decimals: .num(2)))
                                         .font(.system(size: 11, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .monospacedDigit()
@@ -314,7 +314,7 @@ public struct AgentBudgetGuardView: View {
                                 })()
                                 .position(
                                 x: AgentBudgetGuardView._agResolveCoord(AgVal.str(((AgentBudgetGuardView.m_WARNING_THRESHOLD).agMul(AgVal.num(100))).strVal + "%"), span: _pGeo.size.width),
-                                y: AgentBudgetGuardView._agResolveCoord(AgVal.str("0"), span: _pGeo.size.height)
+                                y: AgentBudgetGuardView._agResolveCoord(.str("0"), span: _pGeo.size.height)
                                 )
                             }
                         }
@@ -891,10 +891,10 @@ public struct AgentBudgetGuardView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1359,11 +1359,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1884,10 +1884,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

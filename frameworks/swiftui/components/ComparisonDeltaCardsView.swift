@@ -149,7 +149,7 @@ public struct ComparisonDeltaCardsView: View {
                                                 let _sub = HStack(alignment: .center, spacing: 8) {
                                                     ({ () -> AnyView in
                                                         let _sub = HStack(alignment: .center, spacing: 6) {
-                                                            ComparisonDeltaCardsView._agRenderDynamicTag(v_MetricIcon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)]"))]), size: 14, color: AgentUI.ColorToken.fgSubtle, iconMap: ComparisonDeltaCardsView._agIcons)
+                                                            ComparisonDeltaCardsView._agRenderDynamicTag(v_MetricIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)]"))]), size: 14, color: AgentUI.ColorToken.fgSubtle, iconMap: ComparisonDeltaCardsView._agIcons)
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 ComparisonDeltaCardsView._agRenderVal((v_metric)["label"])
                                                                 .font(.system(size: 11.5, weight: .medium))
@@ -205,7 +205,7 @@ public struct ComparisonDeltaCardsView: View {
                                                         let _sub = VStack(alignment: .leading, spacing: 0) {
                                                             ({ () -> AnyView in
                                                                 if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
-                                                                    return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: AgVal.num(2)))
+                                                                    return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: .num(2)))
                                                                     .font(.system(size: 22, weight: .semibold))
                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                                     .monospacedDigit()
@@ -281,7 +281,7 @@ public struct ComparisonDeltaCardsView: View {
                                                         .allowsHitTesting(false)
                                                         .position(
                                                         x: ComparisonDeltaCardsView._agResolveCoord(AgVal.str((AgVal.mathCall("round", [((v_snap)["priorBar"]).agMul(AgVal.num(100))])).strVal + "%"), span: _pGeo.size.width),
-                                                        y: ComparisonDeltaCardsView._agResolveCoord(AgVal.str("-2"), span: _pGeo.size.height)
+                                                        y: ComparisonDeltaCardsView._agResolveCoord(.str("-2"), span: _pGeo.size.height)
                                                         )
                                                     }
                                                 }
@@ -781,10 +781,10 @@ public struct ComparisonDeltaCardsView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1249,11 +1249,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1774,10 +1774,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

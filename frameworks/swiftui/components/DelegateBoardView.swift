@@ -226,14 +226,14 @@ public struct DelegateBoardView: View {
                                 }
                                 if (AgVal.bool(((v_a)["id"]).agEq(v_targetAgentId))).isTruthy {
                                     if (((v_a)["activeTask"]).agNot).isTruthy {
-                                        return AgVal.buildDict([.spread(v_a), .pair(AgVal.str("activeTask"), v_task), .pair(AgVal.str("activeRemainingMin"), (v_task)["estimatedMin"]), .pair(AgVal.str("queuedTasks"), v_nextQueued)])
+                                        return AgVal.buildDict([.spread(v_a), .pair(.str("activeTask"), v_task), .pair(.str("activeRemainingMin"), (v_task)["estimatedMin"]), .pair(.str("queuedTasks"), v_nextQueued)])
                                     }
-                                    return AgVal.buildDict([.spread(v_a), .pair(AgVal.str("queuedTasks"), AgVal.buildArr([.spread((v_nextQueued).agInvoke("filter", [AgVal.makeFn { _args in
+                                    return AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), AgVal.buildArr([.spread((v_nextQueued).agInvoke("filter", [AgVal.makeFn { _args in
                                         let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                         return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
                                     }])), .single(v_task)]))])
                                 }
-                                return ((AgVal.bool(!(v_nextQueued).agEq((v_a)["queuedTasks"]))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(AgVal.str("queuedTasks"), v_nextQueued)])) : (v_a))
+                                return ((AgVal.bool(!(v_nextQueued).agEq((v_a)["queuedTasks"]))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), v_nextQueued)])) : (v_a))
                             }])
                         }); return .null })()
                 }
@@ -258,7 +258,7 @@ public struct DelegateBoardView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return ((AgVal.bool(((v_a)["id"]).agEq(v_agentId))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(AgVal.str("queuedTasks"), ((v_a)["queuedTasks"]).agInvoke("filter", [AgVal.makeFn { _args in
+                                return ((AgVal.bool(((v_a)["id"]).agEq(v_agentId))).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), ((v_a)["queuedTasks"]).agInvoke("filter", [AgVal.makeFn { _args in
                                     let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                     return AgVal.bool(!((v_t)["id"]).agEq(v_taskId))
                                 }]))])) : (v_a))
@@ -291,7 +291,7 @@ public struct DelegateBoardView: View {
                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                             return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                                 let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return ((AgVal.bool(!((v_a)["id"]).agEq((v_target)["id"]))).isTruthy ? (v_a) : (((((v_a)["activeTask"]).agNot).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(AgVal.str("activeTask"), v_task), .pair(AgVal.str("activeRemainingMin"), (v_task)["estimatedMin"])])) : (AgVal.buildDict([.spread(v_a), .pair(AgVal.str("queuedTasks"), AgVal.buildArr([.spread((v_a)["queuedTasks"]), .single(v_task)]))])))))
+                                return ((AgVal.bool(!((v_a)["id"]).agEq((v_target)["id"]))).isTruthy ? (v_a) : (((((v_a)["activeTask"]).agNot).isTruthy ? (AgVal.buildDict([.spread(v_a), .pair(.str("activeTask"), v_task), .pair(.str("activeRemainingMin"), (v_task)["estimatedMin"])])) : (AgVal.buildDict([.spread(v_a), .pair(.str("queuedTasks"), AgVal.buildArr([.spread((v_a)["queuedTasks"]), .single(v_task)]))])))))
                             }])
                         }); return .null })()
                 } else {
@@ -508,12 +508,12 @@ public struct DelegateBoardView: View {
                                                                 ({ () -> AnyView in
                                                                     let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                                                     let v_task: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                                    return AnyView(AnyView(sub_DraggableTaskItem(AgVal.buildDict([.pair(AgVal.("task"), v_task), .pair(AgVal.("formatCost"), v_formatCost), .pair(AgVal.("agents"), v_agents), .pair(AgVal.("quickOpen"), AgVal.bool((s_quickAssignTaskId).agEq((v_task)["id"]))), .pair(AgVal.("onToggleQuick"), AgVal.makeFn { _args in
+                                                                    return AnyView(AnyView(sub_DraggableTaskItem(AgVal.buildDict([.pair(.str("task"), v_task), .pair(.str("formatCost"), v_formatCost), .pair(.str("agents"), v_agents), .pair(.str("quickOpen"), AgVal.bool((s_quickAssignTaskId).agEq((v_task)["id"]))), .pair(.str("onToggleQuick"), AgVal.makeFn { _args in
                                                                         return ({ () -> AgVal in s_quickAssignTaskId = _agResolveNext(s_quickAssignTaskId, AgVal.makeFn { _args in
                                                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                                 return ((AgVal.bool((v_prev).agEq((v_task)["id"]))).isTruthy ? (AgVal.null) : ((v_task)["id"]))
                                                                             }); return .null })()
-                                                                    }), .pair(AgVal.("onQuickAssign"), AgVal.makeFn { _args in
+                                                                    }), .pair(.str("onQuickAssign"), AgVal.makeFn { _args in
                                                                         let v_agentId: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                         _ = (v_effectiveAssignTask).call([(v_task)["id"], v_agentId])
                                                                         _ = ({ () -> AgVal in s_quickAssignTaskId = _agResolveNext(s_quickAssignTaskId, AgVal.null); return .null })()
@@ -586,21 +586,18 @@ public struct DelegateBoardView: View {
                                                 .font(.system(size: 11.5, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                 Spacer(minLength: 0)
-                                                ({ () -> AnyView in
-                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        Text(DelegateBoardView._agFormatCurrency(v_totalQueueCost, decimals: AgVal.num(2)))
-                                                        .font(.system(size: 11.5, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        .monospacedDigit()
-                                                        .contentTransition(.numericText())
-                                                        .animation(AgentUI.Motion.snappy, value: (v_totalQueueCost).doubleVal)
-                                                        Text("in queues")
-                                                        .font(.system(size: 11.5, weight: .regular))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    return AnyView(_sub)
-                                                })()
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    Text(DelegateBoardView._agFormatCurrency(v_totalQueueCost, decimals: .num(2)))
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .monospacedDigit()
+                                                    .contentTransition(.numericText())
+                                                    .animation(AgentUI.Motion.snappy, value: (v_totalQueueCost).doubleVal)
+                                                    Text("in queues")
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .monospacedDigit()
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
                                             }
                                             .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
@@ -612,7 +609,7 @@ public struct DelegateBoardView: View {
                                                     ({ () -> AnyView in
                                                         let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
                                                         let v_agent: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                                        return AnyView(AnyView(sub_DroppableAgentCard(AgVal.buildDict([.pair(AgVal.("agent"), v_agent), .pair(AgVal.("draggingTask"), (s_activeDrag)["task"]), .pair(AgVal.("draggingSourceAgentId"), ((s_activeDrag)["sourceAgentId"]).agCoal(AgVal.null)), .pair(AgVal.("isActiveDropTarget"), AgVal.bool((s_overZoneId).agEq((v_agent)["id"]))), .pair(AgVal.("now"), v_now), .pair(AgVal.("formatCost"), v_formatCost), .pair(AgVal.("onUnassignTask"), v_effectiveUnassignTask)]))))
+                                                        return AnyView(AnyView(sub_DroppableAgentCard(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("draggingTask"), (s_activeDrag)["task"]), .pair(.str("draggingSourceAgentId"), ((s_activeDrag)["sourceAgentId"]).agCoal(AgVal.null)), .pair(.str("isActiveDropTarget"), AgVal.bool((s_overZoneId).agEq((v_agent)["id"]))), .pair(.str("now"), v_now), .pair(.str("formatCost"), v_formatCost), .pair(.str("onUnassignTask"), v_effectiveUnassignTask)]))))
                                                     })()
                                                 }
                                             }
@@ -634,7 +631,7 @@ public struct DelegateBoardView: View {
                 Group {
                     ({ () -> AnyView in
                         if (s_activeDrag).isTruthy {
-                            return AnyView(AnyView(sub_TaskCardView(AgVal.buildDict([.pair(AgVal.("task"), (s_activeDrag)["task"]), .pair(AgVal.("formatCost"), v_formatCost), .pair(AgVal.("isOverlay"), AgVal.bool(true))]))))
+                            return AnyView(AnyView(sub_TaskCardView(AgVal.buildDict([.pair(.str("task"), (s_activeDrag)["task"]), .pair(.str("formatCost"), v_formatCost), .pair(.str("isOverlay"), AgVal.bool(true))]))))
                         } else {
                             return AnyView(EmptyView())
                         }
@@ -796,7 +793,7 @@ public struct DelegateBoardView: View {
         let v_isDragging: AgVal = _db15["isDragging"]
         return AnyView(({ () -> AnyView in
             let _sub = VStack(alignment: .leading, spacing: 0) {
-                AnyView(sub_TaskCardView(AgVal.buildDict([.pair(AgVal.("task"), v_task), .pair(AgVal.("formatCost"), v_formatCost), .pair(AgVal.("isDragging"), v_isDragging), .pair(AgVal.("agents"), v_agents), .pair(AgVal.("quickOpen"), v_quickOpen), .pair(AgVal.("onToggleQuick"), v_onToggleQuick), .pair(AgVal.("onQuickAssign"), v_onQuickAssign)])))
+                AnyView(sub_TaskCardView(AgVal.buildDict([.pair(.str("task"), v_task), .pair(.str("formatCost"), v_formatCost), .pair(.str("isDragging"), v_isDragging), .pair(.str("agents"), v_agents), .pair(.str("quickOpen"), v_quickOpen), .pair(.str("onToggleQuick"), v_onToggleQuick), .pair(.str("onQuickAssign"), v_onQuickAssign)])))
             }
             .offset(x: 0, y: DelegateBoardView._agKeyframeOffset(AgVal.num(0)))
             .opacity(DelegateBoardView._agKeyframeScalar(AgVal.num(1)))
@@ -943,7 +940,7 @@ public struct DelegateBoardView: View {
                                     if ((v_agent)["activeTask"]).isTruthy {
                                         return AnyView(({ () -> AnyView in
                                             let _sub = HStack(alignment: .center, spacing: 6) {
-                                                AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                                 .frame(width: 10)
                                                 .frame(height: 10)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -964,7 +961,7 @@ public struct DelegateBoardView: View {
                                         ({ () -> AnyView in
                                             let _fa22: [AgVal] = [_fe21, .num(Double(_fi20))]
                                             let v_qt: AgVal = (0 < _fa22.count ? _fa22[0] : AgVal.null)
-                                            return AnyView(AnyView(sub_DraggableQueuedPill(AgVal.buildDict([.pair(AgVal.("task"), v_qt), .pair(AgVal.("agentId"), (v_agent)["id"]), .pair(AgVal.("onUnassign"), ((v_onUnassignTask).isTruthy ? (AgVal.makeFn { _args in
+                                            return AnyView(AnyView(sub_DraggableQueuedPill(AgVal.buildDict([.pair(.str("task"), v_qt), .pair(.str("agentId"), (v_agent)["id"]), .pair(.str("onUnassign"), ((v_onUnassignTask).isTruthy ? (AgVal.makeFn { _args in
                                                 return (v_onUnassignTask).call([(v_qt)["id"], (v_agent)["id"]])
                                             }) : (AgVal.null)))]))))
                                         })()
@@ -1393,10 +1390,10 @@ public struct DelegateBoardView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1861,11 +1858,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2386,10 +2383,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

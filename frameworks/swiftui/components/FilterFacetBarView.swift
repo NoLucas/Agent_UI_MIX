@@ -133,7 +133,7 @@ public struct FilterFacetBarView: View {
                         let v_f: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                         return AgVal.bool(!((v_f)["field"]).agEq((v_option)["field"]))
                     }])
-                    return AgVal.buildArr([.spread(v_withoutSameField), .single(AgVal.buildDict([.spread(v_option), .pair(AgVal.str("id"), v_nextId)]))])
+                    return AgVal.buildArr([.spread(v_withoutSameField), .single(AgVal.buildDict([.spread(v_option), .pair(.str("id"), v_nextId)]))])
                 }); return .null })()
             return AgVal.null
         }
@@ -167,7 +167,7 @@ public struct FilterFacetBarView: View {
                     let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
                         let v_f: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        return ((AgVal.bool(((v_f)["id"]).agEq((v_facet)["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_nextOption), .pair(AgVal.str("id"), v_nextId)])) : (v_f))
+                        return ((AgVal.bool(((v_f)["id"]).agEq((v_facet)["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_nextOption), .pair(.str("id"), v_nextId)])) : (v_f))
                     }])
                 }); return .null })()
             return AgVal.null
@@ -299,7 +299,7 @@ public struct FilterFacetBarView: View {
                                                     let _sub = HStack(alignment: .center, spacing: 0) {
                                                         ({ () -> AnyView in
                                                             let _sub = HStack(alignment: .center, spacing: 4) {
-                                                                FilterFacetBarView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3 w-3 text-[var(--fg-subtle)]"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
+                                                                FilterFacetBarView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3 text-[var(--fg-subtle)]"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
                                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                     FilterFacetBarView._agRenderVal((v_facet)["label"])
                                                                     .font(.system(size: 11.5, weight: .regular))
@@ -366,7 +366,7 @@ public struct FilterFacetBarView: View {
                                             .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                                             .frame(height: 26)
                                         }
-                                        FilterFacetBarView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(AgVal.("align"), AgVal.str("start")), .pair(AgVal.("sideOffset"), AgVal.num(8)), .pair(AgVal.("children"), AgVal.makeView { AnyView(Group {
+                                        FilterFacetBarView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("start")), .pair(.str("sideOffset"), AgVal.num(8)), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                                 ({ () -> AnyView in
                                                     let _sub = VStack(alignment: .leading, spacing: 0) {
                                                         HStack(alignment: .center, spacing: 0) {
@@ -390,7 +390,7 @@ public struct FilterFacetBarView: View {
                                                                             let _sub = VStack(alignment: .leading, spacing: 0) {
                                                                                 ({ () -> AnyView in
                                                                                     let _sub = HStack(alignment: .center, spacing: 6) {
-                                                                                        FilterFacetBarView._agRenderDynamicTag(v_GroupIcon, props: AgVal.buildDict([.pair(AgVal.("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
+                                                                                        FilterFacetBarView._agRenderDynamicTag(v_GroupIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
                                                                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                                             FilterFacetBarView._agRenderVal((v_group)["group"])
                                                                                             .font(.system(size: 10.5, weight: .medium))
@@ -483,7 +483,7 @@ public struct FilterFacetBarView: View {
                                                             let _sub = HStack(alignment: .center, spacing: 8) {
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .center, spacing: 10) {
-                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (AgVal.bool(false)).isTruthy) {
+                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                                                             withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                         }
                                                                         ({ () -> AnyView in
@@ -998,10 +998,10 @@ public struct FilterFacetBarView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1466,11 +1466,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1991,10 +1991,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

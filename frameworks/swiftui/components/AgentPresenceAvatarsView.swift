@@ -302,7 +302,7 @@ public struct AgentPresenceAvatarsView: View {
                                                                 return AnyView(_sub)
                                                             })()
                                                         }
-                                                        AgentPresenceAvatarsView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(AgVal.("align"), AgVal.str("end")), .pair(AgVal.("sideOffset"), AgVal.num(8)), .pair(AgVal.("children"), AgVal.makeView { AnyView(Group {
+                                                        AgentPresenceAvatarsView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("sideOffset"), AgVal.num(8)), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .top, spacing: 10) {
                                                                         ({ () -> AnyView in
@@ -483,7 +483,7 @@ public struct AgentPresenceAvatarsView: View {
                                                                                     ({ () -> AnyView in
                                                                                         if (v_isFollowing).isTruthy {
                                                                                             return AnyView(Group {
-                                                                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                                                                 .frame(width: 10)
                                                                                                 .frame(height: 10)
                                                                                                 Text("Following cursor")
@@ -674,7 +674,7 @@ public struct AgentPresenceAvatarsView: View {
                             }
                             let v_delta: AgVal = ((AgVal.bool(((v_m)["kind"]).agEq(AgVal.str("agent")))).isTruthy ? (AgVal.num(3)) : (AgVal.num(1)))
                             let v_nextLine: AgVal = ((AgVal.bool((((v_m)["line"]).agAdd(v_delta)).agGt(AgVal.num(210)))).isTruthy ? (AgVal.num(32)) : (((v_m)["line"]).agAdd(v_delta)))
-                            return AgVal.buildDict([.spread(v_m), .pair(AgVal.str("line"), v_nextLine)])
+                            return AgVal.buildDict([.spread(v_m), .pair(.str("line"), v_nextLine)])
                         }])
                     }); return .null })()
                 return AgVal.null
@@ -1078,10 +1078,10 @@ public struct AgentPresenceAvatarsView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1546,11 +1546,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2071,10 +2071,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

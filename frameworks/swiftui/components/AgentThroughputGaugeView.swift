@@ -274,7 +274,7 @@ public struct AgentThroughputGaugeView: View {
                             let _sub = ZStack(alignment: .topLeading) {
                                 VStack(alignment: .leading, spacing: 0) {
                                     Canvas { _ctx, _sz in
-                                        let _vb = AgentThroughputGaugeView._agParseViewBox((AgVal.str("0 0 260 146")).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
+                                        let _vb = AgentThroughputGaugeView._agParseViewBox((AgVal.str("0 0 260 146")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
                                         let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                         let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                         var _grads: [String: AgSvgFill] = [:]
@@ -284,7 +284,7 @@ public struct AgentThroughputGaugeView: View {
                                                 let _sa7: [AgVal] = [_se6, .num(Double(_si5))]
                                                 let v_t: AgVal = (0 < _sa7.count ? _sa7[0] : AgVal.null)
                                                 let v_idx: AgVal = (1 < _sa7.count ? _sa7[1] : AgVal.null)
-                                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx4, path: AgentThroughputGaugeView._agLinePath((v_t)["x1"], (v_t)["y1"], (v_t)["x2"], (v_t)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: (((v_t)["isMajor"]).isTruthy ? (AgVal.str("var(--chart-baseline)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: AgVal.num(1), strokeW: (((v_t)["isMajor"]).isTruthy ? (AgVal.num(1.2)) : (AgVal.num(0.9))), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx4, path: AgentThroughputGaugeView._agLinePath((v_t)["x1"], (v_t)["y1"], (v_t)["x2"], (v_t)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: (((v_t)["isMajor"]).isTruthy ? (AgVal.str("var(--chart-baseline)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: (((v_t)["isMajor"]).isTruthy ? (AgVal.num(1.2)) : (AgVal.num(0.9))), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
                                             }
                                         }
                                         for (_si8, _se9) in (AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated() {
@@ -292,20 +292,20 @@ public struct AgentThroughputGaugeView: View {
                                             let v_zone: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
                                             let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
                                             let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
-                                            self.svgSub_GaugeZoneArc(AgVal.buildDict([.pair(AgVal.("zone"), v_zone), .pair(AgVal.("smoothRatio"), v_smoothRatio), .pair(AgVal.("isActive"), v_isActive), .pair(AgVal.("isDimmed"), v_isDimmed), .pair(AgVal.("isPeakLoad"), v_isPeakLoad), .pair(AgVal.("onHover"), AgVal.makeFn { _args in withAnimation(AgentUI.Motion.snappy) { s_hoveredZone = _agResolveNext(s_hoveredZone, _args.first ?? .null) }; return .null })]), &_ctx, _vb, _sx, _sy, _grads)
+                                            self.svgSub_GaugeZoneArc(AgVal.buildDict([.pair(.str("zone"), v_zone), .pair(.str("smoothRatio"), v_smoothRatio), .pair(.str("isActive"), v_isActive), .pair(.str("isDimmed"), v_isDimmed), .pair(.str("isPeakLoad"), v_isPeakLoad), .pair(.str("onHover"), AgVal.makeFn { _args in withAnimation(AgentUI.Motion.snappy) { s_hoveredZone = _agResolveNext(s_hoveredZone, _args.first ?? .null) }; return .null })]), &_ctx, _vb, _sx, _sy, _grads)
                                         }
-                                        AgentThroughputGaugeView._agDrawSvgShape(&_ctx, path: AgentThroughputGaugeView._agLinePath((v_ceilingNotch)["x1"], (v_ceilingNotch)["y1"], (v_ceilingNotch)["x2"], (v_ceilingNotch)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--chart-amber)"), strokeOp: ((v_isHighLoad).isTruthy ? (AgVal.num(0.85)) : (AgVal.num(0.45))), strokeW: AgVal.num(1.15), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                        AgentThroughputGaugeView._agDrawSvgShape(&_ctx, path: AgentThroughputGaugeView._agLinePath((v_ceilingNotch)["x1"], (v_ceilingNotch)["y1"], (v_ceilingNotch)["x2"], (v_ceilingNotch)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--chart-amber)"), strokeOp: ((v_isHighLoad).isTruthy ? (AgVal.num(0.85)) : (AgVal.num(0.45))), strokeW: AgVal.num(1.15), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
                                         do {
                                             var _gCtx11 = _ctx
-                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agLinePath((v_needleTail)["x"], (v_needleTail)["y"], (v_needleTip)["x"], (v_needleTip)["y"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: v_liveAccentColor, strokeOp: AgVal.num(0.75), strokeW: AgVal.num(1.6), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(8), AgVal.num(8), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(4.5), AgVal.num(4.5), _vb, _sx, _sy), size: _sz, fill: v_liveAccentColor, fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(1.6), AgVal.num(1.6), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agLinePath((v_needleTail)["x"], (v_needleTail)["y"], (v_needleTip)["x"], (v_needleTip)["y"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: v_liveAccentColor, strokeOp: AgVal.num(0.75), strokeW: AgVal.num(1.6), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(8), AgVal.num(8), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(4.5), AgVal.num(4.5), _vb, _sx, _sy), size: _sz, fill: v_liveAccentColor, fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(1.6), AgVal.num(1.6), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                                         }
-                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "0", x: (AgentThroughputGaugeView.m_CX).agSub(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: AgVal.num(10.5), anchor: AgVal.str("middle"), fill: AgVal.str("var(--fg-subtle)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
-                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "5k", x: (AgentThroughputGaugeView.m_CX).agAdd(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: AgVal.num(10.5), anchor: AgVal.str("middle"), fill: AgVal.str("var(--fg-subtle)"), opacity: AgVal.num(1), vb: _vb, sx: _sx, sy: _sy)
+                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "0", x: (AgentThroughputGaugeView.m_CX).agSub(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "5k", x: (AgentThroughputGaugeView.m_CX).agAdd(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
                                     }
-                                    .aspectRatio(AgentThroughputGaugeView._agSvgAspect((AgVal.str("0 0 260 146")).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
+                                    .aspectRatio(AgentThroughputGaugeView._agSvgAspect((AgVal.str("0 0 260 146")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                                     .frame(maxWidth: .infinity)
                                 }
                                 VStack(spacing: 0) { Spacer(minLength: 0); ({ () -> AnyView in
@@ -684,9 +684,9 @@ public struct AgentThroughputGaugeView: View {
         let v_fillColor: AgVal = (((v_isPeakLoad).agAnd((v_zone)["peakColor"])).isTruthy ? ((v_zone)["peakColor"]) : ((v_zone)["color"]))
         do {
             var _gCtx18 = _ctx
-            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("butt"), opacity: AgVal.num(1), grads: _grads)
-            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: v_fillColor, strokeOp: v_fillOpacity, strokeW: AgVal.num(1.5), dash: AgVal.str((v_zoneLen).strVal + " " + ((v_zoneLen).agAdd(AgVal.num(4))).strVal), dashOff: v_dashOffset, cap: AgVal.str("butt"), opacity: AgVal.num(1), grads: _grads)
-            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("transparent"), strokeOp: AgVal.num(1), strokeW: AgVal.num(24), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
+            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: v_fillColor, strokeOp: v_fillOpacity, strokeW: .num(1.5), dash: AgVal.str((v_zoneLen).strVal + " " + ((v_zoneLen).agAdd(AgVal.num(4))).strVal), dashOff: v_dashOffset, cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
+            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx18, path: _agParseSvgPath((v_arcPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("transparent"), strokeOp: .num(1), strokeW: AgVal.num(24), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
         }
     }
 
@@ -1083,10 +1083,10 @@ public struct AgentThroughputGaugeView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1551,11 +1551,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2076,10 +2076,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

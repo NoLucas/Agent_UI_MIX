@@ -113,7 +113,7 @@ public struct AgentSwarmGridView: View {
                 let v_bp: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                 let v_idx: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
                 if (AgVal.bool((v_idx).agGte(s_capacity))).isTruthy {
-                    return AgVal.buildDict([.spread(v_bp), .pair(AgVal.str("state"), AgVal.str("standby")), .pair(AgVal.str("load"), AgVal.num(0)), .pair(AgVal.str("tokSec"), AgVal.num(0)), .pair(AgVal.str("latencyMs"), AgVal.num(0)), .pair(AgVal.str("completedJobs"), (AgVal.num(4)).agAdd((v_idx).agMod(AgVal.num(3))))])
+                    return AgVal.buildDict([.spread(v_bp), .pair(.str("state"), AgVal.str("standby")), .pair(.str("load"), AgVal.num(0)), .pair(.str("tokSec"), AgVal.num(0)), .pair(.str("latencyMs"), AgVal.num(0)), .pair(.str("completedJobs"), (AgVal.num(4)).agAdd((v_idx).agMod(AgVal.num(3))))])
                 }
                 let v_waveHead: AgVal = (s_tick).agMod(s_capacity)
                 let v_dist: AgVal = (((v_idx).agSub(v_waveHead)).agAdd(s_capacity)).agMod(s_capacity)
@@ -137,7 +137,7 @@ public struct AgentSwarmGridView: View {
                 let v_tokSec: AgVal = ((AgVal.bool((v_state).agEq(AgVal.str("active")))).isTruthy ? (AgVal.mathCall("round", [((v_bp)["baseTokSec"]).agMul((AgVal.num(0.85)).agAdd(((v_load).agDiv(AgVal.num(100))).agMul(AgVal.num(0.28))))])) : (((AgVal.bool((v_state).agEq(AgVal.str("done")))).isTruthy ? ((v_bp)["baseTokSec"]) : (AgVal.num(0)))))
                 let v_latencyMs: AgVal = ((AgVal.bool((v_state).agEq(AgVal.str("active")))).isTruthy ? (((v_bp)["baseLatencyMs"]).agAdd((((s_tick).agMul(AgVal.num(11))).agAdd((v_idx).agMul(AgVal.num(7)))).agMod(AgVal.num(24)))) : (((AgVal.bool((v_state).agEq(AgVal.str("done")))).isTruthy ? ((v_bp)["baseLatencyMs"]) : (AgVal.num(0)))))
                 let v_completedJobs: AgVal = (AgVal.num(6)).agAdd((((v_idx).agMul(AgVal.num(2))).agAdd(AgVal.mathCall("floor", [((s_tick).agAdd(v_idx)).agDiv(AgVal.num(3))]))).agMod(AgVal.num(9)))
-                return AgVal.buildDict([.spread(v_bp), .pair(AgVal.("state"), v_state), .pair(AgVal.("load"), v_load), .pair(AgVal.("tokSec"), v_tokSec), .pair(AgVal.("latencyMs"), v_latencyMs), .pair(AgVal.("completedJobs"), v_completedJobs)])
+                return AgVal.buildDict([.spread(v_bp), .pair(.str("state"), v_state), .pair(.str("load"), v_load), .pair(.str("tokSec"), v_tokSec), .pair(.str("latencyMs"), v_latencyMs), .pair(.str("completedJobs"), v_completedJobs)])
             }])
         }).call([])
         let v_counts: AgVal = (AgVal.makeFn { _args in
@@ -427,10 +427,10 @@ public struct AgentSwarmGridView: View {
                                                         Spacer(minLength: 8)
                                                         ({ () -> AnyView in
                                                             let _sub = HStack(alignment: .center, spacing: 6) {
-                                                                _AgStatusPillView(status: ((AgentSwarmGridView.m_mapToNodeStatus).call([(v_selectedWorker)["state"]])).strVal, interactive: (AgVal.bool(false)).isTruthy) {
+                                                                _AgStatusPillView(status: ((AgentSwarmGridView.m_mapToNodeStatus).call([(v_selectedWorker)["state"]])).strVal, interactive: (.bool(false)).isTruthy) {
                                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                                 }
-                                                                AgentCopyChip(text: (AgVal.str(((v_selectedWorker)["id"]).strVal + ":" + ((v_selectedWorker)["shard"]).strVal)).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                                                                AgentCopyChip(text: (AgVal.str(((v_selectedWorker)["id"]).strVal + ":" + ((v_selectedWorker)["shard"]).strVal)).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
                                                                 Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                             return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
                                                                         }).call([AgentSwarmGridView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -1047,10 +1047,10 @@ public struct AgentSwarmGridView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1515,11 +1515,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -2040,10 +2040,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

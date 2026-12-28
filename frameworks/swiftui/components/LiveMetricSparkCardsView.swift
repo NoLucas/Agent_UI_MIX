@@ -297,7 +297,7 @@ public struct LiveMetricSparkCardsView: View {
                                                                 let _sub = VStack(alignment: .leading, spacing: 0) {
                                                                     ({ () -> AnyView in
                                                                         if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
-                                                                            return AnyView(Text(LiveMetricSparkCardsView._agFormatCurrency(v_value, decimals: AgVal.num(2)))
+                                                                            return AnyView(Text(LiveMetricSparkCardsView._agFormatCurrency(v_value, decimals: .num(2)))
                                                                             .font(.system(size: 20, weight: .medium))
                                                                             .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                                                             .monospacedDigit()
@@ -366,7 +366,7 @@ public struct LiveMetricSparkCardsView: View {
                                                 let _sub = ZStack(alignment: .topLeading) {
                                                     VStack(alignment: .leading, spacing: 0) {
                                                         Canvas { _ctx, _sz in
-                                                            let _vb = LiveMetricSparkCardsView._agParseViewBox((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
+                                                            let _vb = LiveMetricSparkCardsView._agParseViewBox((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
                                                             let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                                             let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                                             var _grads: [String: AgSvgFill] = [:]
@@ -376,13 +376,13 @@ public struct LiveMetricSparkCardsView: View {
                                                                 let v_fraction: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
                                                                 let v_y: AgVal = (LiveMetricSparkCardsView.m_PAD_TOP).agAdd((LiveMetricSparkCardsView.m_INNER_H).agMul(v_fraction))
                                                                 let v_isZero: AgVal = AgVal.bool((v_fraction).agEq(AgVal.num(1)))
-                                                                LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: LiveMetricSparkCardsView._agLinePath(LiveMetricSparkCardsView.m_PAD_X, v_y, (LiveMetricSparkCardsView.m_SVG_W).agSub(LiveMetricSparkCardsView.m_PAD_X), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((v_isZero).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: AgVal.num(1), strokeW: AgVal.str("1"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                                                LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: LiveMetricSparkCardsView._agLinePath(LiveMetricSparkCardsView.m_PAD_X, v_y, (LiveMetricSparkCardsView.m_SVG_W).agSub(LiveMetricSparkCardsView.m_PAD_X), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((v_isZero).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                                                             }
-                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_gradId).strVal + ")"), fillOp: AgVal.num(1), stroke: AgVal.str("none"), strokeOp: AgVal.num(1), strokeW: AgVal.num(1.5), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--surface)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("4"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: (v_metric)["stroke"], strokeOp: AgVal.num(1), strokeW: AgVal.str("1.75"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_gradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_metric)["stroke"], strokeOp: .num(1), strokeW: AgVal.str("1.75"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
                                                         }
-                                                        .aspectRatio(LiveMetricSparkCardsView._agSvgAspect((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
+                                                        .aspectRatio(LiveMetricSparkCardsView._agSvgAspect((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                                                         .frame(maxWidth: .infinity)
                                                         ({ () -> AnyView in
                                                             if (v_isScrubbing).isTruthy {
@@ -438,7 +438,7 @@ public struct LiveMetricSparkCardsView: View {
                                                                     }
                                                                     .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                                                                     .frame(minWidth: 132, alignment: .leading)
-                                                                    .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (AgVal.str("center")).strVal))
+                                                                    .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
                                                                     .allowsHitTesting(false)
                                                                     return AnyView(_sub)
                                                                 })())
@@ -985,10 +985,10 @@ public struct LiveMetricSparkCardsView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1453,11 +1453,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1978,10 +1978,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

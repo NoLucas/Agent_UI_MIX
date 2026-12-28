@@ -184,14 +184,14 @@ public struct AgentBranchesView: View {
                     ({ () -> AnyView in
                         let _sub = VStack(alignment: .leading, spacing: 0) {
                             Canvas { _ctx, _sz in
-                                let _vb = AgentBranchesView._agParseViewBox((AgVal.str("0 0 400 24")).strVal, fallbackW: (AgVal.num(0)).cgFloat, fallbackH: (AgVal.num(0)).cgFloat)
+                                let _vb = AgentBranchesView._agParseViewBox((AgVal.str("0 0 400 24")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
                                 let _sx = _sz.width / Swift.max(1.0, _vb.w)
                                 let _sy = _sz.height / Swift.max(1.0, _vb.h)
                                 var _grads: [String: AgSvgFill] = [:]
-                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.5"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
-                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: AgVal.num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.5"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((.str("")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                             }
-                            .aspectRatio(AgentBranchesView._agSvgAspect((AgVal.str("0 0 400 24")).strVal, w: (AgVal.num(0)).cgFloat, h: (AgVal.num(0)).cgFloat), contentMode: .fit)
+                            .aspectRatio(AgentBranchesView._agSvgAspect((AgVal.str("0 0 400 24")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                             .frame(maxWidth: .infinity)
                         }
                         .frame(height: 24)
@@ -306,7 +306,7 @@ public struct AgentBranchesView: View {
                                                                 Spacer(minLength: 0)
                                                                 ({ () -> AnyView in
                                                                     let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        Text(AgentBranchesView._agFormatCurrency((v_branch)["cost"], decimals: AgVal.num(2)))
+                                                                        Text(AgentBranchesView._agFormatCurrency((v_branch)["cost"], decimals: .num(2)))
                                                                         .font(.system(size: 10.5, weight: .regular))
                                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                         .monospacedDigit()
@@ -880,10 +880,10 @@ public struct AgentBranchesView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1348,11 +1348,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1873,10 +1873,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }

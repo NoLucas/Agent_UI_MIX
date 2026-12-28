@@ -207,7 +207,7 @@ public struct AgentCursorsView: View {
                                 let v_agent: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
                                 let v_idx: AgVal = (1 < _fa7.count ? _fa7[1] : AgVal.null)
                                 let v_wp: AgVal = (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (s_manualTarget) : (((v_agent)["waypoints"])[s_step]))
-                                return AnyView(AnyView(sub_OlaCursor(AgVal.buildDict([.pair(AgVal.("agent"), v_agent), .pair(AgVal.("targetX"), (((v_wp)["x"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["w"])), .pair(AgVal.("targetY"), (((v_wp)["y"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["h"])), .pair(AgVal.("durationMs"), (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (AgVal.num(760)) : ((AgVal.num(1050)).agAdd((v_idx).agMul(AgVal.num(140))))))]))))
+                                return AnyView(AnyView(sub_OlaCursor(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("targetX"), (((v_wp)["x"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["w"])), .pair(.str("targetY"), (((v_wp)["y"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["h"])), .pair(.str("durationMs"), (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (AgVal.num(760)) : ((AgVal.num(1050)).agAdd((v_idx).agMul(AgVal.num(140))))))]))))
                             })()
                         }
                     }
@@ -326,7 +326,7 @@ public struct AgentCursorsView: View {
                     let _sx = _sz.width / Swift.max(1.0, _vb.w)
                     let _sy = _sz.height / Swift.max(1.0, _vb.h)
                     var _grads: [String: AgSvgFill] = [:]
-                    AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: AgVal.num(1), stroke: AgVal.str("white"), strokeOp: AgVal.num(1), strokeW: AgVal.str("1.4"), dash: AgVal.str(""), dashOff: AgVal.num(0), cap: AgVal.str("round"), opacity: AgVal.num(1), grads: _grads)
+                    AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: .num(1), stroke: AgVal.str("white"), strokeOp: .num(1), strokeW: AgVal.str("1.4"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                 }
                 .frame(width: Swift.max(1, (AgVal.str("15")).cgFloat), height: Swift.max(1, (AgVal.str("15")).cgFloat))
                 ({ () -> AnyView in
@@ -347,7 +347,7 @@ public struct AgentCursorsView: View {
                     return AnyView(_sub)
                 })()
             }
-            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (AgVal.str("center")).strVal))
+            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
             .allowsHitTesting(false)
             return AnyView(_sub)
         })())
@@ -746,10 +746,10 @@ public struct AgentCursorsView: View {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if let closeParen = t.lastIndex(of: ")") {
             let head = String(t[...closeParen])
-            return _agColorFromVal(AgVal.(head), fallback: .clear)
+            return _agColorFromVal(.str(head), fallback: .clear)
         }
         let firstTok = t.split(whereSeparator: { $0.isWhitespace }).first.map(String.init) ?? t
-        return _agColorFromVal(AgVal.(firstTok), fallback: .clear)
+        return _agColorFromVal(.str(firstTok), fallback: .clear)
     }
 
     private static func _agParseRadialBg(_ css: String) -> (cx: CGFloat, cy: CGFloat, xIsPx: Bool, yIsPx: Bool, radius: CGFloat, colors: [Color]) {
@@ -1214,11 +1214,11 @@ case view(Int, () -> AnyView)
     static func == (lhs: AgVal, rhs: AgVal) -> Bool {
         switch (lhs, rhs) {
         case (.null, .null): return true
-        case (AgVal.(let a), .bool(let b)): return a == b
-        case (AgVal.(let a), .num(let b)): return a == b
-        case (AgVal.(let a), .str(let b)): return a == b
-        case (AgVal.(let a), .arr(let b)): return a == b
-        case (AgVal.(let a), .dict(let b)): return a == b
+        case (.bool(let a), .bool(let b)): return a == b
+        case (.num(let a), .num(let b)): return a == b
+        case (.str(let a), .str(let b)): return a == b
+        case (.arr(let a), .arr(let b)): return a == b
+        case (.dict(let a), .dict(let b)): return a == b
         case (.set(let a), .set(let b)): return a == b
         case (.map(let a), .map(let b)): return a == b
         case (.fn(let a, _), .fn(let b, _)): return a == b
@@ -1739,10 +1739,10 @@ case view(Int, () -> AnyView)
                     var parts: [AgVal] = []
                     var last = 0
                     for m in matches {
-                        parts.append(AgVal.(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
+                        parts.append(.str(ns.substring(with: NSRange(location: last, length: m.range.location - last))))
                         last = m.range.location + m.range.length
                     }
-                    parts.append(AgVal.(ns.substring(from: last)))
+                    parts.append(.str(ns.substring(from: last)))
                     return .arr(parts)
                 }
             }
