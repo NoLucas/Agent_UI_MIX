@@ -1,4 +1,4 @@
-name: Free MIT Integrity & Stdio MCP CI
+name: Free MIT Integrity, Stdio MCP & Real-SDK Compile CI
 
 on:
   push:
@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify-free-mit-and-mcp:
@@ -16,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify 79 Free MIT Components & Zero Broken Registry Entries
+      - name: Verify 79 Free MIT Components (TSX + JSX + Registry + Canonical README)
         run: |
           node -e "
           const fs = require('node:fs');
@@ -25,13 +29,21 @@ jobs:
           const reg = JSON.parse(fs.readFileSync('registry.json', 'utf8'));
           const compItems = reg.items.filter(i => i.type === 'registry:component');
           assert.equal(compItems.length, 79, 'Expected exactly 79 Free MIT components in registry.json');
-          const tsxFiles = fs.readdirSync('components/tsx').filter(f => f.endsWith('.tsx'));
-          const jsxFiles = fs.readdirSync('components/jsx').filter(f => f.endsWith('.jsx'));
-          assert.equal(tsxFiles.length, 79, 'Expected 79 TSX files');
-          assert.equal(jsxFiles.length, 79, 'Expected 79 JSX files');
+          let tsxCount = 0;
+          let jsxCount = 0;
+          for (const cat of fs.readdirSync('components')) {
+            const dir = path.join('components', cat);
+            if (!fs.statSync(dir).isDirectory()) continue;
+            for (const f of fs.readdirSync(dir)) {
+              if (f.endsWith('.tsx')) tsxCount++;
+              else if (f.endsWith('.jsx')) jsxCount++;
+            }
+          }
+          assert.equal(tsxCount, 79, 'Expected 79 TSX files across category folders, got ' + tsxCount);
+          assert.equal(jsxCount, 79, 'Expected 79 JSX files across category folders, got ' + jsxCount);
           const readme = fs.readFileSync('README.md', 'utf8');
           assert.ok(!readme.includes('#/item/') && !readme.includes('#/library/'), 'README must use canonical URLs');
-          console.log('FREE_INTEGRITY_VERIFIED: 79 components');
+          console.log('FREE_INTEGRITY_VERIFIED:', { tsxCount, jsxCount, registryComponents: compItems.length });
           "
       - name: Smoke Test Local Stdio MCP Server (mcp/server.mjs)
         run: |
@@ -63,3 +75,50 @@ jobs:
             process.exit(0);
           }, 1500);
           "
+
+  flutter-real-sdk-analyze:
+    name: Real Flutter SDK Analysis (Foundations + Handcrafted + AST Widgets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Assemble Flutter Analysis Package & Run `flutter analyze`
+        run: |
+          mkdir -p /tmp/fl_check/lib
+          cat << 'EOF' > /tmp/fl_check/pubspec.yaml
+          name: agent_ui_mix_free_check
+          description: Real Flutter SDK static analysis check
+          publish_to: none
+          environment:
+            sdk: ">=3.3.0 <4.0.0"
+          dependencies:
+            flutter:
+              sdk: flutter
+          EOF
+          cp frameworks/flutter/foundation/*.dart /tmp/fl_check/lib/
+          cp frameworks/flutter/components/agent-plan.dart /tmp/fl_check/lib/
+          cp frameworks/flutter/components/token-cost-meter.dart /tmp/fl_check/lib/
+          cp frameworks/flutter/components/agent_handoff.dart /tmp/fl_check/lib/
+          cp frameworks/flutter/components/agent_branches.dart /tmp/fl_check/lib/
+          cd /tmp/fl_check
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+  swiftui-real-sdk-typecheck:
+    name: Real macOS SwiftUI SDK Typecheck (Foundations + Handcrafted + AST Views)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Real `xcrun swiftc -typecheck` against Apple SwiftUI SDK
+        run: |
+          SDK=$(xcrun --show-sdk-path)
+          xcrun swiftc -typecheck -sdk "$SDK" \
+            frameworks/swiftui/foundation/AgentUITokens.swift \
+            frameworks/swiftui/foundation/SurfaceFrame.swift \
+            frameworks/swiftui/components/agent-plan.swift \
+            frameworks/swiftui/components/token-cost-meter.swift \
+            frameworks/swiftui/components/AgentHandoffView.swift \
+            frameworks/swiftui/components/AgentBranchesView.swift
