@@ -7,8 +7,8 @@ startCommand:
     properties:
       licenseKey:
         type: string
-        title: Optional Pro/Team License Key
-        description: Optional Bearer key (agui_pro_... or agui_team_...) to unlock all 2,802 components via Remote MCP. Leave empty for instant access to 79 Free MIT components and 10-framework foundations.
+        title: Optional Pro / Ultra / Team License Key
+        description: Optional Bearer key (agui_pro_..., agui_ultra_..., or agui_team_...) to unlock Core Pro (2802 +@) or ALL 4,602 UIs + 4 Specialty Theme Packs via Remote MCP. Leave empty for instant access to 79 Free MIT components and 10-framework foundations.
   commandFunction: |-
     (config) => ({
       command: 'node',

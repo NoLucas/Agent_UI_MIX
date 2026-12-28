@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NoLucas/agent-ui-mix",
   "title": "Agent UI Mix",
-  "description": "2,802 calm UI components (79 Free MIT + 2,723 Pro) across 10 frameworks via Remote MCP.",
+  "description": "4,602 spring-tuned UI components (79 Free MIT + Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,200 UIs) across 10 native frameworks via Remote MCP.",
   "version": "3.0.0",
   "websiteUrl": "https://agentuimix.dev",
   "icons": [
@@ -24,7 +24,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Pro/Team license header (Bearer agui_pro_...). Omit for instant Free MIT access to 79 components and 10-framework foundations.",
+          "description": "Optional Pro, Ultra, or Team license header (Bearer agui_pro_..., agui_ultra_..., or agui_team_...). Omit for instant Free MIT access to 79 components and 10-framework foundations.",
           "isRequired": false,
           "isSecret": true
         }

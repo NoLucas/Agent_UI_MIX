@@ -1,183 +1,60 @@
 <p align="center">
   <a href="https://agentuimix.dev">
-    <img alt="Agent UI Mix: Calm, fluid UI components built for AI products across 10 languages & frameworks." src="./.github/assets/banner.png" width="100%">
+    <picture>
+      <source srcset="./.github/assets/banner.webp" type="image/webp">
+      <img alt="Agent UI Mix — Beautiful AI Component Library, Made for Coding Agents. 4,602 Living UIs across 10 Native Stacks via Remote MCP." src="./.github/assets/banner.png" width="100%">
+    </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
-  <a href="https://agentuimix.dev"><img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-111111?style=flat-square"></a>
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
-  <img alt="79 free items" src="https://img.shields.io/badge/free%20items-79-0190fe?style=flat-square">
-  <img alt="10 frameworks MCP" src="https://img.shields.io/badge/10%20stacks-MCP-1e9e68?style=flat-square">
-  <a href="https://github.com/NoLucas/Agent_UI_MIX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/NoLucas/Agent_UI_MIX?style=flat-square&color=111111"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-171717?style=flat-square&labelColor=171717&color=262626"></a>
+  <a href="https://agentuimix.dev/library/free"><img alt="79 Free MIT UIs" src="https://img.shields.io/badge/free%20MIT-79%20UIs%20%C3%97%2010%20stacks-10b981?style=flat-square&labelColor=171717"></a>
+  <a href="https://agentuimix.dev"><img alt="4,602 Living UIs" src="https://img.shields.io/badge/catalog-4%2C602%20living%20UIs-FF557D?style=flat-square&labelColor=171717"></a>
+  <a href="https://agentuimix.dev/themes"><img alt="4 Specialty Theme Packs" src="https://img.shields.io/badge/theme%20packs-4%20worlds%20(1%2C200%20UIs)-d946ef?style=flat-square&labelColor=171717"></a>
+  <a href="#one-library-10-native-languages--frameworks"><img alt="10 Native Stacks" src="https://img.shields.io/badge/native%20output-10%20frameworks-0ea5e9?style=flat-square&labelColor=171717"></a>
+  <a href="#connect-your-coding-agent-in-10-seconds"><img alt="Remote MCP" src="https://img.shields.io/badge/Remote%20MCP-streamable%20HTTP-f59e0b?style=flat-square&labelColor=171717"></a>
+  <a href="https://github.com/NoLucas/Agent_UI_MIX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/NoLucas/Agent_UI_MIX?style=flat-square&labelColor=171717&color=353233"></a>
 </p>
 
 <p align="center">
-  <a href="https://agentuimix.dev"><b>Website</b></a>
+  <a href="https://agentuimix.dev"><b>Live Gallery (4,602)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://agentuimix.dev/library/free"><b>Browse 79 Free</b></a>
+  <a href="https://agentuimix.dev/themes"><b>4 Specialty Theme Packs</b></a>
   &nbsp;·&nbsp;
-  <a href="#use-it-with-ai-tools"><b>Remote MCP</b></a>
+  <a href="https://agentuimix.dev/library/free"><b>Try 79 Free UIs</b></a>
   &nbsp;·&nbsp;
-  <a href="#install"><b>Install</b></a>
+  <a href="#connect-your-coding-agent-in-10-seconds"><b>1-Line MCP Setup</b></a>
   &nbsp;·&nbsp;
-  <a href="https://agentuimix.dev/pricing"><b>Pro (2,802 UIs)</b></a>
+  <a href="#one-library-10-native-languages--frameworks"><b>10 Native Stacks</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://agentuimix.dev/pricing"><b>Lifetime Pricing</b></a>
 </p>
 
-**Calm, fluid UI components built for AI products.** Agent UI Mix is a multi-framework UI library for what AI agents actually do — orchestration topologies, swimlane traces, tool approvals, checkpoints, sandboxes, reasoning states, prompt diffs and token telemetry — plus tactile micro-interactions for the rest of your app. This repository ships **79 free MIT components** in both **React TypeScript (`.tsx`)** and **lossless React JavaScript (`.jsx`)**, alongside **70 native ports and 17 foundation files** across **Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native, Flutter, and SwiftUI**. Install with the shadcn CLI, connect our hosted Remote MCP server (`https://mcp.agentuimix.dev/mcp`), or copy the files straight into your codebase.
+---
 
-## Showcase
+### Stop letting AI invent broken UI from scratch.
 
-Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview below is a real animated recording of the component in motion. Items marked <sup>Pro</sup> are part of [Agent UI Mix Pro](https://agentuimix.dev/pricing) (2,723 additional components) and are not in this repository; everything else installs directly from here for free under the MIT license.
+When you ask an LLM to build an interface from zero, you get the same flat boilerplate every time: bouncy CSS transitions, clipped SVG labels, overshooting chart splines, and fragile React-only markup.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev"><img alt="Multi-Agent Studio Workbench: Live Bézier swarm topology with glowing data packets, scrubbable monotone spline telemetry, autonomy physics dial and ink-bleed guard" src="./.github/assets/showcase/hero-workbench.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev"><b>Multi-Agent Studio Workbench</b></a> <sup><a href="https://agentuimix.dev/pricing">Pro</a></sup><br>
-<sub>Live Bézier swarm topology, scrubbable spline &amp; tactile physics</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/agent-plan"><img alt="Agent Plan: Editable multi-step execution plan with live wall-clock timers, animated progress and step recovery" src="./.github/assets/showcase/agent-plan.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/agent-plan"><b>Agent Plan</b></a><br>
-<sub>Editable multi-step execution plan with live timers</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/aperture-blur-card"><img alt="Aperture Blur Card: Pointer-reactive circular iris lens revealing sharp schematic cards through soft peripheral blur with Pinpoint, Balanced and Wide presets" src="./.github/assets/showcase/aperture-blur-card.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/aperture-blur-card"><b>Aperture Blur Card</b></a> <sup><a href="https://agentuimix.dev/pricing">Pro</a></sup><br>
-<sub>Circular iris focus lens with soft peripheral blur</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/agent-handoff"><img alt="Agent Handoff: Specialist baton pass transferring shared-layoutId context packets smoothly across Triage, Researcher, Coder and Reviewer agents" src="./.github/assets/showcase/agent-handoff.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/agent-handoff"><b>Agent Handoff</b></a><br>
-<sub>Specialist baton pass with shared-layoutId packet flight</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/ink-bleed-switch"><img alt="Ink Bleed Switch: Circular clip-path ink spill and tactile thumb squash-stretch rebound across execution policy toggles" src="./.github/assets/showcase/ink-bleed-switch.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/ink-bleed-switch"><b>Ink Bleed Switch</b></a> <sup><a href="https://agentuimix.dev/pricing">Pro</a></sup><br>
-<sub>Circular clip-path ink spill &amp; spring thumb rebound</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/token-cost-meter"><img alt="Token & Cost Meter: Proportional context-window visualizer with rolling NumberFlow metrics and one-click turn compaction" src="./.github/assets/showcase/token-cost-meter.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/token-cost-meter"><b>Token &amp; Cost Meter</b></a><br>
-<sub>Proportional context-window visualizer with compaction</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/token-forecast-chart"><img alt="Agent Token Forecast: Smooth monotone forecast curve with diagonal hatch confidence fan, 6m/12m switcher and 90ms pointer crosshair scrub" src="./.github/assets/showcase/token-forecast-chart.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/token-forecast-chart"><b>Agent Token Forecast</b></a> <sup><a href="https://agentuimix.dev/pricing">Pro</a></sup><br>
-<sub>Smooth monotone forecast curve with confidence fan &amp; scrub</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://agentuimix.dev/components/reasoning-accordion"><img alt="Reasoning Accordion: Zero-measure FoldPanel expanding and collapsing structured agent thinking steps with an eight-ray optical spinner" src="./.github/assets/showcase/reasoning-accordion.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/components/reasoning-accordion"><b>Reasoning Accordion</b></a><br>
-<sub>Shadow-safe FoldPanel revealing live thinking steps</sub>
-</td>
-</tr>
-</table>
+**Agent UI Mix** plugs a single hosted **Remote MCP** (`https://mcp.agentuimix.dev/mcp`) directly into **Claude Code, Cursor, OpenAI Codex, Windsurf, VS Code Copilot, and Antigravity** — giving your coding agent instant access to **120Hz spring-tuned, production-hardened interfaces** across **10 native languages & frameworks**:
 
-## Contents
+- **Start 100% Free (MIT License, zero key required):** This repository includes **79 complete open-source components** in **every single one of our 10 frameworks** (**790 native component files** + **17 design-token & motion foundation files** + an offline `stdio` MCP server).
+- **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **4,602 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories)** and **4 Ultra Specialty Theme Packs (`1,200` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI)** — unlocked with a one-time lifetime license (no subscriptions).
 
-- [Why Agent UI Mix](#why-agent-ui-mix)
-- [Choose the UI for your workflow](#choose-the-ui-for-your-workflow)
-- [Install](#install)
-- [Usage](#usage)
-- [Use it with AI tools](#use-it-with-ai-tools)
-- [10 Languages & Frameworks](#10-languages--frameworks)
-- [79 Free Components](#79-free-components)
-- [Agent UI Mix Pro](#agent-ui-mix-pro)
-- [Contributing](#contributing)
-- [License](#license)
+---
 
-## Why Agent UI Mix
+## Connect Your Coding Agent in 10 Seconds
 
-- **Made for AI agents.** Real living states for multi-agent runs: handoffs, parallel branches, quorum consensus, swimlane timelines, flame graphs, tool approval gates, spend caps, memory banks, and streaming diffs.
-- **10 languages & frameworks.** Ships React TS (`.tsx`) and lossless React JS (`.jsx`) for all 79 free components, plus native foundations and starter ports for **Vue 3, Svelte 5, HTML/JS, Angular 19, SolidJS, React Native, Flutter, and SwiftUI**.
-- **Agent-ready out of the box.** Hosted Streamable HTTP MCP (`https://mcp.agentuimix.dev/mcp`), local stdio MCP (`mcp/server.mjs`), `llms.txt`, and an installable Agent Skill (`skills/agent-ui-mix/SKILL.md`).
-- **Calm, physical motion.** Critically damped zero-overshoot springs, Fritsch-Carlson monotone splines, 8-ray optical spinners, shadow-safe `FoldPanel` collapses, and full `prefers-reduced-motion` support.
-- **Viewport-aware auto-play.** Demos start gently when scrolled into view, pause automatically when off-screen or backgrounded, and yield immediately on user interaction.
-- **Source you own.** Zero runtime vendor lock-in. Copy a file or install via shadcn CLI / MCP and customize every token freely.
+Zero local package install. Zero API key required for all **79 Free MIT components** and **10-framework native foundations**.
 
-## Choose the UI for your workflow
-
-- **Multi-agent orchestration:** handoffs, parallel branches, consensus voting, swarm grids, retry backoffs, and stage pipelines ([Orchestration](#orchestration-8)).
-- **Observability & telemetry:** swimlane timelines, span flame graphs, live activity logs, context-window meters, and latency histograms ([Observability](#observability-8)).
-- **Human-in-the-loop safety:** editable step plans, live steering notes, reversible checkpoints, tool approval gates, budget guards, and kill switches ([Control & Safety](#control--safety-8)).
-- **Runtime & memory:** episodic memory banks, isolated container sandboxes, cron schedulers, eval matrices, and MCP server health ([Memory & Runtime](#memory--runtime-8)).
-- **AI chat & prompts:** mention-aware prompt composers, reasoning accordions, live code diffs, inline citations, and structured output viewers ([Prompts & Diffs](#prompts--diffs-8)).
-- **Spatial & tactile polish:** dynamic status islands, magnetic docks, fluid morph modals, hold-to-confirm buttons, OTP inputs, and undoable toasts ([Spatial & Tactile](#spatial--tactile-8), [Micro-Interactions](#micro-interactions-7)).
-
-## Install
-
-### Requirements
-
-- **React 19** (TypeScript or JavaScript) — or any of our 8 supported non-React frameworks under `frameworks/`
-- Works with Vite, Next.js, Remix, Astro, Nuxt, SvelteKit, Angular, Expo, Flutter, and Xcode/SwiftUI
-
-### With the shadcn CLI (React)
-
-Install the Quiet Studio foundations once, then add any of the 79 free components by URL:
-
-```bash
-npx shadcn@latest add https://agentuimix.dev/r/tokens.json https://agentuimix.dev/r/primitives.json
-npx shadcn@latest add https://agentuimix.dev/r/agent-plan.json
-```
-
-Prefer short names? Register the `@agentuimix` namespace in `components.json`:
-
-```json
-{
-  "registries": {
-    "@agentuimix": "https://agentuimix.dev/r/{name}.json"
-  }
-}
-```
-
-```bash
-npx shadcn@latest add @agentuimix/agent-plan
-```
-
-### Copy and paste
-
-Browse `components/<category>/` for both `.tsx` and `.jsx` source files, `foundations/` for shared tokens and motion primitives, or `frameworks/<stack>/` for native Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native, Flutter, and SwiftUI code.
-
-## Usage
-
-```tsx
-import { AgentPlan } from "@/components/agent-ui/AgentPlan";
-
-export function RunPanel() {
-  return (
-    <AgentPlan
-      title="Prepare the Q3 board update"
-      steps={steps}
-      phase={phase}
-      onRun={startRun}
-      onRetryStep={retryStep}
-    />
-  );
-}
-```
-
-Interactive previews and 10-framework code tabs for every component are live at [agentuimix.dev](https://agentuimix.dev).
-
-## Use it with AI tools
-
-### Hosted Remote MCP (Recommended — zero local install)
-
-Connect once and Claude Code, Cursor, Codex, Windsurf, or Antigravity can search components, fetch native foundations, and install any of the **79 free components across all 10 stacks** with zero API key:
+### Claude Code (1-Line CLI)
 
 ```bash
 claude mcp add --transport http agent-ui-mix https://mcp.agentuimix.dev/mcp
 ```
 
-Other MCP clients (Cursor, Codex, Antigravity, VS Code):
+### Cursor · Antigravity · Gemini CLI · Cline (`mcp.json`)
 
 ```json
 {
@@ -189,34 +66,272 @@ Other MCP clients (Cursor, Codex, Antigravity, VS Code):
 }
 ```
 
-### Local Free MCP (offline stdio) & Agent Skill
+<details>
+<summary><b>OpenAI Codex CLI · VS Code Copilot · Windsurf · Claude Desktop · Web Connectors</b></summary>
 
-- **Local stdio MCP**: Clone this repo and point your MCP client at `node ./mcp/server.mjs` (`npm run mcp`).
-- **Agent Skill**: Copy `skills/agent-ui-mix/` into your agent skills folder for automatic component selection rules.
-- **LLM Index**: Point any AI assistant directly at [`https://agentuimix.dev/llms.txt`](https://agentuimix.dev/llms.txt) or [`./llms.txt`](./llms.txt).
+<br>
 
-## 10 Languages & Frameworks
+**OpenAI Codex CLI (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.agent-ui-mix]
+url = "https://mcp.agentuimix.dev/mcp"
+```
 
-| Stack | Extension | Included in Free Repo | Directory |
-| --- | --- | --- | --- |
-| **React (TypeScript)** | `.tsx` | 79 native components + full foundations | [`components/`](./components) |
-| **React (JavaScript)** | `.jsx` | 79 lossless AST-compiled components | [`components/`](./components) |
-| **Vue 3** | `.vue` | **79 native `.vue` components** (12 handcrafted + 67 1:1 AST-compiled) + 3 foundation files | [`frameworks/vue/`](./frameworks/vue) |
-| **Svelte 5** | `.svelte` | **79 native `.svelte` components** (12 handcrafted + 67 1:1 AST-compiled) + 2 foundation files | [`frameworks/svelte/`](./frameworks/svelte) |
-| **HTML / JS** | `.html` | **79 native `.html` Web Components** (12 handcrafted + 67 1:1 AST-compiled) + 2 foundation files | [`frameworks/html/`](./frameworks/html) |
-| **Angular 19** | `.component.ts` | **79 native Angular 19 components** (8 handcrafted + 71 1:1 AST-compiled) + 2 foundation files | [`frameworks/angular/`](./frameworks/angular) |
-| **SolidJS** | `.tsx` | **79 native SolidJS components** (8 handcrafted + 71 1:1 AST-compiled) + 2 foundation files | [`frameworks/solid/`](./frameworks/solid) |
-| **React Native** | `.tsx` | **79 native React Native components** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/react-native/`](./frameworks/react-native) |
-| **Flutter (Dart)** | `.dart` | **79 native Flutter Dart 3 widgets** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/flutter/`](./frameworks/flutter) |
-| **SwiftUI** | `.swift` | **79 native SwiftUI views** (6 handcrafted + 73 1:1 AST-compiled) + 2 foundation files | [`frameworks/swiftui/`](./frameworks/swiftui) |
+**VS Code / GitHub Copilot (`.vscode/mcp.json`):**
+```json
+{
+  "servers": {
+    "agent-ui-mix": {
+      "type": "http",
+      "url": "https://mcp.agentuimix.dev/mcp"
+    }
+  }
+}
+```
 
-## 79 Free Components
+**Windsurf (`mcp_config.json`):**
+```json
+{
+  "mcpServers": {
+    "agent-ui-mix": {
+      "serverUrl": "https://mcp.agentuimix.dev/mcp"
+    }
+  }
+}
+```
 
-Every component below is included in full (`.tsx` and `.jsx`) under the MIT license.
+**Claude Desktop / Stdio-Only Clients (via `mcp-remote`):**
+```json
+{
+  "mcpServers": {
+    "agent-ui-mix": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.agentuimix.dev/mcp"]
+    }
+  }
+}
+```
+
+**Unlocking Pro (`2802 +@`), Ultra (`All 4,602 + 4 Theme Packs`), or Team (`5 Seats`):**
+Add `"headers": { "Authorization": "Bearer agui_ultra_your_license_key" }` (or `?key=agui_...` for URL-only web connectors like ChatGPT, Claude Web, Lovable, and n8n).
+
+</details>
+
+### Prompts to Try Immediately After Connecting
+
+> - *"Use `agent-ui-mix` to build a multi-agent execution cockpit with an editable `AgentPlan`, `TokenCostMeter`, and `ToolApprovalGate` in React 19 TypeScript."*
+> - *"Fetch the Flutter Dart 3 foundations from `agent-ui-mix` and port `agent-handoff` + `reasoning-accordion` into my mobile app."*
+> - *"Search `agent-ui-mix` for Vue 3 observability charts with monotone splines and crosshair scrubbing, then wire them to our telemetry endpoint."*
+
+---
+
+## See the Difference: Raw AI UI vs. Agent UI Mix
+
+<p align="center">
+  <a href="https://agentuimix.dev/#home-cockpit">
+    <img alt="Interactive 120Hz Before & After Cockpit Studio — Compare Raw AI Boilerplate against Agent UI Mix" src="./.github/assets/cockpit-studio.webp" width="100%">
+  </a>
+</p>
+
+| Dimension | Raw LLM-Generated UI | Agent UI Mix (`agentuimix.dev`) |
+| --- | --- | --- |
+| **Motion Physics** | Generic `ease-in-out` CSS transitions, layout thrash, clipped shadows on collapse | **120Hz critically damped zero-overshoot springs**, Ola C1 Hermite scrubbers & shadow-safe `0fr → 1fr` `FoldPanel` |
+| **Charts & SVG Geometry** | Cubic curves that overshoot data bounds, colliding labels, broken `viewBox` math | **Fritsch-Carlson monotone splines**, Apple-HIG concentric bezels (`R_outer = R_inner + pad`) & AST-verified SVG bounds |
+| **AI Agent Primitives** | Repurposed generic SaaS cards pretending to be agent workflows | **Purpose-built living states**: DAG swarm trees, baton-pass handoffs, hunk patch review, KV cache breakpoints, spend circuit-breakers & MCP health |
+| **Multi-Stack Fidelity** | React-only snippets or lossy LLM regex guesses | **Deterministic 1:1 native code across 10 stacks** (React TS, React JS, Vue 3, Svelte 5, HTML, Angular 19, SolidJS, React Native, Flutter, SwiftUI) |
+| **Battery & Accessibility** | Runaway `setInterval` loops burning CPU off-screen | **Viewport-aware `IntersectionObserver` autoplay**, instant pointer/keyboard takeover & full `prefers-reduced-motion` support |
+
+---
+
+## Live 60fps Motion Showcase
+
+Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview below is a real component running in the browser. Items badged **`FREE MIT`** ship in full inside this repository; items badged **`PRO`** are live-previewable on the site and unlocked via [Agent UI Mix Pro / Ultra](https://agentuimix.dev/pricing).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/agent-plan"><img alt="Agent Plan: Editable multi-step execution plan with live wall-clock timers, animated progress and step recovery" src="./.github/assets/showcase/agent-plan.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/agent-plan"><b>Agent Plan</b></a> &nbsp;<code>FREE MIT</code><br>
+<sub>Editable multi-step execution plan with wall-clock timers &amp; timeout recovery</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev"><img alt="Multi-Agent Studio Workbench: Live Bézier swarm topology with glowing data packets, scrubbable monotone spline telemetry, autonomy physics dial and ink-bleed guard" src="./.github/assets/showcase/hero-workbench.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev"><b>Multi-Agent Studio Workbench</b></a> &nbsp;<a href="https://agentuimix.dev/pricing"><code>PRO</code></a><br>
+<sub>Live Bézier swarm topology, scrubbable monotone spline &amp; tactile policy guards</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/agent-handoff"><img alt="Agent Handoff: Specialist baton pass transferring shared-layoutId context packets smoothly across Triage, Researcher, Coder and Reviewer agents" src="./.github/assets/showcase/agent-handoff.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/agent-handoff"><b>Agent Handoff</b></a> &nbsp;<code>FREE MIT</code><br>
+<sub>Specialist baton pass with shared-layoutId context packet flight</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/aperture-blur-card"><img alt="Aperture Blur Card: Pointer-reactive circular iris lens revealing sharp schematic cards through soft peripheral blur" src="./.github/assets/showcase/aperture-blur-card.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/aperture-blur-card"><b>Aperture Blur Card</b></a> &nbsp;<a href="https://agentuimix.dev/pricing"><code>PRO</code></a><br>
+<sub>Pointer-reactive circular iris focus lens with soft peripheral blur</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/token-cost-meter"><img alt="Token & Cost Meter: Proportional context-window visualizer with rolling NumberFlow metrics and one-click turn compaction" src="./.github/assets/showcase/token-cost-meter.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/token-cost-meter"><b>Token &amp; Cost Meter</b></a> &nbsp;<code>FREE MIT</code><br>
+<sub>Proportional context-window visualizer with NumberFlow odometers &amp; compaction</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/ink-bleed-switch"><img alt="Ink Bleed Switch: Circular clip-path ink spill and tactile thumb squash-stretch rebound across execution policy toggles" src="./.github/assets/showcase/ink-bleed-switch.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/ink-bleed-switch"><b>Ink Bleed Switch</b></a> &nbsp;<a href="https://agentuimix.dev/pricing"><code>PRO</code></a><br>
+<sub>Circular clip-path ink spill &amp; spring thumb squash-stretch rebound</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/reasoning-accordion"><img alt="Reasoning Accordion: Zero-measure FoldPanel expanding and collapsing structured agent thinking steps with an eight-ray optical spinner" src="./.github/assets/showcase/reasoning-accordion.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/reasoning-accordion"><b>Reasoning Accordion</b></a> &nbsp;<code>FREE MIT</code><br>
+<sub>Zero-clipping FoldPanel streaming thoughts &amp; auto-collapsing on answer</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/components/token-forecast-chart"><img alt="Agent Token Forecast: Smooth monotone forecast curve with diagonal hatch confidence fan, 6m/12m switcher and 90ms pointer crosshair scrub" src="./.github/assets/showcase/token-forecast-chart.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/components/token-forecast-chart"><b>Agent Token Forecast</b></a> &nbsp;<a href="https://agentuimix.dev/pricing"><code>PRO</code></a><br>
+<sub>Monotone forecast spline with diagonal hatch confidence fan &amp; 90ms scrub</sub>
+</td>
+</tr>
+</table>
+
+---
+
+## 4 Specialty Theme Worlds (`1,200` Viral Motion UIs)
+
+Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra & Team](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,200 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity.
+
+<p align="center">
+  <a href="https://agentuimix.dev/themes">
+    <img alt="Specialty Theme Packs Hub — 4 Ultra Design Worlds (1,200 Live UIs)" src="./.github/assets/themes/themes-hub.webp" width="100%">
+  </a>
+</p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/themes/spatial-glass"><img alt="Spatial Glass & Vision OS Theme Pack — 300 Liquid Glass UIs" src="./.github/assets/themes/spatial-glass.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/spatial-glass"><b>Spatial Glass &amp; Vision OS</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<sub>WWDC adaptive AAA smoked-glass legibility studios, macOS Tahoe liquid menus, Icon Composer 4-layer stacks, gaze-reactive VisionOS ornaments &amp; volumetric AI stages.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/themes/brutalist-zine"><img alt="Neo-Brutalist & Print Editorial Theme Pack — 300 Indie, Swiss & Risograph UIs" src="./.github/assets/themes/brutalist-zine.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/brutalist-zine"><b>Neo-Brutalist &amp; Print Editorial</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<sub>Gumroad &amp; Product Hunt #1 indie launch storefronts, Swiss 12-column Kunsthalle posters, twin-drum Risograph CMYK labs, Vignelli subway swarm maps, rubber stamps &amp; peeling vinyl stickers.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/themes/retro-crt"><img alt="Retro CRT & Terminal 1984 Theme Pack — 300 Hardware, Dither & Phosphor UIs" src="./.github/assets/themes/retro-crt.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/retro-crt"><b>Retro CRT &amp; Terminal 1984</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<sub>Teenage-Engineering OP-XY anodized hardware sequencers, 1-Bit Bayer &amp; Atkinson dither shaders, Ghostty phosphor-bloom AI terminals, Lumon MDR, WOPR DEFCON &amp; Solari split-flap boards.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://agentuimix.dev/themes/cyberpunk"><img alt="Cyberpunk & FUI Theme Pack — 300 Futuristic Sci-Fi HUDs" src="./.github/assets/themes/cyberpunk.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/cyberpunk"><b>Cyberpunk &amp; FUI</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<sub>Kiroshi magnetic reticle OS, live neural AI artifact split-forges, plasma voice orbs, NERV MAGI tri-core consensus, hex breach protocol matrices &amp; tactical polar drone radars.</sub>
+</td>
+</tr>
+</table>
+
+---
+
+## One Library, 10 Native Languages & Frameworks
+
+Every component — both the **79 Free MIT components in this repo** and all **4,602 components via Remote MCP** — ships as **direct, idiomatic native source code** (`mode: "native"`), never an iframe or generic wrapper.
+
+<p align="center">
+  <a href="https://agentuimix.dev/#home-mcp">
+    <img alt="Universal Remote MCP Studio — 10 Native Frameworks" src="./.github/assets/mcp-10-stacks.webp" width="100%">
+  </a>
+</p>
+
+| Framework / Language | Ext | Native Architecture & Primitives | Free MIT (In This Repo) | Full MCP Catalog |
+| --- | --- | --- | --- | --- |
+| **React 19 (TypeScript)** | `.tsx` | Motion 15 springs, Radix primitives, Tailwind v4 tokens | **79** ([`components/`](./components)) | **4,602** native |
+| **React 19 (JavaScript)** | `.jsx` | Lossless AST-compiled ESM JSX + shared foundations | **79** ([`components/`](./components)) | **4,602** native |
+| **Vue 3** | `.vue` | `<script setup lang="ts">` Composition API + spring composables | **79** ([`frameworks/vue/`](./frameworks/vue)) | **4,602** native |
+| **Svelte 5** | `.svelte` | Svelte 5 Runes (`$state`, `$derived`, `$effect`) + motion stores | **79** ([`frameworks/svelte/`](./frameworks/svelte)) | **4,602** native |
+| **HTML / Vanilla JS** | `.html` | Zero-dependency Custom Elements / Web Components + CSS tokens | **79** ([`frameworks/html/`](./frameworks/html)) | **4,602** native |
+| **Angular 19** | `.component.ts` | Standalone Components + Angular Signals (`signal`, `computed`) | **79** ([`frameworks/angular/`](./frameworks/angular)) | **4,602** native |
+| **SolidJS** | `.tsx` | Fine-grained `createSignal` / `createMemo` reactivity | **79** ([`frameworks/solid/`](./frameworks/solid)) | **4,602** native |
+| **React Native** | `.tsx` | Expo / RN `Pressable`, `Animated` springs & `StyleSheet` tokens | **79** ([`frameworks/react-native/`](./frameworks/react-native)) | **4,602** native |
+| **Flutter (Dart 3)** | `.dart` | Stateful `Ticker` springs, `CustomPainter`, `BackdropFilter` & tokens | **79** ([`frameworks/flutter/`](./frameworks/flutter)) | **4,602** native |
+| **SwiftUI (iOS 17 / macOS)** | `.swift` | Native `@State` / `.spring(response:dampingFraction:)` & `Canvas` | **79** ([`frameworks/swiftui/`](./frameworks/swiftui)) | **4,602** native |
+
+---
+
+## Install via `shadcn` CLI, Copy-Paste, or Offline MCP
+
+### 1. `shadcn` CLI (React 19 TypeScript / Next.js / Vite)
+
+Install the shared Quiet Studio design tokens & motion primitives once, then add any of the 79 free components directly by URL:
+
+```bash
+npx shadcn@latest add https://agentuimix.dev/r/tokens.json https://agentuimix.dev/r/primitives.json
+npx shadcn@latest add https://agentuimix.dev/r/agent-plan.json
+```
+
+Or register the `@agentuimix` namespace in your `components.json` for short names:
+
+```json
+{
+  "registries": {
+    "@agentuimix": "https://agentuimix.dev/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @agentuimix/agent-plan @agentuimix/token-cost-meter @agentuimix/reasoning-accordion
+```
+
+### 2. Drop Straight Into Your App
+
+```tsx
+import { AgentPlan } from "@/components/agent-ui/AgentPlan";
+
+export function MissionControlPanel() {
+  return (
+    <AgentPlan
+      title="Verify zero-downtime billing migration"
+      steps={steps}
+      phase={phase}
+      onRun={startRun}
+      onRetryStep={retryStep}
+    />
+  );
+}
+```
+
+### 3. Offline Local `stdio` MCP & Agent Skill
+
+- **Offline Local MCP (`stdio`):** Clone this repository and point any MCP client to `node ./mcp/server.mjs` (`npm run mcp`) for air-gapped access to all 79 Free MIT components across all 10 stacks.
+- **Agent Skill (`SKILL.md`):** Copy [`skills/agent-ui-mix/`](./skills/agent-ui-mix) into `.claude/skills/` or `.agents/skills/` so your coding agent automatically selects the right foundation tokens and UI archetypes.
+
+---
+
+## Built on 6 World-Class Design & Motion Systems
+
+Every component in Agent UI Mix is audited against six industry layout and ergonomics standards:
+
+1. **Apple Human Interface Guidelines:** Concentric bezel geometry (`R_outer = R_inner + padding`), adaptive smoked-glass contrast (`>= 4.5:1` AA / `7:1` AAA), and tactile pointer feedback.
+2. **Google Material Design 3:** Responsive container adaptation verified down to `390×844` mobile viewports with zero horizontal overflow.
+3. **Microsoft Fluent 2 & Atlassian Design:** Strict `4px` / `8px` spatial grid rhythm and unambiguous semantic hierarchy.
+4. **IBM Carbon & Ant Design:** Crisp `2px–64px` spacing tokens, 24-column modular alignment, and `font-variant-numeric: tabular-nums` on every live counter so numbers never jitter at 60/120fps.
+
+---
+
+## All 79 Free MIT Components Included in This Repository
+
+Every component below is included in full (`.tsx`, `.jsx`, and all 8 non-React ports under [`frameworks/`](./frameworks)) under the [MIT License](./LICENSE).
 
 ### Orchestration (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Agent Handoff](https://agentuimix.dev/components/agent-handoff) | Smooth specialist baton pass with shared-layoutId context packet transfer. | [`.tsx`](./components/orchestration/AgentHandoff.tsx) · [`.jsx`](./components/orchestration/AgentHandoff.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-handoff.json` |
 | [Agent Branches](https://agentuimix.dev/components/agent-branches) | Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner. | [`.tsx`](./components/orchestration/AgentBranches.tsx) · [`.jsx`](./components/orchestration/AgentBranches.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-branches.json` |
@@ -229,7 +344,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Observability (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Agent Lanes](https://agentuimix.dev/components/agent-lanes) | Continuous swimlane timeline with hover crosshair scrubbing and inline approval. | [`.tsx`](./components/observability/AgentLanes.tsx) · [`.jsx`](./components/observability/AgentLanes.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-lanes.json` |
 | [Agent Flame Graph](https://agentuimix.dev/components/agent-flame-graph) | Interactive nested span waterfall — click any span to zoom smoothly into its latency slice. | [`.tsx`](./components/observability/AgentFlameGraph.tsx) · [`.jsx`](./components/observability/AgentFlameGraph.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-flame-graph.json` |
@@ -242,7 +357,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Control & Safety (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Agent Plan](https://agentuimix.dev/components/agent-plan) | Editable step plan with wall-clock execution timers and step-4 timeout recovery. | [`.tsx`](./components/control/AgentPlan.tsx) · [`.jsx`](./components/control/AgentPlan.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-plan.json` |
 | [Agent Steering](https://agentuimix.dev/components/agent-steering) | Queue next-step notes or interrupt live steps with layoutId flight from queue into step. | [`.tsx`](./components/control/AgentSteering.tsx) · [`.jsx`](./components/control/AgentSteering.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-steering.json` |
@@ -255,7 +370,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Memory & Runtime (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Agent Memory Bank](https://agentuimix.dev/components/agent-memory-bank) | Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo. | [`.tsx`](./components/runtime/AgentMemoryBank.tsx) · [`.jsx`](./components/runtime/AgentMemoryBank.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-memory-bank.json` |
 | [Agent Sandbox](https://agentuimix.dev/components/agent-sandbox) | Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout. | [`.tsx`](./components/runtime/AgentSandbox.tsx) · [`.jsx`](./components/runtime/AgentSandbox.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-sandbox.json` |
@@ -268,7 +383,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Collaboration (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Delegate Board](https://agentuimix.dev/components/delegate-board) | Bidirectional @dnd-kit task routing with inline ghost landing slots and Auto dispatch. | [`.tsx`](./components/collaboration/DelegateBoard.tsx) · [`.jsx`](./components/collaboration/DelegateBoard.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/delegate-board.json` |
 | [Agent Cursors](https://agentuimix.dev/components/agent-cursors) | GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together. | [`.tsx`](./components/collaboration/AgentCursors.tsx) · [`.jsx`](./components/collaboration/AgentCursors.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/agent-cursors.json` |
@@ -281,7 +396,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Prompts & Diffs (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Prompt Composer](https://agentuimix.dev/components/prompt-composer) | Agent-native composer with @mention popover, context file chips, and model cycling. | [`.tsx`](./components/prompts/PromptComposer.tsx) · [`.jsx`](./components/prompts/PromptComposer.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/prompt-composer.json` |
 | [Reasoning Accordion](https://agentuimix.dev/components/reasoning-accordion) | Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive. | [`.tsx`](./components/prompts/ReasoningAccordion.tsx) · [`.jsx`](./components/prompts/ReasoningAccordion.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/reasoning-accordion.json` |
@@ -294,7 +409,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Spatial & Tactile (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Dynamic Status Island](https://agentuimix.dev/components/dynamic-status-island) | Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states. | [`.tsx`](./components/spatial/DynamicStatusIsland.tsx) · [`.jsx`](./components/spatial/DynamicStatusIsland.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/dynamic-status-island.json` |
 | [Fluid Morph Modal](https://agentuimix.dev/components/fluid-morph-modal) | Shared-layoutId card-to-detail spatial morphing with distortion-free text transitions. | [`.tsx`](./components/spatial/FluidMorphModal.tsx) · [`.jsx`](./components/spatial/FluidMorphModal.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/fluid-morph-modal.json` |
@@ -307,7 +422,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Workspace & Media (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Inline Editable Table](https://agentuimix.dev/components/inline-editable-table) | Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers. | [`.tsx`](./components/workspace/InlineEditableTable.tsx) · [`.jsx`](./components/workspace/InlineEditableTable.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/inline-editable-table.json` |
 | [Voice Waveform Bar](https://agentuimix.dev/components/voice-waveform-bar) | 60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions. | [`.tsx`](./components/workspace/VoiceWaveformBar.tsx) · [`.jsx`](./components/workspace/VoiceWaveformBar.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/voice-waveform-bar.json` |
@@ -320,7 +435,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Data & Analytics (8)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Animated Bar Chart](https://agentuimix.dev/components/animated-bar-chart) | Spring-animated vertical bar chart comparing autonomous runs vs. human approvals across 7d/14d/30d with hover readouts. | [`.tsx`](./components/data/AnimatedBarChart.tsx) · [`.jsx`](./components/data/AnimatedBarChart.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/animated-bar-chart.json` |
 | [Funnel Conversion Flow](https://agentuimix.dev/components/funnel-conversion-flow) | Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights. | [`.tsx`](./components/data/FunnelConversionFlow.tsx) · [`.jsx`](./components/data/FunnelConversionFlow.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/funnel-conversion-flow.json` |
@@ -333,7 +448,7 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 
 ### Micro-Interactions (7)
 
-| Name | What it is | Source | Install |
+| Component | Description | Source | `shadcn` CLI |
 | --- | --- | --- | --- |
 | [Hold To Confirm Button](https://agentuimix.dev/components/hold-to-confirm-button) | Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset. | [`.tsx`](./components/interaction/HoldToConfirmButton.tsx) · [`.jsx`](./components/interaction/HoldToConfirmButton.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/hold-to-confirm-button.json` |
 | [Copyable Code Block](https://agentuimix.dev/components/copyable-code-block) | Multi-runner CLI snippet (npm, pnpm, bun, curl) with layoutId tab pill, line gutter, and morphing copy check. | [`.tsx`](./components/interaction/CopyableCodeBlock.tsx) · [`.jsx`](./components/interaction/CopyableCodeBlock.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/copyable-code-block.json` |
@@ -343,24 +458,55 @@ Every component below is included in full (`.tsx` and `.jsx`) under the MIT lice
 | [Undoable Action Toast Bar](https://agentuimix.dev/components/undoable-action-toast-bar) | Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery. | [`.tsx`](./components/interaction/UndoableActionToastBar.tsx) · [`.jsx`](./components/interaction/UndoableActionToastBar.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/undoable-action-toast-bar.json` |
 | [Install Command Bar](https://agentuimix.dev/components/install-command-bar) | Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton. | [`.tsx`](./components/interaction/InstallCommandBar.tsx) · [`.jsx`](./components/interaction/InstallCommandBar.jsx) | `npx shadcn@latest add https://agentuimix.dev/r/install-command-bar.json` |
 
-## Agent UI Mix Pro
+---
 
-**2,723 more components** (**2,802 total**) — including Agent Tree, Token Forecast Chart, Aperture Blur Card, Ink Bleed Switch, Detent Dial, Shift Reveal Card, Trace Waterfall Monitor, Warm Pool Matrix, and 200+ curated UI packs — are available in [Agent UI Mix Pro](https://agentuimix.dev/pricing): a one-time lifetime license ($79 Pro / $249 Team) with full 10-framework Remote MCP access at `https://mcp.agentuimix.dev/mcp`. Pro source code is **not** included in this repository.
+## Compare Editions — One-Time Lifetime Access (Zero Subscriptions)
 
-## Contributing
+Test every single one of our **4,602 components** live in your browser at [agentuimix.dev](https://agentuimix.dev) before buying. When you are ready to ship faster, unlock perpetual commercial access once — **no recurring monthly or annual fees**:
 
-Found a bug or want to request a new component? [Open an issue](https://github.com/NoLucas/Agent_UI_MIX/issues/new). Free components in this repository are synced from the main studio on every release. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+| Feature | **Free Open-Source** | **Pro License** | **Ultra License** *(Popular)* | **Team License** |
+| --- | --- | --- | --- | --- |
+| **Price** | **$0 / forever** (MIT) | **$79** one-time | **$149** one-time | **$249** one-time |
+| **Core Library (10 Categories)** | **79** unlocked | **Core `2802 +@`** unlocked | **All `2802 +@`** unlocked | **All `2802 +@`** unlocked |
+| **4 Specialty Theme Packs (`1,200` UIs)**<br><sub>Spatial Glass · Neo-Brutalist · Retro CRT · Cyberpunk + all future theme drops</sub> | Live interactive previews | Live interactive previews | **ALL Unlocked + Lifetime Future Theme Drops** | **ALL Unlocked + Lifetime Future Theme Drops** |
+| **10 Native Languages & Frameworks** | 79 × 10 stacks (`790` files) | Core packs in all 10 stacks | **ALL 4,602 UIs in all 10 stacks** | **ALL 4,602 UIs in all 10 stacks** |
+| **Remote MCP (`mcp.agentuimix.dev/mcp`)** | 60 fetches/hr · 300/day | 200/hr · 1,000/day *(search unlimited)* | 200/hr · 1,000/day *(search unlimited)* | **200/hr · 1,000/day per seat (×5)** |
+| **Website Code Unlock (`agentuimix.dev`)** | 79 Free components | Key, 6-Digit Email OTP, or 1-Click Portal | Key, 6-Digit Email OTP, or 1-Click Portal | Key, 6-Digit Email OTP, or 1-Click Portal |
+| **Seats & Commercial Rights** | Unlimited (MIT) | 1 developer · unlimited SaaS & client apps | 1 developer · unlimited SaaS & client apps | **Up to 5 developers** + `/team` Seat Manager |
+
+> **Explore full interactive previews & instant checkout:** [**agentuimix.dev/pricing →**](https://agentuimix.dev/pricing)
+> *(100% upgrade credit anytime if moving Pro → Ultra or Team · 14-day refund policy via Paddle.com).*
+
+---
+
+## AI Agent & Answer-Engine Discovery
+
+Agent UI Mix exposes structured, citation-ready endpoints for LLMs, coding agents, and MCP registries:
+
+- **Hosted Streamable HTTP MCP:** `https://mcp.agentuimix.dev/mcp`
+- **MCP Discovery Manifest:** [`https://agentuimix.dev/.well-known/mcp.json`](https://agentuimix.dev/.well-known/mcp.json)
+- **Full AI Component Index (`llms.txt`):** [`https://agentuimix.dev/llms.txt`](https://agentuimix.dev/llms.txt) · Local Free Index: [`./llms.txt`](./llms.txt)
+- **Extended AI Architecture Handbook:** [`https://agentuimix.dev/llms-full.txt`](https://agentuimix.dev/llms-full.txt)
+- **shadcn Registry Index:** [`https://agentuimix.dev/r/index.json`](https://agentuimix.dev/r/index.json)
+- **Markdown Content Negotiation:** Send `Accept: text/markdown` to any route on `https://agentuimix.dev` for clean Markdown documentation.
+
+---
+
+## Contributing & Support
+
+- Found a bug or have a component request? [Open an issue](https://github.com/NoLucas/Agent_UI_MIX/issues/new) or read [CONTRIBUTING.md](./CONTRIBUTING.md).
+- Need license, team seat, or MCP assistance? Email **support@agentuimix.dev** or manage your key directly at [agentuimix.dev/account](https://agentuimix.dev/account).
 
 ## License
 
-Everything in this repository is released under the [MIT License](./LICENSE). Free for personal and commercial projects.
+Everything in this repository (`components/`, `foundations/`, `frameworks/`, `mcp/`, `skills/`) is released under the **[MIT License](./LICENSE)** — free for personal and commercial use forever. Pro and Ultra commercial source vaults are served separately via authenticated Remote MCP and are never stored in this repository.
 
 ---
 
 <div align="center">
 
-If Agent UI Mix saves you time, a ⭐ helps others find it.
+**If Agent UI Mix saves your team hours of UI work, drop a ⭐ on GitHub to help more builders discover it.**
 
-Built for AI teams · [agentuimix.dev](https://agentuimix.dev)
+[**Live Gallery (4,602 UIs)**](https://agentuimix.dev) &nbsp;·&nbsp; [**4 Specialty Theme Packs**](https://agentuimix.dev/themes) &nbsp;·&nbsp; [**79 Free MIT UIs**](https://agentuimix.dev/library/free) &nbsp;·&nbsp; [**Lifetime Pricing**](https://agentuimix.dev/pricing)
 
 </div>

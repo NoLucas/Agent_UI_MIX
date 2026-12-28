@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Agent UI Mix",
-  "description": "Calm, physically spring-tuned UI components for AI agents & products across 10 languages and frameworks — 79 Free MIT components + 2,723 Pro via Remote MCP at mcp.agentuimix.dev/mcp.",
+  "description": "Physically spring-tuned UI components for AI agents & modern products across 10 native frameworks — 79 Free MIT components + Core Pro (2802 +@) + 4 Ultra Specialty Theme Packs (1,200 UIs) via Remote MCP at mcp.agentuimix.dev/mcp.",
   "branch": "main",
   "folders": [
     "skills",
@@ -24,7 +24,7 @@
     ".txt"
   ],
   "rules": [
-    "Connect AI coding agents to the hosted Remote Streamable HTTP MCP server at https://mcp.agentuimix.dev/mcp — zero API key is required for all 79 Free MIT components and native foundations across 10 frameworks; pass Authorization: Bearer <license_key> to unlock all 2,802 Pro components.",
+    "Connect AI coding agents to the hosted Remote Streamable HTTP MCP server at https://mcp.agentuimix.dev/mcp — zero API key is required for all 79 Free MIT components and native foundations across 10 frameworks; pass Authorization: Bearer <license_key> (agui_pro_..., agui_ultra_..., or agui_team_...) to unlock Core Pro (2802 +@) or all 4,602 UIs including 4 Specialty Theme Packs.",
     "Always call get_foundation_files({ framework }) first so Quiet Studio CSS tokens, SPRING_CRISP / EASE_OUT_FAST curves, and Fritsch-Carlson monotone splines are installed before adding components.",
     "Preserve calm motion discipline: critically damped springs, 0.5px concentric hairline framing, tabular numerals, and prefers-reduced-motion compliance.",
     "Supported stacks: react-tsx, react-jsx, vue, svelte, html, angular, solid, react-native, flutter, and swiftui.",
