@@ -184,15 +184,15 @@ public struct UndoableActionToastBarView: View {
         let v_archivedTotal: AgVal = _env["archivedTotal"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Recent Agent Runs")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         HStack(alignment: .center, spacing: 0) {
-                            Text(((s_runs)["length"]).strVal)
+                            Text(verbatim: ((s_runs)["length"]).strVal)
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -201,12 +201,12 @@ public struct UndoableActionToastBarView: View {
                         }
                         .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    }
+                    })
                     Spacer(minLength: 8)
                     Group {
                         ({ () -> AnyView in
                             if ((AgVal.bool((v_archivedTotal).agGt(AgVal.num(0)))).agOr(AgVal.bool((s_committedCount).agGt(AgVal.num(0))))).isTruthy {
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(spacing: 5) {
                                             AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
@@ -217,15 +217,15 @@ public struct UndoableActionToastBarView: View {
                                 }
                                 .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
                                 .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                             }
                             return AnyView(EmptyView())
                         })()
                     }
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if (AgVal.bool(((s_runs)["length"]).agGt(AgVal.num(0)))).isTruthy {
@@ -233,8 +233,8 @@ public struct UndoableActionToastBarView: View {
                                         ({ () -> AnyView in
                                             let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
                                             let v_run: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                                            return AnyView(HStack(alignment: .center, spacing: 10) {
-                                                VStack(alignment: .leading, spacing: 0) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 10) {
+                                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                                     HStack(alignment: .center, spacing: 8) {
                                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             UndoableActionToastBarView._agRenderVal((v_run)["title"])
@@ -245,7 +245,7 @@ public struct UndoableActionToastBarView: View {
                                                         }
                                                         _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: UndoableActionToastBarView._agIcons)
                                                     }
-                                                    HStack(alignment: .center, spacing: 8) {
+                                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                                         AnyView(Group {
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 UndoableActionToastBarView._agRenderVal((v_run)["agent"])
@@ -282,11 +282,11 @@ public struct UndoableActionToastBarView: View {
                                                             }
                                                         })
                                                     }
-                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
                                                 }
-                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .frame(maxWidth: .infinity, alignment: .leading))
                                                 Spacer(minLength: 10)
-                                                HStack(alignment: .center, spacing: 6) {
+                                                AnyView(HStack(alignment: .center, spacing: 6) {
                                                     _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
@@ -303,16 +303,16 @@ public struct UndoableActionToastBarView: View {
                                                     }
                                                     .help((AgVal.str("Archive run")).strVal)
                                                 }
-                                                .fixedSize(horizontal: true, vertical: false)
+                                                .fixedSize(horizontal: true, vertical: false))
                                             }
                                             .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                                             .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         })()
                                     })
                                 } else {
-                                    return AnyView(VStack(alignment: .center, spacing: 8) {
+                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .center, spacing: 0) {
                                             AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
                                         }
@@ -341,14 +341,14 @@ public struct UndoableActionToastBarView: View {
                                     .frame(maxWidth: .infinity, alignment: .center)
                                     .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 }
                             })()
                         }
                     }
-                    .frame(minHeight: 216)
+                    .frame(minHeight: 216))
                 }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
                 Group {
                     ({ () -> AnyView in
                         if (s_pending).isTruthy {
@@ -364,7 +364,7 @@ public struct UndoableActionToastBarView: View {
                     .font(.system(size: 11, weight: .regular))
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     Spacer(minLength: 0)
-                    Text(([(s_committedCount).strVal, " archived"].joined()).trimmingCharacters(in: .whitespaces))
+                    Text(verbatim: (([(s_committedCount).strVal, " archived"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -372,7 +372,7 @@ public struct UndoableActionToastBarView: View {
                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (UndoableActionToastBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (UndoableActionToastBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }
@@ -422,10 +422,10 @@ public struct UndoableActionToastBarView: View {
         _ = AgVal.null
         _ = AgVal.null
         _ = AgVal.null
-        return AnyView(ZStack(alignment: .topLeading) {
+        return AnyView(AnyView(ZStack(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 10) {
-                    HStack(alignment: .center, spacing: 8) {
+                AnyView(HStack(alignment: .center, spacing: 10) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text("Archived")
                             .font(.system(size: 11.5, weight: .medium))
@@ -449,10 +449,10 @@ public struct UndoableActionToastBarView: View {
                         }
                         .fixedSize(horizontal: true, vertical: false)
                         .opacity(0.65)
-                    }
+                    })
                     Spacer(minLength: 10)
-                    HStack(alignment: .center, spacing: 4) {
-                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onUndo).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
+                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onUndo).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             HStack(alignment: .center, spacing: 4) {
                                 AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Undo2"] ?? [], size: 12, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                                 Text("Undo")
@@ -463,7 +463,7 @@ public struct UndoableActionToastBarView: View {
                             .frame(height: 24)
                             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1400)))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.plain))
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onCommit).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             HStack(alignment: .center, spacing: 0) {
                                 AgLucideIcon(paths: UndoableActionToastBarView._agIcons["X"] ?? [], size: 12, color: Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
@@ -474,17 +474,17 @@ public struct UndoableActionToastBarView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    .fixedSize(horizontal: true, vertical: false)
-                }
+                    .fixedSize(horizontal: true, vertical: false))
+                })
             }
-            VStack(spacing: 0) { Spacer(minLength: 0); VStack(alignment: .leading, spacing: 0) {
+            VStack(spacing: 0) { Spacer(minLength: 0); AnyView(VStack(alignment: .leading, spacing: 0) {
                     Rectangle().fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000)))
                     .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(1)")).strVal, origin: (AgVal.str("left center")).strVal))
                 }
                 .frame(height: 2)
-                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1200))) }
+                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1200)))) }
         }
         .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
         .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
@@ -525,7 +525,7 @@ public struct UndoableActionToastBarView: View {
                     return (v_setPaused).call([AgVal.bool(false)])
                 }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])
             }
-        }))
+        })))
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

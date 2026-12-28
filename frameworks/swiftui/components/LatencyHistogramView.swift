@@ -223,34 +223,34 @@ public struct LatencyHistogramView: View {
         let v_markerX: AgVal = _env["markerX"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .top, spacing: 8) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 8) {
                             AgLucideIcon(paths: LatencyHistogramView._agIcons["BarChart3"] ?? [], size: 14, color: LatencyHistogramView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
                             Text("Latency Histogram")
                             .font(.system(size: 13, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                            Text((["· ", (((v_stats)["total"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: ((["· ", (((v_stats)["total"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        Text(([((v_dataset)["fullLabel"]).strVal, " · SLA ≤ ", ((v_dataset)["targetMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
+                        })
+                        Text(verbatim: (([((v_dataset)["fullLabel"]).strVal, " · SLA ≤ ", ((v_dataset)["targetMs"]).strVal, " ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((LatencyHistogramView.m_METRIC_ORDER).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_key: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_metric).agEq(v_key))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_metric = _agResolveNext(s_metric, v_key); return .null })()
                                             _ = ({ () -> AgVal in s_hoveredIdx = _agResolveNext(s_hoveredIdx, AgVal.null); return .null })()
                                             return AgVal.null
@@ -273,28 +273,28 @@ public struct LatencyHistogramView: View {
                                     .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (LatencyHistogramView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
                     ForEach(Array((v_percentileChips).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                         ({ () -> AnyView in
                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                             let v_chip: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                             let v_isFocused: AgVal = AgVal.bool((s_focusedPercentile).agEq((v_chip)["key"]))
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_focusedPercentile = _agResolveNext(s_focusedPercentile, AgVal.makeFn { _args in
                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return ((AgVal.bool((v_prev).agEq((v_chip)["key"]))).isTruthy ? (AgVal.null) : ((v_chip)["key"]))
                                             }); return .null })()
                                     }).call([LatencyHistogramView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 4) {
+                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                         HStack(alignment: .center, spacing: 6) {
                                             Rectangle().fill(LatencyHistogramView._agColorFromVal((v_chip)["colorVar"], fallback: Color.clear))
                                             .frame(width: 6)
@@ -310,9 +310,9 @@ public struct LatencyHistogramView: View {
                                             .font(.system(size: 10.5, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                    }
+                                    })
                                     VStack(alignment: .leading, spacing: 0) {
-                                        Text([((v_chip)["value"]).strVal, (AgVal.str(" ms")).strVal].joined())
+                                        Text(verbatim: ([((v_chip)["value"]).strVal, (AgVal.str(" ms")).strVal] as [String]).joined())
                                         .font(.system(size: 15, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                         .monospacedDigit()
@@ -357,13 +357,13 @@ public struct LatencyHistogramView: View {
                                         return ({ () -> AgVal in s_focusedPercentile = _agResolveNext(s_focusedPercentile, AgVal.null); return .null })()
                                     }).call([LatencyHistogramView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
                                 }
-                            }))
+                            })))
                         })()
                     }
                 }
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                ZStack(alignment: .topLeading) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
                         Canvas { _ctx, _sz in
                             let _vb = LatencyHistogramView._agParseViewBox((AgVal.str("0 0 " + (LatencyHistogramView.m_W).strVal + " " + (LatencyHistogramView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
@@ -426,9 +426,9 @@ public struct LatencyHistogramView: View {
                                     .allowsHitTesting(false)
                                     ({ () -> AnyView in
                                         if (AgVal.bool(!(s_hoveredIdx).agEq(AgVal.null))).isTruthy {
-                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                HStack(alignment: .center, spacing: 8) {
-                                                    Text(([((v_activeBar)["minMs"]).strVal, "–", ((v_activeBar)["maxMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
+                                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                AnyView(HStack(alignment: .center, spacing: 8) {
+                                                    Text(verbatim: (([((v_activeBar)["minMs"]).strVal, "–", ((v_activeBar)["maxMs"]).strVal, " ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 11.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgStrong)
@@ -440,9 +440,9 @@ public struct LatencyHistogramView: View {
                                                     }
                                                     .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                                     .modifier(_AgDynamicTwModifier(cls: (LatencyHistogramView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[9.5px] font-medium"), (v_activeMeta)["badgeClass"]])).strVal, cornerRadius: 5))
-                                                }
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    HStack(alignment: .center, spacing: 12) {
+                                                })
+                                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    AnyView(HStack(alignment: .center, spacing: 12) {
                                                         HStack(alignment: .center, spacing: 6) {
                                                             Rectangle().fill(LatencyHistogramView._agColorFromVal((v_activeMeta)["colorVar"], fallback: Color.clear))
                                                             .frame(width: 8)
@@ -460,25 +460,25 @@ public struct LatencyHistogramView: View {
                                                             .monospacedDigit()
                                                             .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                                         }
-                                                    }
+                                                    })
                                                     HStack(alignment: .center, spacing: 12) {
                                                         Text("Share · CDF")
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         Spacer(minLength: 12)
-                                                        Text(([((v_activeBar)["sharePct"]).strVal, "% · ", ((v_activeBar)["cdfPct"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                                        Text(verbatim: (([((v_activeBar)["sharePct"]).strVal, "% · ", ((v_activeBar)["cdfPct"]).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                     }
                                                 }
-                                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                                             }
                                             .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                                             .frame(minWidth: 178, alignment: .leading)
                                             .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
-                                            .allowsHitTesting(false))
+                                            .allowsHitTesting(false)))
                                         }
                                         return AnyView(EmptyView())
                                     })()
@@ -487,12 +487,12 @@ public struct LatencyHistogramView: View {
                             return AnyView(EmptyView())
                         })()
                     }
-                    VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((AgVal.arr([AgVal.dict(["key": AgVal.str("p50"), "label": AgVal.str("P50"), "leftPct": (v_markerX).call([((v_stats)["p50"])["plotFraction"]]), "color": AgVal.str("var(--fg-subtle)"), "lineCls": AgVal.str("border-zinc-400/50 dark:border-zinc-500/55")]), AgVal.dict(["key": AgVal.str("p95"), "label": AgVal.str("P95"), "leftPct": (v_markerX).call([((v_stats)["p95"])["plotFraction"]]), "color": AgVal.str("var(--chart-blue)"), "lineCls": AgVal.str("border-sky-500/45 dark:border-sky-400/50")]), AgVal.dict(["key": AgVal.str("p99"), "label": AgVal.str("P99"), "leftPct": (v_markerX).call([((v_stats)["p99"])["plotFraction"]]), "color": AgVal.str("var(--chart-amber)"), "lineCls": AgVal.str("border-amber-500/55 dark:border-amber-400/55")])])).agItems.enumerated()), id: \.offset) { _fi20, _fe21 in
                             ({ () -> AnyView in
                                 let _fa22: [AgVal] = [_fe21, .num(Double(_fi20))]
                                 let v_m: AgVal = (0 < _fa22.count ? _fa22[0] : AgVal.null)
-                                return AnyView(ZStack(alignment: .topLeading) {
+                                return AnyView(AnyView(ZStack(alignment: .topLeading) {
                                     VStack(spacing: 0) { HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             LatencyHistogramView._agRenderVal((v_m)["label"])
                                             .font(.system(size: 9.5, weight: .medium))
@@ -503,11 +503,11 @@ public struct LatencyHistogramView: View {
                                     .padding(.top, 16)
                                 }
                                 .opacity(LatencyHistogramView._agKeyframeScalar((((AgVal.bool((s_focusedPercentile).agEq(AgVal.null))).agOr(AgVal.bool((s_focusedPercentile).agEq((v_m)["key"])))).isTruthy ? (AgVal.num(0.95)) : (AgVal.num(0.24)))))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.str(((v_m)["leftPct"]).strVal + "%")))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.str(((v_m)["leftPct"]).strVal + "%"))))
                             })()
                         }
                     }
-                    .allowsHitTesting(false)
+                    .allowsHitTesting(false))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -539,9 +539,9 @@ public struct LatencyHistogramView: View {
                             return ({ () -> AgVal in s_hoveredIdx = _agResolveNext(s_hoveredIdx, AgVal.null); return .null })()
                         }).call([LatencyHistogramView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
                     }
-                })
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+                }))
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             ({ () -> AnyView in
                                 if (v_activeBar).isTruthy {
@@ -557,7 +557,7 @@ public struct LatencyHistogramView: View {
                                 }
                             })()
                         }
-                        Text(([((v_inspectedBar)["minMs"]).strVal, "–", ((v_inspectedBar)["maxMs"]).strVal, " ms "].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: (([((v_inspectedBar)["minMs"]).strVal, "–", ((v_inspectedBar)["maxMs"]).strVal, " ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11.5, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
@@ -568,26 +568,26 @@ public struct LatencyHistogramView: View {
                         }
                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                         .modifier(_AgDynamicTwModifier(cls: (LatencyHistogramView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium"), (v_inspectedMeta)["badgeClass"]])).strVal, cornerRadius: 5))
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 8) {
-                        Text(([(((v_inspectedBar)["count"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "].joined()).trimmingCharacters(in: .whitespaces))
+                    AnyView(HStack(alignment: .center, spacing: 8) {
+                        Text(verbatim: (([(((v_inspectedBar)["count"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " reqs "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        Text((["(", ((v_inspectedBar)["sharePct"]).strVal, "% · P", (AgVal.mathCall("round", [(v_inspectedBar)["cdfPct"]])).strVal, ") "].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: ((["(", ((v_inspectedBar)["sharePct"]).strVal, "% · P", (AgVal.mathCall("round", [(v_inspectedBar)["cdfPct"]])).strVal, ") "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
+                    })
                 }
                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                 .frame(minHeight: 26)
                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (LatencyHistogramView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (LatencyHistogramView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -98,9 +98,9 @@ public struct AgentRouterFlowView: View {
         let v_cycleNext: AgVal = _env["cycleNext"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentRouterFlowView._agIcons["GitFork"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                         Text("Agent Router Flow")
                         .font(.system(size: 13, weight: .medium))
@@ -110,14 +110,14 @@ public struct AgentRouterFlowView: View {
                             .font(.system(size: 11.5, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text([((v_activeQuery)["latencyMs"]).strVal, (AgVal.str("ms")).strVal].joined())
+                            Text(verbatim: ([((v_activeQuery)["latencyMs"]).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: ((v_activeQuery)["latencyMs"]).doubleVal)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_cycleNext).call([AgentRouterFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                         HStack(spacing: 5) {
@@ -127,15 +127,15 @@ public struct AgentRouterFlowView: View {
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 4) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 4) {
                     ForEach(Array((AgentRouterFlowView.m_SAMPLE_QUERIES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                         ({ () -> AnyView in
                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                             let v_query: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                             let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
                             let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIdx))
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_selectedIdx = _agResolveNext(s_selectedIdx, v_idx); return .null })()
                                     }).call([AgentRouterFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 VStack(alignment: .leading, spacing: 0) {
@@ -154,7 +154,7 @@ public struct AgentRouterFlowView: View {
                                         .textCase(.uppercase)
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    Text((["“", ((v_query)["text"]).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["“", ((v_query)["text"]).strVal, "” "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
@@ -162,13 +162,13 @@ public struct AgentRouterFlowView: View {
                                 .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("relative flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isSelected).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
                 }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 6) {
+                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)))
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if (s_classifying).isTruthy {
                                 return AnyView(AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue))
@@ -192,24 +192,24 @@ public struct AgentRouterFlowView: View {
                                 }
                             })()
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
                     _AgBlurSwapLabelView(text: ((v_winningRoute)["endpoint"]).strVal)
                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((AgentRouterFlowView.m_ROUTES).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                         ({ () -> AnyView in
                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                             let v_route: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                             let v_score: AgVal = ((v_activeQuery)["scores"])[(v_route)["id"]]
                             let v_isWinner: AgVal = AgVal.bool(((v_route)["id"]).agEq((v_activeQuery)["winner"]))
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .center, spacing: 8) {
-                                    HStack(alignment: .center, spacing: 8) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
                                         .frame(width: 6)
                                         .frame(height: 6)
@@ -230,12 +230,12 @@ public struct AgentRouterFlowView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         _AgToolBadgeClusterView(tools: ((v_route)["tools"]).agItems.map { $0.strVal }, iconMap: AgentRouterFlowView._agIcons)
-                                    }
+                                    })
                                     Spacer(minLength: 8)
-                                    HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         ({ () -> AnyView in
                                             if (v_isWinner).isTruthy {
-                                                return AnyView(HStack(alignment: .center, spacing: 4) {
+                                                return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
                                                     AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                     .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
                                                     Text("Routed")
@@ -243,12 +243,12 @@ public struct AgentRouterFlowView: View {
                                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                                 }
                                                 .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000))))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000)))))
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Text([(v_score).strVal, (AgVal.str("%")).strVal].joined())
+                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            Text(verbatim: ([(v_score).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                                             .font(.system(size: 11.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .monospacedDigit()
@@ -256,11 +256,11 @@ public struct AgentRouterFlowView: View {
                                             .animation(AgentUI.Motion.snappy, value: (v_score).doubleVal)
                                         }
                                         .frame(width: 36)
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("font-mono-num w-9 text-right text-[11.5px] font-medium"), ((v_isWinner).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                                        .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("font-mono-num w-9 text-right text-[11.5px] font-medium"), ((v_isWinner).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0)))
                                     }
-                                    .fixedSize(horizontal: true, vertical: false)
-                                }
-                                VStack(alignment: .leading, spacing: 0) {
+                                    .fixedSize(horizontal: true, vertical: false))
+                                })
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                     Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.3500))
                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.3500)))
                                     .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((v_isWinner).isTruthy ? (AgVal.str("bg-sky-500")) : (AgVal.str("bg-zinc-400/35 dark:bg-zinc-500/35")))])).strVal, cornerRadius: 999))
@@ -271,19 +271,19 @@ public struct AgentRouterFlowView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                 .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                             }
                             .padding(EdgeInsets(top: 10, leading: 8, bottom: 10, trailing: 8))
                             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.7000)))
-                            .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("py-2.5 transition-colors duration-150"), (v_isWinner).agAnd(AgVal.str("bg-[var(--surface-subtle)]/70 -mx-2 rounded-[8px] px-2"))])).strVal, cornerRadius: 8)))
+                            .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("py-2.5 transition-colors duration-150"), (v_isWinner).agAnd(AgVal.str("bg-[var(--surface-subtle)]/70 -mx-2 rounded-[8px] px-2"))])).strVal, cornerRadius: 8))))
                         })()
                     }
                 }
-                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                VStack(alignment: .leading, spacing: 0) {
+                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(([((v_winningRoute)["label"]).strVal, ":"].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: (([((v_winningRoute)["label"]).strVal, ":"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             AgentRouterFlowView._agRenderVal((v_activeQuery)["rationale"])
@@ -296,10 +296,10 @@ public struct AgentRouterFlowView: View {
                     }
                 }
                 .frame(minHeight: 20)
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentRouterFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

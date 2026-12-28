@@ -116,9 +116,9 @@ public struct TimelineMilestoneRailView: View {
         let v_spineProgress: AgVal = _env["spineProgress"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: TimelineMilestoneRailView._agIcons["Flag"] ?? [], size: 14, color: TimelineMilestoneRailView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
                         Text("Sprint Milestones")
                         .font(.system(size: 13, weight: .medium))
@@ -133,9 +133,9 @@ public struct TimelineMilestoneRailView: View {
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if ((v_isSprintComplete).agNot).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_advanceSprint).call([TimelineMilestoneRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -161,12 +161,12 @@ public struct TimelineMilestoneRailView: View {
                             }
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                ZStack(alignment: .topLeading) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), alignment: .leading, spacing: 6) {
+                        AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), alignment: .leading, spacing: 6) {
                             ForEach(Array((TimelineMilestoneRailView.m_MILESTONES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -176,7 +176,7 @@ public struct TimelineMilestoneRailView: View {
                                     let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIdx))
                                     let v_isDone: AgVal = AgVal.bool((v_status).agEq(AgVal.str("done")))
                                     let v_isRunning: AgVal = AgVal.bool((v_status).agEq(AgVal.str("running")))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_selectedIdx = _agResolveNext(s_selectedIdx, v_idx); return .null })()
                                             }).call([TimelineMilestoneRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         VStack(alignment: .center, spacing: 0) {
@@ -188,7 +188,7 @@ public struct TimelineMilestoneRailView: View {
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                            HStack(alignment: .center, spacing: 0) {
+                                            AnyView(HStack(alignment: .center, spacing: 0) {
                                                 ({ () -> AnyView in
                                                     if (v_isDone).isTruthy {
                                                         return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(19)).cgFloat, tint: AgentUI.ColorToken.blue))
@@ -218,7 +218,7 @@ public struct TimelineMilestoneRailView: View {
                                             }
                                             .frame(width: 24)
                                             .frame(height: 24)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface)))
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 TimelineMilestoneRailView._agRenderVal((v_milestone)["title"])
                                                 .font(.system(size: 11.5, weight: .medium))
@@ -237,13 +237,13 @@ public struct TimelineMilestoneRailView: View {
                                         .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
                                         .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[9px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isSelected).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70")))])).strVal, cornerRadius: 9))
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
-                        }
+                        })
                     }
-                    VStack(spacing: 0) { VStack(alignment: .leading, spacing: 0) {
-                            ZStack(alignment: .topLeading) {
+                    VStack(spacing: 0) { AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(ZStack(alignment: .topLeading) {
                                 Rectangle().fill(Color.clear)
                                 .allowsHitTesting(false)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -253,20 +253,20 @@ public struct TimelineMilestoneRailView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                             .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("relative h-full w-full overflow-hidden rounded-full transition-colors duration-200"), ((v_isSprintComplete).isTruthy ? (AgVal.str("bg-emerald-500/85")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
                             .scaleEffect(x: TimelineMilestoneRailView._agKeyframeScalar(v_spineProgress), y: 1.0)
-                            .animation(AgentUI.Motion.snappy, value: v_spineProgress)
+                            .animation(AgentUI.Motion.snappy, value: v_spineProgress))
                         }
                         .frame(height: 2)
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                        .allowsHitTesting(false)
+                        .allowsHitTesting(false))
                         .padding(.top, 23); Spacer(minLength: 0) }
                 }
-                .padding(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .center, spacing: 8) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         TimelineMilestoneRailView._agRenderVal((v_selected)["title"])
                                         .font(.system(size: 12.5, weight: .medium))
@@ -278,23 +278,23 @@ public struct TimelineMilestoneRailView: View {
                                         .font(.system(size: 11, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    Text((["· ", ((v_selected)["owner"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["· ", ((v_selected)["owner"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     _AgToolBadgeClusterView(tools: ((v_selected)["tools"]).agItems.map { $0.strVal }, iconMap: TimelineMilestoneRailView._agIcons)
-                                }
+                                })
                                 Spacer(minLength: 8)
                                 _AgStatusPillView(status: (v_selectedStatus).strVal, interactive: (.bool(false)).isTruthy) {
                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                 }
-                            }
+                            })
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 TimelineMilestoneRailView._agRenderVal((v_selected)["summary"])
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
                             .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                            VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ForEach(Array(((v_selected)["deliverables"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                     ({ () -> AnyView in
                                         let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -302,8 +302,8 @@ public struct TimelineMilestoneRailView: View {
                                         let v_itemIdx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
                                         let v_itemDone: AgVal = (AgVal.bool((v_selectedStatus).agEq(AgVal.str("done")))).agOr((AgVal.bool((v_selectedStatus).agEq(AgVal.str("running")))).agAnd(AgVal.bool((v_itemIdx).agLt(AgVal.num(2)))))
                                         let v_itemRunning: AgVal = (AgVal.bool((v_selectedStatus).agEq(AgVal.str("running")))).agAnd((v_itemDone).agNot)
-                                        return AnyView(HStack(alignment: .center, spacing: 8) {
-                                            HStack(alignment: .center, spacing: 8) {
+                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
+                                            AnyView(HStack(alignment: .center, spacing: 8) {
                                                 ({ () -> AnyView in
                                                     if (v_itemDone).isTruthy {
                                                         return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
@@ -329,7 +329,7 @@ public struct TimelineMilestoneRailView: View {
                                                         })())
                                                     }
                                                 })()
-                                                VStack(alignment: .leading, spacing: 0) {
+                                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                                     ({ () -> AnyView in
                                                         if (v_itemRunning).isTruthy {
                                                             return AnyView(HStack(spacing: 0) {
@@ -348,13 +348,13 @@ public struct TimelineMilestoneRailView: View {
                                                         }
                                                     })()
                                                 }
-                                                .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("ui-strike-line truncate text-[11.5px] font-medium"), ((v_itemDone).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
+                                                .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("ui-strike-line truncate text-[11.5px] font-medium"), ((v_itemDone).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0)))
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     TimelineMilestoneRailView._agRenderVal((v_item)["artifact"])
                                                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
-                                            }
+                                            })
                                             Spacer(minLength: 8)
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 TimelineMilestoneRailView._agRenderVal((v_item)["metric"])
@@ -366,23 +366,23 @@ public struct TimelineMilestoneRailView: View {
                                             .fixedSize(horizontal: true, vertical: false)
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                         }
-                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0)))
+                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))))
                                     })()
                                 }
                             }
                             .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                         }
                         .offset(x: 0, y: TimelineMilestoneRailView._agKeyframeOffset(AgVal.num(0)))
                         .opacity(TimelineMilestoneRailView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                     }
                 }
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (TimelineMilestoneRailView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

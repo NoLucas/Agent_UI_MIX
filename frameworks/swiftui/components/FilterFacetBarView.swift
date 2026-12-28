@@ -212,18 +212,18 @@ public struct FilterFacetBarView: View {
         let v_isDefaultState: AgVal = _env["isDefaultState"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: FilterFacetBarView._agIcons["Filter"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Filter Facets")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .center, spacing: 4) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(((v_filteredRuns)["length"]).strVal)
+                            Text(verbatim: ((v_filteredRuns)["length"]).strVal)
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -244,10 +244,10 @@ public struct FilterFacetBarView: View {
                             Text("runs")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                    }
+                        })
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
                         ({ () -> AnyView in
                             if (AgVal.bool(((s_facets)["length"]).agGt(AgVal.num(0)))).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_clearAll).call([FilterFacetBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -269,19 +269,19 @@ public struct FilterFacetBarView: View {
                             }
                             return AnyView(EmptyView())
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 6) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Group {
                             ForEach(Array((s_facets).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                 ({ () -> AnyView in
                                     let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                     let v_facet: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                     let v_Icon: AgVal = (FilterFacetBarView.m_fieldIcon).call([(v_facet)["field"]])
-                                    return AnyView(HStack(alignment: .center, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 4) {
+                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
+                                        AnyView(HStack(alignment: .center, spacing: 4) {
                                             FilterFacetBarView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3 text-[var(--fg-subtle)]"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 FilterFacetBarView._agRenderVal((v_facet)["label"])
@@ -290,7 +290,7 @@ public struct FilterFacetBarView: View {
                                             }
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
                                         HStack(alignment: .center, spacing: 0) {
                                             FilterFacetBarView._agRenderVal((v_facet)["operator"])
                                             .font(.system(size: 11, weight: .regular))
@@ -327,7 +327,7 @@ public struct FilterFacetBarView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                                     .scaleEffect(FilterFacetBarView._agKeyframeScalar(AgVal.num(1)))
                                     .opacity(FilterFacetBarView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 })()
                             }
                         }
@@ -343,24 +343,24 @@ public struct FilterFacetBarView: View {
                                 .frame(height: 26)
                             }
                             FilterFacetBarView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("start")), .pair(.str("sideOffset"), AgVal.num(8)), .pair(.str("children"), AgVal.makeView { AnyView(Group {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .center, spacing: 0) {
                                             Text("Add or toggle facet")
                                             .font(.system(size: 11.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                             Spacer(minLength: 0)
-                                            Text(([((s_facets)["length"]).strVal, " active "].joined()).trimmingCharacters(in: .whitespaces))
+                                            Text(verbatim: (([((s_facets)["length"]).strVal, " active "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(VStack(alignment: .leading, spacing: 0) {
                                             ForEach(Array((FilterFacetBarView.m_FACET_CATALOG).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                                 ({ () -> AnyView in
                                                     let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
                                                     let v_group: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
                                                     let v_GroupIcon: AgVal = (FilterFacetBarView.m_fieldIcon).call([(v_group)["field"]])
-                                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                                         HStack(alignment: .center, spacing: 6) {
                                                             FilterFacetBarView._agRenderDynamicTag(v_GroupIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: FilterFacetBarView._agIcons)
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -370,7 +370,7 @@ public struct FilterFacetBarView: View {
                                                             }
                                                         }
                                                         .padding(EdgeInsets(top: 0, leading: 0, bottom: 4, trailing: 0))
-                                                        HStack(alignment: .center, spacing: 4) {
+                                                        AnyView(HStack(alignment: .center, spacing: 4) {
                                                             ForEach(Array(((v_group)["options"]).agItems.enumerated()), id: \.offset) { _fi10, _fe11 in
                                                                 ({ () -> AnyView in
                                                                     let _fa12: [AgVal] = [_fe11, .num(Double(_fi10))]
@@ -380,7 +380,7 @@ public struct FilterFacetBarView: View {
                                                                         let v_f: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                         return AgVal.bool(((v_f)["id"]).agEq(v_optionId))
                                                                     }])
-                                                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                                 return (v_toggleFacetOption).call([v_opt])
                                                                             }).call([FilterFacetBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                         HStack(alignment: .center, spacing: 4) {
@@ -390,7 +390,7 @@ public struct FilterFacetBarView: View {
                                                                                 }
                                                                                 return AnyView(EmptyView())
                                                                             })()
-                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                                 ({ () -> AnyView in
                                                                                     if ((AgVal.bool(!((v_opt)["operator"]).agEq(AgVal.str("is")))).agAnd(AgVal.bool(!((v_opt)["operator"]).agEq(AgVal.str("uses"))))).isTruthy {
                                                                                         return AnyView(FilterFacetBarView._agRenderVal(AgVal.str(((v_opt)["operator"]).strVal + " " + ((v_opt)["valueLabel"]).strVal))
@@ -402,27 +402,27 @@ public struct FilterFacetBarView: View {
                                                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                                                     }
                                                                                 })()
-                                                                            }
+                                                                            })
                                                                         }
                                                                         .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                                                                         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                                                         .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                                         .modifier(_AgDynamicTwModifier(cls: (FilterFacetBarView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-2 py-1 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
                                                                     }
-                                                                    .buttonStyle(.plain))
+                                                                    .buttonStyle(.plain)))
                                                                 })()
                                                             }
-                                                        }
-                                                    })
+                                                        })
+                                                    }))
                                                 })()
                                             }
-                                        }
-                                    }
+                                        })
+                                    })
                                 }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: FilterFacetBarView._agIcons)
                         }
                     }
-                    .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if (AgVal.bool(((v_filteredRuns)["length"]).agGt(AgVal.num(0)))).isTruthy {
@@ -431,12 +431,12 @@ public struct FilterFacetBarView: View {
                                             let _fa15: [AgVal] = [_fe14, .num(Double(_fi13))]
                                             let v_run: AgVal = (0 < _fa15.count ? _fa15[0] : AgVal.null)
                                             let v_idx: AgVal = (1 < _fa15.count ? _fa15[1] : AgVal.null)
-                                            return AnyView(HStack(alignment: .center, spacing: 8) {
-                                                HStack(alignment: .center, spacing: 10) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
+                                                AnyView(HStack(alignment: .center, spacing: 10) {
                                                     _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                     }
-                                                    VStack(alignment: .leading, spacing: 0) {
+                                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             FilterFacetBarView._agRenderVal((v_run)["title"])
                                                             .font(.system(size: 12, weight: .medium))
@@ -444,7 +444,7 @@ public struct FilterFacetBarView: View {
                                                             .truncationMode(.tail)
                                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                                         }
-                                                        HStack(alignment: .center, spacing: 8) {
+                                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 FilterFacetBarView._agRenderVal((v_run)["code"])
                                                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -460,12 +460,12 @@ public struct FilterFacetBarView: View {
                                                             }
                                                             _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: FilterFacetBarView._agIcons)
                                                         }
-                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                    }
+                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
+                                                    })
                                                 }
-                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .frame(maxWidth: .infinity, alignment: .leading))
                                                 Spacer(minLength: 8)
-                                                HStack(alignment: .center, spacing: 12) {
+                                                AnyView(HStack(alignment: .center, spacing: 12) {
                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                         FilterFacetBarView._agRenderVal(FilterFacetBarView._agFormatDuration((v_run)["durationSec"]))
                                                         .font(.system(size: 11, weight: .regular))
@@ -480,17 +480,17 @@ public struct FilterFacetBarView: View {
                                                     }
                                                     .frame(minWidth: 42, alignment: .leading)
                                                 }
-                                                .fixedSize(horizontal: true, vertical: false)
+                                                .fixedSize(horizontal: true, vertical: false))
                                             }
                                             .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                                             .modifier(_AgDynamicTwModifier(cls: (FilterFacetBarView._agCn([AgVal.str("flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 transition-colors duration-150 hover:bg-[var(--surface-hover)]/65"), (AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row"))])).strVal, cornerRadius: 0))
                                             .offset(x: 0, y: FilterFacetBarView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(FilterFacetBarView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         })()
                                     })
                                 } else {
-                                    return AnyView(VStack(alignment: .center, spacing: 0) {
+                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
                                         Text("No agent runs match all active facets")
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -514,18 +514,18 @@ public struct FilterFacetBarView: View {
                                     .frame(maxWidth: .infinity, alignment: .center)
                                     .offset(x: 0, y: FilterFacetBarView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(FilterFacetBarView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 }
                             })()
                         }
                     }
                     .frame(minHeight: 208)
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
+                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500))))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (FilterFacetBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (FilterFacetBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

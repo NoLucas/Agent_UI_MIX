@@ -60,7 +60,7 @@ public struct AgentCitationCardView: View {
             let v_id: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
             let v_active: AgVal = AgVal.bool((v_activeId).agEq(v_id))
             let v_pinned: AgVal = AgVal.bool((s_pinnedId).agEq(v_id))
-            return AgVal.makeView { AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+            return AgVal.makeView { AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, v_id); return .null })()
                         }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
                     HStack(alignment: .center, spacing: 0) {
@@ -116,7 +116,7 @@ public struct AgentCitationCardView: View {
                             return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                         }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
                     }
-                })) }
+                }))) }
         }
         let v_claimClass: AgVal = AgVal.makeFn { _args in
             let v_id: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -135,8 +135,8 @@ public struct AgentCitationCardView: View {
         let v_claimClass: AgVal = _env["claimClass"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentCitationCardView._agIcons["BookOpen"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Grounded Answer")
@@ -144,13 +144,13 @@ public struct AgentCitationCardView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
                         ForEach(Array((AgentCitationCardView.m_SOURCES).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                             ({ () -> AnyView in
                                 let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
                                 let v_src: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((v_activeId).agEq((v_src)["id"]))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, (v_src)["id"]); return .null })()
                                         }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -161,7 +161,7 @@ public struct AgentCitationCardView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                        Text((["[", ((v_src)["id"]).strVal, "]"].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: ((["[", ((v_src)["id"]).strVal, "]"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -201,13 +201,13 @@ public struct AgentCitationCardView: View {
                                             return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                                         }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])
                                     }
-                                }))
+                                })))
                             })()
                         }
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Text("Downgrading seats mid-cycle generates an exact-second prorated credit line item on the customer's upcoming statement")
                     .font(.system(size: 12.5, weight: .regular))
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -229,14 +229,14 @@ public struct AgentCitationCardView: View {
                     AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(3)]))
                     .font(.system(size: 12.5, weight: .regular))
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                }
-                ZStack(alignment: .topLeading) {
+                })
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            VStack(alignment: .leading, spacing: 0) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 6) {
-                                        Text((["[", ((v_activeSource)["id"]).strVal, "] "].joined()).trimmingCharacters(in: .whitespaces))
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
+                                        Text(verbatim: ((["[", ((v_activeSource)["id"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
@@ -251,8 +251,8 @@ public struct AgentCitationCardView: View {
                                             .truncationMode(.tail)
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
-                                    }
-                                    HStack(alignment: .center, spacing: 6) {
+                                    })
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
                                         AgLucideIcon(paths: AgentCitationCardView._agIcons["Globe"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentCitationCardView._agRenderVal((v_activeSource)["domain"])
@@ -273,11 +273,11 @@ public struct AgentCitationCardView: View {
                                         }
                                         AgLucideIcon(paths: AgentCitationCardView._agIcons["ExternalLink"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
                                 }
-                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 144))
+                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 144)))
                                 Spacer(minLength: 0)
-                                VStack(alignment: .leading, spacing: 0) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                     Text("“")
                                     .font(.system(size: 11.5, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -300,16 +300,16 @@ public struct AgentCitationCardView: View {
                                 }
                                 .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
                                 .overlay(alignment: .leading) { Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.3500)).frame(width: 2) }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                             }
                             .offset(x: 0, y: AgentCitationCardView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentCitationCardView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
                     }
-                    VStack(spacing: 0) { HStack(spacing: 0) { Spacer(minLength: 0); HStack(alignment: .center, spacing: 6) {
-                                HStack(alignment: .center, spacing: 0) {
-                                    Text([((v_activeSource)["relevance"]).strVal, (AgVal.str("% match")).strVal].joined())
+                    VStack(spacing: 0) { HStack(spacing: 0) { Spacer(minLength: 0); AnyView(HStack(alignment: .center, spacing: 6) {
+                                AnyView(HStack(alignment: .center, spacing: 0) {
+                                    Text(verbatim: ([((v_activeSource)["relevance"]).strVal, (AgVal.str("% match")).strVal] as [String]).joined())
                                     .font(.system(size: 10.5, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                     .monospacedDigit()
@@ -317,9 +317,9 @@ public struct AgentCitationCardView: View {
                                     .animation(AgentUI.Motion.snappy, value: ((v_activeSource)["relevance"]).doubleVal)
                                 }
                                 .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
                                 AgentCopyChip(text: (v_citationCopyText).strVal, label: (AgVal.str("Cite")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                            }
+                            })
                             .padding(.top, 12)
                             .padding(.trailing, 12) }; Spacer(minLength: 0) }
                 }
@@ -327,10 +327,10 @@ public struct AgentCitationCardView: View {
                 .frame(minHeight: 126)
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -137,9 +137,9 @@ public struct AgentSchedulerView: View {
         let v_activeCount: AgVal = _env["activeCount"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentSchedulerView._agIcons["CalendarClock"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Agent Scheduler")
                         .font(.system(size: 13, weight: .medium))
@@ -148,17 +148,17 @@ public struct AgentSchedulerView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text([(v_activeCount).strVal, (AgVal.str(" of 4 active")).strVal].joined())
+                            Text(verbatim: ([(v_activeCount).strVal, (AgVal.str(" of 4 active")).strVal] as [String]).joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: (v_activeCount).doubleVal)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text([(s_runsToday).strVal, (AgVal.str(" runs today")).strVal].joined())
+                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text(verbatim: ([(s_runsToday).strVal, (AgVal.str(" runs today")).strVal] as [String]).joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()
@@ -167,11 +167,11 @@ public struct AgentSchedulerView: View {
                     }
                     .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((s_jobs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -179,8 +179,8 @@ public struct AgentSchedulerView: View {
                                 let v_isRunning: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("running")))
                                 let v_justRan: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("ran")))
                                 let v_pillKey: AgVal = ((v_isRunning).isTruthy ? (AgVal.str("running")) : (((v_justRan).isTruthy ? (AgVal.str("ran")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("scheduled")) : (AgVal.str("paused")))))))
-                                return AnyView(VStack(alignment: .leading, spacing: 10) {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 10) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .center, spacing: 8) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 AgentSchedulerView._agRenderVal((v_job)["name"])
@@ -197,7 +197,7 @@ public struct AgentSchedulerView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         }
                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        HStack(alignment: .center, spacing: 6) {
+                                        AnyView(HStack(alignment: .center, spacing: 6) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 AgentSchedulerView._agRenderVal((v_job)["cron"])
                                                 .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -212,15 +212,15 @@ public struct AgentSchedulerView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
                                         }
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("min-w-0 flex-1 transition-opacity duration-150"), ((((v_job)["enabled"]).agNot).agAnd((v_isRunning).agNot)).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
-                                    .opacity(0.55)
-                                    HStack(alignment: .center, spacing: 8) {
-                                        HStack(alignment: .center, spacing: 0) {
+                                    .opacity(0.55))
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
+                                        AnyView(HStack(alignment: .center, spacing: 0) {
                                             Group {
-                                                HStack(alignment: .center, spacing: 4) {
+                                                AnyView(HStack(alignment: .center, spacing: 4) {
                                                     ({ () -> AnyView in
                                                         if (v_isRunning).isTruthy {
                                                             return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
@@ -274,12 +274,12 @@ public struct AgentSchedulerView: View {
                                                 .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium whitespace-nowrap"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.09] text-sky-600 dark:bg-sky-400/12 dark:text-sky-400")) : (((v_justRan).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("font-mono-num bg-[var(--surface-muted)] text-[var(--fg-muted)]")) : (AgVal.str("bg-zinc-500/[0.08] text-[var(--fg-subtle)]")))))))])).strVal, cornerRadius: 5))
                                                 .offset(x: 0, y: AgentSchedulerView._agKeyframeOffset(AgVal.num(0)))
                                                 .opacity(AgentSchedulerView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                             }
                                         }
-                                        .frame(minWidth: 96, alignment: .leading)
+                                        .frame(minWidth: 96, alignment: .leading))
                                         Spacer(minLength: 8)
-                                        HStack(alignment: .center, spacing: 8) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_runJobNow).call([(v_job)["id"]])
                                                     }).call([AgentSchedulerView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -302,23 +302,23 @@ public struct AgentSchedulerView: View {
                                                         return (v_toggleJob).call([(v_job)["id"], v_checked])
                                                     }).call([.bool(_next)]) }
                                             }
-                                        }
+                                        })
                                     }
-                                    .fixedSize(horizontal: true, vertical: false)
+                                    .fixedSize(horizontal: true, vertical: false))
                                 }
                                 .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                                 .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("flex flex-col gap-2.5 px-3.5 py-3 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.045] dark:bg-sky-400/[0.06]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0)))
+                                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("flex flex-col gap-2.5 px-3.5 py-3 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.045] dark:bg-sky-400/[0.06]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))))
                             })()
                         }
-                    }
+                    })
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

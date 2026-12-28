@@ -104,8 +104,8 @@ public struct AgentHandoffView: View {
         let v_statusSummary: AgVal = _env["statusSummary"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRightLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                         Text("Agent Handoff")
@@ -127,8 +127,8 @@ public struct AgentHandoffView: View {
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
                     ForEach(Array((AgentHandoffView.m_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                         ({ () -> AnyView in
                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -137,11 +137,11 @@ public struct AgentHandoffView: View {
                             let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
                             let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
                             let v_timing: AgVal = AgVal.num(0)
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return (v_selectStage).call([v_idx])
                                     }).call([AgentHandoffView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 6) {
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentHandoffView._agRenderVal((v_stage)["agent"])
                                             .font(.system(size: 12.5, weight: .medium))
@@ -165,14 +165,14 @@ public struct AgentHandoffView: View {
                                                 })())
                                             }
                                         })()
-                                    }
+                                    })
                                     VStack(alignment: .leading, spacing: 0) {
                                         AgentHandoffView._agRenderVal((v_stage)["model"])
                                         .font(.system(size: 10.5, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    HStack(alignment: .center, spacing: 4) {
+                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                         ForEach(Array(((v_stage)["tools"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                             ({ () -> AnyView in
                                                 let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -187,10 +187,10 @@ public struct AgentHandoffView: View {
                                             })()
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                                     ({ () -> AnyView in
                                         if (v_isActive).isTruthy {
-                                            return AnyView(HStack(alignment: .center, spacing: 4) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
                                                 AgLucideIcon(paths: AgentHandoffView._agIcons["Package"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                                 Text("Holding context")
                                                 .font(.system(size: 10, weight: .medium))
@@ -198,7 +198,7 @@ public struct AgentHandoffView: View {
                                             }
                                             .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
                                         } else {
                                             return AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 ({ () -> AnyView in
@@ -224,15 +224,15 @@ public struct AgentHandoffView: View {
                                 .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
                                 .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
-                }
-                VStack(alignment: .leading, spacing: 0) {
+                })
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .center, spacing: 6) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .center, spacing: 6) {
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         AgentHandoffView._agRenderVal((v_current)["agent"])
                                         .font(.system(size: 12, weight: .medium))
@@ -251,24 +251,24 @@ public struct AgentHandoffView: View {
                                         }
                                         return AnyView(EmptyView())
                                     })()
-                                }
+                                })
                                 Spacer(minLength: 8)
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text([((v_current)["contextTokens"]).strVal, (AgVal.str(" ctx tokens")).strVal].joined())
+                                    Text(verbatim: ([((v_current)["contextTokens"]).strVal, (AgVal.str(" ctx tokens")).strVal] as [String]).joined())
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()
                                     .contentTransition(.numericText())
                                     .animation(AgentUI.Motion.snappy, value: ((v_current)["contextTokens"]).doubleVal)
                                 }
-                            }
+                            })
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 AgentHandoffView._agRenderVal((v_current)["handoffNote"])
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
                             .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                            HStack(alignment: .center, spacing: 6) {
+                            AnyView(HStack(alignment: .center, spacing: 6) {
                                 ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                     ({ () -> AnyView in
                                         let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
@@ -283,17 +283,17 @@ public struct AgentHandoffView: View {
                                     })()
                                 }
                             }
-                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                         }
                         .offset(x: 0, y: AgentHandoffView._agKeyframeOffset(AgVal.num(0)))
                         .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                     }
                 }
                 .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
                 .clipped()
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
@@ -307,7 +307,7 @@ public struct AgentHandoffView: View {
                 withAnimation(AgentUI.Motion.snappy) {
                     _pointerDownActive.remove("wrapRef")
                 }
-            })
+            }))
         }
         )
     }

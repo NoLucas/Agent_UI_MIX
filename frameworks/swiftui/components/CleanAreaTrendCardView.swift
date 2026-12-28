@@ -99,15 +99,15 @@ public struct CleanAreaTrendCardView: View {
         let v_smoothY: AgVal = _env["smoothY"] ?? .null
         let v_onMove: AgVal = _env["onMove"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 0) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .top, spacing: 12) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Text("Daily completed runs")
                     .font(.system(size: 11.5, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(((v_active)["value"]).strVal)
+                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(verbatim: ((v_active)["value"]).strVal)
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
                         .monospacedDigit()
@@ -137,16 +137,16 @@ public struct CleanAreaTrendCardView: View {
                             })()
                         }
                     }
-                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                }
+                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                })
                 Spacer(minLength: 12)
                 Group {
-                    HStack(alignment: .center, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         ForEach(Array((AgVal.arr([AgVal.str("7D"), AgVal.str("30D")])).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                             ({ () -> AnyView in
                                 let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
                                 let v_r: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
                                             _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
                                             return AgVal.null
@@ -168,15 +168,15 @@ public struct CleanAreaTrendCardView: View {
                                     .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-1 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), ((AgVal.bool((s_range).agEq(v_r))).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)))
                 }
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
                 Canvas { _ctx, _sz in
                     let _vb = CleanAreaTrendCardView._agParseViewBox((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
                     let _sx = _sz.width / Swift.max(1.0, _vb.w)
@@ -264,10 +264,10 @@ public struct CleanAreaTrendCardView: View {
                         return AgVal.null
                     }).call([_ev]) }
                 return .handled
-            }
+            })
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("surface-frame font-mono-num p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("surface-frame font-mono-num p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

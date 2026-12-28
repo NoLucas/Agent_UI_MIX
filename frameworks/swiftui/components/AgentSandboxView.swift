@@ -260,8 +260,8 @@ public struct AgentSandboxView: View {
         let v_ramPct: AgVal = _env["ramPct"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentSandboxView._agIcons["Box"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Agent Sandbox")
@@ -272,7 +272,7 @@ public struct AgentSandboxView: View {
                         }
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestart).call([AgentSandboxView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             HStack(spacing: 5) {
                                 ({ () -> AnyView in
@@ -310,11 +310,11 @@ public struct AgentSandboxView: View {
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: AgentSandboxView._agButtonVariant(((AgVal.bool((s_state).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("danger")) : (AgVal.str("sky")))), compact: true))
                         .disabled((s_isRestarting).isTruthy)
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         Text("sbx-9f4a2")
                         .font(.system(size: 11, weight: .regular, design: .monospaced))
                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -342,11 +342,11 @@ public struct AgentSandboxView: View {
                                 }
                             })()
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
                     Group {
                         Group {
-                            Button(action: {  }) {
+                            AnyView(Button(action: {  }) {
                                 HStack(alignment: .center, spacing: 6) {
                                     ({ () -> AnyView in
                                         if (AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy {
@@ -371,15 +371,15 @@ public struct AgentSandboxView: View {
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentSandboxView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-[3px] text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 hover:bg-emerald-500/[0.14] dark:bg-emerald-400/12 dark:text-emerald-400")) : (AgVal.str("bg-amber-500/[0.12] text-amber-700 hover:bg-amber-500/[0.18] dark:bg-amber-400/15 dark:text-amber-300")))])).strVal, cornerRadius: 5))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain))
                         }
                         AgentSandboxView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                 Text("Sandbox Network Policy")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                AnyView(VStack(alignment: .leading, spacing: 6) {
+                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_selectPolicy).call([AgVal.str("locked")])
                                             }).call([AgentSandboxView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         VStack(alignment: .leading, spacing: 0) {
@@ -399,8 +399,8 @@ public struct AgentSandboxView: View {
                                         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentSandboxView._agCn([AgVal.str("flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150"), ((AgVal.bool((s_policy).agEq(AgVal.str("locked")))).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-[var(--fg)] shadow-[inset_0_0_0_1px_rgba(16,185,129,0.28)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
                                     }
-                                    .buttonStyle(.plain)
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    .buttonStyle(.plain))
+                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_selectPolicy).call([AgVal.str("allowlisted")])
                                             }).call([AgentSandboxView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         VStack(alignment: .leading, spacing: 0) {
@@ -422,18 +422,18 @@ public struct AgentSandboxView: View {
                                         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentSandboxView._agCn([AgVal.str("flex cursor-pointer flex-col rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150"), ((AgVal.bool((s_policy).agEq(AgVal.str("allowlisted")))).isTruthy ? (AgVal.str("bg-amber-500/[0.1] text-[var(--fg)] shadow-[inset_0_0_0_1px_rgba(245,158,11,0.3)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
                                     }
-                                    .buttonStyle(.plain)
-                                }
+                                    .buttonStyle(.plain))
+                                })
                             }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: AgentSandboxView._agIcons)
                     }
                 }
                 .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 10) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 10) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             HStack(alignment: .center, spacing: 6) {
                                 AgLucideIcon(paths: AgentSandboxView._agIcons["Cpu"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                 Text("CPU")
@@ -442,15 +442,15 @@ public struct AgentSandboxView: View {
                             }
                             Spacer(minLength: 0)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text([(s_cpuPct).strVal, (AgVal.str("%")).strVal].joined())
+                                Text(verbatim: ([(s_cpuPct).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (s_cpuPct).doubleVal)
                             }
-                        }
-                        VStack(alignment: .leading, spacing: 0) {
+                        })
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             GeometryReader { _barGeo in
                                 Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.7500))
                                 .frame(width: Swift.max(0, (AgVal.str((s_cpuPct).strVal + "%")).cgFloat))
@@ -465,8 +465,8 @@ public struct AgentSandboxView: View {
                         .frame(height: 5)
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                        HStack(alignment: .center, spacing: 0) {
+                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             Text("2 vCPU quota")
                             .font(.system(size: 10, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -487,13 +487,13 @@ public struct AgentSandboxView: View {
                                 })()
                             }
                         }
-                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                     }
                     .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                     .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             HStack(alignment: .center, spacing: 6) {
                                 AgLucideIcon(paths: AgentSandboxView._agIcons["HardDrive"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                 Text("Memory")
@@ -502,15 +502,15 @@ public struct AgentSandboxView: View {
                             }
                             Spacer(minLength: 0)
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text([(s_ramMb).strVal, (AgVal.str(" MB")).strVal].joined())
+                                Text(verbatim: ([(s_ramMb).strVal, (AgVal.str(" MB")).strVal] as [String]).joined())
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .monospacedDigit()
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (s_ramMb).doubleVal)
                             }
-                        }
-                        VStack(alignment: .leading, spacing: 0) {
+                        })
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             GeometryReader { _barGeo in
                                 Rectangle().fill(Color(.sRGB, red: 0.2471, green: 0.2471, blue: 0.2745, opacity: 0.7500))
                                 .frame(width: Swift.max(0, (AgVal.str((v_ramPct).strVal + "%")).cgFloat))
@@ -525,13 +525,13 @@ public struct AgentSandboxView: View {
                         .frame(height: 5)
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                         HStack(alignment: .center, spacing: 0) {
-                            Text(([(AgentSandboxView.m_RAM_LIMIT_MB).strVal, " MB cap"].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: (([(AgentSandboxView.m_RAM_LIMIT_MB).strVal, " MB cap"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
-                            Text(([(v_ramPct).strVal, "% allocated"].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: (([(v_ramPct).strVal, "% allocated"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -540,11 +540,11 @@ public struct AgentSandboxView: View {
                     }
                     .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                     .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         HStack(alignment: .center, spacing: 6) {
                             AgLucideIcon(paths: AgentSandboxView._agIcons["Terminal"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                             Text("stdout")
@@ -552,8 +552,8 @@ public struct AgentSandboxView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         }
                         Spacer(minLength: 0)
-                        HStack(alignment: .center, spacing: 8) {
-                            VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 8) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ({ () -> AnyView in
                                     if ((AgVal.bool((s_state).agEq(AgVal.str("running")))).agAnd((s_isRestarting).agNot)).isTruthy {
                                         return AnyView(HStack(spacing: 0) {
@@ -579,19 +579,19 @@ public struct AgentSandboxView: View {
                                         })
                                     }
                                 })()
-                            }
+                            })
                             AgentCopyChip(text: (v_stdoutText).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                        }
+                        })
                     }
                     .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ForEach(Array((s_logs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                     let v_line: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    return AnyView(HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 10) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentSandboxView._agRenderVal((v_line)["ts"])
                                             .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -599,7 +599,7 @@ public struct AgentSandboxView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                         .fixedSize(horizontal: true, vertical: false)
-                                        Text((["[", ((v_line)["tag"]).strVal, "] "].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: ((["[", ((v_line)["tag"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .fixedSize(horizontal: true, vertical: false)
@@ -612,21 +612,21 @@ public struct AgentSandboxView: View {
                                     }
                                     .offset(x: 0, y: AgentSandboxView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(AgentSandboxView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 })()
                             }
                         }
                     }
                     .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["logViewportRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["logViewportRef"] = _ns } })
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["logViewportRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["logViewportRef"] = _ns } }))
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentSandboxView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

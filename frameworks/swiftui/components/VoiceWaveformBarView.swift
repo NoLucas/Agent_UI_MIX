@@ -205,14 +205,14 @@ public struct VoiceWaveformBarView: View {
         let v_isShimmeringStatus: AgVal = _env["isShimmeringStatus"] ?? .null
         let v_modeLabel: AgVal = _env["modeLabel"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 10) {
-                HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 10) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: VoiceWaveformBarView._agIcons["AudioLines"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                     Text("Voice Session Bar")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Rectangle().fill(Color.clear)
                         .frame(width: 6)
                         .frame(height: 6)
@@ -223,17 +223,17 @@ public struct VoiceWaveformBarView: View {
                     }
                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                }
+                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                })
                 Spacer(minLength: 10)
                 Group {
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((VoiceWaveformBarView.m_MODES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_mode).agEq((v_item)["id"]))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return (v_handleSelectMode).call([(v_item)["id"]])
                                         }).call([VoiceWaveformBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -254,19 +254,19 @@ public struct VoiceWaveformBarView: View {
                                     .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (VoiceWaveformBarView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 select-none"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
                     .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                 }
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 12) {
-                    HStack(alignment: .center, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 12) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         Canvas { _ctx, _sz in
                             let _vb = VoiceWaveformBarView._agParseViewBox((AgVal.str("0 0 " + (VoiceWaveformBarView.m_SVG_WIDTH).strVal + " " + (VoiceWaveformBarView.m_SVG_HEIGHT).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(44)).cgFloat)
                             let _sx = _sz.width / Swift.max(1.0, _vb.w)
@@ -281,9 +281,9 @@ public struct VoiceWaveformBarView: View {
                         }
                         .frame(maxWidth: .infinity).frame(height: 44)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading))
                     Spacer(minLength: 12)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Group {
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_muted = _agResolveNext(s_muted, AgVal.makeFn { _args in
@@ -330,13 +330,13 @@ public struct VoiceWaveformBarView: View {
                         }
                         .help((((v_canInterrupt).isTruthy ? (AgVal.str("Barge in and switch to listening")) : (((AgVal.bool((s_mode).agEq(AgVal.str("listening")))).isTruthy ? (AgVal.str("End active listening turn")) : (AgVal.str("Nothing to interrupt")))))).strVal)
                     }
-                    .fixedSize(horizontal: true, vertical: false)
+                    .fixedSize(horizontal: true, vertical: false))
                 }
-                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)))
+                AnyView(HStack(alignment: .top, spacing: 12) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ({ () -> AnyView in
                                     if (s_interruptedNote).isTruthy {
                                         return AnyView(Text("Interrupted")
@@ -374,11 +374,11 @@ public struct VoiceWaveformBarView: View {
                             .modifier(_AgDynamicTwModifier(cls: (VoiceWaveformBarView._agCn([AgVal.str("text-[12.5px] leading-[1.45] tracking-[-0.005em]"), ((AgVal.bool((s_mode).agEq(AgVal.str("idle")))).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
                             .offset(x: 0, y: VoiceWaveformBarView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(VoiceWaveformBarView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(minHeight: 38)
+                    .frame(minHeight: 38))
                     Spacer(minLength: 12)
                     Group {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReplayCaption).call([VoiceWaveformBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -390,11 +390,11 @@ public struct VoiceWaveformBarView: View {
                     .help((AgVal.str("Replay caption stream")).strVal)
                 }
                 .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
             }
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-            HStack(alignment: .center, spacing: 8) {
+            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     ({ () -> AnyView in
                         if ((s_muted).agAnd(AgVal.bool((s_mode).agEq(AgVal.str("listening"))))).isTruthy {
@@ -411,20 +411,20 @@ public struct VoiceWaveformBarView: View {
                     })()
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 10) {
+                AnyView(HStack(alignment: .center, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         Text("Level")
                         .font(.system(size: 11, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text([(v_smoothDb).strVal, (AgVal.str(" dB")).strVal].joined())
+                        Text(verbatim: ([(v_smoothDb).strVal, (AgVal.str(" dB")).strVal] as [String]).joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()
                         .contentTransition(.numericText())
                         .animation(AgentUI.Motion.snappy, value: (v_smoothDb).doubleVal)
                     }
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                         HStack(spacing: 2) {
                             Text("M")
                             .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -439,14 +439,14 @@ public struct VoiceWaveformBarView: View {
                         Text("mute")
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                }
+                    })
+                })
             }
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (VoiceWaveformBarView._agCn([AgVal.str("surface-frame flex flex-col p-5 outline-none"), v_clsName])).strVal, cornerRadius: 0))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } })
+        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } }))
         )
     }
 

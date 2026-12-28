@@ -118,8 +118,8 @@ public struct RadialContextMenuView: View {
         let v_ActiveIcon: AgVal = _env["ActiveIcon"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: RadialContextMenuView._agIcons["CircleDot"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Radial Context Menu")
@@ -127,7 +127,7 @@ public struct RadialContextMenuView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if (v_selectedAction).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([RadialContextMenuView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -140,7 +140,7 @@ public struct RadialContextMenuView: View {
                             }
                             return AnyView(EmptyView())
                         })()
-                        HStack(alignment: .center, spacing: 6) {
+                        AnyView(HStack(alignment: .center, spacing: 6) {
                             Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
                             .frame(width: 6)
                             .frame(height: 6)
@@ -162,12 +162,12 @@ public struct RadialContextMenuView: View {
                         }
                         .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    }
+                        .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .center, spacing: 0) {
-                    ZStack(alignment: .topLeading) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .center, spacing: 0) {
+                    AnyView(ZStack(alignment: .topLeading) {
                         HStack(alignment: .center, spacing: 0) {
                             Group {
                                 ({ () -> AnyView in
@@ -181,25 +181,25 @@ public struct RadialContextMenuView: View {
                                                 let v_Icon: AgVal = (v_action)["Icon"]
                                                 let v_isSelected: AgVal = AgVal.bool((s_selectedId).agEq((v_action)["id"]))
                                                 let v_isHovered: AgVal = AgVal.bool((s_hoveredId).agEq((v_action)["id"]))
-                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                 return (v_handleSelect).call([v_action])
                                                             }).call([RadialContextMenuView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                         VStack(alignment: .center, spacing: 0) {
-                                                            HStack(alignment: .center, spacing: 0) {
-                                                                HStack(alignment: .center, spacing: 0) {
+                                                            AnyView(HStack(alignment: .center, spacing: 0) {
+                                                                AnyView(HStack(alignment: .center, spacing: 0) {
                                                                     RadialContextMenuView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-[15px] w-[15px]"))]), size: 15, color: AgentUI.ColorToken.fgMuted, iconMap: RadialContextMenuView._agIcons)
                                                                 }
                                                                 .frame(width: 32)
                                                                 .frame(height: 32)
-                                                                .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150"), (((v_isHovered).agOr(v_isSelected)).isTruthy ? (RadialContextMenuView._agCn([(v_action)["tintBg"], (v_action)["tintFg"]])) : (AgVal.str("bg-transparent")))])).strVal, cornerRadius: 999))
+                                                                .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150"), (((v_isHovered).agOr(v_isSelected)).isTruthy ? (RadialContextMenuView._agCn([(v_action)["tintBg"], (v_action)["tintFg"]])) : (AgVal.str("bg-transparent")))])).strVal, cornerRadius: 999)))
                                                             }
                                                             .frame(width: 40)
                                                             .frame(height: 40)
                                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
                                                             .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                            .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface)] transition-[color,box-shadow] duration-150 group-focus-visible:ring-2 group-focus-visible:ring-sky-500/40"), (((v_isHovered).agOr(v_isSelected)).isTruthy ? (RadialContextMenuView._agCn([(v_action)["tintFg"], AgVal.str("shadow-[var(--shadow-floating)]")])) : (AgVal.str("text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] group-hover:text-[var(--fg)]")))])).strVal, cornerRadius: 999))
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface)] transition-[color,box-shadow] duration-150 group-focus-visible:ring-2 group-focus-visible:ring-sky-500/40"), (((v_isHovered).agOr(v_isSelected)).isTruthy ? (RadialContextMenuView._agCn([(v_action)["tintFg"], AgVal.str("shadow-[var(--shadow-floating)]")])) : (AgVal.str("text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] group-hover:text-[var(--fg)]")))])).strVal, cornerRadius: 999)))
+                                                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 RadialContextMenuView._agRenderVal((v_action)["label"])
                                                                 .font(.system(size: 10, weight: .medium))
                                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -209,7 +209,7 @@ public struct RadialContextMenuView: View {
                                                             .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                             .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("pointer-events-none mt-1 rounded-full px-1.5 py-[1px] text-[10px] font-medium leading-3 tracking-[-0.01em] transition-colors duration-150"), (((v_isHovered).agOr(v_isSelected)).isTruthy ? (AgVal.str("bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("text-[var(--fg-subtle)] group-hover:text-[var(--fg)]")))])).strVal, cornerRadius: 999))
                                                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                                            .allowsHitTesting(false)
+                                                            .allowsHitTesting(false))
                                                         }
                                                     }
                                                     .buttonStyle(.plain)
@@ -250,19 +250,19 @@ public struct RadialContextMenuView: View {
                                                                     }); return .null })()
                                                             }).call([RadialContextMenuView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                                                         }
-                                                    })
+                                                    }))
                                                 }
                                                 .scaleEffect(RadialContextMenuView._agKeyframeScalar(AgVal.num(1)))
                                                 .offset(x: RadialContextMenuView._agKeyframeOffset((v_coords)["x"]), y: RadialContextMenuView._agKeyframeOffset((v_coords)["y"]))
                                                 .opacity(RadialContextMenuView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                             })()
                                         })
                                     }
                                     return AnyView(EmptyView())
                                 })()
                             }
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         _ = ({ () -> AgVal in s_open = _agResolveNext(s_open, AgVal.makeFn { _args in
                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return (v_prev).agNot
@@ -271,7 +271,7 @@ public struct RadialContextMenuView: View {
                                         return AgVal.null
                                     }).call([RadialContextMenuView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 0) {
                                         ({ () -> AnyView in
                                             if (s_open).isTruthy {
                                                 return AnyView(AgLucideIcon(paths: RadialContextMenuView._agIcons["Plus"] ?? [], size: 18, color: AgentUI.ColorToken.fg))
@@ -281,7 +281,7 @@ public struct RadialContextMenuView: View {
                                         })()
                                     }
                                     .rotationEffect(.degrees((((s_open).isTruthy ? (AgVal.num(45)) : (AgVal.num(0)))).doubleVal))
-                                    .animation(AgentUI.Motion.snappy, value: ((s_open).isTruthy ? (AgVal.num(45)) : (AgVal.num(0))))
+                                    .animation(AgentUI.Motion.snappy, value: ((s_open).isTruthy ? (AgVal.num(45)) : (AgVal.num(0)))))
                                 }
                                 .frame(width: 48)
                                 .frame(height: 48)
@@ -289,7 +289,7 @@ public struct RadialContextMenuView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("relative z-20 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), ((s_open).isTruthy ? (AgVal.str("bg-zinc-900 text-white shadow-[var(--shadow-floating)] dark:bg-zinc-100 dark:text-zinc-950")) : (((v_selectedAction).isTruthy ? (RadialContextMenuView._agCn([AgVal.str("bg-[var(--surface)] shadow-[var(--shadow-card-hover)]"), (v_selectedAction)["tintFg"]])) : (AgVal.str("bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)] hover:shadow-[var(--shadow-card-hover)]")))))])).strVal, cornerRadius: 999))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain))
                         }
                         ZStack(alignment: .center) { Color.clear; Canvas { _ctx, _sz in
                                 let _vb = RadialContextMenuView._agParseViewBox((AgVal.str("0 0 " + ((RadialContextMenuView.m_STAGE_CENTER).agMul(AgVal.num(2))).strVal + " " + ((RadialContextMenuView.m_STAGE_CENTER).agMul(AgVal.num(2))).strVal)).strVal, fallbackW: ((RadialContextMenuView.m_STAGE_CENTER).agMul(AgVal.num(2))).cgFloat, fallbackH: ((RadialContextMenuView.m_STAGE_CENTER).agMul(AgVal.num(2))).cgFloat)
@@ -303,14 +303,14 @@ public struct RadialContextMenuView: View {
                             .allowsHitTesting(false) }
                     }
                     .frame(height: Swift.max(0, ((RadialContextMenuView.m_STAGE_CENTER).agMul(AgVal.num(2))).cgFloat))
-                    .frame(maxWidth: .infinity, alignment: .center)
+                    .frame(maxWidth: .infinity, alignment: .center))
                     Spacer(minLength: 0)
-                    VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if ((s_open).agAnd(v_hoveredAction)).isTruthy {
-                                    return AnyView(HStack(alignment: .center, spacing: 10) {
-                                        HStack(alignment: .center, spacing: 8) {
+                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 10) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                             HStack(alignment: .center, spacing: 0) {
                                                 RadialContextMenuView._agRenderDynamicTag((v_hoveredAction)["Icon"], props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: RadialContextMenuView._agIcons)
                                             }
@@ -334,7 +334,7 @@ public struct RadialContextMenuView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                             }
-                                        }
+                                        })
                                         Spacer(minLength: 10)
                                         HStack(spacing: 2) {
                                             RadialContextMenuView._agRenderVal((v_hoveredAction)["shortcut"])
@@ -353,12 +353,12 @@ public struct RadialContextMenuView: View {
                                     .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                     .offset(x: 0, y: RadialContextMenuView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(RadialContextMenuView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 } else {
                                     return AnyView(({ () -> AnyView in
                                         if (v_selectedAction).isTruthy {
-                                            return AnyView(HStack(alignment: .center, spacing: 10) {
-                                                HStack(alignment: .center, spacing: 8) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 10) {
+                                                AnyView(HStack(alignment: .center, spacing: 8) {
                                                     HStack(alignment: .center, spacing: 0) {
                                                         RadialContextMenuView._agRenderDynamicTag((v_selectedAction)["Icon"], props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: RadialContextMenuView._agIcons)
                                                     }
@@ -367,7 +367,7 @@ public struct RadialContextMenuView: View {
                                                     .fixedSize(horizontal: true, vertical: false)
                                                     .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px]"), (v_selectedAction)["tintBg"], (v_selectedAction)["tintFg"]])).strVal, cornerRadius: 6))
                                                     VStack(alignment: .leading, spacing: 0) {
-                                                        Text(([((v_selectedAction)["label"]).strVal, " dispatched "].joined()).trimmingCharacters(in: .whitespaces))
+                                                        Text(verbatim: (([((v_selectedAction)["label"]).strVal, " dispatched "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 12, weight: .medium))
                                                         .lineLimit(1)
                                                         .truncationMode(.tail)
@@ -380,7 +380,7 @@ public struct RadialContextMenuView: View {
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                         }
                                                     }
-                                                }
+                                                })
                                                 Spacer(minLength: 10)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     RadialContextMenuView._agRenderVal((v_selectedAction)["meta"])
@@ -398,9 +398,9 @@ public struct RadialContextMenuView: View {
                                             .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                             .offset(x: 0, y: RadialContextMenuView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(RadialContextMenuView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         } else {
-                                            return AnyView(HStack(alignment: .center, spacing: 8) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     ({ () -> AnyView in
                                                         if (s_open).isTruthy {
@@ -438,7 +438,7 @@ public struct RadialContextMenuView: View {
                                             .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                             .offset(x: 0, y: RadialContextMenuView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(RadialContextMenuView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         }
                                     })())
                                 }
@@ -446,13 +446,13 @@ public struct RadialContextMenuView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
                 }
                 .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 12, leading: 16, bottom: 16, trailing: 16))
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["stageRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["stageRef"] = _ns } })
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["stageRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["stageRef"] = _ns } }))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (RadialContextMenuView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -124,8 +124,8 @@ public struct AgentCursorsView: View {
         let v_handleBlockClick: AgVal = _env["handleBlockClick"] ?? .null
         let v_activeBlockByAgent: AgVal = _env["activeBlockByAgent"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: AgentCursorsView._agIcons["MousePointer2"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                     Text("Agent Cursors")
@@ -156,15 +156,15 @@ public struct AgentCursorsView: View {
                 }
                 .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), alignment: .leading, spacing: 8) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), alignment: .leading, spacing: 8) {
                     ForEach(Array((AgentCursorsView.m_BLOCKS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                         ({ () -> AnyView in
                             let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
                             let v_b: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
                             let v_editor: AgVal = (v_activeBlockByAgent)[(v_b)["id"]]
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                         return (v_handleBlockClick).call([(v_b)["id"], v_e])
                                     }).call([AgentCursorsView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -186,10 +186,10 @@ public struct AgentCursorsView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("flex cursor-pointer flex-col justify-center rounded-[8px] border px-3 py-2.5 text-left transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_b)["span"], ((v_editor).isTruthy ? ((v_editor)["borderTint"]) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface)]/75 hover:border-[var(--hairline-strong)]")))])).strVal, cornerRadius: 8))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
-                }
+                })
                 ForEach(Array((AgentCursorsView.m_AGENTS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                     ({ () -> AnyView in
                         let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
@@ -202,7 +202,7 @@ public struct AgentCursorsView: View {
             }
             .frame(height: 212)
             .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["canvasRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["canvasRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["canvasRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["canvasRef"] = _ns } }))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
@@ -216,7 +216,7 @@ public struct AgentCursorsView: View {
             withAnimation(AgentUI.Motion.snappy) {
                 _pointerDownActive.remove("wrapRef")
             }
-        })
+        }))
         )
     }
 
@@ -304,7 +304,7 @@ public struct AgentCursorsView: View {
         let v_targetY: AgVal = _db8["targetY"]
         let v_durationMs: AgVal = (_db8["durationMs"]).agCoal(AgVal.num(1080))
         let v_pt: AgVal = AgVal.dict(["x": v_targetX, "y": v_targetY])
-        return AnyView(VStack(alignment: .leading, spacing: 0) {
+        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
             Canvas { _ctx, _sz in
                 let _vb = AgentCursorsView._agParseViewBox((AgVal.str("0 0 18 18")).strVal, fallbackW: (AgVal.str("15")).cgFloat, fallbackH: (AgVal.str("15")).cgFloat)
                 let _sx = _sz.width / Swift.max(1.0, _vb.w)
@@ -313,23 +313,23 @@ public struct AgentCursorsView: View {
                 AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: .num(1), stroke: AgVal.str("white"), strokeOp: .num(1), strokeW: AgVal.str("1.4"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
             }
             .frame(width: Swift.max(1, (AgVal.str("15")).cgFloat), height: Swift.max(1, (AgVal.str("15")).cgFloat))
-            HStack(alignment: .center, spacing: 4) {
+            AnyView(HStack(alignment: .center, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                     AgentCursorsView._agRenderVal((v_agent)["name"])
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                 }
-                Text((["· ", ((v_agent)["action"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                Text(verbatim: ((["· ", ((v_agent)["action"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
                 .opacity(0.75)
             }
             .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
             .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("ml-2.5 -mt-1 inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[2px] text-[10px] font-medium text-white whitespace-nowrap"), (v_agent)["pillBg"]])).strVal, cornerRadius: 5))
-            .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0)))
         }
         .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
-        .allowsHitTesting(false))
+        .allowsHitTesting(false)))
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

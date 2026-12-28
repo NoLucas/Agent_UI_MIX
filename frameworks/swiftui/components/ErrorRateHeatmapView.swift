@@ -150,29 +150,29 @@ public struct ErrorRateHeatmapView: View {
         let v_activeKey: AgVal = _env["activeKey"] ?? .null
         let v_activeCell: AgVal = _env["activeCell"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: ErrorRateHeatmapView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                     Text("Reliability Heatmap")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(([(v_overallSuccess).strVal, "% ok "].joined()).trimmingCharacters(in: .whitespaces))
+                    Text(verbatim: (([(v_overallSuccess).strVal, "% ok "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 10.5, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                     .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                }
+                })
                 Spacer(minLength: 8)
                 Group {
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("current"), "label": AgVal.str("Last 7d")]), AgVal.dict(["id": AgVal.str("previous"), "label": AgVal.str("Prior 7d")])])).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
                             ({ () -> AnyView in
                                 let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
                                 let v_opt: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_windowKey).agEq((v_opt)["id"]))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_windowKey = _agResolveNext(s_windowKey, (v_opt)["id"]); return .null })()
                                             _ = ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.null); return .null })()
                                             return AgVal.null
@@ -195,27 +195,27 @@ public struct ErrorRateHeatmapView: View {
                                     .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                 }
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 0) {
                     Rectangle().fill(Color.clear)
                     .frame(width: 32)
                     .fixedSize(horizontal: true, vertical: false)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
+                    AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
                         ForEach(Array((ErrorRateHeatmapView.m_SLOTS).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
                             ({ () -> AnyView in
                                 let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
                                 let v__: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
                                 let v_slotIdx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
-                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     ({ () -> AnyView in
                                         if (AgVal.bool(((v_slotIdx).agMod(AgVal.num(2))).agEq(AgVal.num(0)))).isTruthy {
                                             return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(((AgVal.str(((v_slotIdx).agMul(AgVal.num(2))).strVal)).agInvoke("padStart", [AgVal.num(2), AgVal.str("0")])).strVal + "h"))
@@ -230,21 +230,21 @@ public struct ErrorRateHeatmapView: View {
                                         }
                                     })()
                                 }
-                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("text-center transition-colors duration-150"), (AgVal.bool(((v_activeCell)["slotIndex"]).agEq(v_slotIdx))).agAnd(AgVal.str("font-medium text-[var(--fg)]"))])).strVal, cornerRadius: 0)))
+                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("text-center transition-colors duration-150"), (AgVal.bool(((v_activeCell)["slotIndex"]).agEq(v_slotIdx))).agAnd(AgVal.str("font-medium text-[var(--fg)]"))])).strVal, cornerRadius: 0))))
                             })()
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((v_rows).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
                         ({ () -> AnyView in
                             let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
                             let v_row: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
                             let v_dayIdx: AgVal = (1 < _fa11.count ? _fa11[1] : AgVal.null)
                             let v_isRowActive: AgVal = AgVal.bool(((v_activeCell)["dayIndex"]).agEq(v_dayIdx))
-                            return AnyView(HStack(alignment: .center, spacing: 0) {
+                            return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     ErrorRateHeatmapView._agRenderVal((ErrorRateHeatmapView.m_DAYS)[v_dayIdx])
                                     .font(.system(size: 10.5, weight: .medium))
@@ -253,7 +253,7 @@ public struct ErrorRateHeatmapView: View {
                                 .frame(width: 32)
                                 .fixedSize(horizontal: true, vertical: false)
                                 .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("w-8 shrink-0 text-[10.5px] transition-colors duration-150"), ((v_isRowActive).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
+                                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
                                     ForEach(Array((v_row).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
                                         ({ () -> AnyView in
                                             let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
@@ -299,8 +299,8 @@ public struct ErrorRateHeatmapView: View {
                                         })()
                                     }
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            })
+                                .frame(maxWidth: .infinity, alignment: .leading))
+                            }))
                         })()
                     }
                 }
@@ -331,19 +331,19 @@ public struct ErrorRateHeatmapView: View {
                             return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
                         }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
                     }
-                })
-                HStack(alignment: .center, spacing: 8) {
+                }))
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     Text("2h UTC")
                     .font(.system(size: 10, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ForEach(Array((ErrorRateHeatmapView.m_LEGEND_ITEMS).agItems.enumerated()), id: \.offset) { _fi17, _fe18 in
                             ({ () -> AnyView in
                                 let _fa19: [AgVal] = [_fe18, .num(Double(_fi17))]
                                 let v_item: AgVal = (0 < _fa19.count ? _fa19[0] : AgVal.null)
-                                return AnyView(Button(action: {  }) {
+                                return AnyView(AnyView(Button(action: {  }) {
                                     HStack(alignment: .center, spacing: 4) {
                                         Rectangle().fill(Color.clear)
                                         .frame(width: 10)
@@ -387,7 +387,7 @@ public struct ErrorRateHeatmapView: View {
                                     withAnimation(AgentUI.Motion.snappy) {
                                         _pointerDownActive.remove("__el_20")
                                     }
-                                }))
+                                })))
                             })()
                         }
                     }
@@ -418,22 +418,22 @@ public struct ErrorRateHeatmapView: View {
                                 return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
                             }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_21"])])
                         }
-                    })
+                    }))
                 }
                 .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
             }
             .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
-            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-            HStack(alignment: .center, spacing: 8) {
+            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 ({ () -> AnyView in
                     if (v_activeCell).isTruthy {
                         return AnyView(Group {
-                            HStack(alignment: .center, spacing: 6) {
-                                Text(([((v_activeCell)["dayLabel"]).strVal, " · ", ((v_activeCell)["windowLabel"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                            AnyView(HStack(alignment: .center, spacing: 6) {
+                                Text(verbatim: (([((v_activeCell)["dayLabel"]).strVal, " · ", ((v_activeCell)["windowLabel"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
-                                Text(([(((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                Text(verbatim: (([(((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 10.5, weight: .medium))
                                 .monospacedDigit()
                                 .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
@@ -445,8 +445,8 @@ public struct ErrorRateHeatmapView: View {
                                     .truncationMode(.tail)
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                 }
-                            }
-                            Text(([((v_activeCell)["retries"]).strVal, " retries "].joined()).trimmingCharacters(in: .whitespaces))
+                            })
+                            Text(verbatim: (([((v_activeCell)["retries"]).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -454,11 +454,11 @@ public struct ErrorRateHeatmapView: View {
                         })
                     } else {
                         return AnyView(Group {
-                            HStack(alignment: .center, spacing: 6) {
+                            AnyView(HStack(alignment: .center, spacing: 6) {
                                 Text("Lowest:")
                                 .font(.system(size: 11.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.str(((v_worstCell)["dayIndex"]).strVal + "-" + ((v_worstCell)["slotIndex"]).strVal)); return .null })()
                                         }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -484,9 +484,9 @@ public struct ErrorRateHeatmapView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
                                 }
-                                .buttonStyle(.plain)
-                            }
-                            Text(([((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " retries "].joined()).trimmingCharacters(in: .whitespaces))
+                                .buttonStyle(.plain))
+                            })
+                            Text(verbatim: (([((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -495,10 +495,10 @@ public struct ErrorRateHeatmapView: View {
                 })()
             }
             .frame(minHeight: 26)
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

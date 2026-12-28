@@ -111,9 +111,9 @@ public struct AgentPipelineStageView: View {
         let v_currentStatus: AgVal = _env["currentStatus"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentPipelineStageView._agIcons["Layers"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                         Text("Agent Pipeline")
                         .font(.system(size: 13, weight: .medium))
@@ -126,9 +126,9 @@ public struct AgentPipelineStageView: View {
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if ((s_completedAll).agNot).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_advanceStage).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -154,12 +154,12 @@ public struct AgentPipelineStageView: View {
                             }
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                ZStack(alignment: .topLeading) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), alignment: .leading, spacing: 4) {
+                        AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), alignment: .leading, spacing: 4) {
                             ForEach(Array((AgentPipelineStageView.m_PIPELINE_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -167,7 +167,7 @@ public struct AgentPipelineStageView: View {
                                     let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
                                     let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
                                     let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_selectStage).call([v_idx])
                                             }).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         VStack(alignment: .center, spacing: 0) {
@@ -180,7 +180,7 @@ public struct AgentPipelineStageView: View {
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                            HStack(alignment: .center, spacing: 0) {
+                                            AnyView(HStack(alignment: .center, spacing: 0) {
                                                 ({ () -> AnyView in
                                                     if (v_isDone).isTruthy {
                                                         return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(18)).cgFloat, tint: AgentUI.ColorToken.blue)
@@ -211,8 +211,8 @@ public struct AgentPipelineStageView: View {
                                             }
                                             .frame(width: 20)
                                             .frame(height: 20)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            VStack(alignment: .leading, spacing: 0) {
+                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface)))
+                                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 ({ () -> AnyView in
                                                     if (v_isActive).isTruthy {
                                                         return AnyView(HStack(spacing: 0) {
@@ -228,7 +228,7 @@ public struct AgentPipelineStageView: View {
                                                 })()
                                             }
                                             .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative z-10 mt-1.5 text-[11.5px] font-medium"), (((v_isActive).agOr(v_isDone)).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 AgentPipelineStageView._agRenderVal((v_stage)["duration"])
                                                 .font(.system(size: 10, weight: .regular))
@@ -239,12 +239,12 @@ public struct AgentPipelineStageView: View {
                                         .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[8px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
-                        }
+                        })
                     }
-                    VStack(spacing: 0) { VStack(alignment: .leading, spacing: 0) {
+                    VStack(spacing: 0) { AnyView(VStack(alignment: .leading, spacing: 0) {
                             Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000))
                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000)))
                             .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((s_completedAll).isTruthy ? (AgVal.str("bg-emerald-500/80")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
@@ -253,17 +253,17 @@ public struct AgentPipelineStageView: View {
                         }
                         .frame(height: 1.5)
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                        .allowsHitTesting(false)
+                        .allowsHitTesting(false))
                         .padding(.top, 18)
                         .padding(.leading, 28)
                         .padding(.trailing, 28); Spacer(minLength: 0) }
-                }
-                VStack(alignment: .leading, spacing: 0) {
+                })
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .center, spacing: 8) {
-                                    Text(([((v_current)["label"]).strVal, " · ", ((v_current)["agent"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
+                                    Text(verbatim: (([((v_current)["label"]).strVal, " · ", ((v_current)["agent"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 12.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -272,24 +272,24 @@ public struct AgentPipelineStageView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
                                     _AgToolBadgeClusterView(tools: ((v_current)["tools"]).agItems.map { $0.strVal }, iconMap: AgentPipelineStageView._agIcons)
-                                }
+                                })
                                 Spacer(minLength: 8)
                                 _AgStatusPillView(status: (v_currentStatus).strVal, interactive: (.bool(false)).isTruthy) {
                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                 }
-                            }
+                            })
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 AgentPipelineStageView._agRenderVal((v_current)["summary"])
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
                             .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                            HStack(alignment: .center, spacing: 6) {
+                            AnyView(HStack(alignment: .center, spacing: 6) {
                                 ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                     ({ () -> AnyView in
                                         let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                         let v_artifact: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                        return AnyView(HStack(alignment: .center, spacing: 6) {
+                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                             AgLucideIcon(paths: AgentPipelineStageView._agIcons["FileText"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 AgentPipelineStageView._agRenderVal((v_artifact)["name"])
@@ -304,24 +304,24 @@ public struct AgentPipelineStageView: View {
                                             }
                                         }
                                         .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))))
                                     })()
                                 }
                             }
                             .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                             .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                         }
                         .offset(x: AgentPipelineStageView._agKeyframeOffset(AgVal.num(0)), y: 0)
                         .opacity(AgentPipelineStageView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                     }
                 }
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -186,8 +186,8 @@ public struct SplitPaneResizerView: View {
         let v_rightPct: AgVal = _env["rightPct"] ?? .null
         let v_isDefault: AgVal = _env["isDefault"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: SplitPaneResizerView._agIcons["Columns2"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                     Text("Split Pane Resizer")
@@ -198,9 +198,9 @@ public struct SplitPaneResizerView: View {
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 6) {
-                    HStack(alignment: .center, spacing: 6) {
-                        Text(([(v_leftPct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
+                AnyView(HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
+                        Text(verbatim: (([(v_leftPct).strVal, "%"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -208,7 +208,7 @@ public struct SplitPaneResizerView: View {
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text(([(v_rightPct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: (([(v_rightPct).strVal, "%"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -217,7 +217,7 @@ public struct SplitPaneResizerView: View {
                     .frame(height: 24)
                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                     .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("font-mono-num inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-150"), ((s_isDragging).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
+                    .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("font-mono-num inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-150"), ((s_isDragging).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999)))
                     ({ () -> AnyView in
                         if ((v_isDefault).agNot).isTruthy {
                             return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_snapToDefault).call([SplitPaneResizerView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -230,12 +230,12 @@ public struct SplitPaneResizerView: View {
                         }
                         return AnyView(EmptyView())
                     })()
-                }
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            HStack(alignment: .center, spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+            AnyView(HStack(alignment: .center, spacing: 0) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .center, spacing: 6) {
                             AgLucideIcon(paths: SplitPaneResizerView._agIcons["FileText"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                             Text("Prompt Spec")
@@ -259,9 +259,9 @@ public struct SplitPaneResizerView: View {
                     .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 14))
                     .frame(height: 36)
                     .fixedSize(horizontal: true, vertical: false)
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                    AnyView(VStack(alignment: .leading, spacing: 12) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             Text("System Directive")
                             .font(.system(size: 10, weight: .medium))
                             .textCase(.uppercase)
@@ -278,19 +278,19 @@ public struct SplitPaneResizerView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                        }
-                        VStack(alignment: .leading, spacing: 0) {
+                        })
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             Text("Guardrails")
                             .font(.system(size: 10, weight: .medium))
                             .textCase(.uppercase)
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                            VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ForEach(Array((SplitPaneResizerView.m_SPEC_CONSTRAINTS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                     ({ () -> AnyView in
                                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                         let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                        return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 8) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 SplitPaneResizerView._agRenderVal((v_item)["key"])
                                                 .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -306,20 +306,20 @@ public struct SplitPaneResizerView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                             }
                                         }
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0)))
+                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))))
                                     })()
                                 }
                             }
-                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                        }
+                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                        })
                     }
                     .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading))
                 }
                 .fixedSize(horizontal: true, vertical: false)
-                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface)))
                 Group {
-                    ZStack(alignment: .topLeading) {
+                    AnyView(ZStack(alignment: .topLeading) {
                         HStack(alignment: .center, spacing: 0) {
                             Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
                             .frame(width: 1)
@@ -328,7 +328,7 @@ public struct SplitPaneResizerView: View {
                             Group {
                                 ({ () -> AnyView in
                                     if (s_isDragging).isTruthy {
-                                        return AnyView(Text(([(v_leftPct).strVal, " / ", (v_rightPct).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                        return AnyView(Text(verbatim: (([(v_leftPct).strVal, " / ", (v_rightPct).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
@@ -385,11 +385,11 @@ public struct SplitPaneResizerView: View {
                         let _ev = SplitPaneResizerView._agMakeKeyEvent(_press)
                         withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSeparatorKeyDown).call([_ev]) }
                         return .handled
-                    }
+                    })
                 }
                 .help((AgVal.str("Drag to resize · Double-click for 50/50")).strVal)
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .center, spacing: 6) {
                             AgLucideIcon(paths: SplitPaneResizerView._agIcons["Cpu"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                             Text("Live Output")
@@ -411,10 +411,10 @@ public struct SplitPaneResizerView: View {
                     .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 14))
                     .frame(height: 36)
                     .fixedSize(horizontal: true, vertical: false)
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            VStack(alignment: .leading, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                    AnyView(VStack(alignment: .leading, spacing: 12) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 HStack(alignment: .center, spacing: 8) {
                                     Text("rollout_readiness: \"approved\"")
                                     .font(.system(size: 10.5, weight: .medium, design: .monospaced))
@@ -434,13 +434,13 @@ public struct SplitPaneResizerView: View {
                                 .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                             }
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
-                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                            VStack(alignment: .leading, spacing: 0) {
+                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ForEach(Array((SplitPaneResizerView.m_OUTPUT_CHECKS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                                     ({ () -> AnyView in
                                         let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
                                         let v_check: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
-                                        return AnyView(HStack(alignment: .center, spacing: 8) {
+                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
                                             HStack(alignment: .center, spacing: 8) {
                                                 AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -459,11 +459,11 @@ public struct SplitPaneResizerView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
                                             .fixedSize(horizontal: true, vertical: false)
-                                        })
+                                        }))
                                     })()
                                 }
-                            }
-                        }
+                            })
+                        })
                         Spacer(minLength: 12)
                         HStack(alignment: .center, spacing: 0) {
                             Text("Opus 4.5 · strict_json")
@@ -482,10 +482,10 @@ public struct SplitPaneResizerView: View {
                         .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
                     }
                     .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
             }
             .frame(height: 272)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -493,10 +493,10 @@ public struct SplitPaneResizerView: View {
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("relative flex h-[272px] w-full overflow-hidden rounded-[10px] bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]"), (s_isDragging).agAnd(AgVal.str("select-none"))])).strVal, cornerRadius: 10))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } }))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (SplitPaneResizerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

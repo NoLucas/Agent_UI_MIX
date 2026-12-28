@@ -183,9 +183,9 @@ public struct AgentMemoryBankView: View {
         let v_undoOpen: AgVal = _env["undoOpen"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentMemoryBankView._agIcons["Brain"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Memory Bank")
                         .font(.system(size: 13, weight: .medium))
@@ -194,14 +194,14 @@ public struct AgentMemoryBankView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text([((s_memories)["length"]).strVal, (AgVal.str(" stored")).strVal].joined())
+                            Text(verbatim: ([((s_memories)["length"]).strVal, (AgVal.str(" stored")).strVal] as [String]).joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: ((s_memories)["length"]).doubleVal)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
                     ({ () -> AnyView in
                         if (AgVal.bool(((s_forgottenStack)["length"]).agGt(AgVal.num(0)))).isTruthy {
@@ -216,14 +216,14 @@ public struct AgentMemoryBankView: View {
                         return AnyView(EmptyView())
                     })()
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), alignment: .leading, spacing: 4) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), alignment: .leading, spacing: 4) {
                     ForEach(Array((AgentMemoryBankView.m_TABS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                         ({ () -> AnyView in
                             let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
                             let v_tab: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
                             let v_isActive: AgVal = AgVal.bool((s_activeTab).agEq((v_tab)["id"]))
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_activeTab = _agResolveNext(s_activeTab, (v_tab)["id"]); return .null })()
                                     }).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 6) {
@@ -250,31 +250,31 @@ public struct AgentMemoryBankView: View {
                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("relative flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] px-2 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 7))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
                 }
                 .padding(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
                 ({ () -> AnyView in
                     if (v_undoOpen).isTruthy {
                         return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .center, spacing: 6) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .center, spacing: 6) {
                                     Text("Forgot")
                                     .font(.system(size: 11.5, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                     .fixedSize(horizontal: true, vertical: false)
-                                    Text((["“", ((((v_latestForgotten)["entry"])["content"]).agCoal(s_lastNoticeText)).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["“", ((((v_latestForgotten)["entry"])["content"]).agCoal(s_lastNoticeText)).strVal, "” "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11.5, weight: .regular))
                                     .lineLimit(1)
                                     .truncationMode(.tail)
                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                     ({ () -> AnyView in
                                         if (AgVal.bool(((s_forgottenStack)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                            return AnyView(Text((["(+", (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal, ") "].joined()).trimmingCharacters(in: .whitespaces))
+                                            return AnyView(Text(verbatim: ((["(+", (((s_forgottenStack)["length"]).agSub(AgVal.num(1))).strVal, ") "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -282,9 +282,9 @@ public struct AgentMemoryBankView: View {
                                         }
                                         return AnyView(EmptyView())
                                     })()
-                                }
+                                })
                                 Spacer(minLength: 8)
-                                HStack(alignment: .center, spacing: 4) {
+                                AnyView(HStack(alignment: .center, spacing: 4) {
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_undoLastForget).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         Text("Undo")
                                         .font(.system(size: 11.5, weight: .regular))
@@ -301,20 +301,20 @@ public struct AgentMemoryBankView: View {
                                     }
                                     .buttonStyle(.plain)
                                 }
-                                .fixedSize(horizontal: true, vertical: false)
+                                .fixedSize(horizontal: true, vertical: false))
                             }
                             .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
                         }
                         .clipped()
                         .transition(.opacity.combined(with: .move(edge: .top))))
                     }
                     return AnyView(EmptyView())
                 })()
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if (AgVal.bool(((v_visibleMemories)["length"]).agGt(AgVal.num(0)))).isTruthy {
@@ -323,17 +323,17 @@ public struct AgentMemoryBankView: View {
                                             let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
                                             let v_entry: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
                                             let v_scoreTone: AgVal = ((AgVal.bool(((v_entry)["relevance"]).agGte(AgVal.num(90)))).isTruthy ? (AgVal.str("bg-emerald-500/75 dark:bg-emerald-400/75")) : (((AgVal.bool(((v_entry)["relevance"]).agGte(AgVal.num(80)))).isTruthy ? (AgVal.str("bg-sky-500/75 dark:bg-sky-400/75")) : (AgVal.str("bg-zinc-400/75 dark:bg-zinc-500/75")))))
-                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                HStack(alignment: .center, spacing: 8) {
-                                                    HStack(alignment: .center, spacing: 6) {
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                AnyView(HStack(alignment: .center, spacing: 8) {
+                                                    AnyView(HStack(alignment: .center, spacing: 6) {
+                                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             AgentMemoryBankView._agRenderVal((v_entry)["kind"])
                                                             .font(.system(size: 10, weight: .medium))
                                                             .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                                         }
                                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
-                                                        .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium capitalize"), ((AgVal.bool(((v_entry)["kind"]).agEq(AgVal.str("semantic")))).isTruthy ? (AgVal.str("bg-violet-500/10 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300")) : (AgVal.str("bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300")))])).strVal, cornerRadius: 5))
+                                                        .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium capitalize"), ((AgVal.bool(((v_entry)["kind"]).agEq(AgVal.str("semantic")))).isTruthy ? (AgVal.str("bg-violet-500/10 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300")) : (AgVal.str("bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300")))])).strVal, cornerRadius: 5)))
                                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             AgentMemoryBankView._agRenderVal((v_entry)["source"])
                                                             .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -347,11 +347,11 @@ public struct AgentMemoryBankView: View {
                                                             .font(.system(size: 10.5, weight: .regular))
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
-                                                    }
+                                                    })
                                                     Spacer(minLength: 8)
-                                                    HStack(alignment: .center, spacing: 4) {
+                                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                                         Group {
-                                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                         return (v_togglePin).call([(v_entry)["id"]])
                                                                     }).call([AgentMemoryBankView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                                 HStack(alignment: .center, spacing: 0) {
@@ -368,7 +368,7 @@ public struct AgentMemoryBankView: View {
                                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1200)))
                                                                 .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("flex h-6 w-6 cursor-pointer items-center justify-center rounded-[6px] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (((v_entry)["pinned"]).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 hover:bg-amber-500/18 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
                                                             }
-                                                            .buttonStyle(.plain)
+                                                            .buttonStyle(.plain))
                                                         }
                                                         .help(((((v_entry)["pinned"]).isTruthy ? (AgVal.str("Unpin memory")) : (AgVal.str("Pin memory")))).strVal)
                                                         Group {
@@ -385,19 +385,19 @@ public struct AgentMemoryBankView: View {
                                                         }
                                                         .help((AgVal.str("Forget memory")).strVal)
                                                     }
-                                                    .fixedSize(horizontal: true, vertical: false)
-                                                }
+                                                    .fixedSize(horizontal: true, vertical: false))
+                                                })
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentMemoryBankView._agRenderVal((v_entry)["content"])
                                                     .font(.system(size: 12, weight: .regular))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                 }
                                                 .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                                                HStack(alignment: .center, spacing: 10) {
+                                                AnyView(HStack(alignment: .center, spacing: 10) {
                                                     Text("Relevance")
                                                     .font(.system(size: 10, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    VStack(alignment: .leading, spacing: 0) {
+                                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                                         GeometryReader { _barGeo in
                                                             Rectangle().fill(Color.clear)
                                                             .frame(width: Swift.max(0, (AgVal.str(((v_entry)["relevance"]).strVal + "%")).cgFloat))
@@ -411,27 +411,27 @@ public struct AgentMemoryBankView: View {
                                                     .frame(height: 3.5)
                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                                    Text(([((v_entry)["relevance"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
+                                                    Text(verbatim: (([((v_entry)["relevance"]).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10.5, weight: .medium))
                                                     .monospacedDigit()
                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                     .frame(width: 32)
                                                 }
-                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                                             }
                                             .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                                             .offset(x: 0, y: AgentMemoryBankView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(AgentMemoryBankView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         })()
                                     })
                                 } else {
-                                    return AnyView(VStack(alignment: .center, spacing: 0) {
-                                        Text((["No ", (((AgVal.bool((s_activeTab).agEq(AgVal.str("all")))).isTruthy ? (AgVal.str("")) : (AgVal.str((s_activeTab).strVal + " ")))).strVal, "memories in view "].joined()).trimmingCharacters(in: .whitespaces))
+                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
+                                        Text(verbatim: ((["No ", (((AgVal.bool((s_activeTab).agEq(AgVal.str("all")))).isTruthy ? (AgVal.str("")) : (AgVal.str((s_activeTab).strVal + " ")))).strVal, "memories in view "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 12, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((s_activeTab).agEq(AgVal.str("pinned")))).isTruthy {
                                                     return AnyView(AgentMemoryBankView._agRenderVal(AgVal.str("Pin any entry from All to keep it prioritized in prompt context."))
@@ -444,22 +444,22 @@ public struct AgentMemoryBankView: View {
                                                 }
                                             })()
                                         }
-                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
                                     }
                                     .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
                                     .opacity(AgentMemoryBankView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 }
                             })()
                         }
-                    }
+                    })
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentMemoryBankView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

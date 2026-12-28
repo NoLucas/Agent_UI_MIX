@@ -83,8 +83,8 @@ public struct TokenProbabilityBarView: View {
         let v_decodedSentence: AgVal = _env["decodedSentence"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: TokenProbabilityBarView._agIcons["BarChart3"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Token Logprobs")
@@ -97,7 +97,7 @@ public struct TokenProbabilityBarView: View {
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         ({ () -> AnyView in
                             if (v_hasOverrides).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -110,7 +110,7 @@ public struct TokenProbabilityBarView: View {
                                 }
                                 .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             } else {
-                                return AnyView(VStack(alignment: .center, spacing: 8) {
+                                return AnyView(AnyView(VStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .center, spacing: 4) {
                                         Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.7500))
                                         .frame(width: 6)
@@ -138,16 +138,16 @@ public struct TokenProbabilityBarView: View {
                                         .font(.system(size: 10.5, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                })
+                                }))
                             }
                         })()
                         AgentCopyChip(text: (v_decodedSentence).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 4) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             ForEach(Array((TokenProbabilityBarView.m_TOKENS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -156,7 +156,7 @@ public struct TokenProbabilityBarView: View {
                                     let v_candIdx: AgVal = ((s_overrides)[(v_tok)["id"]]).agCoal(AgVal.num(0))
                                     let v_currentCand: AgVal = ((v_tok)["candidates"])[v_candIdx]
                                     let v_tone: AgVal = (TokenProbabilityBarView.m_confidenceTone).call([(v_currentCand)["prob"]])
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, (v_tok)["id"]); return .null })()
                                             }).call([TokenProbabilityBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 0) {
@@ -176,46 +176,46 @@ public struct TokenProbabilityBarView: View {
                                         .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                         .modifier(_AgDynamicTwModifier(cls: (TokenProbabilityBarView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-1.5 py-[2px] text-[13px] font-medium transition-opacity duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 active:scale-[0.98]"), (v_tone)["chip"]])).strVal, cornerRadius: 6))
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
-                        }
+                        })
                     }
-                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 8) {
+                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 8) {
                             HStack(alignment: .center, spacing: 8) {
                                 Text("Selected token")
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                Text((["·", ((v_chosenCandidate)["token"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                Text(verbatim: ((["·", ((v_chosenCandidate)["token"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11.5, weight: .medium, design: .monospaced))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                 .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                             }
                             Spacer(minLength: 8)
-                            HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     Text("p=")
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text(([((((v_chosenCandidate)["prob"]).agMul(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: (([((((v_chosenCandidate)["prob"]).agMul(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .medium))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .modifier(_AgDynamicTwModifier(cls: (TokenProbabilityBarView._agCn([AgVal.str("font-medium"), ((TokenProbabilityBarView.m_confidenceTone).call([(v_chosenCandidate)["prob"]]))["badge"]])).strVal, cornerRadius: 0))
-                                }
-                                Text((["logp ", (((v_chosenCandidate)["logprob"]).agInvoke("toFixed", [AgVal.num(2)])).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                                })
+                                Text(verbatim: ((["logp ", (((v_chosenCandidate)["logprob"]).agInvoke("toFixed", [AgVal.num(2)])).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                 .font(.system(size: 11, weight: .regular))
                                 .monospacedDigit()
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            }
+                            })
                         }
-                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0)))
                         Group {
-                            VStack(alignment: .leading, spacing: 4) {
+                            AnyView(VStack(alignment: .leading, spacing: 4) {
                                 ForEach(Array(((v_selectedToken)["candidates"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                     ({ () -> AnyView in
                                         let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -224,7 +224,7 @@ public struct TokenProbabilityBarView: View {
                                         let v_isChosen: AgVal = AgVal.bool((v_idx).agEq(v_chosenCandidateIdx))
                                         let v_pct: AgVal = ((v_cand)["prob"]).agMul(AgVal.num(100))
                                         let v_tone: AgVal = (TokenProbabilityBarView.m_confidenceTone).call([(v_cand)["prob"]])
-                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                        return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                     return ({ () -> AgVal in s_overrides = _agResolveNext(s_overrides, AgVal.makeFn { _args in
                                                             let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                             if (AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy {
@@ -243,14 +243,14 @@ public struct TokenProbabilityBarView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                                 .frame(width: 14)
-                                                Text((["·", ((v_cand)["token"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                                Text(verbatim: ((["·", ((v_cand)["token"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11.5, weight: .medium, design: .monospaced))
                                                 .lineLimit(1)
                                                 .truncationMode(.tail)
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .frame(width: 92)
                                                 .fixedSize(horizontal: true, vertical: false)
-                                                VStack(alignment: .leading, spacing: 0) {
+                                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                                     GeometryReader { _barGeo in
                                                         Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.5000))
                                                         .frame(width: Swift.max(0, (AgVal.str((AgVal.mathCall("max", [AgVal.num(2), v_pct])).strVal + "%")).cgFloat))
@@ -265,8 +265,8 @@ public struct TokenProbabilityBarView: View {
                                                 .frame(height: 5)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                                Text(([((v_pct).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
+                                                Text(verbatim: (([((v_pct).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11.5, weight: .medium))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
@@ -287,22 +287,22 @@ public struct TokenProbabilityBarView: View {
                                             .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                             .modifier(_AgDynamicTwModifier(cls: (TokenProbabilityBarView._agCn([AgVal.str("group flex w-full cursor-pointer items-center gap-2.5 rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isChosen).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
                                         }
-                                        .buttonStyle(.plain))
+                                        .buttonStyle(.plain)))
                                     })()
                                 }
                             }
                             .offset(x: 0, y: TokenProbabilityBarView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(TokenProbabilityBarView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
                     }
                     .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
+                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500))))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (TokenProbabilityBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (TokenProbabilityBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

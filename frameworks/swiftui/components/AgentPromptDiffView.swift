@@ -73,8 +73,8 @@ public struct AgentPromptDiffView: View {
         let v_latencySavedMs: AgVal = _env["latencySavedMs"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentPromptDiffView._agIcons["GitCompare"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("System Prompt Rollout")
@@ -87,7 +87,7 @@ public struct AgentPromptDiffView: View {
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if (AgVal.bool((s_candidatePct).agEq(AgVal.num(100)))).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -100,21 +100,21 @@ public struct AgentPromptDiffView: View {
                                 }
                                 .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             } else {
-                                return AnyView(HStack(alignment: .center, spacing: 6) {
+                                return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                     AgLucideIcon(paths: AgentPromptDiffView._agIcons["SlidersHorizontal"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                     _AgBlurSwapLabelView(text: (((AgVal.bool((s_candidatePct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("Shadow only")) : (AgVal.str("A/B active")))).strVal)
                                     .font(.system(size: 10.5, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                 }
                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800))))
+                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))))
                             }
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         Text("prompts/billing-ops.system.md")
                         .font(.system(size: 11, weight: .regular, design: .monospaced))
                         .lineLimit(1)
@@ -137,14 +137,14 @@ public struct AgentPromptDiffView: View {
                         .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((AgentPromptDiffView.m_DIFF_LINES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_line: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                return AnyView(HStack(alignment: .top, spacing: 0) {
+                                return AnyView(AnyView(HStack(alignment: .top, spacing: 0) {
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         AgentPromptDiffView._agRenderVal((v_line)["num"])
                                         .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -154,7 +154,7 @@ public struct AgentPromptDiffView: View {
                                     .frame(width: 20)
                                     .fixedSize(horizontal: true, vertical: false)
                                     .opacity(0.4)
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         ({ () -> AnyView in
                                             if (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).isTruthy {
                                                 return AnyView(AgentPromptDiffView._agRenderVal(AgVal.str("+"))
@@ -177,7 +177,7 @@ public struct AgentPromptDiffView: View {
                                     }
                                     .frame(width: 16)
                                     .fixedSize(horizontal: true, vertical: false)
-                                    .opacity(0.6)
+                                    .opacity(0.6))
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         AgentPromptDiffView._agRenderVal((v_line)["text"])
                                         .font(.system(size: 11.5, weight: .regular, design: .monospaced))
@@ -186,34 +186,34 @@ public struct AgentPromptDiffView: View {
                                 }
                                 .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
                                 .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("flex items-start px-3"), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).agAnd(AgVal.str("bg-emerald-500/[0.08] text-emerald-800 dark:bg-emerald-400/[0.1] dark:text-emerald-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("del")))).agAnd(AgVal.str("bg-rose-500/[0.08] text-rose-800 line-through decoration-rose-400/50 dark:bg-rose-400/[0.1] dark:text-rose-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("ctx")))).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0)))
+                                .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("flex items-start px-3"), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).agAnd(AgVal.str("bg-emerald-500/[0.08] text-emerald-800 dark:bg-emerald-400/[0.1] dark:text-emerald-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("del")))).agAnd(AgVal.str("bg-rose-500/[0.08] text-rose-800 line-through decoration-rose-400/50 dark:bg-rose-400/[0.1] dark:text-rose-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("ctx")))).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0))))
                             })()
                         }
                     }
-                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0)))
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .center, spacing: 8) {
                             Text("Traffic split")
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
-                            Text((["v12 ", (v_stablePct).strVal, "% · v13 ", (s_candidatePct).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: ((["v12 ", (v_stablePct).strVal, "% · v13 ", (s_candidatePct).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 11.5, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
                         Spacer(minLength: 8)
-                        HStack(alignment: .center, spacing: 2) {
+                        AnyView(HStack(alignment: .center, spacing: 2) {
                             ForEach(Array((AgentPromptDiffView.m_SPLIT_OPTIONS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                 ({ () -> AnyView in
                                     let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                     let v_pct: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                     let v_active: AgVal = AgVal.bool((s_candidatePct).agEq(v_pct))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_candidatePct = _agResolveNext(s_candidatePct, v_pct); return .null })()
                                             }).call([AgentPromptDiffView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 0) {
@@ -225,7 +225,7 @@ public struct AgentPromptDiffView: View {
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                            Text(([(v_pct).strVal, "%"].joined()).trimmingCharacters(in: .whitespaces))
+                                            Text(verbatim: (([(v_pct).strVal, "%"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 11, weight: .medium))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -233,14 +233,14 @@ public struct AgentPromptDiffView: View {
                                         .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num relative cursor-pointer rounded-[6px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
                         }
                         .padding(EdgeInsets(top: 2.5, leading: 2.5, bottom: 2.5, trailing: 2.5))
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    }
-                    HStack(alignment: .center, spacing: 0) {
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                    })
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         GeometryReader { _barGeo in
                             Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7500))
                             .frame(width: Swift.max(0, (AgVal.str((v_stablePct).strVal + "%")).cgFloat))
@@ -268,8 +268,8 @@ public struct AgentPromptDiffView: View {
                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                     .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("mt-2.5 flex h-[8px] w-full overflow-hidden rounded-full bg-[var(--surface-muted)] p-[1px]"), (((AgVal.bool((v_stablePct).agGt(AgVal.num(0)))).agAnd(AgVal.bool((s_candidatePct).agGt(AgVal.num(0))))).isTruthy ? (AgVal.str("gap-[2px]")) : (AgVal.str("gap-0")))])).strVal, cornerRadius: 999))
-                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                    HStack(alignment: .center, spacing: 0) {
+                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         HStack(alignment: .center, spacing: 6) {
                             Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
                             .frame(width: 6)
@@ -290,20 +290,20 @@ public struct AgentPromptDiffView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
                     }
-                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                 }
                 .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 2), alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 2), alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             Text("Eval pass rate")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 ({ () -> AnyView in
                                     if (AgVal.bool((v_evalDelta).agGt(AgVal.num(0)))).isTruthy {
                                         return AnyView(AgentPromptDiffView._agRenderVal(AgVal.str("+"))
@@ -317,17 +317,17 @@ public struct AgentPromptDiffView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
                                 })()
-                                Text([(v_evalDelta).strVal, (AgVal.str("%")).strVal].joined())
+                                Text(verbatim: ([(v_evalDelta).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .monospacedDigit()
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (v_evalDelta).doubleVal)
                             }
-                            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_evalDelta).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                        }
+                            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_evalDelta).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0)))
+                        })
                         VStack(alignment: .leading, spacing: 0) {
-                            Text([(v_evalPass).strVal, (AgVal.str("%")).strVal].joined())
+                            Text(verbatim: ([(v_evalPass).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                             .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -336,14 +336,14 @@ public struct AgentPromptDiffView: View {
                         }
                         .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                     }
-                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             Text("P50 latency")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 ({ () -> AnyView in
                                     if (AgVal.bool((v_latencySavedMs).agGt(AgVal.num(0)))).isTruthy {
                                         return AnyView(AgentPromptDiffView._agRenderVal(AgVal.str("−"))
@@ -357,17 +357,17 @@ public struct AgentPromptDiffView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                     }
                                 })()
-                                Text([(v_latencySavedMs).strVal, (AgVal.str("ms")).strVal].joined())
+                                Text(verbatim: ([(v_latencySavedMs).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .monospacedDigit()
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (v_latencySavedMs).doubleVal)
                             }
-                            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_latencySavedMs).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                        }
+                            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("font-mono-num font-medium"), ((AgVal.bool((v_latencySavedMs).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0)))
+                        })
                         VStack(alignment: .leading, spacing: 0) {
-                            Text([(v_latencyMs).strVal, (AgVal.str("ms")).strVal].joined())
+                            Text(verbatim: ([(v_latencyMs).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
                             .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -376,15 +376,15 @@ public struct AgentPromptDiffView: View {
                         }
                         .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                     }
-                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
                 }
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentPromptDiffView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

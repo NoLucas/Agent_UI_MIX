@@ -134,7 +134,7 @@ public struct PromptComposerView: View {
         let v_handleSend: AgVal = _env["handleSend"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: PromptComposerView._agIcons["Cpu"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
@@ -151,9 +151,9 @@ public struct PromptComposerView: View {
                 ({ () -> AnyView in
                     if (AgVal.bool((s_lastSent).isTruthy)).isTruthy {
                         return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .center, spacing: 8) {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         Text("Sent to")
                                         .font(.system(size: 12, weight: .regular))
                                         .lineLimit(1)
@@ -176,7 +176,7 @@ public struct PromptComposerView: View {
                                         .lineLimit(1)
                                         .truncationMode(.tail)
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    }
+                                    })
                                     Spacer(minLength: 8)
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_lastSent = _agResolveNext(s_lastSent, AgVal.null); return .null })()
@@ -188,25 +188,25 @@ public struct PromptComposerView: View {
                                     }
                                     .buttonStyle(.plain)
                                 }
-                                .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12)))
                             }
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0)))
                         }
                         .clipped()
                         .transition(.opacity.combined(with: .move(edge: .top))))
                     }
                     return AnyView(EmptyView())
                 })()
-                VStack(alignment: .leading, spacing: 0) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
                         ({ () -> AnyView in
                             if (s_showMentions).isTruthy {
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                     ForEach(Array((PromptComposerView.m_MENTIONS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
                                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                             let v_m: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_insertToken).call([(v_m)["token"]])
                                                     }).call([PromptComposerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(alignment: .center, spacing: 8) {
@@ -227,7 +227,7 @@ public struct PromptComposerView: View {
                                                 .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                             }
-                                            .buttonStyle(.plain))
+                                            .buttonStyle(.plain)))
                                         })()
                                     }
                                 }
@@ -237,27 +237,27 @@ public struct PromptComposerView: View {
                                 .scaleEffect(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
                                 .offset(x: 0, y: PromptComposerView._agKeyframeOffset(AgVal.num(0)))
                                 .opacity(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                             }
                             return AnyView(EmptyView())
                         })()
                     }
                     ({ () -> AnyView in
                         if (AgVal.bool(((s_attachments)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            return AnyView(HStack(alignment: .center, spacing: 6) {
+                            return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                 Group {
                                     ForEach(Array((s_attachments).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                         ({ () -> AnyView in
                                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                             let v_file: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                            return AnyView(HStack(alignment: .center, spacing: 4) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
                                                 AgLucideIcon(paths: PromptComposerView._agIcons["FileText"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     PromptComposerView._agRenderVal(v_file)
                                                     .font(.system(size: 11, weight: .regular, design: .monospaced))
                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                 }
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                             return ({ () -> AgVal in s_attachments = _agResolveNext(s_attachments, AgVal.makeFn { _args in
                                                                     let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                                     return (v_a).agInvoke("filter", [AgVal.makeFn { _args in
@@ -271,18 +271,18 @@ public struct PromptComposerView: View {
                                                     }
                                                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
                                                 }
-                                                .buttonStyle(.plain)
+                                                .buttonStyle(.plain))
                                             }
                                             .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                             .scaleEffect(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
                                             .opacity(PromptComposerView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                         })()
                                     }
                                 }
                             }
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))))
                         }
                         return AnyView(EmptyView())
                     })()
@@ -298,8 +298,8 @@ public struct PromptComposerView: View {
                     .font(.system(size: 13, weight: .regular))
                     .foregroundStyle(AgentUI.ColorToken.fg)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_showMentions = _agResolveNext(s_showMentions, AgVal.makeFn { _args in
                                                 let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -313,7 +313,7 @@ public struct PromptComposerView: View {
                                 .frame(height: 28)
                             }
                             .buttonStyle(.plain)
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         let v_name: AgVal = AgVal.str("context-" + (((s_attachments)["length"]).agAdd(AgVal.num(1))).strVal + ".ts")
                                         _ = ({ () -> AgVal in s_attachments = _agResolveNext(s_attachments, AgVal.makeFn { _args in
                                                 let v_a: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -327,7 +327,7 @@ public struct PromptComposerView: View {
                                 .frame(width: 28)
                                 .frame(height: 28)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(.plain))
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return (v_insertToken).call([AgVal.str("/audit")])
                                     }).call([PromptComposerView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -338,10 +338,10 @@ public struct PromptComposerView: View {
                                 .frame(height: 28)
                             }
                             .buttonStyle(.plain)
-                        }
+                        })
                         Spacer(minLength: 8)
-                        HStack(alignment: .center, spacing: 8) {
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                        AnyView(HStack(alignment: .center, spacing: 8) {
+                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_modelIdx = _agResolveNext(s_modelIdx, AgVal.makeFn { _args in
                                                 let v_i: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return ((v_i).agAdd(AgVal.num(1))).agMod((PromptComposerView.m_MODELS)["length"])
@@ -356,8 +356,8 @@ public struct PromptComposerView: View {
                                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
                                 .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
                             }
-                            .buttonStyle(.plain)
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSend).call([PromptComposerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            .buttonStyle(.plain))
+                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSend).call([PromptComposerView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 0) {
                                     ({ () -> AnyView in
                                         if (s_sending).isTruthy {
@@ -372,17 +372,17 @@ public struct PromptComposerView: View {
                                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
                             }
                             .buttonStyle(.plain)
-                            .disabled(((((s_value).agInvoke("trim", [])).agNot).agOr(s_sending)).isTruthy)
-                        }
+                            .disabled(((((s_value).agInvoke("trim", [])).agNot).agOr(s_sending)).isTruthy))
+                        })
                     }
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                     .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (PromptComposerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (PromptComposerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

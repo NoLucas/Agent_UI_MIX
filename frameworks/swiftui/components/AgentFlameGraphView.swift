@@ -72,20 +72,20 @@ public struct AgentFlameGraphView: View {
         let v_inspected: AgVal = _env["inspected"] ?? .null
         let v_pctOfTotal: AgVal = _env["pctOfTotal"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: AgentFlameGraphView._agIcons["Flame"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                     Text("Agent Flame Graph")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text((["· ", (v_viewDur).strVal, "ms view "].joined()).trimmingCharacters(in: .whitespaces))
+                    Text(verbatim: ((["· ", (v_viewDur).strVal, "ms view "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11.5, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 10) {
+                AnyView(HStack(alignment: .center, spacing: 10) {
                     ({ () -> AnyView in
                         if (AgVal.bool(!(s_zoomSpanId).agEq(AgVal.str("root")))).isTruthy {
                             return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -100,7 +100,7 @@ public struct AgentFlameGraphView: View {
                         }
                         return AnyView(EmptyView())
                     })()
-                    VStack(alignment: .center, spacing: 10) {
+                    AnyView(VStack(alignment: .center, spacing: 10) {
                         HStack(alignment: .center, spacing: 4) {
                             Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.7000))
                             .frame(width: 8)
@@ -128,28 +128,28 @@ public struct AgentFlameGraphView: View {
                             .font(.system(size: 10.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                    }
-                }
+                    })
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-            HStack(alignment: .center, spacing: 0) {
-                Text(([(v_viewStart).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+            AnyView(HStack(alignment: .center, spacing: 0) {
+                Text(verbatim: (([(v_viewStart).strVal, "ms"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 Spacer(minLength: 0)
-                Text(([(AgVal.mathCall("round", [(v_viewStart).agAdd((v_viewDur).agMul(AgVal.num(0.5)))])).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
+                Text(verbatim: (([(AgVal.mathCall("round", [(v_viewStart).agAdd((v_viewDur).agMul(AgVal.num(0.5)))])).strVal, "ms"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 Spacer(minLength: 0)
-                Text(([((v_viewStart).agAdd(v_viewDur)).strVal, "ms"].joined()).trimmingCharacters(in: .whitespaces))
+                Text(verbatim: (([((v_viewStart).agAdd(v_viewDur)).strVal, "ms"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 10, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
                 AgentFlameGraphView._agRenderVal(AgVal.arrayFrom(AgVal.dict(["length": (v_maxDepth).agAdd(AgVal.num(1))]), AgVal.makeFn { _args in
                     let v__: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                     let v_depth: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
@@ -158,7 +158,7 @@ public struct AgentFlameGraphView: View {
                         return AgVal.bool(((v_s)["depth"]).agEq(v_depth))
                     }])
                     let v_timing: AgVal = AgVal.num(0)
-                    return AgVal.makeView { AnyView(VStack(alignment: .leading, spacing: 0) {
+                    return AgVal.makeView { AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                             ForEach(Array((v_rowSpans).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -172,7 +172,7 @@ public struct AgentFlameGraphView: View {
                                     let v_leftPct: AgVal = (((v_clampedStart).agSub(v_viewStart)).agDiv(v_viewDur)).agMul(AgVal.num(100))
                                     let v_widthPct: AgVal = AgVal.mathCall("max", [AgVal.num(2), (((v_clampedEnd).agSub(v_clampedStart)).agDiv(v_viewDur)).agMul(AgVal.num(100))])
                                     let v_isZoomed: AgVal = AgVal.bool((s_zoomSpanId).agEq((v_span)["id"]))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_zoomSpanId = _agResolveNext(s_zoomSpanId, (v_span)["id"]); return .null })()
                                             }).call([AgentFlameGraphView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 6) {
@@ -185,7 +185,7 @@ public struct AgentFlameGraphView: View {
                                             Spacer(minLength: 6)
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((v_widthPct).agGt(AgVal.num(18)))).isTruthy {
-                                                    return AnyView(Text(([((v_span)["durationMs"]).strVal, "ms "].joined()).trimmingCharacters(in: .whitespaces))
+                                                    return AnyView(Text(verbatim: (([((v_span)["durationMs"]).strVal, "ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                     .font(.system(size: 10, weight: .medium))
                                                     .monospacedDigit()
                                                     .fixedSize(horizontal: true, vertical: false)
@@ -231,7 +231,7 @@ public struct AgentFlameGraphView: View {
                                                 return ({ () -> AgVal in s_hoveredSpan = _agResolveNext(s_hoveredSpan, AgVal.null); return .null })()
                                             }).call([AgentFlameGraphView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                                         }
-                                    }))
+                                    })))
                                 })()
                             }
                         }
@@ -240,12 +240,12 @@ public struct AgentFlameGraphView: View {
                         .clipped()
                         .offset(x: 0, y: AgentFlameGraphView._agKeyframeOffset(AgVal.num(0)))
                         .opacity(AgentFlameGraphView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))) }
+                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))) }
                 }))
             }
-            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10))
-            HStack(alignment: .center, spacing: 8) {
-                VStack(alignment: .leading, spacing: 0) {
+            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)))
+            AnyView(HStack(alignment: .center, spacing: 8) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         AgentFlameGraphView._agRenderVal((v_inspected)["label"])
                         .font(.system(size: 11.5, weight: .medium))
@@ -260,9 +260,9 @@ public struct AgentFlameGraphView: View {
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                     }
-                }
+                })
                 Spacer(minLength: 8)
-                Text(([((v_inspected)["durationMs"]).strVal, "ms (", (v_pctOfTotal).strVal, "%) "].joined()).trimmingCharacters(in: .whitespaces))
+                Text(verbatim: (([((v_inspected)["durationMs"]).strVal, "ms (", (v_pctOfTotal).strVal, "%) "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                 .font(.system(size: 11, weight: .regular))
                 .monospacedDigit()
                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -270,10 +270,10 @@ public struct AgentFlameGraphView: View {
             }
             .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
             .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AgentFlameGraphView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (AgentFlameGraphView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

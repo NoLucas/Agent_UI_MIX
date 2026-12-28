@@ -65,9 +65,9 @@ public struct ComparisonDeltaCardsView: View {
         let v_activeMeta: AgVal = _env["activeMeta"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["BarChart3"] ?? [], size: 14, color: ComparisonDeltaCardsView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
                         Text("Period Delta")
                         .font(.system(size: 13, weight: .medium))
@@ -80,15 +80,15 @@ public struct ComparisonDeltaCardsView: View {
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         ForEach(Array((AgVal.arr([AgVal.str("7d"), AgVal.str("30d")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_key: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_selected: AgVal = AgVal.bool((s_period).agEq(v_key))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_period = _agResolveNext(s_period, v_key); return .null })()
                                         }).call([ComparisonDeltaCardsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -111,15 +111,15 @@ public struct ComparisonDeltaCardsView: View {
                                     .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_selected).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                VStack(alignment: .leading, spacing: 10) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 10) {
                     ForEach(Array((ComparisonDeltaCardsView.m_KPI_METRICS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                         ({ () -> AnyView in
                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -129,8 +129,8 @@ public struct ComparisonDeltaCardsView: View {
                             let v_isFavorable: AgVal = (((v_metric)["lowerIsBetter"]).isTruthy ? (AgVal.bool(((v_snap)["deltaPct"]).agLte(AgVal.num(0)))) : (AgVal.bool(((v_snap)["deltaPct"]).agGte(AgVal.num(0)))))
                             let v_isHovered: AgVal = AgVal.bool((s_hoveredId).agEq((v_metric)["id"]))
                             let v_MetricIcon: AgVal = (v_metric)["Icon"]
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .center, spacing: 8) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .center, spacing: 6) {
                                         ComparisonDeltaCardsView._agRenderDynamicTag(v_MetricIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)]"))]), size: 14, color: AgentUI.ColorToken.fgSubtle, iconMap: ComparisonDeltaCardsView._agIcons)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -140,7 +140,7 @@ public struct ComparisonDeltaCardsView: View {
                                         }
                                     }
                                     Spacer(minLength: 8)
-                                    HStack(alignment: .center, spacing: 2) {
+                                    AnyView(HStack(alignment: .center, spacing: 2) {
                                         ({ () -> AnyView in
                                             if (v_isPositiveNumber).isTruthy {
                                                 return AnyView(AgLucideIcon(paths: ComparisonDeltaCardsView._agIcons["ArrowUpRight"] ?? [], size: 10, color: Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
@@ -172,11 +172,11 @@ public struct ComparisonDeltaCardsView: View {
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-0.5 rounded-full px-1.5 py-[2px] text-[10.5px] font-medium leading-4 transition-colors duration-150"), ((v_isFavorable).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")) : (AgVal.str("bg-rose-500/[0.1] text-rose-600 dark:bg-rose-400/14 dark:text-rose-400")))])).strVal, cornerRadius: 999))
-                                }
+                                    .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-0.5 rounded-full px-1.5 py-[2px] text-[10.5px] font-medium leading-4 transition-colors duration-150"), ((v_isFavorable).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")) : (AgVal.str("bg-rose-500/[0.1] text-rose-600 dark:bg-rose-400/14 dark:text-rose-400")))])).strVal, cornerRadius: 999)))
+                                })
                                 Spacer(minLength: 0)
-                                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                    VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         ({ () -> AnyView in
                                             if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
                                                 return AnyView(Text(ComparisonDeltaCardsView._agFormatCurrency((v_snap)["value"], decimals: .num(2)))
@@ -188,7 +188,7 @@ public struct ComparisonDeltaCardsView: View {
                                             } else {
                                                 return AnyView(({ () -> AnyView in
                                                     if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("percent")))).isTruthy {
-                                                        return AnyView(Text([((v_snap)["value"]).strVal, (AgVal.str("%")).strVal].joined())
+                                                        return AnyView(Text(verbatim: ([((v_snap)["value"]).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                                                         .font(.system(size: 22, weight: .semibold))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                         .monospacedDigit()
@@ -197,14 +197,14 @@ public struct ComparisonDeltaCardsView: View {
                                                     } else {
                                                         return AnyView(({ () -> AnyView in
                                                             if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("seconds")))).isTruthy {
-                                                                return AnyView(Text([((v_snap)["value"]).strVal, (AgVal.str("s")).strVal].joined())
+                                                                return AnyView(Text(verbatim: ([((v_snap)["value"]).strVal, (AgVal.str("s")).strVal] as [String]).joined())
                                                                 .font(.system(size: 22, weight: .semibold))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
                                                                 .contentTransition(.numericText())
                                                                 .animation(AgentUI.Motion.snappy, value: ((v_snap)["value"]).doubleVal))
                                                             } else {
-                                                                return AnyView(Text(((v_snap)["value"]).strVal)
+                                                                return AnyView(Text(verbatim: ((v_snap)["value"]).strVal)
                                                                 .font(.system(size: 22, weight: .semibold))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
@@ -216,18 +216,18 @@ public struct ComparisonDeltaCardsView: View {
                                                 })())
                                             }
                                         })()
-                                    }
+                                    })
                                     Spacer(minLength: 8)
-                                    Text((["prior ", ((v_snap)["priorLabel"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["prior ", ((v_snap)["priorLabel"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 10.5, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                                 Spacer(minLength: 0)
-                                ZStack(alignment: .topLeading) {
+                                AnyView(ZStack(alignment: .topLeading) {
                                     VStack(alignment: .leading, spacing: 0) {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(VStack(alignment: .leading, spacing: 0) {
                                             Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7500))
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7500)))
@@ -236,7 +236,7 @@ public struct ComparisonDeltaCardsView: View {
                                             .animation(AgentUI.Motion.snappy, value: (v_snap)["currentBar"])
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
-                                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
                                     }
                                     GeometryReader { _pGeo in
                                         Rectangle().fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.7500))
@@ -254,7 +254,7 @@ public struct ComparisonDeltaCardsView: View {
                                 .frame(height: 4)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                             }
                             .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
                             .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("surface-inset group relative flex flex-col justify-between p-3.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_isHovered).agAnd(AgVal.str("bg-[var(--surface-hover)]"))])).strVal, cornerRadius: 0))
@@ -295,17 +295,17 @@ public struct ComparisonDeltaCardsView: View {
                                             }); return .null })()
                                     }).call([ComparisonDeltaCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
                                 }
-                            }))
+                            })))
                         })()
                     }
-                }
-                HStack(alignment: .center, spacing: 8) {
+                })
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 6) {
                         Text("Sample volume")
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(((v_activeMeta)["tasks"]).strVal)
+                            Text(verbatim: ((v_activeMeta)["tasks"]).strVal)
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -332,10 +332,10 @@ public struct ComparisonDeltaCardsView: View {
                 }
                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (ComparisonDeltaCardsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

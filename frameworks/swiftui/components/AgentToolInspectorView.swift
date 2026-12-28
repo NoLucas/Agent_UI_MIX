@@ -153,8 +153,8 @@ public struct AgentToolInspectorView: View {
         let v_activePayload: AgVal = _env["activePayload"] ?? .null
         let v_handleReplay: AgVal = _env["handleReplay"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: AgentToolInspectorView._agIcons["Terminal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                     Text("MCP Tool Inspector")
@@ -162,12 +162,12 @@ public struct AgentToolInspectorView: View {
                     .foregroundStyle(AgentUI.ColorToken.fg)
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 8) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     _AgStatusPillView(status: (((v_isReplaying).isTruthy ? (AgVal.str("running")) : (AgVal.str("done")))).strVal, interactive: (.bool(false)).isTruthy) {
                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text([(v_currentLatency).strVal, (AgVal.str("ms")).strVal].joined())
+                        Text(verbatim: ([(v_currentLatency).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         .monospacedDigit()
@@ -196,11 +196,11 @@ public struct AgentToolInspectorView: View {
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                     .disabled((v_isReplaying).isTruthy)
-                }
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
             Group {
-                VStack(alignment: .leading, spacing: 6) {
+                AnyView(VStack(alignment: .leading, spacing: 6) {
                     ForEach(Array((AgentToolInspectorView.m_TOOL_CALLS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                         ({ () -> AnyView in
                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -208,7 +208,7 @@ public struct AgentToolInspectorView: View {
                             let v_selected: AgVal = AgVal.bool(((v_call)["id"]).agEq((v_selectedCall)["id"]))
                             let v_callLatency: AgVal = ((s_latencies)[(v_call)["id"]]).agCoal((v_call)["baseLatencyMs"])
                             let v_callRunning: AgVal = AgVal.bool((s_replayingId).agEq((v_call)["id"]))
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, (v_call)["id"]); return .null })()
                                     }).call([AgentToolInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(alignment: .center, spacing: 8) {
@@ -251,22 +251,22 @@ public struct AgentToolInspectorView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .modifier(_AgDynamicTwModifier(cls: (AgentToolInspectorView._agCn([AgVal.str("relative flex cursor-pointer items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_selected).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
             }
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     Group {
-                        HStack(alignment: .center, spacing: 2) {
+                        AnyView(HStack(alignment: .center, spacing: 2) {
                             ForEach(Array((AgentToolInspectorView.m_TABS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                 ({ () -> AnyView in
                                     let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                     let v_tab: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                     let v_active: AgVal = AgVal.bool((s_activeTab).agEq((v_tab)["id"]))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_activeTab = _agResolveNext(s_activeTab, (v_tab)["id"]); return .null })()
                                             }).call([AgentToolInspectorView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 0) {
@@ -287,30 +287,30 @@ public struct AgentToolInspectorView: View {
                                         .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentToolInspectorView._agCn([AgVal.str("relative cursor-pointer rounded-[5px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
                         }
                         .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             AgentToolInspectorView._agRenderVal((v_selectedCall)["server"])
                             .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        Text(([((v_selectedCall)["payloadSize"]).strVal, " · Run #", (v_currentRuns).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: (([((v_selectedCall)["payloadSize"]).strVal, " · Run #", (v_currentRuns).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         AgentCopyChip(text: (v_activePayload).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                    }
+                    })
                 }
                 .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                VStack(alignment: .leading, spacing: 0) {
+                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     Group {
                         VStack(alignment: .leading, spacing: 0) {
                             VStack(alignment: .leading, spacing: 0) {
@@ -325,14 +325,14 @@ public struct AgentToolInspectorView: View {
                     }
                 }
                 .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
-                .frame(minHeight: 146)
+                .frame(minHeight: 146))
             }
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AgentToolInspectorView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (AgentToolInspectorView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

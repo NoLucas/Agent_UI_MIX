@@ -74,8 +74,8 @@ public struct MagneticDockView: View {
         let v_ActiveIcon: AgVal = _env["ActiveIcon"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: MagneticDockView._agIcons["Command"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Magnetic Dock")
@@ -83,7 +83,7 @@ public struct MagneticDockView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Rectangle().fill(Color.clear)
                         .frame(width: 6)
                         .frame(height: 6)
@@ -100,14 +100,14 @@ public struct MagneticDockView: View {
                     }
                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                     .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                VStack(alignment: .center, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(VStack(alignment: .center, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
-                            HStack(alignment: .center, spacing: 12) {
-                                HStack(alignment: .center, spacing: 10) {
+                            AnyView(HStack(alignment: .center, spacing: 12) {
+                                AnyView(HStack(alignment: .center, spacing: 10) {
                                     MagneticDockView._agRenderDynamicTag(v_ActiveIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5 shrink-0 text-[var(--fg-muted)]"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: MagneticDockView._agIcons)
                                     VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -125,7 +125,7 @@ public struct MagneticDockView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                     }
-                                }
+                                })
                                 Spacer(minLength: 12)
                                 HStack(spacing: 2) {
                                     Text("⌘")
@@ -146,13 +146,13 @@ public struct MagneticDockView: View {
                             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                             .offset(x: 0, y: MagneticDockView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(MagneticDockView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading))
                     Spacer(minLength: 0)
-                    VStack(alignment: .center, spacing: 0) {
-                        HStack(alignment: .bottom, spacing: 8) {
+                    AnyView(VStack(alignment: .center, spacing: 0) {
+                        AnyView(HStack(alignment: .bottom, spacing: 8) {
                             ForEach(Array((MagneticDockView.m_DOCK_TOOLS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -200,21 +200,21 @@ public struct MagneticDockView: View {
                                     return ({ () -> AgVal in s_pointerX = _agResolveNext(s_pointerX, AgVal.null); return .null })()
                                 }).call([MagneticDockView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                             }
-                        })
+                        }))
                         Text("Glide horizontally across icons to magnify · Click to switch active tool")
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                     }
-                    .padding(EdgeInsets(top: 24, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 24, leading: 0, bottom: 0, trailing: 0)))
                 }
                 .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
                 .frame(minHeight: 208)
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (MagneticDockView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }
@@ -241,9 +241,9 @@ public struct MagneticDockView: View {
         let v_liftY: AgVal = v_targetLift
         let v_iconScale: AgVal = (AgVal.num(1)).agAdd((((v_size).agSub(MagneticDockView.m_BASE_SIZE)).agDiv((MagneticDockView.m_PEAK_SIZE).agSub(MagneticDockView.m_BASE_SIZE))).agMul(AgVal.num(0.22)))
         let v_Icon: AgVal = (v_tool)["Icon"]
-        return AnyView(VStack(alignment: .center, spacing: 0) {
+        return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
             Group {
-                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onSelect).call([MagneticDockView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onSelect).call([MagneticDockView._agMakePointerEvent(.zero, size: nil)]) } }) {
                     GeometryReader { _barGeo in
                         HStack(alignment: .center, spacing: 0) {
                             HStack(alignment: .center, spacing: 0) {
@@ -263,13 +263,13 @@ public struct MagneticDockView: View {
                     }
                     .frame(height: 10)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.plain))
             }
             .help((AgVal.makeView { AnyView(HStack(alignment: .center, spacing: 6) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         MagneticDockView._agRenderVal((v_tool)["label"])
                     }
-                    Text((["⌘", ((v_tool)["shortcut"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                    Text(verbatim: ((["⌘", ((v_tool)["shortcut"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 10, weight: .regular, design: .monospaced))
                     .opacity(0.65)
                 }) }).strVal)
@@ -286,7 +286,7 @@ public struct MagneticDockView: View {
             }
             .frame(height: 6)
             .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-        })
+        }))
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

@@ -121,34 +121,34 @@ public struct AgentPresenceAvatarsView: View {
         let v_toggleFollow: AgVal = _env["toggleFollow"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentPresenceAvatarsView._agIcons["Users"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Live Presence")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .center, spacing: 4) {
-                            Text(((s_members)["length"]).strVal)
+                        AnyView(HStack(alignment: .center, spacing: 4) {
+                            Text(verbatim: ((s_members)["length"]).strVal)
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: ((s_members)["length"]).doubleVal)
-                            Text((["online · ", (v_humanCount).strVal, "H / ", (v_agentCount).strVal, "A "].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: ((["online · ", (v_humanCount).strVal, "H / ", (v_agentCount).strVal, "A "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         }
                         .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    }
+                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                    })
                     Spacer(minLength: 8)
                     Group {
                         ({ () -> AnyView in
                             if (v_followingMember).isTruthy {
-                                return AnyView(HStack(alignment: .center, spacing: 6) {
+                                return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                     AgLucideIcon(paths: AgentPresenceAvatarsView._agIcons["Eye"] ?? [], size: 12, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                    Text((["Following ", ((v_followingMember)["name"]).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["Following ", ((v_followingMember)["name"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .medium))
                                     .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -167,7 +167,7 @@ public struct AgentPresenceAvatarsView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .scaleEffect(AgentPresenceAvatarsView._agKeyframeScalar(AgVal.num(1)))
                                 .opacity(AgentPresenceAvatarsView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                             } else {
                                 return AnyView(Text("Click any avatar to inspect")
                                 .font(.system(size: 11, weight: .regular))
@@ -178,11 +178,11 @@ public struct AgentPresenceAvatarsView: View {
                         })()
                     }
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .center, spacing: 6) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 12) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(HStack(alignment: .center, spacing: 6) {
                                 Text("checkout-v2")
                                 .font(.system(size: 11.5, weight: .medium, design: .monospaced))
                                 .lineLimit(1)
@@ -208,7 +208,7 @@ public struct AgentPresenceAvatarsView: View {
                                         }
                                     })()
                                 }
-                            }
+                            })
                             VStack(alignment: .leading, spacing: 0) {
                                 ({ () -> AnyView in
                                     if (v_followingMember).isTruthy {
@@ -224,9 +224,9 @@ public struct AgentPresenceAvatarsView: View {
                             }
                             .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, alignment: .leading))
                         Spacer(minLength: 12)
-                        HStack(alignment: .center, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             ForEach(Array((s_members).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -236,7 +236,7 @@ public struct AgentPresenceAvatarsView: View {
                                     let v_isAgent: AgVal = AgVal.bool(((v_member)["kind"]).agEq(AgVal.str("agent")))
                                     return AnyView(Group {
                                         Group {
-                                            Button(action: {  }) {
+                                            AnyView(Button(action: {  }) {
                                                 ZStack(alignment: .topLeading) {
                                                     HStack(alignment: .center, spacing: 0) {
                                                         ({ () -> AnyView in
@@ -266,12 +266,12 @@ public struct AgentPresenceAvatarsView: View {
                                                 .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                 .modifier(_AgDynamicTwModifier(cls: (AgentPresenceAvatarsView._agCn([AgVal.str("relative inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[11px] font-semibold tracking-[-0.02em] outline-none select-none"), AgVal.str("transition-[transform,box-shadow] duration-150 ease-out hover:z-20 hover:-translate-y-0.5 focus-visible:z-20 focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.96]"), ((v_isAgent).isTruthy ? (AgVal.str("rounded-[9px]")) : (AgVal.str("rounded-full"))), (v_member)["avatarBg"], (v_member)["avatarFg"], (((v_isOpen).agOr(v_isFollowing)).isTruthy ? (AgVal.str("z-10 ring-2 ring-sky-500/50 shadow-[0_0_0_2px_var(--surface)]")) : (AgVal.str("shadow-[0_0_0_2px_var(--surface),var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
                                             }
-                                            .buttonStyle(.plain)
+                                            .buttonStyle(.plain))
                                         }
                                         AgentPresenceAvatarsView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("sideOffset"), AgVal.num(8)), .pair(.str("children"), AgVal.makeView { AnyView(Group {
-                                                HStack(alignment: .top, spacing: 10) {
-                                                    HStack(alignment: .center, spacing: 10) {
-                                                        HStack(alignment: .center, spacing: 0) {
+                                                AnyView(HStack(alignment: .top, spacing: 10) {
+                                                    AnyView(HStack(alignment: .center, spacing: 10) {
+                                                        AnyView(HStack(alignment: .center, spacing: 0) {
                                                             ({ () -> AnyView in
                                                                 if (v_isAgent).isTruthy {
                                                                     return AnyView(AgLucideIcon(paths: AgentPresenceAvatarsView._agIcons["Cpu"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted))
@@ -285,9 +285,9 @@ public struct AgentPresenceAvatarsView: View {
                                                         .frame(height: 32)
                                                         .fixedSize(horizontal: true, vertical: false)
                                                         .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                        .modifier(_AgDynamicTwModifier(cls: (AgentPresenceAvatarsView._agCn([AgVal.str("flex h-8 w-8 shrink-0 items-center justify-center text-[11px] font-semibold shadow-[var(--shadow-hairline)]"), ((v_isAgent).isTruthy ? (AgVal.str("rounded-[9px]")) : (AgVal.str("rounded-full"))), (v_member)["avatarBg"], (v_member)["avatarFg"]])).strVal, cornerRadius: 999))
-                                                        VStack(alignment: .leading, spacing: 0) {
-                                                            HStack(alignment: .center, spacing: 6) {
+                                                        .modifier(_AgDynamicTwModifier(cls: (AgentPresenceAvatarsView._agCn([AgVal.str("flex h-8 w-8 shrink-0 items-center justify-center text-[11px] font-semibold shadow-[var(--shadow-hairline)]"), ((v_isAgent).isTruthy ? (AgVal.str("rounded-[9px]")) : (AgVal.str("rounded-full"))), (v_member)["avatarBg"], (v_member)["avatarFg"]])).strVal, cornerRadius: 999)))
+                                                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                            AnyView(HStack(alignment: .center, spacing: 6) {
                                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                     AgentPresenceAvatarsView._agRenderVal((v_member)["name"])
                                                                     .font(.system(size: 12.5, weight: .medium))
@@ -295,7 +295,7 @@ public struct AgentPresenceAvatarsView: View {
                                                                     .truncationMode(.tail)
                                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 }
-                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                     ({ () -> AnyView in
                                                                         if (v_isAgent).isTruthy {
                                                                             return AnyView(AgentPresenceAvatarsView._agRenderVal(AgVal.str("Agent"))
@@ -309,8 +309,8 @@ public struct AgentPresenceAvatarsView: View {
                                                                     })()
                                                                 }
                                                                 .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                            }
+                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                            })
                                                             VStack(alignment: .leading, spacing: 0) {
                                                                 ({ () -> AnyView in
                                                                     if ((v_member)["model"]).isTruthy {
@@ -324,10 +324,10 @@ public struct AgentPresenceAvatarsView: View {
                                                                     }
                                                                 })()
                                                             }
-                                                        }
-                                                    }
+                                                        })
+                                                    })
                                                     Spacer(minLength: 10)
-                                                    HStack(alignment: .center, spacing: 4) {
+                                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                                         ({ () -> AnyView in
                                                             if (AgVal.bool(((v_member)["status"]).agEq(AgVal.str("running")))).isTruthy {
                                                                 return AnyView(Group {
@@ -361,10 +361,10 @@ public struct AgentPresenceAvatarsView: View {
                                                             }
                                                         })()
                                                     }
-                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                }
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    HStack(alignment: .center, spacing: 8) {
+                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
+                                                })
+                                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                                         HStack(alignment: .center, spacing: 6) {
                                                             AgLucideIcon(paths: AgentPresenceAvatarsView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -376,7 +376,7 @@ public struct AgentPresenceAvatarsView: View {
                                                             }
                                                         }
                                                         Spacer(minLength: 8)
-                                                        Text((["L", ((v_member)["line"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                                        Text(verbatim: ((["L", ((v_member)["line"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 10, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -384,7 +384,7 @@ public struct AgentPresenceAvatarsView: View {
                                                         .fixedSize(horizontal: true, vertical: false)
                                                         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surface))
                                                         .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                    }
+                                                    })
                                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                         AgentPresenceAvatarsView._agRenderVal((v_member)["task"])
                                                         .font(.system(size: 11.5, weight: .regular))
@@ -393,8 +393,8 @@ public struct AgentPresenceAvatarsView: View {
                                                     .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
                                                 }
                                                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
-                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                                HStack(alignment: .center, spacing: 8) {
+                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                                AnyView(HStack(alignment: .center, spacing: 8) {
                                                     HStack(alignment: .center, spacing: 6) {
                                                         ({ () -> AnyView in
                                                             if ((v_member)["tools"]).isTruthy {
@@ -407,7 +407,7 @@ public struct AgentPresenceAvatarsView: View {
                                                         })()
                                                     }
                                                     Spacer(minLength: 8)
-                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                 return (v_toggleFollow).call([(v_member)["id"]])
                                                             }).call([AgentPresenceAvatarsView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                         HStack(alignment: .center, spacing: 6) {
@@ -437,23 +437,23 @@ public struct AgentPresenceAvatarsView: View {
                                                         .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                         .modifier(_AgDynamicTwModifier(cls: (AgentPresenceAvatarsView._agCn([AgVal.str("inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98]"), ((v_isFollowing).isTruthy ? (AgVal.str("bg-sky-500/[0.12] text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/18 dark:text-sky-300 dark:shadow-[inset_0_0_0_0.5px_rgba(56,189,248,0.32)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 999))
                                                     }
-                                                    .buttonStyle(.plain)
+                                                    .buttonStyle(.plain))
                                                 }
-                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                                             }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: AgentPresenceAvatarsView._agIcons)
                                     })
                                 })()
                             }
-                        }
+                        })
                     }
-                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if (v_followingMember).isTruthy {
-                                    return AnyView(HStack(alignment: .top, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 6) {
+                                    return AnyView(AnyView(HStack(alignment: .top, spacing: 12) {
+                                        AnyView(VStack(alignment: .leading, spacing: 0) {
+                                            AnyView(HStack(alignment: .center, spacing: 6) {
                                                 ({ () -> AnyView in
                                                     if (AgVal.bool(((v_followingMember)["status"]).agEq(AgVal.str("running")))).isTruthy {
                                                         return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
@@ -469,7 +469,7 @@ public struct AgentPresenceAvatarsView: View {
                                                     .font(.system(size: 11.5, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                 }
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentPresenceAvatarsView._agRenderVal((v_followingMember)["file"])
                                                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -482,8 +482,8 @@ public struct AgentPresenceAvatarsView: View {
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                     }
-                                                }
-                                            }
+                                                })
+                                            })
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 AgentPresenceAvatarsView._agRenderVal((v_followingMember)["task"])
                                                 .font(.system(size: 11.5, weight: .regular))
@@ -492,7 +492,7 @@ public struct AgentPresenceAvatarsView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                             }
                                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                        }
+                                        })
                                         Spacer(minLength: 12)
                                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                     return ({ () -> AgVal in s_openId = _agResolveNext(s_openId, (v_followingMember)["id"]); return .null })()
@@ -504,9 +504,9 @@ public struct AgentPresenceAvatarsView: View {
                                     }
                                     .offset(x: 0, y: AgentPresenceAvatarsView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(AgentPresenceAvatarsView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 } else {
-                                    return AnyView(HStack(alignment: .center, spacing: 8) {
+                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
                                         Text("Not following anyone. Pick an avatar above to sync viewport.")
                                         .font(.system(size: 11.5, weight: .regular))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -525,18 +525,18 @@ public struct AgentPresenceAvatarsView: View {
                                     }
                                     .offset(x: 0, y: AgentPresenceAvatarsView._agKeyframeOffset(AgVal.num(0)))
                                     .opacity(AgentPresenceAvatarsView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 }
                             })()
                         }
                     }
-                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentPresenceAvatarsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

@@ -274,9 +274,9 @@ public struct AgentSteeringView: View {
         let v_submitInterrupt: AgVal = _env["submitInterrupt"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 0) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .top, spacing: 8) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 6) {
                             AgLucideIcon(paths: AgentSteeringView._agIcons["Compass"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                             VStack(alignment: .leading, spacing: 0) {
@@ -287,16 +287,16 @@ public struct AgentSteeringView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                             }
                         }
-                        Text(([(v_model).strVal, " · Step ", (v_currentStepNum).strVal, " of ", ((v_steps)["length"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: (([(v_model).strVal, " · Step ", (v_currentStepNum).strVal, " of ", ((v_steps)["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 11.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         ({ () -> AnyView in
                             if (AgVal.bool((v_status).agEq(AgVal.str("running")))).isTruthy {
-                                return AnyView(HStack(alignment: .center, spacing: 6) {
+                                return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                     AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
                                     .frame(width: 10)
                                     .frame(height: 10)
@@ -312,10 +312,10 @@ public struct AgentSteeringView: View {
                                     }
                                 }
                                 .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800))))
+                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.0800)))))
                             } else {
-                                return AnyView(HStack(alignment: .center, spacing: 8) {
-                                    HStack(alignment: .center, spacing: 6) {
+                                return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
                                         AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
                                         .frame(width: 10)
                                         .frame(height: 10)
@@ -329,7 +329,7 @@ public struct AgentSteeringView: View {
                                         .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
                                     ({ () -> AnyView in
                                         if (v_effectiveOnReset).isTruthy {
                                             return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_effectiveOnReset).call([AgentSteeringView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -342,14 +342,14 @@ public struct AgentSteeringView: View {
                                         }
                                         return AnyView(EmptyView())
                                     })()
-                                })
+                                }))
                             }
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 20, leading: 20, bottom: 14, trailing: 20))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 20, leading: 20, bottom: 14, trailing: 20)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((v_steps).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -360,9 +360,9 @@ public struct AgentSteeringView: View {
                                     let v_n: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                     return (AgVal.bool(((v_n)["attachedStepId"]).agEq((v_step)["id"]))).agAnd(AgVal.bool(!((v_n)["state"]).agEq(AgVal.str("queued"))))
                                 }])
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 12) {
-                                        HStack(alignment: .center, spacing: 10) {
+                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 12) {
+                                        AnyView(HStack(alignment: .center, spacing: 10) {
                                             ({ () -> AnyView in
                                                 if (v_isDone).isTruthy {
                                                     return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
@@ -391,11 +391,11 @@ public struct AgentSteeringView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
                                             .modifier(_AgDynamicTwModifier(cls: (AgentSteeringView._agCn([AgVal.str("truncate text-[13px] transition-colors"), ((v_isDone).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (((v_isRunning).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))))])).strVal, cornerRadius: 0))
-                                        }
+                                        })
                                         Spacer(minLength: 12)
                                         ({ () -> AnyView in
                                             if ((AgVal.bool(!((v_step)["durationSec"]).agEq(AgVal.null))).agAnd((v_isDone).agOr(v_isRunning))).isTruthy {
-                                                return AnyView(Text(([(((v_step)["durationSec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "].joined()).trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text(verbatim: (([(((v_step)["durationSec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .monospacedDigit()
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -406,16 +406,16 @@ public struct AgentSteeringView: View {
                                     }
                                     .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
                                     .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentSteeringView._agCn([AgVal.str("flex items-center justify-between gap-3 rounded-[7px] px-2 py-1.5 transition-colors duration-150"), (v_isRunning).agAnd(AgVal.str("bg-sky-500/[0.055] dark:bg-sky-400/[0.08]"))])).strVal, cornerRadius: 7))
+                                    .modifier(_AgDynamicTwModifier(cls: (AgentSteeringView._agCn([AgVal.str("flex items-center justify-between gap-3 rounded-[7px] px-2 py-1.5 transition-colors duration-150"), (v_isRunning).agAnd(AgVal.str("bg-sky-500/[0.055] dark:bg-sky-400/[0.08]"))])).strVal, cornerRadius: 7)))
                                     ({ () -> AnyView in
                                         if (AgVal.bool(((v_attachedNotes)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 ForEach(Array((v_attachedNotes).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                                     ({ () -> AnyView in
                                                         let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                                         let v_note: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                                         let v_isInterrupted: AgVal = AgVal.bool(((v_note)["state"]).agEq(AgVal.str("interrupted")))
-                                                        return AnyView(HStack(alignment: .center, spacing: 8) {
+                                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
                                                             HStack(alignment: .center, spacing: 6) {
                                                                 AgLucideIcon(paths: AgentSteeringView._agIcons["CornerDownRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -429,7 +429,7 @@ public struct AgentSteeringView: View {
                                                             Spacer(minLength: 8)
                                                             ({ () -> AnyView in
                                                                 if (v_isInterrupted).isTruthy {
-                                                                    return AnyView(HStack(alignment: .center, spacing: 2) {
+                                                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 2) {
                                                                         AgLucideIcon(paths: AgentSteeringView._agIcons["Zap"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
                                                                         Text("Interrupted")
                                                                         .font(.system(size: 10, weight: .medium))
@@ -437,7 +437,7 @@ public struct AgentSteeringView: View {
                                                                     }
                                                                     .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
                                                                     .fixedSize(horizontal: true, vertical: false)
-                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200))))
+                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))))
                                                                 } else {
                                                                     return AnyView(HStack(alignment: .center, spacing: 2) {
                                                                         AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
@@ -454,38 +454,38 @@ public struct AgentSteeringView: View {
                                                             })()
                                                         }
                                                         .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
-                                                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
+                                                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))))
                                                     })()
                                                 }
                                             }
                                             .padding(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 8))
-                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))))
                                         }
                                         return AnyView(EmptyView())
                                     })()
-                                })
+                                }))
                             })()
                         }
-                    }
+                    })
                 }
                 .padding(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading))
                 ({ () -> AnyView in
                     if (AgVal.bool(((v_queuedNotes)["length"]).agGt(AgVal.num(0)))).isTruthy {
                         return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 Text("Queued for next step")
                                 .font(.system(size: 10, weight: .medium))
                                 .tracking(0.6)
                                 .textCase(.uppercase)
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                                VStack(alignment: .leading, spacing: 0) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                     ForEach(Array((v_queuedNotes).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                         ({ () -> AnyView in
                                             let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
                                             let v_note: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                            return AnyView(HStack(alignment: .center, spacing: 8) {
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentSteeringView._agRenderVal((v_note)["text"])
                                                     .font(.system(size: 12, weight: .regular))
@@ -494,7 +494,7 @@ public struct AgentSteeringView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                 }
                                                 Spacer(minLength: 8)
-                                                ZStack(alignment: .topLeading) {
+                                                AnyView(ZStack(alignment: .topLeading) {
                                                     HStack(alignment: .center, spacing: 4) {
                                                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                                     return (v_handlePromote).call([(v_note)["id"]])
@@ -517,14 +517,14 @@ public struct AgentSteeringView: View {
                                                     }
                                                     .buttonStyle(.plain)
                                                 }
-                                                .fixedSize(horizontal: true, vertical: false)
+                                                .fixedSize(horizontal: true, vertical: false))
                                             }
-                                            .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12)))
+                                            .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))))
                                         })()
                                     }
-                                }
+                                })
                             }
-                            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
                         }
                         .clipped()
                         .transition(.opacity.combined(with: .move(edge: .top))))
@@ -533,8 +533,8 @@ public struct AgentSteeringView: View {
                 })()
                 .modifier(_AgDynamicTwModifier(cls: (((AgVal.bool(((v_queuedNotes)["length"]).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str("mx-5 mt-3")) : (AgVal.str("mx-5 mt-0")))).strVal, cornerRadius: 0))
                 .padding(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         TextField((((AgVal.bool((v_status).agEq(AgVal.str("done")))).isTruthy ? (AgVal.str("Run finished — replay to steer again")) : (AgVal.str("Steer the agent...")))).strVal, text: Binding<String>(
                         get: { (s_draft).strVal },
                         set: { _nv in
@@ -557,7 +557,7 @@ public struct AgentSteeringView: View {
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        HStack(alignment: .center, spacing: 4) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_submitInterrupt).call([AgentSteeringView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 HStack(spacing: 5) {
                                     AgLucideIcon(paths: AgentSteeringView._agIcons["Zap"] ?? [], size: 12, color: Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
@@ -588,7 +588,7 @@ public struct AgentSteeringView: View {
                             .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
                             .disabled(((((s_draft).agInvoke("trim", [])).agNot).agOr(AgVal.bool((v_status).agEq(AgVal.str("done"))))).isTruthy)
                         }
-                        .fixedSize(horizontal: true, vertical: false)
+                        .fixedSize(horizontal: true, vertical: false))
                     }
                     .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
                     .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -598,15 +598,15 @@ public struct AgentSteeringView: View {
                                 _ = (v_e).agInvoke("preventDefault", [])
                                 _ = (v_submitQueue).call([])
                                 return AgVal.null
-                            }).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                            }).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } })
                     ({ () -> AnyView in
                         if (AgVal.bool((v_status).agEq(AgVal.str("running")))).isTruthy {
-                            return AnyView(HStack(alignment: .center, spacing: 6) {
+                            return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
                                 ForEach(Array((AgentSteeringView.m_PRESET_STEERS).agItems.enumerated()), id: \.offset) { _fi10, _fe11 in
                                     ({ () -> AnyView in
                                         let _fa12: [AgVal] = [_fe11, .num(Double(_fi10))]
                                         let v_preset: AgVal = (0 < _fa12.count ? _fa12[0] : AgVal.null)
-                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                        return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                     return (v_handleQueue).call([v_preset])
                                                 }).call([AgentSteeringView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                             HStack(alignment: .center, spacing: 0) {
@@ -621,21 +621,21 @@ public struct AgentSteeringView: View {
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                             .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                         }
-                                        .buttonStyle(.plain))
+                                        .buttonStyle(.plain)))
                                     })()
                                 }
                             }
-                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
+                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))))
                         }
                         return AnyView(EmptyView())
                     })()
                 }
                 .padding(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentSteeringView._agCn([AgVal.str("surface-frame flex flex-col overflow-hidden"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentSteeringView._agCn([AgVal.str("surface-frame flex flex-col overflow-hidden"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

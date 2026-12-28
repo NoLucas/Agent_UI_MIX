@@ -134,8 +134,8 @@ public struct AgentEscalationView: View {
         let v_handleCustomSubmit: AgVal = _env["handleCustomSubmit"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentEscalationView._agIcons["AlertCircle"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
                         Text("Agent Escalation")
@@ -148,10 +148,10 @@ public struct AgentEscalationView: View {
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         ({ () -> AnyView in
                             if (AgVal.bool((s_resolution).agEq(AgVal.null))).isTruthy {
-                                return AnyView(HStack(alignment: .center, spacing: 4) {
+                                return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
                                     AgLucideIcon(paths: AgentEscalationView._agIcons["Clock"] ?? [], size: 10, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
                                     Text("SLA")
                                     .font(.system(size: 11, weight: .medium))
@@ -164,7 +164,7 @@ public struct AgentEscalationView: View {
                                 }
                                 .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                 .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1000)))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentEscalationView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium transition-colors duration-200"), ((v_isUrgent).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (AgVal.str("bg-amber-500/10 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")))])).strVal, cornerRadius: 5)))
+                                .modifier(_AgDynamicTwModifier(cls: (AgentEscalationView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium transition-colors duration-200"), ((v_isUrgent).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (AgVal.str("bg-amber-500/10 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")))])).strVal, cornerRadius: 5))))
                             } else {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([AgentEscalationView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(spacing: 5) {
@@ -175,14 +175,14 @@ public struct AgentEscalationView: View {
                                 .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                             }
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
                 Group {
                     ({ () -> AnyView in
                         if (AgVal.bool((s_resolution).agEq(AgVal.null))).isTruthy {
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .top, spacing: 8) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .top, spacing: 8) {
                                     HStack(alignment: .center, spacing: 8) {
                                         _AgToolBadgeClusterView(tools: (AgVal.arr([AgVal.str("stripe"), AgVal.str("crm")])).agItems.map { $0.strVal }, iconMap: AgentEscalationView._agIcons)
                                         VStack(alignment: .leading, spacing: 0) {
@@ -198,8 +198,8 @@ public struct AgentEscalationView: View {
                                     _AgStatusPillView(status: (AgVal.str("needs-you")).strVal, interactive: (.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
-                                }
-                                VStack(alignment: .leading, spacing: 12) {
+                                })
+                                AnyView(VStack(alignment: .leading, spacing: 12) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         Text("Blocker")
                                         .font(.system(size: 10, weight: .medium))
@@ -210,7 +210,7 @@ public struct AgentEscalationView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                     }
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         Text("Agent Recommendation")
                                         .font(.system(size: 10, weight: .medium))
                                         .textCase(.uppercase)
@@ -228,22 +228,22 @@ public struct AgentEscalationView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         }
                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    }
+                                    })
                                 }
                                 .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
                                 .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                VStack(alignment: .leading, spacing: 0) {
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                     ForEach(Array((AgentEscalationView.m_QUICK_OPTIONS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
                                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                             let v_opt: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_handleResolve).call([(v_opt)["label"], AgVal.str("quick-reply")])
                                                     }).call([AgentEscalationView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(alignment: .center, spacing: 8) {
-                                                    VStack(alignment: .leading, spacing: 0) {
-                                                        HStack(alignment: .center, spacing: 6) {
+                                                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                        AnyView(HStack(alignment: .center, spacing: 6) {
                                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                                 AgentEscalationView._agRenderVal((v_opt)["label"])
                                                                 .font(.system(size: 12, weight: .medium))
@@ -259,7 +259,7 @@ public struct AgentEscalationView: View {
                                                                 }
                                                                 return AnyView(EmptyView())
                                                             })()
-                                                        }
+                                                        })
                                                         VStack(alignment: .leading, spacing: 0) {
                                                             AgentEscalationView._agRenderVal((v_opt)["detail"])
                                                             .font(.system(size: 11, weight: .regular))
@@ -268,23 +268,23 @@ public struct AgentEscalationView: View {
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
                                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                    }
+                                                    })
                                                     Spacer(minLength: 8)
                                                     AgLucideIcon(paths: AgentEscalationView._agIcons["ArrowUpRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                                                 }
                                                 .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                                                 .frame(maxWidth: .infinity, alignment: .leading)
                                             }
-                                            .buttonStyle(.plain))
+                                            .buttonStyle(.plain)))
                                         })()
                                     }
                                 }
                                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
                                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                HStack(alignment: .center, spacing: 6) {
-                                    ZStack(alignment: .topLeading) {
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                AnyView(HStack(alignment: .center, spacing: 6) {
+                                    AnyView(ZStack(alignment: .topLeading) {
                                         HStack(alignment: .center, spacing: 0) {
                                             TextField((AgVal.str("Or write a custom instruction for Billing Agent…")).strVal, text: Binding<String>(
                                             get: { (s_customReply).strVal },
@@ -318,7 +318,7 @@ public struct AgentEscalationView: View {
                                             .allowsHitTesting(false)
                                             .padding(.trailing, 8) }
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading))
                                     Button(action: {  }) {
                                         HStack(spacing: 5) {
                                             AgLucideIcon(paths: AgentEscalationView._agIcons["Send"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
@@ -329,34 +329,34 @@ public struct AgentEscalationView: View {
                                     .disabled((AgVal.bool((((s_customReply).agInvoke("trim", []))["length"]).agEq(AgVal.num(0)))).isTruthy)
                                 }
                                 .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleCustomSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                                .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleCustomSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } })
                             }
                             .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
                             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                             .offset(x: 0, y: AgentEscalationView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentEscalationView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                         } else {
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .top, spacing: 12) {
-                                    HStack(alignment: .top, spacing: 10) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .top, spacing: 12) {
+                                    AnyView(HStack(alignment: .top, spacing: 10) {
                                         AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(20)).cgFloat, tint: AgentUI.ColorToken.blue)
                                         .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text("Handed back to agent")
                                             .font(.system(size: 13, weight: .medium))
-                                            Text((["“", ((s_resolution)["instruction"]).strVal, "” "].joined()).trimmingCharacters(in: .whitespaces))
+                                            Text(verbatim: ((["“", ((s_resolution)["instruction"]).strVal, "” "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 12, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                             .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                         }
-                                    }
+                                    })
                                     Spacer(minLength: 12)
                                     _AgStatusPillView(status: (AgVal.str("running")).strVal, interactive: (.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
-                                }
-                                HStack(alignment: .center, spacing: 8) {
+                                })
+                                AnyView(HStack(alignment: .center, spacing: 8) {
                                     HStack(alignment: .center, spacing: 6) {
                                         _AgToolBadgeClusterView(tools: (AgVal.arr([AgVal.str("stripe")])).agItems.map { $0.strVal }, iconMap: AgentEscalationView._agIcons)
                                         Text("Billing Agent resuming Stripe credit note workflow")
@@ -364,28 +364,28 @@ public struct AgentEscalationView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
                                     Spacer(minLength: 8)
-                                    Text((["Resolved in ", ((s_resolution)["respondedInSec"]).strVal, "s · SLA met "].joined()).trimmingCharacters(in: .whitespaces))
+                                    Text(verbatim: ((["Resolved in ", ((s_resolution)["respondedInSec"]).strVal, "s · SLA met "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                 }
                                 .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                                 .overlay(alignment: .top) { Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1500)).frame(height: 1) }
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                             }
                             .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
                             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0600)))
                             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                             .offset(x: 0, y: AgentEscalationView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentEscalationView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                         }
                     })()
                 }
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentEscalationView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

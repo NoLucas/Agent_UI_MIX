@@ -132,9 +132,9 @@ public struct AgentBudgetGuardView: View {
         let v_barTone: AgVal = _env["barTone"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         ({ () -> AnyView in
                             if (v_isFrozen).isTruthy {
                                 return AnyView(AgLucideIcon(paths: AgentBudgetGuardView._agIcons["ShieldOff"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
@@ -145,15 +145,15 @@ public struct AgentBudgetGuardView: View {
                         Text("Budget Guard")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                             _AgBlurSwapLabelView(text: (v_statusLabel).strVal)
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                         }
                         .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1000)))
-                        .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (((v_isWarning).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")))))])).strVal, cornerRadius: 5))
-                    }
+                        .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (((v_isWarning).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")))))])).strVal, cornerRadius: 5)))
+                    })
                     Spacer(minLength: 8)
                     ({ () -> AnyView in
                         if (((AgVal.bool(!(s_spend).agEq(AgentBudgetGuardView.m_INITIAL_SPEND))).agOr(s_breakerFrozen)).agOr(AgVal.bool(!(s_cap).agEq(AgVal.num(10))))).isTruthy {
@@ -168,10 +168,10 @@ public struct AgentBudgetGuardView: View {
                         return AnyView(EmptyView())
                     })()
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 6) {
                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 Text(AgentBudgetGuardView._agFormatCurrency(s_spend, decimals: .num(2)))
                                 .font(.system(size: 22, weight: .medium))
@@ -180,12 +180,12 @@ public struct AgentBudgetGuardView: View {
                                 .contentTransition(.numericText())
                                 .animation(AgentUI.Motion.snappy, value: (s_spend).doubleVal)
                             }
-                            Text((["/ $", ((s_cap).agInvoke("toFixed", [AgVal.num(0)])).strVal, " cap (", (v_usedPctDisplay).strVal, "%) "].joined()).trimmingCharacters(in: .whitespaces))
+                            Text(verbatim: ((["/ $", ((s_cap).agInvoke("toFixed", [AgVal.num(0)])).strVal, " cap (", (v_usedPctDisplay).strVal, "%) "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 12, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        VStack(alignment: .leading, spacing: 0) {
+                        })
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
                                 if (v_isFrozen).isTruthy {
                                     return AnyView(({ () -> AnyView in
@@ -214,11 +214,11 @@ public struct AgentBudgetGuardView: View {
                                 }
                             })()
                         }
-                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                    }
+                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
+                    })
                     Spacer(minLength: 12)
-                    VStack(alignment: .trailing, spacing: 0) {
-                        HStack(alignment: .center, spacing: 4) {
+                    AnyView(VStack(alignment: .trailing, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             AgLucideIcon(paths: AgentBudgetGuardView._agIcons["Flame"] ?? [], size: 12, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
                             .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("h-3 w-3 transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-amber-500")))])).strVal, cornerRadius: 0))
                             Text(AgentBudgetGuardView._agFormatCurrency(v_burnRatePerHour, decimals: .num(2)))
@@ -230,7 +230,7 @@ public struct AgentBudgetGuardView: View {
                             Text("/hr")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
+                        })
                         VStack(alignment: .leading, spacing: 0) {
                             Text(AgentBudgetGuardView._agFormatCurrency(v_remainingUsd, decimals: .num(2)))
                             .font(.system(size: 11, weight: .regular))
@@ -243,12 +243,12 @@ public struct AgentBudgetGuardView: View {
                             .monospacedDigit()
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                ZStack(alignment: .topLeading) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             GeometryReader { _barGeo in
                                 Rectangle().fill(Color.clear)
                                 .frame(width: Swift.max(0, (AgVal.str(((v_smoothBarPct).agInvoke("toFixed", [AgVal.num(2)])).strVal + "%")).cgFloat))
@@ -262,7 +262,7 @@ public struct AgentBudgetGuardView: View {
                         .frame(height: 10)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
                     }
                     GeometryReader { _pGeo in
                         VStack(alignment: .center, spacing: 0) {
@@ -283,19 +283,19 @@ public struct AgentBudgetGuardView: View {
                         )
                     }
                 }
-                .padding(EdgeInsets(top: 4, leading: 0, bottom: 16, trailing: 0))
-                HStack(alignment: .center, spacing: 8) {
+                .padding(EdgeInsets(top: 4, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     Text("Session cap")
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((AgentBudgetGuardView.m_BUDGET_CAPS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_option: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_cap).agEq(v_option))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return (v_handleSelectCap).call([v_option])
                                         }).call([AgentBudgetGuardView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -307,7 +307,7 @@ public struct AgentBudgetGuardView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                        Text((["$", (v_option).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: ((["$", (v_option).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -315,16 +315,16 @@ public struct AgentBudgetGuardView: View {
                                     .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("font-mono-num relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2.5, leading: 2.5, bottom: 2.5, trailing: 2.5))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+                AnyView(HStack(alignment: .center, spacing: 12) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Text("Circuit breaker")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
@@ -341,10 +341,10 @@ public struct AgentBudgetGuardView: View {
                                 }
                             })()
                         }
-                    }
+                    })
                     Spacer(minLength: 12)
-                    HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                             ({ () -> AnyView in
                                 if (v_isFrozen).isTruthy {
                                     return AnyView(AgentBudgetGuardView._agRenderVal(AgVal.str("Frozen"))
@@ -357,21 +357,21 @@ public struct AgentBudgetGuardView: View {
                                 }
                             })()
                         }
-                        .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("text-[11px] font-medium"), ((v_isFrozen).isTruthy ? (AgVal.str("text-rose-600 dark:text-rose-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                        .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("text-[11px] font-medium"), ((v_isFrozen).isTruthy ? (AgVal.str("text-rose-600 dark:text-rose-400")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0)))
                         _AgSpringSwitchView(checked: (v_isFrozen).isTruthy) { _next in
                             withAnimation(AgentUI.Motion.crisp) { _ = (v_handleToggleBreaker).call([.bool(_next)]) }
                         }
                     }
-                    .fixedSize(horizontal: true, vertical: false)
+                    .fixedSize(horizontal: true, vertical: false))
                 }
                 .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("flex items-center justify-between gap-3 rounded-[10px] px-3.5 py-2.5 transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.2)]")) : (AgVal.str("bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 10))
+                .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("flex items-center justify-between gap-3 rounded-[10px] px-3.5 py-2.5 transition-colors duration-150"), ((v_isFrozen).isTruthy ? (AgVal.str("bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.2)]")) : (AgVal.str("bg-[var(--surface-subtle)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 10)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentBudgetGuardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

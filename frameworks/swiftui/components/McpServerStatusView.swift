@@ -163,9 +163,9 @@ public struct McpServerStatusView: View {
         let v_hasDegraded: AgVal = _env["hasDegraded"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: McpServerStatusView._agIcons["Plug"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                         Text("MCP Server Status")
                         .font(.system(size: 13, weight: .medium))
@@ -174,19 +174,19 @@ public struct McpServerStatusView: View {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text([((v_enabledServers)["length"]).strVal, (AgVal.str("/" + ((s_servers)["length"]).strVal + " online")).strVal].joined())
+                            Text(verbatim: ([((v_enabledServers)["length"]).strVal, (AgVal.str("/" + ((s_servers)["length"]).strVal + " online")).strVal] as [String]).joined())
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: ((v_enabledServers)["length"]).doubleVal)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
-                        HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
+                        AnyView(HStack(alignment: .center, spacing: 4) {
                             AgLucideIcon(paths: McpServerStatusView._agIcons["Wrench"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                            Text([(v_exposedTools).strVal, (AgVal.str(" tools")).strVal].joined())
+                            Text(verbatim: ([(v_exposedTools).strVal, (AgVal.str(" tools")).strVal] as [String]).joined())
                             .font(.system(size: 10.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -194,7 +194,7 @@ public struct McpServerStatusView: View {
                             .animation(AgentUI.Motion.snappy, value: (v_exposedTools).doubleVal)
                         }
                         .padding(EdgeInsets(top: 2.5, leading: 8, bottom: 2.5, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                         ({ () -> AnyView in
                             if (v_hasDegraded).isTruthy {
                                 return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
@@ -216,10 +216,10 @@ public struct McpServerStatusView: View {
                             }
                             return AnyView(EmptyView())
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((s_servers).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                         ({ () -> AnyView in
                             let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -228,16 +228,16 @@ public struct McpServerStatusView: View {
                             let v_isReconnected: AgVal = ((v_server)["enabled"]).agAnd(AgVal.bool(((v_server)["health"]).agEq(AgVal.str("reconnected"))))
                             let v_isDegraded: AgVal = ((v_server)["enabled"]).agAnd(AgVal.bool(((v_server)["health"]).agEq(AgVal.str("degraded"))))
                             let v_statusKey: AgVal = ((((v_server)["enabled"]).agNot).isTruthy ? (AgVal.str("disabled")) : (((v_isReconnecting).isTruthy ? (AgVal.str("reconnecting")) : (((v_isReconnected).isTruthy ? (AgVal.str("reconnected")) : (((v_isDegraded).isTruthy ? (AgVal.str("degraded")) : (AgVal.str("connected")))))))))
-                            return AnyView(VStack(alignment: .leading, spacing: 10) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 8) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 10) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             McpServerStatusView._agRenderVal((v_server)["name"])
                                             .font(.system(size: 12.5, weight: .medium))
                                             .foregroundStyle(AgentUI.ColorToken.fg)
                                         }
                                         Group {
-                                            HStack(alignment: .center, spacing: 4) {
+                                            AnyView(HStack(alignment: .center, spacing: 4) {
                                                 ({ () -> AnyView in
                                                     if (v_isReconnecting).isTruthy {
                                                         return AnyView(AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue))
@@ -299,10 +299,10 @@ public struct McpServerStatusView: View {
                                             .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium whitespace-nowrap"), ((((v_server)["enabled"]).agNot).isTruthy ? (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")) : (((v_isReconnecting).isTruthy ? (AgVal.str("bg-sky-500/[0.09] text-sky-600 dark:bg-sky-400/12 dark:text-sky-400")) : (((v_isReconnected).isTruthy ? (AgVal.str("bg-emerald-500/[0.1] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (((v_isDegraded).isTruthy ? (AgVal.str("bg-amber-500/[0.12] text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-emerald-500/[0.08] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")))))))))])).strVal, cornerRadius: 5))
                                             .offset(x: 0, y: McpServerStatusView._agKeyframeOffset(AgVal.num(0)))
                                             .opacity(McpServerStatusView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                         }
-                                    }
-                                    HStack(alignment: .center, spacing: 6) {
+                                    })
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             McpServerStatusView._agRenderVal((v_server)["endpoint"])
                                             .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -319,16 +319,16 @@ public struct McpServerStatusView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("min-w-0 flex-1 transition-opacity duration-150"), (((v_server)["enabled"]).agNot).agAnd(AgVal.str("opacity-45"))])).strVal, cornerRadius: 0))
-                                .opacity(0.45)
-                                HStack(alignment: .center, spacing: 10) {
-                                    HStack(alignment: .center, spacing: 8) {
+                                .opacity(0.45))
+                                AnyView(HStack(alignment: .center, spacing: 10) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         Group {
                                             Group {
-                                                Button(action: {  }) {
+                                                AnyView(Button(action: {  }) {
                                                     HStack(alignment: .center, spacing: 4) {
                                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             McpServerStatusView._agRenderVal((v_server)["toolCount"])
@@ -346,40 +346,40 @@ public struct McpServerStatusView: View {
                                                     .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("font-mono-num inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[var(--surface-subtle)] px-2 py-[3px] text-[11px] text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (((v_server)["enabled"]).agNot).agAnd(AgVal.str("opacity-50"))])).strVal, cornerRadius: 6))
                                                     .opacity(0.5)
                                                 }
-                                                .buttonStyle(.plain)
+                                                .buttonStyle(.plain))
                                             }
                                             McpServerStatusView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("end")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
                                                     HStack(alignment: .center, spacing: 0) {
-                                                        Text(([((v_server)["name"]).strVal, " schema "].joined()).trimmingCharacters(in: .whitespaces))
+                                                        Text(verbatim: (([((v_server)["name"]).strVal, " schema "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .medium))
                                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                                         Spacer(minLength: 0)
-                                                        Text(([((v_server)["toolCount"]).strVal, " total "].joined()).trimmingCharacters(in: .whitespaces))
+                                                        Text(verbatim: (([((v_server)["toolCount"]).strVal, " total "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                         .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     }
                                                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                                                    VStack(alignment: .leading, spacing: 4) {
+                                                    AnyView(VStack(alignment: .leading, spacing: 4) {
                                                         ForEach(Array(((v_server)["sampleTools"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                                             ({ () -> AnyView in
                                                                 let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                                                 let v_tool: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                                return AnyView(HStack(alignment: .center, spacing: 8) {
-                                                                    Text(([(v_tool).strVal, "() "].joined()).trimmingCharacters(in: .whitespaces))
+                                                                return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
+                                                                    Text(verbatim: (([(v_tool).strVal, "() "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                                     .font(.system(size: 10.5, weight: .regular, design: .monospaced))
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                     Spacer(minLength: 8)
                                                                     AgentCopyChip(text: (AgVal.str(((v_server)["id"]).strVal + "." + (v_tool).strVal + "()")).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
                                                                 }
                                                                 .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))))
                                                             })()
                                                         }
-                                                    }
+                                                    })
                                                 }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: McpServerStatusView._agIcons)
                                         }
-                                        VStack(alignment: .trailing, spacing: 0) {
+                                        AnyView(VStack(alignment: .trailing, spacing: 0) {
                                             ({ () -> AnyView in
                                                 if (((v_server)["enabled"]).agNot).isTruthy {
                                                     return AnyView(Text("—")
@@ -395,7 +395,7 @@ public struct McpServerStatusView: View {
                                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                         } else {
                                                             return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                Text([((v_server)["latencyMs"]).strVal, (AgVal.str("ms")).strVal].joined())
+                                                                Text(verbatim: ([((v_server)["latencyMs"]).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
                                                                 .font(.system(size: 11.5, weight: .medium))
                                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                                 .monospacedDigit()
@@ -408,10 +408,10 @@ public struct McpServerStatusView: View {
                                                 }
                                             })()
                                         }
-                                        .frame(width: 50)
-                                    }
+                                        .frame(width: 50))
+                                    })
                                     Spacer(minLength: 10)
-                                    HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         Group {
                                             Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_reconnectServer).call([(v_server)["id"]])
@@ -437,19 +437,19 @@ public struct McpServerStatusView: View {
                                                     return (v_toggleServer).call([(v_server)["id"], v_checked])
                                                 }).call([.bool(_next)]) }
                                         }
-                                    }
+                                    })
                                 }
-                                .fixedSize(horizontal: true, vertical: false)
+                                .fixedSize(horizontal: true, vertical: false))
                             }
-                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0)))
+                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))))
                         })()
                     }
                 }
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (McpServerStatusView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

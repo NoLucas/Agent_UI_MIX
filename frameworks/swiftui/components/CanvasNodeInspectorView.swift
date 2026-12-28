@@ -145,16 +145,16 @@ public struct CanvasNodeInspectorView: View {
         let v_updateField: AgVal = _env["updateField"] ?? .null
         let v_updateElastic: AgVal = _env["updateElastic"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: CanvasNodeInspectorView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                     Text("Canvas Node Inspector")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
                     ({ () -> AnyView in
                         if (v_isDirty).isTruthy {
-                            return AnyView(Text(([(v_modifiedCount).strVal, " edited "].joined()).trimmingCharacters(in: .whitespaces))
+                            return AnyView(Text(verbatim: (([(v_modifiedCount).strVal, " edited "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                             .font(.system(size: 10.5, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
@@ -163,9 +163,9 @@ public struct CanvasNodeInspectorView: View {
                         }
                         return AnyView(EmptyView())
                     })()
-                }
+                })
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 12) {
+                AnyView(HStack(alignment: .center, spacing: 12) {
                     HStack(alignment: .center, spacing: 6) {
                         Text("Guides")
                         .font(.system(size: 11, weight: .regular))
@@ -189,24 +189,24 @@ public struct CanvasNodeInspectorView: View {
                         .disabled(((v_isDirty).agNot).isTruthy)
                     }
                     .help((AgVal.str("Reset all properties to defaults")).strVal)
-                }
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-            VStack(alignment: .leading, spacing: 12) {
-                ZStack(alignment: .topLeading) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 12) {
+                AnyView(ZStack(alignment: .topLeading) {
                     HStack(alignment: .center, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
                                 if (s_showGuides).isTruthy {
                                     return AnyView(Group {
-                                        Text((["r ", ((s_values)["radius"]).strVal, "px · p ", ((s_values)["padding"]).strVal, "px "].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: ((["r ", ((s_values)["radius"]).strVal, "px · p ", ((s_values)["padding"]).strVal, "px "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 9.5, weight: .medium))
                                         .monospacedDigit()
                                         .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
                                         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
                                         .allowsHitTesting(false)
-                                        Text(([((((s_values)["scale"]).agDiv(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(2)])).strVal, "× · ", ((s_values)["opacity"]).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: (([((((s_values)["scale"]).agDiv(AgVal.num(100))).agInvoke("toFixed", [AgVal.num(2)])).strVal, "× · ", ((s_values)["opacity"]).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 9.5, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -230,7 +230,7 @@ public struct CanvasNodeInspectorView: View {
                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                 }
                             }
-                            VStack(alignment: .leading, spacing: 0) {
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 Text("Reconciling 142 Stripe invoices against Postgres ledger")
                                 .font(.system(size: 11, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
@@ -250,12 +250,12 @@ public struct CanvasNodeInspectorView: View {
                             .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                             .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
                         .modifier(_AgCssTransformModifier(spec: (AgVal.str("scale(" + ((v_smoothScale).agInvoke("toFixed", [AgVal.num(4)])).strVal + ")")).strVal, origin: (.str("center")).strVal))
-                        .opacity(CanvasNodeInspectorView._agKeyframeScalar(v_smoothOpacity))
+                        .opacity(CanvasNodeInspectorView._agKeyframeScalar(v_smoothOpacity)))
                     }
                     VStack(spacing: 0) { HStack(spacing: 0) { Text("node · billing-agent")
                             .font(.system(size: 10, weight: .regular, design: .monospaced))
@@ -271,9 +271,9 @@ public struct CanvasNodeInspectorView: View {
                 .frame(minHeight: 212)
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 0) {
                             Text("Geometry & Surface")
                             .font(.system(size: 11, weight: .medium))
@@ -285,7 +285,7 @@ public struct CanvasNodeInspectorView: View {
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
                         .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
-                        VStack(alignment: .leading, spacing: 8) {
+                        AnyView(VStack(alignment: .leading, spacing: 8) {
                             ForEach(Array((CanvasNodeInspectorView.m_CONTROLS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                 ({ () -> AnyView in
                                     let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -299,30 +299,30 @@ public struct CanvasNodeInspectorView: View {
                                     })]))))
                                 })()
                             }
-                        }
-                    }
+                        })
+                    })
                     Spacer(minLength: 0)
-                    HStack(alignment: .center, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         Text("Hold Shift for fine scrub")
                         .font(.system(size: 10.5, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         Spacer(minLength: 0)
-                        Text((["inner r=", (v_innerRadius).strVal, "px"].joined()).trimmingCharacters(in: .whitespaces))
+                        Text(verbatim: ((["inner r=", (v_innerRadius).strVal, "px"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                         .font(.system(size: 10.5, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
                     .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
                 }
                 .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-            }
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+            })
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (CanvasNodeInspectorView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (CanvasNodeInspectorView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 
@@ -392,9 +392,9 @@ public struct CanvasNodeInspectorView: View {
         let v_smoothNudge: AgVal = v_overshootPx
         let v_isModified: AgVal = AgVal.bool(!(v_value).agEq(v_defaultValue))
         let v_atBoundaryTension: AgVal = AgVal.bool((AgVal.mathCall("abs", [v_overshootPx])).agGt(AgVal.num(0.25)))
-        return AnyView(ZStack(alignment: .topLeading) {
+        return AnyView(AnyView(ZStack(alignment: .topLeading) {
             HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 6) {
+                AnyView(HStack(alignment: .center, spacing: 6) {
                     CanvasNodeInspectorView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), CanvasNodeInspectorView._agCn([AgVal.str("h-3 w-3 shrink-0 transition-colors duration-150"), ((v_scrubbing).isTruthy ? (AgVal.str("text-sky-500")) : (AgVal.str("text-[var(--fg-subtle)]")))]))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: CanvasNodeInspectorView._agIcons)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         CanvasNodeInspectorView._agRenderVal((v_spec)["label"])
@@ -457,9 +457,9 @@ public struct CanvasNodeInspectorView: View {
                             return AgVal.null
                         }).call([_ev]) }
                     return .handled
-                }
+                })
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 2) {
+                AnyView(HStack(alignment: .center, spacing: 2) {
                     TextField((.str("")).strVal, text: Binding<String>(
                     get: { (v_value).strVal },
                     set: { _nv in
@@ -485,7 +485,7 @@ public struct CanvasNodeInspectorView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     .frame(width: 14)
-                }
+                })
             }
             GeometryReader { _pGeo in
                 Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.2500))
@@ -503,7 +503,7 @@ public struct CanvasNodeInspectorView: View {
         .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
         .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
         .modifier(_AgDynamicTwModifier(cls: (CanvasNodeInspectorView._agCn([AgVal.str("relative flex items-center justify-between gap-2 overflow-hidden rounded-[5px] px-2.5 py-1.5 transition-[background-color,box-shadow] duration-150 select-none will-change-transform"), ((v_scrubbing).isTruthy ? (((v_atBoundaryTension).isTruthy ? (AgVal.str("bg-sky-500/[0.09] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.48)]")) : (AgVal.str("bg-sky-500/[0.06] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.34)]")))) : (AgVal.str("bg-[var(--surface)] shadow-[var(--shadow-hairline)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 5))
-        .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (.str("center")).strVal)))
+        .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((AgVal.mathCall("abs", [v_smoothNudge])).agGt(AgVal.num(0.03)))).isTruthy ? (AgVal.str("translate3d(" + ((v_smoothNudge).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px, 0, 0)")) : (AgVal.null))).strVal, origin: (.str("center")).strVal))))
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

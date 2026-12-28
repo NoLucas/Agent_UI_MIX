@@ -71,8 +71,8 @@ public struct FunnelConversionFlowView: View {
         let v_activeId: AgVal = _env["activeId"] ?? .null
         let v_activeStage: AgVal = _env["activeStage"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: FunnelConversionFlowView._agIcons["Filter"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                     Text("Task Completion Funnel")
@@ -80,9 +80,9 @@ public struct FunnelConversionFlowView: View {
                     .foregroundStyle(AgentUI.ColorToken.fg)
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 4) {
-                        Text([(FunnelConversionFlowView.m_OVERALL_PCT).strVal, (AgVal.str("%")).strVal].joined())
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
+                        Text(verbatim: ([(FunnelConversionFlowView.m_OVERALL_PCT).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                         .monospacedDigit()
@@ -94,7 +94,7 @@ public struct FunnelConversionFlowView: View {
                         .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                     }
                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
                     Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_replayNonce = _agResolveNext(s_replayNonce, AgVal.makeFn { _args in
                                         let v_n: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -107,10 +107,10 @@ public struct FunnelConversionFlowView: View {
                         }
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                }
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array((FunnelConversionFlowView.m_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                     ({ () -> AnyView in
                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -126,14 +126,14 @@ public struct FunnelConversionFlowView: View {
                         return AnyView(Group {
                             ({ () -> AnyView in
                                 if (AgVal.bool(!((v_stage)["stepRate"]).agEq(AgVal.null))).isTruthy {
-                                    return AnyView(HStack(alignment: .center, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 8) {
+                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                             Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
                                             .frame(width: 1)
                                             .frame(height: 14)
                                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
                                             .padding(EdgeInsets(top: 0, leading: 5, bottom: 0, trailing: 0))
-                                            HStack(alignment: .center, spacing: 4) {
+                                            AnyView(HStack(alignment: .center, spacing: 4) {
                                                 AgLucideIcon(paths: FunnelConversionFlowView._agIcons["ArrowDownRight"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
                                                 FunnelConversionFlowView._agRenderVal(((v_stage)["stepRate"]).agInvoke("toFixed", [AgVal.num(1)]))
                                                 .font(.system(size: 10.5, weight: .medium))
@@ -146,31 +146,31 @@ public struct FunnelConversionFlowView: View {
                                             }
                                             .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
                                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                            .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-full px-2 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 999))
-                                            Text((["−", ((v_stage)["dropped"]).strVal, " dropped "].joined()).trimmingCharacters(in: .whitespaces))
+                                            .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("font-mono-num inline-flex items-center gap-1 rounded-full px-2 py-[1.5px] text-[10.5px] font-medium transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 999)))
+                                            Text(verbatim: ((["−", ((v_stage)["dropped"]).strVal, " dropped "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 10.5, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
+                                        })
                                         Spacer(minLength: 0)
-                                        Text((["p50 ", ((v_stage)["medianLatency"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                        Text(verbatim: ((["p50 ", ((v_stage)["medianLatency"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
-                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8)))
+                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))))
                                 }
                                 return AnyView(EmptyView())
                             })()
-                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.makeFn { _args in
                                                 let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return ((AgVal.bool((v_prev).agEq((v_stage)["id"]))).isTruthy ? (AgVal.null) : ((v_stage)["id"]))
                                             }); return .null })()
                                     }).call([FunnelConversionFlowView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 VStack(alignment: .leading, spacing: 6) {
-                                    HStack(alignment: .center, spacing: 8) {
-                                        HStack(alignment: .center, spacing: 8) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                             Rectangle().fill(Color.clear)
                                             .frame(width: 8)
                                             .frame(height: 8)
@@ -190,26 +190,26 @@ public struct FunnelConversionFlowView: View {
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                        }
+                                        })
                                         Spacer(minLength: 8)
-                                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 8) {
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Text(((v_stage)["count"]).strVal)
+                                                Text(verbatim: ((v_stage)["count"]).strVal)
                                                 .font(.system(size: 13, weight: .medium))
                                                 .foregroundStyle(AgentUI.ColorToken.fg)
                                                 .monospacedDigit()
                                                 .contentTransition(.numericText())
                                                 .animation(AgentUI.Motion.snappy, value: ((v_stage)["count"]).doubleVal)
                                             }
-                                            Text(([((v_totalSharePct).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "].joined()).trimmingCharacters(in: .whitespaces))
+                                            Text(verbatim: (([((v_totalSharePct).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                             .font(.system(size: 11, weight: .regular))
                                             .monospacedDigit()
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             .frame(width: 44)
-                                        }
-                                    }
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        })
+                                    })
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((s_replayNonce).agGt(AgVal.num(0)))).isTruthy {
                                                     return AnyView(Rectangle().fill(Color.clear)
@@ -222,12 +222,12 @@ public struct FunnelConversionFlowView: View {
                                         .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
                                         .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("relative h-full w-full overflow-hidden rounded-full"), (v_stage)["barColor"]])).strVal, cornerRadius: 999))
                                         .scaleEffect(x: FunnelConversionFlowView._agKeyframeScalar(v_ratio), y: 1.0)
-                                        .animation(AgentUI.Motion.snappy, value: v_ratio)
+                                        .animation(AgentUI.Motion.snappy, value: v_ratio))
                                     }
                                     .frame(height: 8)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
                                 }
                                 .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -262,7 +262,7 @@ public struct FunnelConversionFlowView: View {
                                 withAnimation(AgentUI.Motion.snappy) {
                                     _pointerDownActive.remove("__el_5")
                                 }
-                            })
+                            }))
                         })
                     })()
                 }
@@ -294,16 +294,16 @@ public struct FunnelConversionFlowView: View {
                         return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                     }).call([FunnelConversionFlowView._agMakePointerEvent(_v.location, size: refSizes["__el_6"])])
                 }
-            })
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            }))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         _AgBlurSwapLabelView(text: (((v_activeStage).isTruthy ? (AgVal.str(((v_activeStage)["label"]).strVal + " stage insight")) : (AgVal.str("Pipeline summary")))).strVal)
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                     }
                     Spacer(minLength: 8)
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                         ({ () -> AnyView in
                             if (v_activeStage).isTruthy {
                                 return AnyView(({ () -> AnyView in
@@ -326,10 +326,10 @@ public struct FunnelConversionFlowView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                             }
                         })()
-                    }
-                }
+                    })
+                })
                 Group {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                         ({ () -> AnyView in
                             if (v_activeStage).isTruthy {
                                 return AnyView(FunnelConversionFlowView._agRenderVal((v_activeStage)["insight"])
@@ -346,15 +346,15 @@ public struct FunnelConversionFlowView: View {
                     .offset(x: 0, y: FunnelConversionFlowView._agKeyframeOffset(AgVal.num(0)))
                     .opacity(FunnelConversionFlowView._agKeyframeScalar(AgVal.num(1)))
                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                 }
             }
             .frame(minHeight: 54)
             .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (FunnelConversionFlowView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

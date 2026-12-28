@@ -108,9 +108,9 @@ public struct AgentFleetView: View {
         let v_totalSpend: AgVal = _env["totalSpend"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentFleetView._agIcons["Layers3"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                         Text("Agent Fleet")
                         .font(.system(size: 13, weight: .medium))
@@ -127,15 +127,15 @@ public struct AgentFleetView: View {
                             .contentTransition(.numericText())
                             .animation(AgentUI.Motion.snappy, value: (v_totalSpend).doubleVal)
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         ForEach(Array((AgVal.arr([AgVal.str("all"), AgVal.str("running"), AgVal.str("needs-you")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_id: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_filter).agEq(v_id))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, v_id); return .null })()
                                         }).call([AgentFleetView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -170,14 +170,14 @@ public struct AgentFleetView: View {
                                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                     .modifier(_AgDynamicTwModifier(cls: (AgentFleetView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
-                    .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                    .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((v_visible).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                         ({ () -> AnyView in
                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -185,8 +185,8 @@ public struct AgentFleetView: View {
                             let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
                             let v_toggleable: AgVal = AgVal.bool(!((v_run)["status"]).agEq(AgVal.str("done")))
                             let v_timing: AgVal = AgVal.num(0)
-                            return AnyView(HStack(alignment: .center, spacing: 12) {
-                                VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         AgentFleetView._agRenderVal((v_run)["name"])
                                         .font(.system(size: 12.5, weight: .medium))
@@ -194,7 +194,7 @@ public struct AgentFleetView: View {
                                         .truncationMode(.tail)
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                     }
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         AgentFleetView._agRenderVal((v_run)["agents"])
                                         .font(.system(size: 11, weight: .regular))
                                         .monospacedDigit()
@@ -210,11 +210,11 @@ public struct AgentFleetView: View {
                                         .contentTransition(.numericText())
                                         .animation(AgentUI.Motion.snappy, value: ((v_run)["cost"]).doubleVal)
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(maxWidth: .infinity, alignment: .leading))
                                 Spacer(minLength: 12)
-                                VStack(alignment: .trailing, spacing: 2) {
+                                AnyView(VStack(alignment: .trailing, spacing: 2) {
                                     ForEach(Array(((v_run)["bars"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
                                         ({ () -> AnyView in
                                             let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
@@ -228,15 +228,15 @@ public struct AgentFleetView: View {
                                         })()
                                     }
                                 }
-                                .frame(height: 20)
+                                .frame(height: 20))
                                 Spacer(minLength: 12)
-                                HStack(alignment: .center, spacing: 8) {
+                                AnyView(HStack(alignment: .center, spacing: 8) {
                                     _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                         withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                     }
                                     ({ () -> AnyView in
                                         if (v_toggleable).isTruthy {
-                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                         return (v_toggleRun).call([(v_run)["id"]])
                                                     }).call([AgentFleetView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(alignment: .center, spacing: 0) {
@@ -253,24 +253,24 @@ public struct AgentFleetView: View {
                                                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
                                             }
-                                            .buttonStyle(.plain))
+                                            .buttonStyle(.plain)))
                                         }
                                         return AnyView(EmptyView())
                                     })()
                                 }
-                                .fixedSize(horizontal: true, vertical: false)
+                                .fixedSize(horizontal: true, vertical: false))
                             }
                             .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
                             .offset(x: 0, y: AgentFleetView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(AgentFleetView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                         })()
                     }
                 }
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentFleetView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (AgentFleetView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

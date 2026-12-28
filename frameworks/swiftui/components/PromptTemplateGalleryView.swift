@@ -74,7 +74,7 @@ public struct PromptTemplateGalleryView: View {
             let v_meta: AgVal = (PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_key]
             let v_current: AgVal = ((v_meta)["options"])[(s_indices)[v_key]]
             return AgVal.makeView { AnyView(Group {
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                 return (v_cycleVar).call([v_key])
                             }).call([PromptTemplateGalleryView._agMakePointerEvent(.zero, size: nil)]) } }) {
                         HStack(alignment: .center, spacing: 6) {
@@ -92,7 +92,7 @@ public struct PromptTemplateGalleryView: View {
                         .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                         .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain))
                 }
                 .help((AgVal.str("Click to cycle {{" + ((v_meta)["label"]).strVal + "}} (" + (((s_indices)[v_key]).agAdd(AgVal.num(1))).strVal + "/" + (((v_meta)["options"])["length"]).strVal + ")")).strVal)) }
         }
@@ -110,8 +110,8 @@ public struct PromptTemplateGalleryView: View {
         let v_renderChip: AgVal = _env["renderChip"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Prompt Template Builder")
@@ -127,21 +127,21 @@ public struct PromptTemplateGalleryView: View {
                     }
                     .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             Text("Template · Click chips to cycle")
                             .font(.system(size: 10.5, weight: .medium))
                             .textCase(.uppercase)
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             Spacer(minLength: 0)
-                            HStack(alignment: .center, spacing: 4) {
+                            AnyView(HStack(alignment: .center, spacing: 4) {
                                 ForEach(Array((PromptTemplateGalleryView.m_VAR_ORDER).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                     ({ () -> AnyView in
                                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                         let v_k: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                        return AnyView(Text(([(((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal, "/", ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal, " "].joined()).trimmingCharacters(in: .whitespaces))
+                                        return AnyView(Text(verbatim: (([(((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal, "/", ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 10, weight: .regular))
                                         .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -149,10 +149,10 @@ public struct PromptTemplateGalleryView: View {
                                         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
                                     })()
                                 }
-                            }
+                            })
                         }
-                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                        VStack(alignment: .leading, spacing: 0) {
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             AnyView(Group {
                                 Text("Audit")
                                 .font(.system(size: 13.5, weight: .regular))
@@ -178,11 +178,11 @@ public struct PromptTemplateGalleryView: View {
                                 .font(.system(size: 13.5, weight: .regular))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
                             })
-                        }
+                        })
                     }
-                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 0) {
+                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                        AnyView(HStack(alignment: .center, spacing: 0) {
                             HStack(alignment: .center, spacing: 6) {
                                 AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
                                 Text("Compiled prompt")
@@ -190,13 +190,13 @@ public struct PromptTemplateGalleryView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
                             Spacer(minLength: 0)
-                            HStack(alignment: .center, spacing: 8) {
+                            AnyView(HStack(alignment: .center, spacing: 8) {
                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                     Text("~")
                                     .font(.system(size: 11, weight: .regular))
                                     .monospacedDigit()
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text([(v_tokenCount).strVal, (AgVal.str(" tok")).strVal].joined())
+                                    Text(verbatim: ([(v_tokenCount).strVal, (AgVal.str(" tok")).strVal] as [String]).joined())
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     .monospacedDigit()
@@ -204,11 +204,11 @@ public struct PromptTemplateGalleryView: View {
                                     .animation(AgentUI.Motion.snappy, value: (v_tokenCount).doubleVal)
                                 }
                                 AgentCopyChip(text: (v_compiledPrompt).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                            }
+                            })
                         }
                         .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                        VStack(alignment: .leading, spacing: 0) {
+                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                        AnyView(VStack(alignment: .leading, spacing: 0) {
                             AnyView(Group {
                                 Text("Audit")
                                 .font(.system(size: 12, weight: .regular))
@@ -260,14 +260,14 @@ public struct PromptTemplateGalleryView: View {
                                 .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             })
                         }
-                        .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                        .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)))
                     }
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
+                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500))))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (PromptTemplateGalleryView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (PromptTemplateGalleryView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

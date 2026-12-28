@@ -93,8 +93,8 @@ public struct LiveDiffReviewView: View {
         let v_acceptedCount: AgVal = _env["acceptedCount"] ?? .null
         let v_resolvedCount: AgVal = _env["resolvedCount"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
                 HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: LiveDiffReviewView._agIcons["FileDiff"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                     Text("Live Diff Review")
@@ -105,8 +105,8 @@ public struct LiveDiffReviewView: View {
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                 }
                 Spacer(minLength: 8)
-                HStack(alignment: .center, spacing: 6) {
-                    Text(([(v_acceptedCount).strVal, "/", ((LiveDiffReviewView.m_HUNKS)["length"]).strVal, " accepted "].joined()).trimmingCharacters(in: .whitespaces))
+                AnyView(HStack(alignment: .center, spacing: 6) {
+                    Text(verbatim: (([(v_acceptedCount).strVal, "/", ((LiveDiffReviewView.m_HUNKS)["length"]).strVal, " accepted "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                     .font(.system(size: 11, weight: .regular))
                     .monospacedDigit()
                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -126,10 +126,10 @@ public struct LiveDiffReviewView: View {
                             .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                         }
                     })()
-                }
+                })
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-            VStack(alignment: .leading, spacing: 0) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+            AnyView(VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array((LiveDiffReviewView.m_HUNKS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                     ({ () -> AnyView in
                         let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -140,10 +140,10 @@ public struct LiveDiffReviewView: View {
                         let v_isRejected: AgVal = AgVal.bool((v_state).agEq(AgVal.str("rejected")))
                         let v_timing: AgVal = AgVal.num(0)
                         let v_patchedCode: AgVal = (LiveDiffReviewView.m_formatPatchedHunk).call([v_hunk])
-                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            HStack(alignment: .top, spacing: 8) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 6) {
+                        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                            AnyView(HStack(alignment: .top, spacing: 8) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 6) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             LiveDiffReviewView._agRenderVal((v_hunk)["header"])
                                             .font(.system(size: 10.5, weight: .regular, design: .monospaced))
@@ -169,7 +169,7 @@ public struct LiveDiffReviewView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                    }
+                                    })
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         LiveDiffReviewView._agRenderVal((v_hunk)["rationale"])
                                         .font(.system(size: 11.5, weight: .regular))
@@ -179,11 +179,11 @@ public struct LiveDiffReviewView: View {
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(maxWidth: .infinity, alignment: .leading))
                                 Spacer(minLength: 8)
-                                HStack(alignment: .center, spacing: 4) {
+                                AnyView(HStack(alignment: .center, spacing: 4) {
                                     AgentCopyChip(text: (v_patchedCode).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_setOne).call([(v_hunk)["id"], AgVal.str("rejected")])
                                             }).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 4) {
@@ -197,8 +197,8 @@ public struct LiveDiffReviewView: View {
                                         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1400)))
                                         .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[11px] font-medium transition-colors duration-150"), ((v_isRejected).isTruthy ? (AgVal.str("bg-rose-500/14 text-rose-700 dark:text-rose-300")) : (AgVal.str("text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
                                     }
-                                    .buttonStyle(.plain)
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    .buttonStyle(.plain))
+                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_setOne).call([(v_hunk)["id"], AgVal.str("accepted")])
                                             }).call([LiveDiffReviewView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 4) {
@@ -227,19 +227,19 @@ public struct LiveDiffReviewView: View {
                                         .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                         .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-[11px] font-medium transition-[background-color,color] duration-150"), ((v_isAccepted).isTruthy ? (AgVal.str("bg-emerald-500/12 text-emerald-700 dark:text-emerald-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 6))
                                     }
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(.plain))
                                 }
-                                .fixedSize(horizontal: true, vertical: false)
+                                .fixedSize(horizontal: true, vertical: false))
                             }
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                            VStack(alignment: .leading, spacing: 0) {
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
+                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                 ForEach(Array(((v_hunk)["lines"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                     ({ () -> AnyView in
                                         let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
                                         let v_line: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
                                         let v_i: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                                        return AnyView(HStack(alignment: .center, spacing: 0) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
+                                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 ({ () -> AnyView in
                                                     if (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).isTruthy {
                                                         return AnyView(LiveDiffReviewView._agRenderVal(AgVal.str("+"))
@@ -262,7 +262,7 @@ public struct LiveDiffReviewView: View {
                                             }
                                             .frame(width: 16)
                                             .fixedSize(horizontal: true, vertical: false)
-                                            .opacity(0.55)
+                                            .opacity(0.55))
                                             HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                 LiveDiffReviewView._agRenderVal((v_line)["text"])
                                                 .font(.system(size: 11.5, weight: .regular, design: .monospaced))
@@ -271,25 +271,25 @@ public struct LiveDiffReviewView: View {
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
                                         .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                        .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("flex px-3"), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).agAnd(AgVal.str("bg-emerald-500/[0.08] text-emerald-800 dark:bg-emerald-400/[0.1] dark:text-emerald-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("del")))).agAnd(AgVal.str("bg-rose-500/[0.08] text-rose-800 line-through decoration-rose-400/50 dark:bg-rose-400/[0.1] dark:text-rose-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("ctx")))).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0)))
+                                        .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("flex px-3"), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("add")))).agAnd(AgVal.str("bg-emerald-500/[0.08] text-emerald-800 dark:bg-emerald-400/[0.1] dark:text-emerald-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("del")))).agAnd(AgVal.str("bg-rose-500/[0.08] text-rose-800 line-through decoration-rose-400/50 dark:bg-rose-400/[0.1] dark:text-rose-300")), (AgVal.bool(((v_line)["type"]).agEq(AgVal.str("ctx")))).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0))))
                                     })()
                                 }
                             }
                             .surfaceInset(cornerRadius: 7, padding: EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                            .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("surface-inset font-mono-code overflow-hidden rounded-[7px] py-1.5 text-[11.5px] leading-[1.6]"), (v_isAccepted).agAnd(AgVal.str("shadow-[inset_0_0_0_0.5px_rgba(16,185,129,0.28)]"))])).strVal, cornerRadius: 7))
+                            .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("surface-inset font-mono-code overflow-hidden rounded-[7px] py-1.5 text-[11.5px] leading-[1.6]"), (v_isAccepted).agAnd(AgVal.str("shadow-[inset_0_0_0_0.5px_rgba(16,185,129,0.28)]"))])).strVal, cornerRadius: 7)))
                         }
                         .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
                         .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("py-3 first:pt-3.5 last:pb-0 transition-opacity duration-200"), (v_isRejected).agAnd(AgVal.str("opacity-50"))])).strVal, cornerRadius: 0))
                         .offset(x: 0, y: LiveDiffReviewView._agKeyframeOffset(AgVal.num(0)))
                         .opacity(LiveDiffReviewView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                     })()
                 }
             }
-            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+        .modifier(_AgDynamicTwModifier(cls: (LiveDiffReviewView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         )
     }
 

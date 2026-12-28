@@ -179,18 +179,18 @@ public struct AgentSwarmGridView: View {
         let v_selectedWorker: AgVal = _env["selectedWorker"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: AgentSwarmGridView._agIcons["Cpu"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                         Text("Agent Swarm Grid")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text("·")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(((v_counts)["active"]).strVal)
+                            Text(verbatim: ((v_counts)["active"]).strVal)
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             .monospacedDigit()
@@ -205,10 +205,10 @@ public struct AgentSwarmGridView: View {
                             Text("pool")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                    }
+                        })
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
+                    AnyView(HStack(alignment: .center, spacing: 6) {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                     return ({ () -> AgVal in s_capacity = _agResolveNext(s_capacity, AgVal.makeFn { _args in
                                             let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -251,10 +251,10 @@ public struct AgentSwarmGridView: View {
                             })()
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), alignment: .leading, spacing: 6) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), alignment: .leading, spacing: 6) {
                     ForEach(Array((v_workers).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
                         ({ () -> AnyView in
                             let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
@@ -264,14 +264,14 @@ public struct AgentSwarmGridView: View {
                             let v_isActive: AgVal = AgVal.bool(((v_worker)["state"]).agEq(AgVal.str("active")))
                             let v_isDone: AgVal = AgVal.bool(((v_worker)["state"]).agEq(AgVal.str("done")))
                             let v_isStandby: AgVal = AgVal.bool(((v_worker)["state"]).agEq(AgVal.str("standby")))
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.makeFn { _args in
                                                 let v_curr: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return ((AgVal.bool((v_curr).agEq((v_worker)["id"]))).isTruthy ? (AgVal.null) : ((v_worker)["id"]))
                                             }); return .null })()
                                     }).call([AgentSwarmGridView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                 VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 4) {
+                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             AgentSwarmGridView._agRenderVal((v_worker)["id"])
                                             .font(.system(size: 11, weight: .medium, design: .monospaced))
@@ -296,8 +296,8 @@ public struct AgentSwarmGridView: View {
                                                 })())
                                             }
                                         })()
-                                    }
-                                    HStack(alignment: .center, spacing: 4) {
+                                    })
+                                    AnyView(HStack(alignment: .center, spacing: 4) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ({ () -> AnyView in
                                                 if (v_isStandby).isTruthy {
@@ -332,8 +332,8 @@ public struct AgentSwarmGridView: View {
                                             })()
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                    VStack(alignment: .leading, spacing: 0) {
+                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.3500))
                                         .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.3500)))
                                         .modifier(_AgDynamicTwModifier(cls: (AgentSwarmGridView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((v_isActive).isTruthy ? (AgVal.str("bg-sky-500/90")) : (((v_isDone).isTruthy ? (AgVal.str("bg-emerald-500/75")) : (AgVal.str("bg-zinc-400/35 dark:bg-zinc-500/35")))))])).strVal, cornerRadius: 999))
@@ -344,7 +344,7 @@ public struct AgentSwarmGridView: View {
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
                                     .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
                                 }
                                 .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
@@ -354,18 +354,18 @@ public struct AgentSwarmGridView: View {
                                 .opacity(AgentSwarmGridView._agKeyframeScalar(((v_isStandby).isTruthy ? (AgVal.num(0.48)) : (AgVal.num(1)))))
                                 .animation(AgentUI.Motion.snappy, value: ((v_isStandby).isTruthy ? (AgVal.num(0.48)) : (AgVal.num(1))))
                             }
-                            .buttonStyle(.plain))
+                            .buttonStyle(.plain)))
                         })()
                     }
-                }
+                })
                 ({ () -> AnyView in
                     if (AgVal.bool(!(v_selectedWorker).agEq(AgVal.null))).isTruthy {
                         return AnyView(VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
                                 if (v_selectedWorker).isTruthy {
-                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 8) {
-                                            HStack(alignment: .center, spacing: 8) {
+                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
+                                            AnyView(HStack(alignment: .center, spacing: 8) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     AgentSwarmGridView._agRenderVal((v_selectedWorker)["id"])
                                                     .font(.system(size: 11, weight: .medium, design: .monospaced))
@@ -384,9 +384,9 @@ public struct AgentSwarmGridView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                                 _AgToolBadgeClusterView(tools: ((v_selectedWorker)["tools"]).agItems.map { $0.strVal }, iconMap: AgentSwarmGridView._agIcons)
-                                            }
+                                            })
                                             Spacer(minLength: 8)
-                                            HStack(alignment: .center, spacing: 6) {
+                                            AnyView(HStack(alignment: .center, spacing: 6) {
                                                 _AgStatusPillView(status: ((AgentSwarmGridView.m_mapToNodeStatus).call([(v_selectedWorker)["state"]])).strVal, interactive: (.bool(false)).isTruthy) {
                                                     withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                                 }
@@ -401,15 +401,15 @@ public struct AgentSwarmGridView: View {
                                                     .frame(height: 24)
                                                 }
                                                 .buttonStyle(.plain)
-                                            }
-                                        }
-                                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), alignment: .leading, spacing: 8) {
+                                            })
+                                        })
+                                        AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), alignment: .leading, spacing: 8) {
                                             VStack(alignment: .leading, spacing: 0) {
                                                 Text("Load")
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text([((v_selectedWorker)["load"]).strVal, (AgVal.str("%")).strVal].joined())
+                                                    Text(verbatim: ([((v_selectedWorker)["load"]).strVal, (AgVal.str("%")).strVal] as [String]).joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -422,7 +422,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text([((v_selectedWorker)["tokSec"]).strVal, (AgVal.str(" t/s")).strVal].joined())
+                                                    Text(verbatim: ([((v_selectedWorker)["tokSec"]).strVal, (AgVal.str(" t/s")).strVal] as [String]).joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -435,7 +435,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text([((v_selectedWorker)["latencyMs"]).strVal, (AgVal.str(" ms")).strVal].joined())
+                                                    Text(verbatim: ([((v_selectedWorker)["latencyMs"]).strVal, (AgVal.str(" ms")).strVal] as [String]).joined())
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -448,7 +448,7 @@ public struct AgentSwarmGridView: View {
                                                 .font(.system(size: 10, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(((v_selectedWorker)["completedJobs"]).strVal)
+                                                    Text(verbatim: ((v_selectedWorker)["completedJobs"]).strVal)
                                                     .font(.system(size: 12, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fg)
                                                     .monospacedDigit()
@@ -459,10 +459,10 @@ public struct AgentSwarmGridView: View {
                                         }
                                         .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                                         .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                                     }
                                     .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
-                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
                                 }
                                 return AnyView(EmptyView())
                             })()
@@ -472,14 +472,14 @@ public struct AgentSwarmGridView: View {
                     }
                     return AnyView(EmptyView())
                 })()
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 12) {
-                        HStack(alignment: .center, spacing: 6) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 12) {
+                        AnyView(HStack(alignment: .center, spacing: 6) {
                             Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                             .frame(width: 6)
                             .frame(height: 6)
                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                            Text(((v_counts)["active"]).strVal)
+                            Text(verbatim: ((v_counts)["active"]).strVal)
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -488,13 +488,13 @@ public struct AgentSwarmGridView: View {
                             Text("active")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        HStack(alignment: .center, spacing: 6) {
+                        })
+                        AnyView(HStack(alignment: .center, spacing: 6) {
                             Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
                             .frame(width: 6)
                             .frame(height: 6)
                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                            Text(((v_counts)["done"]).strVal)
+                            Text(verbatim: ((v_counts)["done"]).strVal)
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -503,13 +503,13 @@ public struct AgentSwarmGridView: View {
                             Text("done")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        HStack(alignment: .center, spacing: 6) {
+                        })
+                        AnyView(HStack(alignment: .center, spacing: 6) {
                             Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
                             .frame(width: 6)
                             .frame(height: 6)
                             .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000)))
-                            Text(((v_counts)["idle"]).strVal)
+                            Text(verbatim: ((v_counts)["idle"]).strVal)
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -518,11 +518,11 @@ public struct AgentSwarmGridView: View {
                             Text("idle")
                             .font(.system(size: 11.5, weight: .regular))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                    }
+                        })
+                    })
                     Spacer(minLength: 8)
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text([((v_counts)["totalTokSec"]).strVal, (AgVal.str(" tok/s")).strVal].joined())
+                        Text(verbatim: ([((v_counts)["totalTokSec"]).strVal, (AgVal.str(" tok/s")).strVal] as [String]).joined())
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         .monospacedDigit()
@@ -532,11 +532,11 @@ public struct AgentSwarmGridView: View {
                 }
                 .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
             .modifier(_AgDynamicTwModifier(cls: (AgentSwarmGridView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         }
         )
     }

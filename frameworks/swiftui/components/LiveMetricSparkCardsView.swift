@@ -168,15 +168,15 @@ public struct LiveMetricSparkCardsView: View {
         let v_clearHover: AgVal = _env["clearHover"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: LiveMetricSparkCardsView._agIcons["Activity"] ?? [], size: 14, color: LiveMetricSparkCardsView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
                         Text("Synchronized Telemetry")
                         .font(.system(size: 13.5, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                             ({ () -> AnyView in
                                 if (v_isScrubbing).isTruthy {
                                     return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("Scrubbing · " + (v_activeTimestamp).strVal))
@@ -192,16 +192,16 @@ public struct LiveMetricSparkCardsView: View {
                             })()
                         }
                         .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    }
+                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((AgVal.arr([AgVal.str("1h"), AgVal.str("6h"), AgVal.str("24h")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_r: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_range).agEq(v_r))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
                                             _ = (v_clearHover).call([])
                                             return AgVal.null
@@ -224,15 +224,15 @@ public struct LiveMetricSparkCardsView: View {
                                     .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                                     .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((v_computedMetrics).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                         ({ () -> AnyView in
                             let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
@@ -256,9 +256,9 @@ public struct LiveMetricSparkCardsView: View {
                             let v_deltaPositiveIsGood: AgVal = (AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("latency")))).agAnd(AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("spend"))))
                             let v_deltaTone: AgVal = ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-[var(--chart-tile)] text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("bg-emerald-500/12 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-amber-500/14 text-amber-700 dark:text-amber-300")))))
                             let v_gradId: AgVal = AgVal.str("spark-fill-" + ((v_metric)["id"]).strVal + "-" + (AgVal.str("uid_uid")).strVal)
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                HStack(alignment: .top, spacing: 8) {
-                                    VStack(alignment: .leading, spacing: 0) {
+                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                AnyView(HStack(alignment: .top, spacing: 8) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
                                         HStack(alignment: .center, spacing: 6) {
                                             Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
                                             .frame(width: 6)
@@ -270,7 +270,7 @@ public struct LiveMetricSparkCardsView: View {
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
                                         }
-                                        VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
                                                 if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
                                                     return AnyView(Text(LiveMetricSparkCardsView._agFormatCurrency(v_value, decimals: .num(2)))
@@ -280,7 +280,7 @@ public struct LiveMetricSparkCardsView: View {
                                                     .contentTransition(.numericText())
                                                     .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
                                                 } else {
-                                                    return AnyView(Text([(v_value).strVal, ((v_metric)["suffix"]).strVal].joined())
+                                                    return AnyView(Text(verbatim: ([(v_value).strVal, ((v_metric)["suffix"]).strVal] as [String]).joined())
                                                     .font(.system(size: 20, weight: .medium))
                                                     .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                                     .monospacedDigit()
@@ -289,11 +289,11 @@ public struct LiveMetricSparkCardsView: View {
                                                 }
                                             })()
                                         }
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                    }
+                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                                    })
                                     Spacer(minLength: 8)
-                                    VStack(alignment: .trailing, spacing: 0) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    AnyView(VStack(alignment: .trailing, spacing: 0) {
+                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ({ () -> AnyView in
                                                 if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
                                                     return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
@@ -305,7 +305,7 @@ public struct LiveMetricSparkCardsView: View {
                                             })()
                                         }
                                         .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), v_deltaTone])).strVal, cornerRadius: 5))
+                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), v_deltaTone])).strVal, cornerRadius: 5)))
                                         VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
                                                 if (v_isScrubbing).isTruthy {
@@ -320,10 +320,10 @@ public struct LiveMetricSparkCardsView: View {
                                             })()
                                         }
                                         .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                    }
-                                }
+                                    })
+                                })
                                 Spacer(minLength: 0)
-                                ZStack(alignment: .topLeading) {
+                                AnyView(ZStack(alignment: .topLeading) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         Canvas { _ctx, _sz in
                                             let _vb = LiveMetricSparkCardsView._agParseViewBox((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
@@ -355,13 +355,13 @@ public struct LiveMetricSparkCardsView: View {
                                         })()
                                         ({ () -> AnyView in
                                             if (v_showPopover).isTruthy {
-                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                                     VStack(alignment: .leading, spacing: 0) {
                                                         LiveMetricSparkCardsView._agRenderVal(v_activeTimestamp)
                                                         .font(.system(size: 10, weight: .regular))
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     }
-                                                    HStack(alignment: .center, spacing: 10) {
+                                                    AnyView(HStack(alignment: .center, spacing: 10) {
                                                         HStack(alignment: .center, spacing: 6) {
                                                             Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
                                                             .frame(width: 6)
@@ -372,7 +372,7 @@ public struct LiveMetricSparkCardsView: View {
                                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                         }
                                                         Spacer(minLength: 10)
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                             ({ () -> AnyView in
                                                                 if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
                                                                     return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
@@ -385,14 +385,14 @@ public struct LiveMetricSparkCardsView: View {
                                                                 }
                                                             })()
                                                         }
-                                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("text-[10px] font-medium"), ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-amber-600 dark:text-amber-300")))))])).strVal, cornerRadius: 0))
+                                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("text-[10px] font-medium"), ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-amber-600 dark:text-amber-300")))))])).strVal, cornerRadius: 0)))
                                                     }
-                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
                                                 }
                                                 .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
                                                 .frame(minWidth: 132, alignment: .leading)
                                                 .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
-                                                .allowsHitTesting(false))
+                                                .allowsHitTesting(false)))
                                             }
                                             return AnyView(EmptyView())
                                         })()
@@ -451,9 +451,9 @@ public struct LiveMetricSparkCardsView: View {
                                             return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
                                         }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
                                     }
-                                })
+                                }))
                                 Spacer(minLength: 0)
-                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), alignment: .leading, spacing: 4) {
+                                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), alignment: .leading, spacing: 4) {
                                     HStack(alignment: .center, spacing: 0) {
                                         Text("Low")
                                         .font(.system(size: 10.5, weight: .regular))
@@ -490,12 +490,12 @@ public struct LiveMetricSparkCardsView: View {
                                 }
                                 .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                                 .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                             }
                             .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
                             .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
                             .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative flex flex-col justify-between bg-[var(--surface)] p-3.5 transition-colors duration-150 hover:bg-[var(--surface-subtle)]"), (AgVal.bool((v_cellIdx).agGt(AgVal.num(0)))).agAnd(AgVal.str("border-t border-[var(--hairline)]")), (AgVal.bool((v_cellIdx).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-t-0")), (AgVal.bool(((v_cellIdx).agMod(AgVal.num(2))).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-l sm:border-[var(--hairline)]"))])).strVal, cornerRadius: 0)))
+                            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative flex flex-col justify-between bg-[var(--surface)] p-3.5 transition-colors duration-150 hover:bg-[var(--surface-subtle)]"), (AgVal.bool((v_cellIdx).agGt(AgVal.num(0)))).agAnd(AgVal.str("border-t border-[var(--hairline)]")), (AgVal.bool((v_cellIdx).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-t-0")), (AgVal.bool(((v_cellIdx).agMod(AgVal.num(2))).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-l sm:border-[var(--hairline)]"))])).strVal, cornerRadius: 0))))
                         })()
                     }
                 }
@@ -524,10 +524,10 @@ public struct LiveMetricSparkCardsView: View {
                         _pointerDownActive.remove("__el_12")
                         _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
                     }
-                })
+                }))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -196,15 +196,15 @@ public struct StackedCardCarouselView: View {
         let v_activeLogicalIndex: AgVal = _env["activeLogicalIndex"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: StackedCardCarouselView._agIcons["Layers"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         Text("Agent Digest Deck")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .center, spacing: 0) {
-                            Text(((v_activeLogicalIndex).agAdd(AgVal.num(1))).strVal)
+                        AnyView(HStack(alignment: .center, spacing: 0) {
+                            Text(verbatim: ((v_activeLogicalIndex).agAdd(AgVal.num(1))).strVal)
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -224,10 +224,10 @@ public struct StackedCardCarouselView: View {
                         }
                         .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
                         .frame(height: 18)
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    }
+                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_cyclePrev).call([StackedCardCarouselView._agMakePointerEvent(.zero, size: nil)]) } }) {
                             AgLucideIcon(paths: StackedCardCarouselView._agIcons["ChevronLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         }
@@ -236,11 +236,11 @@ public struct StackedCardCarouselView: View {
                             AgLucideIcon(paths: StackedCardCarouselView._agIcons["ChevronRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
                         }
                         .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .center, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .center, spacing: 0) {
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((StackedCardCarouselView.m_DIGEST_CARDS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
@@ -256,10 +256,10 @@ public struct StackedCardCarouselView: View {
                                 let v_targetRotate: AgVal = ((v_isGlidingNext).isTruthy ? (AgVal.num(0.65)) : (((v_isGlidingPrev).isTruthy ? ((AgVal.num(0.65)).agNeg) : (AgVal.num(0)))))
                                 let v_targetOpacity: AgVal = ((v_isGlidingNext).isTruthy ? (AgVal.num(0.94)) : (((v_isGlidingPrev).isTruthy ? (AgVal.num(0.92)) : (((AgVal.bool((v_depth).agEq(AgVal.num(0)))).isTruthy ? (AgVal.num(1)) : (AgVal.mathCall("max", [AgVal.num(0.54), (AgVal.num(1)).agSub((v_depth).agMul(AgVal.num(0.14)))])))))))
                                 let v_zIndex: AgVal = (((v_isGlidingNext).agOr(v_isGlidingPrev)).isTruthy ? (AgVal.num(30)) : (((StackedCardCarouselView.m_DIGEST_CARDS)["length"]).agSub(v_depth)))
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .top, spacing: 10) {
-                                            VStack(alignment: .leading, spacing: 0) {
+                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(HStack(alignment: .top, spacing: 10) {
+                                            AnyView(VStack(alignment: .leading, spacing: 0) {
                                                 HStack(alignment: .center, spacing: 6) {
                                                     VStack(alignment: .leading, spacing: 0) {
                                                         StackedCardCarouselView._agRenderVal((v_card)["workflow"])
@@ -283,12 +283,12 @@ public struct StackedCardCarouselView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                                 .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            }
+                                            })
                                             Spacer(minLength: 10)
                                             _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
                                                 withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                                             }
-                                        }
+                                        })
                                         Spacer(minLength: 0)
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             StackedCardCarouselView._agRenderVal((v_card)["summary"])
@@ -296,7 +296,7 @@ public struct StackedCardCarouselView: View {
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         }
                                         Spacer(minLength: 0)
-                                        HStack(alignment: .center, spacing: 8) {
+                                        AnyView(HStack(alignment: .center, spacing: 8) {
                                             HStack(alignment: .center, spacing: 8) {
                                                 _AgToolBadgeClusterView(tools: ((v_card)["tools"]).agItems.map { $0.strVal }, iconMap: StackedCardCarouselView._agIcons)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -307,7 +307,7 @@ public struct StackedCardCarouselView: View {
                                                 }
                                             }
                                             Spacer(minLength: 8)
-                                            HStack(alignment: .center, spacing: 6) {
+                                            AnyView(HStack(alignment: .center, spacing: 6) {
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                                                     StackedCardCarouselView._agRenderVal((v_card)["cost"])
                                                     .font(.system(size: 11, weight: .regular))
@@ -322,14 +322,14 @@ public struct StackedCardCarouselView: View {
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
                                                 AgentCopyChip(text: (AgVal.str(((v_card)["workflow"]).strVal + " (" + ((v_card)["agent"]).strVal + "): " + ((v_card)["summary"]).strVal)).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
-                                            }
+                                            })
                                         }
                                         .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
                                     }
                                     .modifier(_AgDynamicTwModifier(cls: (StackedCardCarouselView._agCn([AgVal.str("flex h-full flex-col justify-between transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"), ((v_showContent).isTruthy ? (AgVal.str("opacity-100")) : (AgVal.str("pointer-events-none opacity-0")))])).strVal, cornerRadius: 0))
                                     .opacity(0)
-                                    .allowsHitTesting(false)
+                                    .allowsHitTesting(false))
                                 }
                                 .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
                                 .frame(height: Swift.max(0, (StackedCardCarouselView.m_CARD_HEIGHT).cgFloat))
@@ -361,21 +361,21 @@ public struct StackedCardCarouselView: View {
                                             return AgVal.null
                                         }).call([_ev]) }
                                     return .handled
-                                })
+                                }))
                             })()
                         }
                     }
                     .frame(height: Swift.max(0, (((StackedCardCarouselView.m_CARD_HEIGHT).agAdd((((StackedCardCarouselView.m_DIGEST_CARDS)["length"]).agSub(AgVal.num(1))).agMul(StackedCardCarouselView.m_DEPTH_Y_STEP))).agAdd(AgVal.num(6))).cgFloat))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    VStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .center, spacing: 6) {
+                    .frame(maxWidth: .infinity, alignment: .leading))
+                    AnyView(VStack(alignment: .center, spacing: 8) {
+                        AnyView(HStack(alignment: .center, spacing: 6) {
                             ForEach(Array((StackedCardCarouselView.m_DIGEST_CARDS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
                                 ({ () -> AnyView in
                                     let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
                                     let v_card: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
                                     let v_idx: AgVal = (1 < _fa7.count ? _fa7[1] : AgVal.null)
                                     let v_isActive: AgVal = AgVal.bool(((v_card)["id"]).agEq(v_frontId))
-                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                 return (v_jumpToCard).call([(v_card)["id"]])
                                             }).call([StackedCardCarouselView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                         HStack(alignment: .center, spacing: 0) {
@@ -391,25 +391,25 @@ public struct StackedCardCarouselView: View {
                                                 .frame(maxHeight: .infinity)
                                             }
                                             .frame(height: 6)
-                                            Text((["Card ", ((v_idx).agAdd(AgVal.num(1))).strVal].joined()).trimmingCharacters(in: .whitespaces))
+                                            Text(verbatim: ((["Card ", ((v_idx).agAdd(AgVal.num(1))).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         }
                                         .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                                         .frame(height: 16)
                                     }
-                                    .buttonStyle(.plain))
+                                    .buttonStyle(.plain)))
                                 })()
                             }
-                        }
+                        })
                         Text("Click the front card or use arrows to glide cleanly to the back")
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
-                    .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)))
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 32, leading: 16, bottom: 16, trailing: 16))
+                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 32, leading: 16, bottom: 16, trailing: 16)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (StackedCardCarouselView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (StackedCardCarouselView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

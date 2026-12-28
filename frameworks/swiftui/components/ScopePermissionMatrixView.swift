@@ -118,15 +118,15 @@ public struct ScopePermissionMatrixView: View {
         let v_riskBarPct: AgVal = _env["riskBarPct"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         ScopePermissionMatrixView._agRenderDynamicTag(v_RiskIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), ScopePermissionMatrixView._agCn([AgVal.str("h-3.5 w-3.5 transition-colors duration-150"), ((AgVal.bool((v_riskLevel).agEq(AgVal.str("high")))).isTruthy ? (AgVal.str("text-rose-500")) : (((AgVal.bool((v_riskLevel).agEq(AgVal.str("elevated")))).isTruthy ? (AgVal.str("text-amber-500")) : (AgVal.str("text-emerald-500")))))]))]), size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000), iconMap: ScopePermissionMatrixView._agIcons)
                         Text("Scope Permissions")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         Group {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
                                 ScopePermissionMatrixView._agRenderVal((v_riskMeta)["label"])
                                 .font(.system(size: 10.5, weight: .medium))
                             }
@@ -134,11 +134,11 @@ public struct ScopePermissionMatrixView: View {
                             .modifier(_AgDynamicTwModifier(cls: (ScopePermissionMatrixView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium"), (v_riskMeta)["cls"]])).strVal, cornerRadius: 5))
                             .offset(x: 0, y: ScopePermissionMatrixView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(ScopePermissionMatrixView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
-                    }
+                    })
                     Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
                         Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                     return ({ () -> AgVal in s_matrix = _agResolveNext(s_matrix, ScopePermissionMatrixView.m_PRESET_MINIMAL); return .null })()
                                 }).call([ScopePermissionMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
@@ -159,11 +159,11 @@ public struct ScopePermissionMatrixView: View {
                             }
                             return AnyView(EmptyView())
                         })()
-                    }
+                    })
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .center, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(VStack(alignment: .center, spacing: 0) {
                         Text("Resource")
                         .font(.system(size: 10.5, weight: .medium))
                         .textCase(.uppercase)
@@ -182,13 +182,13 @@ public struct ScopePermissionMatrixView: View {
                         }
                     }
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array((ScopePermissionMatrixView.m_RESOURCES).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
                             ({ () -> AnyView in
                                 let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
                                 let v_res: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
-                                return AnyView(VStack(alignment: .center, spacing: 0) {
+                                return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
                                     VStack(alignment: .leading, spacing: 0) {
                                         VStack(alignment: .leading, spacing: 0) {
                                             ScopePermissionMatrixView._agRenderVal((v_res)["label"])
@@ -213,8 +213,8 @@ public struct ScopePermissionMatrixView: View {
                                             let v_granted: AgVal = ((s_matrix)[(v_res)["id"]])[(v_cap)["id"]]
                                             let v_isSensitive: AgVal = AgVal.bool((((v_cap)["weight"]).agMul((v_res)["multiplier"])).agGte(AgVal.num(4.8)))
                                             let v_circleTint: AgVal = ((v_granted).isTruthy ? (((v_isSensitive).isTruthy ? (AgVal.str("bg-rose-500 dark:bg-rose-500")) : (((AgVal.bool(((v_cap)["id"]).agEq(AgVal.str("write")))).isTruthy ? (AgVal.str("bg-amber-500 dark:bg-amber-500")) : (AgVal.str("bg-[var(--chart-blue)]")))))) : (AgVal.null))
-                                            return AnyView(HStack(alignment: .center, spacing: 0) {
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
+                                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                                             return (v_toggleCell).call([(v_res)["id"], (v_cap)["id"]])
                                                         }).call([ScopePermissionMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                     HStack(alignment: .center, spacing: 0) {
@@ -226,19 +226,19 @@ public struct ScopePermissionMatrixView: View {
                                                     .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
                                                     .modifier(_AgDynamicTwModifier(cls: (ScopePermissionMatrixView._agCn([AgVal.str("flex h-7 w-11 cursor-pointer items-center justify-center rounded-[7px] transition-[background-color,transform] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35 active:scale-[0.95]"), ((v_granted).isTruthy ? (((v_isSensitive).isTruthy ? (AgVal.str("bg-rose-500/[0.08] hover:bg-rose-500/[0.13]")) : (((AgVal.bool(((v_cap)["id"]).agEq(AgVal.str("write")))).isTruthy ? (AgVal.str("bg-amber-500/[0.08] hover:bg-amber-500/[0.13]")) : (AgVal.str("bg-sky-500/[0.08] hover:bg-sky-500/[0.13]")))))) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
                                                 }
-                                                .buttonStyle(.plain)
-                                            })
+                                                .buttonStyle(.plain))
+                                            }))
                                         })()
                                     }
                                 }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0)))
+                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))))
                             })()
                         }
-                    }
+                    })
                 }
-                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 0) {
+                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 0) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             ScopePermissionMatrixView._agRenderVal((v_riskMeta)["summary"])
                             .font(.system(size: 11.5, weight: .regular))
@@ -246,7 +246,7 @@ public struct ScopePermissionMatrixView: View {
                         }
                         Spacer(minLength: 0)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text([(v_grantedCount).strVal, (AgVal.str("/12")).strVal].joined())
+                            Text(verbatim: ([(v_grantedCount).strVal, (AgVal.str("/12")).strVal] as [String]).joined())
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -255,8 +255,8 @@ public struct ScopePermissionMatrixView: View {
                         }
                         .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0))
                         .fixedSize(horizontal: true, vertical: false)
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
+                    })
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         GeometryReader { _barGeo in
                             Rectangle().fill(Color.clear)
                             .frame(width: Swift.max(0, (AgVal.str((AgVal.mathCall("max", [AgVal.num(4), v_riskBarPct])).strVal + "%")).cgFloat))
@@ -270,12 +270,12 @@ public struct ScopePermissionMatrixView: View {
                     .frame(height: 4)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
                 }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (ScopePermissionMatrixView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (ScopePermissionMatrixView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

@@ -151,15 +151,15 @@ public struct GuardrailPolicyPanelView: View {
         let v_resetPolicies: AgVal = _env["resetPolicies"] ?? .null
         return AnyView(
         Group {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
+            AnyView(VStack(alignment: .leading, spacing: 0) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         AgLucideIcon(paths: GuardrailPolicyPanelView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
                         Text("Guardrail Policy")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text([(v_activeCount).strVal, (AgVal.str("/" + ((GuardrailPolicyPanelView.m_POLICY_RULES)["length"]).strVal + " active")).strVal].joined())
+                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Text(verbatim: ([(v_activeCount).strVal, (AgVal.str("/" + ((GuardrailPolicyPanelView.m_POLICY_RULES)["length"]).strVal + " active")).strVal] as [String]).joined())
                             .font(.system(size: 10.5, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             .monospacedDigit()
@@ -167,8 +167,8 @@ public struct GuardrailPolicyPanelView: View {
                             .animation(AgentUI.Motion.snappy, value: (v_activeCount).doubleVal)
                         }
                         .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    }
+                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
+                    })
                     Spacer(minLength: 8)
                     ({ () -> AnyView in
                         if (v_isModified).isTruthy {
@@ -183,17 +183,17 @@ public struct GuardrailPolicyPanelView: View {
                         return AnyView(EmptyView())
                     })()
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array((GuardrailPolicyPanelView.m_POLICY_RULES).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
                         ({ () -> AnyView in
                             let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
                             let v_rule: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
                             let v_enabled: AgVal = (s_enabledRules)[(v_rule)["id"]]
                             let v_triggered: AgVal = (v_violatedIds).agInvoke("has", [(v_rule)["id"]])
-                            return AnyView(HStack(alignment: .center, spacing: 12) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 8) {
+                            return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
+                                AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    AnyView(HStack(alignment: .center, spacing: 8) {
                                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             GuardrailPolicyPanelView._agRenderVal((v_rule)["label"])
                                             .font(.system(size: 12.5, weight: .medium))
@@ -209,7 +209,7 @@ public struct GuardrailPolicyPanelView: View {
                                             }
                                             return AnyView(EmptyView())
                                         })()
-                                    }
+                                    })
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                                         GuardrailPolicyPanelView._agRenderVal((v_rule)["description"])
                                         .font(.system(size: 11, weight: .regular))
@@ -218,7 +218,7 @@ public struct GuardrailPolicyPanelView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     }
                                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                }
+                                })
                                 Spacer(minLength: 12)
                                 _AgSpringSwitchView(checked: (v_enabled).isTruthy) { _next in
                                     withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
@@ -229,19 +229,19 @@ public struct GuardrailPolicyPanelView: View {
                             }
                             .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
                             .modifier(_AgDynamicTwModifier(cls: (GuardrailPolicyPanelView._agCn([AgVal.str("flex items-center justify-between gap-3 py-2.5 transition-opacity duration-150"), ((v_enabled).agNot).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
-                            .opacity(0.55))
+                            .opacity(0.55)))
                         })()
                     }
                 }
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
+                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
+                AnyView(VStack(alignment: .leading, spacing: 0) {
+                    AnyView(HStack(alignment: .center, spacing: 8) {
                         Text("Live prompt check")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         Spacer(minLength: 8)
                         Group {
-                            HStack(alignment: .center, spacing: 4) {
+                            AnyView(HStack(alignment: .center, spacing: 4) {
                                 ({ () -> AnyView in
                                     if (v_isBlocked).isTruthy {
                                         return AnyView(Group {
@@ -266,10 +266,10 @@ public struct GuardrailPolicyPanelView: View {
                             .modifier(_AgDynamicTwModifier(cls: (GuardrailPolicyPanelView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[1.5px] text-[10.5px] font-medium"), ((v_isBlocked).isTruthy ? (AgVal.str("bg-rose-500/12 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")) : (AgVal.str("bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")))])).strVal, cornerRadius: 5))
                             .offset(x: 0, y: GuardrailPolicyPanelView._agKeyframeOffset(AgVal.num(0)))
                             .opacity(GuardrailPolicyPanelView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                         }
                     }
-                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
                     TextField((AgVal.str("Type a prompt or tool payload to test...")).strVal, text: Binding<String>(
                     get: { (s_prompt).strVal },
                     set: { _nv in
@@ -286,13 +286,13 @@ public struct GuardrailPolicyPanelView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    HStack(alignment: .center, spacing: 4) {
+                    AnyView(HStack(alignment: .center, spacing: 4) {
                         ForEach(Array((GuardrailPolicyPanelView.m_SAMPLE_PROMPTS).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
                             ({ () -> AnyView in
                                 let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
                                 let v_sample: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
                                 let v_isSelected: AgVal = AgVal.bool((s_prompt).agEq((v_sample)["text"]))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_prompt = _agResolveNext(s_prompt, (v_sample)["text"]); return .null })()
                                         }).call([GuardrailPolicyPanelView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                     HStack(alignment: .center, spacing: 0) {
@@ -305,17 +305,17 @@ public struct GuardrailPolicyPanelView: View {
                                     .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                     .modifier(_AgDynamicTwModifier(cls: (GuardrailPolicyPanelView._agCn([AgVal.str("cursor-pointer rounded-[5px] px-2 py-[3px] text-[10.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isSelected).isTruthy ? (AgVal.str("bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
-                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                    VStack(alignment: .leading, spacing: 0) {
+                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
+                    AnyView(VStack(alignment: .leading, spacing: 0) {
                         Group {
                             ({ () -> AnyView in
                                 if (v_isBlocked).isTruthy {
-                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        Text(([((((v_violations)[AgVal.num(0)])["rule"])["label"]).strVal, ":"].joined()).trimmingCharacters(in: .whitespaces))
+                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        Text(verbatim: (([((((v_violations)[AgVal.num(0)])["rule"])["label"]).strVal, ":"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(AgentUI.ColorToken.fg)
                                         GuardrailPolicyPanelView._agRenderVal(AgVal.str(" "))
@@ -326,7 +326,7 @@ public struct GuardrailPolicyPanelView: View {
                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         ({ () -> AnyView in
                                             if (AgVal.bool(((v_violations)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                                return AnyView(Text((["+", (((v_violations)["length"]).agSub(AgVal.num(1))).strVal, " more "].joined()).trimmingCharacters(in: .whitespaces))
+                                                return AnyView(Text(verbatim: ((["+", (((v_violations)["length"]).agSub(AgVal.num(1))).strVal, " more "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
                                                 .font(.system(size: 11, weight: .regular))
                                                 .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0)))
@@ -335,9 +335,9 @@ public struct GuardrailPolicyPanelView: View {
                                         })()
                                     }
                                     .opacity(GuardrailPolicyPanelView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 } else {
-                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                         ({ () -> AnyView in
                                             if (AgVal.bool((v_activeCount).agEq(AgVal.num(0)))).isTruthy {
                                                 return AnyView(GuardrailPolicyPanelView._agRenderVal(AgVal.str("All safety rules disabled · Payload passes unchecked"))
@@ -351,20 +351,20 @@ public struct GuardrailPolicyPanelView: View {
                                         })()
                                     }
                                     .opacity(GuardrailPolicyPanelView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                                 }
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                     .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                 }
                 .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
             }
             .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (GuardrailPolicyPanelView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .modifier(_AgDynamicTwModifier(cls: (GuardrailPolicyPanelView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
         }
         )
     }

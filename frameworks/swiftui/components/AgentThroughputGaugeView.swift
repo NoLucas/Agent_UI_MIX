@@ -170,14 +170,14 @@ public struct AgentThroughputGaugeView: View {
         let v_liveAccentColor: AgVal = _env["liveAccentColor"] ?? .null
         let v_pillDotColor: AgVal = _env["pillDotColor"] ?? .null
         return AnyView(
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
+        AnyView(VStack(alignment: .leading, spacing: 0) {
+            AnyView(HStack(alignment: .center, spacing: 8) {
+                AnyView(HStack(alignment: .center, spacing: 8) {
                     AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Gauge"] ?? [], size: 14, color: AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
                     Text("Throughput Gauge")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(AgentUI.ColorToken.fg)
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_live = _agResolveNext(s_live, AgVal.makeFn { _args in
                                         let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                         return (v_v).agNot
@@ -210,17 +210,17 @@ public struct AgentThroughputGaugeView: View {
                         .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                         .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                     }
-                    .buttonStyle(.plain)
-                }
+                    .buttonStyle(.plain))
+                })
                 Spacer(minLength: 8)
                 Group {
-                    HStack(alignment: .center, spacing: 2) {
+                    AnyView(HStack(alignment: .center, spacing: 2) {
                         ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("steady"), "label": AgVal.str("Steady")]), AgVal.dict(["id": AgVal.str("burst"), "label": AgVal.str("Burst")])])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                             ({ () -> AnyView in
                                 let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
                                 let v_opt: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
                                 let v_active: AgVal = AgVal.bool((s_mode).agEq((v_opt)["id"]))
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
                                             _ = ({ () -> AgVal in s_mode = _agResolveNext(s_mode, (v_opt)["id"]); return .null })()
                                             _ = ({ () -> AgVal in s_sampleIdx = _agResolveNext(s_sampleIdx, AgVal.num(0)); return .null })()
                                             return AgVal.null
@@ -243,17 +243,17 @@ public struct AgentThroughputGaugeView: View {
                                     .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
                                     .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain))
+                                .buttonStyle(.plain)))
                             })()
                         }
                     }
                     .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
                 }
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-            VStack(alignment: .center, spacing: 0) {
-                ZStack(alignment: .topLeading) {
+            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
+            AnyView(VStack(alignment: .center, spacing: 0) {
+                AnyView(ZStack(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 0) {
                         Canvas { _ctx, _sz in
                             let _vb = AgentThroughputGaugeView._agParseViewBox((AgVal.str("0 0 260 146")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
@@ -290,8 +290,8 @@ public struct AgentThroughputGaugeView: View {
                         .aspectRatio(AgentThroughputGaugeView._agSvgAspect((AgVal.str("0 0 260 146")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
                         .frame(maxWidth: .infinity)
                     }
-                    VStack(spacing: 0) { Spacer(minLength: 0); VStack(alignment: .center, spacing: 0) {
-                            Text((((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).strVal)
+                    VStack(spacing: 0) { Spacer(minLength: 0); AnyView(VStack(alignment: .center, spacing: 0) {
+                            Text(verbatim: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).strVal)
                             .font(.system(size: 28, weight: .semibold))
                             .foregroundStyle(AgentUI.ColorToken.fg)
                             .monospacedDigit()
@@ -311,7 +311,7 @@ public struct AgentThroughputGaugeView: View {
                                 })()
                             }
                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                            HStack(alignment: .center, spacing: 6) {
+                            AnyView(HStack(alignment: .center, spacing: 6) {
                                 Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_pillDotColor, fallback: Color.clear))
                                 .frame(width: 6)
                                 .frame(height: 6)
@@ -332,13 +332,13 @@ public struct AgentThroughputGaugeView: View {
                             }
                             .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
                             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
                         }
-                        .allowsHitTesting(false)
+                        .allowsHitTesting(false))
                         .padding(.bottom, 16) }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                HStack(alignment: .center, spacing: 6) {
+                .frame(maxWidth: .infinity, alignment: .leading))
+                AnyView(HStack(alignment: .center, spacing: 6) {
                     ForEach(Array((AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
                         ({ () -> AnyView in
                             let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
@@ -346,7 +346,7 @@ public struct AgentThroughputGaugeView: View {
                             let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
                             let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
                             let v_swatch: AgVal = ((((AgVal.bool(((v_zone)["id"]).agEq(AgVal.str("burst")))).agAnd(v_isPeakLoad)).agAnd((v_zone)["peakColor"])).isTruthy ? ((v_zone)["peakColor"]) : ((v_zone)["color"]))
-                            return AnyView(Button(action: {  }) {
+                            return AnyView(AnyView(Button(action: {  }) {
                                 HStack(alignment: .center, spacing: 6) {
                                     Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_swatch, fallback: Color.clear))
                                     .frame(width: 6)
@@ -398,11 +398,11 @@ public struct AgentThroughputGaugeView: View {
                                 withAnimation(AgentUI.Motion.snappy) {
                                     _pointerDownActive.remove("__el_15")
                                 }
-                            }))
+                            })))
                         })()
                     }
                 }
-                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
             }
             .padding(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
             .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_16"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_16"] = _ns } })
@@ -432,9 +432,9 @@ public struct AgentThroughputGaugeView: View {
                         return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
                     }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
                 }
-            })
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
+            }))
+            AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .center, spacing: 6) {
                         Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
                         .frame(width: 6)
@@ -445,7 +445,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text([((v_sample)["streams"]).strVal, (AgVal.str(" active")).strVal].joined())
+                        Text(verbatim: ([((v_sample)["streams"]).strVal, (AgVal.str(" active")).strVal] as [String]).joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()
@@ -454,8 +454,8 @@ public struct AgentThroughputGaugeView: View {
                     }
                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .center, spacing: 6) {
                         Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-violet)"), fallback: Color.clear))
                         .frame(width: 6)
@@ -466,7 +466,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text([((v_sample)["ttftMs"]).strVal, (AgVal.str(" ms")).strVal].joined())
+                        Text(verbatim: ([((v_sample)["ttftMs"]).strVal, (AgVal.str(" ms")).strVal] as [String]).joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()
@@ -475,8 +475,8 @@ public struct AgentThroughputGaugeView: View {
                     }
                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                 }
-                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-                VStack(alignment: .leading, spacing: 0) {
+                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)))
+                AnyView(VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .center, spacing: 6) {
                         Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(((v_isHighLoad).isTruthy ? (AgVal.str("var(--chart-amber)")) : (AgVal.str("var(--chart-green)"))), fallback: Color.clear))
                         .frame(width: 6)
@@ -487,7 +487,7 @@ public struct AgentThroughputGaugeView: View {
                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text([((v_sample)["queueDepth"]).strVal, (AgVal.str(" req")).strVal].joined())
+                        Text(verbatim: ([((v_sample)["queueDepth"]).strVal, (AgVal.str(" req")).strVal] as [String]).joined())
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(AgentUI.ColorToken.fg)
                         .monospacedDigit()
@@ -496,15 +496,15 @@ public struct AgentThroughputGaugeView: View {
                     }
                     .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                 }
-                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0))
+                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0)))
             }
             .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
             .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
         }
         .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
         .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
         )
     }
 
