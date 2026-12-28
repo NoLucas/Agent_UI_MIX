@@ -110,230 +110,296 @@ public struct AgentEvalMatrixView: View {
         let v_renderSortIcon: AgVal = _env["renderSortIcon"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentEvalMatrixView._agIcons["BarChart3"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Eval Matrix")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("· 240 agentic tasks")
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Spacer(minLength: 8)
-                    Text("Click column to sort · row for notes")
-                    .font(.system(size: 11, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .center, spacing: 8) {
-                        Text("Model")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                    return (v_handleSort).call([AgVal.str("passRate")])
-                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(alignment: .center, spacing: 4) {
-                                Text("Pass Rate")
-                                .font(.system(size: 11, weight: .medium))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: AgentEvalMatrixView._agIcons["BarChart3"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Eval Matrix")
+                                .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(AgentUI.ColorToken.fg)
-                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("passRate")]))
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                Text("· 240 agentic tasks")
+                                .font(.system(size: 11.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             }
-                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("passRate")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
+                            Spacer(minLength: 8)
+                            Text("Click column to sort · row for notes")
+                            .font(.system(size: 11, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        .buttonStyle(.plain))
-                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                    return (v_handleSort).call([AgVal.str("p95LatencySec")])
-                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(alignment: .center, spacing: 4) {
-                                Text("P95 Latency")
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("p95LatencySec")]))
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                            }
-                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("p95LatencySec")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
-                        }
-                        .buttonStyle(.plain))
-                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                    return (v_handleSort).call([AgVal.str("avgCost")])
-                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(alignment: .center, spacing: 4) {
-                                Text("Avg Cost")
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("avgCost")]))
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                            }
-                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("avgCost")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
-                        }
-                        .buttonStyle(.plain))
-                    }
-                    .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array((v_sortedRows).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_row: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_isExpanded: AgVal = AgVal.bool((s_expandedId).agEq((v_row)["id"]))
-                                let v_isBestPass: AgVal = AgVal.bool(((v_row)["passRate"]).agEq((v_bestValues)["passRate"]))
-                                let v_isBestLatency: AgVal = AgVal.bool(((v_row)["p95LatencySec"]).agEq((v_bestValues)["p95LatencySec"]))
-                                let v_isBestCost: AgVal = AgVal.bool(((v_row)["avgCost"]).agEq((v_bestValues)["avgCost"]))
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_expandedId = _agResolveNext(s_expandedId, ((v_isExpanded).isTruthy ? (AgVal.null) : ((v_row)["id"]))); return .null })()
-                                            }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 8) {
-                                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    AgLucideIcon(paths: AgentEvalMatrixView._agIcons["ChevronRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .fixedSize(horizontal: true, vertical: false)
-                                                .rotationEffect(.degrees((((v_isExpanded).isTruthy ? (AgVal.num(90)) : (AgVal.num(0)))).doubleVal))
-                                                .animation(AgentUI.Motion.snappy, value: ((v_isExpanded).isTruthy ? (AgVal.num(90)) : (AgVal.num(0))))
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    VStack(alignment: .leading, spacing: 0) {
-                                                        AgentEvalMatrixView._agRenderVal((v_row)["model"])
-                                                        .font(.system(size: 12.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    }
-                                                    Text(verbatim: (([((v_row)["provider"]).strVal, " · ", ((v_row)["contextWindow"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .lineLimit(1)
-                                                    .truncationMode(.tail)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                            })
-                                            AnyView(VStack(alignment: .trailing, spacing: 4) {
-                                                Text(verbatim: (([(((v_row)["passRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                .font(.system(size: 12, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestPass).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 5))
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    GeometryReader { _barGeo in
-                                                        Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.6500))
-                                                        .frame(width: Swift.max(0, (AgVal.str(((v_row)["passRate"]).strVal + "%")).cgFloat))
-                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.6500)))
-                                                        .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("h-full rounded-full"), ((v_isBestPass).isTruthy ? (AgVal.str("bg-emerald-500/80 dark:bg-emerald-400/80")) : (AgVal.str("bg-zinc-400/65 dark:bg-zinc-500/70")))])).strVal, cornerRadius: 999))
-                                                        .frame(width: AgentEvalMatrixView._agResolveBarWidth(AgVal.str(((v_row)["passRate"]).strVal + "%"), total: _barGeo.size.width), alignment: .leading)
-                                                        .frame(maxHeight: .infinity)
-                                                    }
-                                                    .frame(height: 10)
-                                                }
-                                                .frame(width: 48)
-                                                .frame(height: 3)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
-                                            })
-                                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                                Text(verbatim: (([(((v_row)["p95LatencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                .font(.system(size: 12, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestLatency).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
-                                            })
-                                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    Text(AgentEvalMatrixView._agFormatCurrency((v_row)["avgCost"], decimals: .num(2)))
-                                                    .font(.system(size: 12, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: ((v_row)["avgCost"]).doubleVal)
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestCost).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5)))
-                                            })
-                                        }
-                                        .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                    }
-                                    .buttonStyle(.plain))
+                                let _sub = VStack(alignment: .center, spacing: 8) {
+                                    Text("Model")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     ({ () -> AnyView in
-                                        if (v_isExpanded).isTruthy {
-                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    AnyView(VStack(alignment: .leading, spacing: 12) {
-                                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                            HStack(alignment: .center, spacing: 6) {
-                                                                AgLucideIcon(paths: AgentEvalMatrixView._agIcons["CheckCircle2"] ?? [], size: 12, color: Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                                Text("Sample pass")
-                                                                .font(.system(size: 10.5, weight: .medium))
-                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                            }
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                AgentEvalMatrixView._agRenderVal((v_row)["passNote"])
-                                                                .font(.system(size: 11.5, weight: .regular))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                                        })
-                                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                            HStack(alignment: .center, spacing: 6) {
-                                                                AgLucideIcon(paths: AgentEvalMatrixView._agIcons["AlertCircle"] ?? [], size: 12, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
-                                                                Text("Sample failure")
-                                                                .font(.system(size: 10.5, weight: .medium))
-                                                                .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
-                                                            }
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                AgentEvalMatrixView._agRenderVal((v_row)["failureNote"])
-                                                                .font(.system(size: 11.5, weight: .regular))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                                        })
-                                                    })
-                                                    AnyView(HStack(alignment: .center, spacing: 0) {
-                                                        Text("Suite: SWE-Agentic v2.4")
-                                                        .font(.system(size: 10.5, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        Spacer(minLength: 0)
-                                                        Text(verbatim: ((["Avg ", (((v_row)["avgTurns"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, " turns / run "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                        .font(.system(size: 10.5, weight: .regular))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                                }
-                                                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_handleSort).call([AgVal.str("passRate")])
+                                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 4) {
+                                                Text("Pass Rate")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("passRate")]))
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
                                             }
-                                            .clipped()
-                                            .transition(.opacity.combined(with: .move(edge: .top))))
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("passRate")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
                                         }
-                                        return AnyView(EmptyView())
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_handleSort).call([AgVal.str("p95LatencySec")])
+                                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 4) {
+                                                Text("P95 Latency")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("p95LatencySec")]))
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                            }
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("p95LatencySec")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
+                                        }
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_handleSort).call([AgVal.str("avgCost")])
+                                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 4) {
+                                                Text("Avg Cost")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                AgentEvalMatrixView._agRenderVal((v_renderSortIcon).call([AgVal.str("avgCost")]))
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                            }
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("group inline-flex cursor-pointer items-center justify-end gap-1 transition-colors duration-150 hover:text-[var(--fg)]"), (AgVal.bool((s_sortKey).agEq(AgVal.str("avgCost")))).agAnd(AgVal.str("text-[var(--fg)]"))])).strVal, cornerRadius: 0))
+                                        }
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
                                     })()
                                 }
-                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("transition-colors duration-150"), ((v_isExpanded).isTruthy ? (AgVal.str("bg-[var(--surface)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))))
+                                .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(Array((v_sortedRows).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                        ({ () -> AnyView in
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_row: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_isExpanded: AgVal = AgVal.bool((s_expandedId).agEq((v_row)["id"]))
+                                            let v_isBestPass: AgVal = AgVal.bool(((v_row)["passRate"]).agEq((v_bestValues)["passRate"]))
+                                            let v_isBestLatency: AgVal = AgVal.bool(((v_row)["p95LatencySec"]).agEq((v_bestValues)["p95LatencySec"]))
+                                            let v_isBestCost: AgVal = AgVal.bool(((v_row)["avgCost"]).agEq((v_bestValues)["avgCost"]))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return ({ () -> AgVal in s_expandedId = _agResolveNext(s_expandedId, ((v_isExpanded).isTruthy ? (AgVal.null) : ((v_row)["id"]))); return .null })()
+                                                                }).call([AgentEvalMatrixView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(alignment: .center, spacing: 8) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                            AgLucideIcon(paths: AgentEvalMatrixView._agIcons["ChevronRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        .fixedSize(horizontal: true, vertical: false)
+                                                                        .rotationEffect(.degrees((((v_isExpanded).isTruthy ? (AgVal.num(90)) : (AgVal.num(0)))).doubleVal))
+                                                                        .animation(AgentUI.Motion.snappy, value: ((v_isExpanded).isTruthy ? (AgVal.num(90)) : (AgVal.num(0))))
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                                    AgentEvalMatrixView._agRenderVal((v_row)["model"])
+                                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                                    .lineLimit(1)
+                                                                                    .truncationMode(.tail)
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                }
+                                                                                Text(verbatim: (([((v_row)["provider"]).strVal, " · ", ((v_row)["contextWindow"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .lineLimit(1)
+                                                                                .truncationMode(.tail)
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .trailing, spacing: 4) {
+                                                                        Text(verbatim: (([(((v_row)["passRate"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 12, weight: .medium))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestPass).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 5))
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                GeometryReader { _barGeo in
+                                                                                    Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.6500))
+                                                                                    .frame(width: Swift.max(0, (AgVal.str(((v_row)["passRate"]).strVal + "%")).cgFloat))
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.6500)))
+                                                                                    .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("h-full rounded-full"), ((v_isBestPass).isTruthy ? (AgVal.str("bg-emerald-500/80 dark:bg-emerald-400/80")) : (AgVal.str("bg-zinc-400/65 dark:bg-zinc-500/70")))])).strVal, cornerRadius: 999))
+                                                                                    .frame(width: AgentEvalMatrixView._agResolveBarWidth(AgVal.str(((v_row)["passRate"]).strVal + "%"), total: _barGeo.size.width), alignment: .leading)
+                                                                                    .frame(maxHeight: .infinity)
+                                                                                }
+                                                                                .frame(height: 10)
+                                                                            }
+                                                                            .frame(width: 48)
+                                                                            .frame(height: 3)
+                                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                                            .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                        Text(verbatim: (([(((v_row)["p95LatencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 12, weight: .medium))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                        .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestLatency).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                Text(AgentEvalMatrixView._agFormatCurrency((v_row)["avgCost"], decimals: .num(2)))
+                                                                                .font(.system(size: 12, weight: .medium))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                .monospacedDigit()
+                                                                                .contentTransition(.numericText())
+                                                                                .animation(AgentUI.Motion.snappy, value: ((v_row)["avgCost"]).doubleVal)
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[2px] text-[12px] font-medium"), ((v_isBestCost).isTruthy ? (AgVal.str("bg-emerald-500/[0.11] text-emerald-700 dark:bg-emerald-400/14 dark:text-emerald-400")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                                        }
+                                                        .buttonStyle(.plain)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    ({ () -> AnyView in
+                                                        if (v_isExpanded).isTruthy {
+                                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 12) {
+                                                                                ({ () -> AnyView in
+                                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                        HStack(alignment: .center, spacing: 6) {
+                                                                                            AgLucideIcon(paths: AgentEvalMatrixView._agIcons["CheckCircle2"] ?? [], size: 12, color: Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                            Text("Sample pass")
+                                                                                            .font(.system(size: 10.5, weight: .medium))
+                                                                                            .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                        }
+                                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                            AgentEvalMatrixView._agRenderVal((v_row)["passNote"])
+                                                                                            .font(.system(size: 11.5, weight: .regular))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                                    }
+                                                                                    return AnyView(_sub)
+                                                                                })()
+                                                                                ({ () -> AnyView in
+                                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                        HStack(alignment: .center, spacing: 6) {
+                                                                                            AgLucideIcon(paths: AgentEvalMatrixView._agIcons["AlertCircle"] ?? [], size: 12, color: Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                                                            Text("Sample failure")
+                                                                                            .font(.system(size: 10.5, weight: .medium))
+                                                                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                                                        }
+                                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                            AgentEvalMatrixView._agRenderVal((v_row)["failureNote"])
+                                                                                            .font(.system(size: 11.5, weight: .regular))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                                    }
+                                                                                    return AnyView(_sub)
+                                                                                })()
+                                                                            }
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                                Text("Suite: SWE-Agentic v2.4")
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                Spacer(minLength: 0)
+                                                                                Text(verbatim: ((["Avg ", (((v_row)["avgTurns"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, " turns / run "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .clipped()
+                                                            .transition(.opacity.combined(with: .move(edge: .top))))
+                                                        }
+                                                        return AnyView(EmptyView())
+                                                    })()
+                                                }
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("transition-colors duration-150"), ((v_isExpanded).isTruthy ? (AgVal.str("bg-[var(--surface)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                return AnyView(_sub)
                             })()
                         }
-                    })
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        return AnyView(_sub)
+                    })()
                 }
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentEvalMatrixView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

@@ -74,25 +74,28 @@ public struct PromptTemplateGalleryView: View {
             let v_meta: AgVal = (PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_key]
             let v_current: AgVal = ((v_meta)["options"])[(s_indices)[v_key]]
             return AgVal.makeView { AnyView(Group {
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return (v_cycleVar).call([v_key])
-                            }).call([PromptTemplateGalleryView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                PromptTemplateGalleryView._agRenderVal(AgVal.str("{{" + ((v_meta)["label"]).strVal + "}}"))
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                    ({ () -> AnyView in
+                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return (v_cycleVar).call([v_key])
+                                }).call([PromptTemplateGalleryView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            HStack(alignment: .center, spacing: 6) {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    PromptTemplateGalleryView._agRenderVal(AgVal.str("{{" + ((v_meta)["label"]).strVal + "}}"))
+                                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                _AgBlurSwapLabelView(text: (v_current).strVal)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                             }
-                            _AgBlurSwapLabelView(text: (v_current).strVal)
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
+                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
+                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                            .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
                         }
-                        .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                        .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
-                    }
-                    .buttonStyle(.plain))
+                        .buttonStyle(.plain)
+                        return AnyView(_sub)
+                    })()
                 }
                 .help((AgVal.str("Click to cycle {{" + ((v_meta)["label"]).strVal + "}} (" + (((s_indices)[v_key]).agAdd(AgVal.num(1))).strVal + "/" + (((v_meta)["options"])["length"]).strVal + ")")).strVal)) }
         }
@@ -110,164 +113,206 @@ public struct PromptTemplateGalleryView: View {
         let v_renderChip: AgVal = _env["renderChip"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Prompt Template Builder")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_shuffleAll).call([PromptTemplateGalleryView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(spacing: 5) {
-                            AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["Shuffle"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                            Text("Cycle all")
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Prompt Template Builder")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                            }
+                            Spacer(minLength: 8)
+                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_shuffleAll).call([PromptTemplateGalleryView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                HStack(spacing: 5) {
+                                    AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["Shuffle"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Cycle all")
+                                }
+                            }
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                         }
-                    }
-                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            Text("Template · Click chips to cycle")
-                            .font(.system(size: 10.5, weight: .medium))
-                            .textCase(.uppercase)
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Spacer(minLength: 0)
-                            AnyView(HStack(alignment: .center, spacing: 4) {
-                                ForEach(Array((PromptTemplateGalleryView.m_VAR_ORDER).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
                                     ({ () -> AnyView in
-                                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                        let v_k: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                        return AnyView(Text(verbatim: (([(((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal, "/", ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 10, weight: .regular))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            Text("Template · Click chips to cycle")
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .textCase(.uppercase)
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            Spacer(minLength: 0)
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 4) {
+                                                    ForEach(Array((PromptTemplateGalleryView.m_VAR_ORDER).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                        ({ () -> AnyView in
+                                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                            let v_k: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                            return AnyView(Text(verbatim: (([(((s_indices)[v_k]).agAdd(AgVal.num(1))).strVal, "/", ((((PromptTemplateGalleryView.m_TEMPLATE_VARS)[v_k])["options"])["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                            .font(.system(size: 10, weight: .regular))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                        })()
+                                                    }
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            AnyView(Group {
+                                                Text("Audit")
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("repo")]))
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                Text("for")
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("focus")]))
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                Text("under")
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("budget")]))
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                            })
+                                            AnyView(Group {
+                                                Text(".")
+                                                .font(.system(size: 13.5, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                            })
+                                        }
+                                        return AnyView(_sub)
                                     })()
                                 }
-                            })
+                                .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            HStack(alignment: .center, spacing: 6) {
+                                                AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Compiled prompt")
+                                                .font(.system(size: 11.5, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            }
+                                            Spacer(minLength: 0)
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        Text("~")
+                                                        .font(.system(size: 11, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        Text(verbatim: ([(v_tokenCount).strVal, (AgVal.str(" tok")).strVal] as [String]).joined())
+                                                        .font(.system(size: 11, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .monospacedDigit()
+                                                        .contentTransition(.numericText())
+                                                        .animation(AgentUI.Motion.snappy, value: (v_tokenCount).doubleVal)
+                                                    }
+                                                    AgentCopyChip(text: (v_compiledPrompt).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            AnyView(Group {
+                                                Text("Audit")
+                                                .font(.system(size: 12, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                Group {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            PromptTemplateGalleryView._agRenderVal((v_values)["repo"])
+                                                            .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                        .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
+                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                        .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                Text("for")
+                                                .font(.system(size: 12, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                Group {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            PromptTemplateGalleryView._agRenderVal((v_values)["focus"])
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                        .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
+                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                        .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                Text("under")
+                                                .font(.system(size: 12, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                Group {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            PromptTemplateGalleryView._agRenderVal((v_values)["budget"])
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                        .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
+                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                        .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                            })
+                                            AnyView(Group {
+                                                Text(". Prioritize concrete file paths, reproduction steps, and minimal patch diffs.")
+                                                .font(.system(size: 12, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            })
+                                        }
+                                        .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
+                                return AnyView(_sub)
+                            })()
                         }
-                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(Group {
-                                Text("Audit")
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("repo")]))
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                Text("for")
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("focus")]))
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                Text("under")
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                PromptTemplateGalleryView._agRenderVal((v_renderChip).call([AgVal.str("budget")]))
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                            })
-                            AnyView(Group {
-                                Text(".")
-                                .font(.system(size: 13.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                            })
-                        })
-                    }
-                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            HStack(alignment: .center, spacing: 6) {
-                                AgLucideIcon(paths: PromptTemplateGalleryView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                Text("Compiled prompt")
-                                .font(.system(size: 11.5, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            }
-                            Spacer(minLength: 0)
-                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text("~")
-                                    .font(.system(size: 11, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text(verbatim: ([(v_tokenCount).strVal, (AgVal.str(" tok")).strVal] as [String]).joined())
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .monospacedDigit()
-                                    .contentTransition(.numericText())
-                                    .animation(AgentUI.Motion.snappy, value: (v_tokenCount).doubleVal)
-                                }
-                                AgentCopyChip(text: (v_compiledPrompt).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                            })
-                        }
-                        .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(Group {
-                                Text("Audit")
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                Group {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        PromptTemplateGalleryView._agRenderVal((v_values)["repo"])
-                                        .font(.system(size: 11.5, weight: .medium, design: .monospaced))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                    .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                }
-                                Text("for")
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                Group {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        PromptTemplateGalleryView._agRenderVal((v_values)["focus"])
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                    .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                }
-                                Text("under")
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                Group {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        PromptTemplateGalleryView._agRenderVal((v_values)["budget"])
-                                        .font(.system(size: 12, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    .padding(EdgeInsets(top: 1, leading: 4, bottom: 1, trailing: 4))
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                    .opacity(PromptTemplateGalleryView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                }
-                            })
-                            AnyView(Group {
-                                Text(". Prioritize concrete file paths, reproduction steps, and minimal patch diffs.")
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            })
-                        }
-                        .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14)))
-                    }
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500))))
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (PromptTemplateGalleryView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (PromptTemplateGalleryView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

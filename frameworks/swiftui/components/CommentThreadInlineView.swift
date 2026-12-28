@@ -158,306 +158,369 @@ public struct CommentThreadInlineView: View {
         let v_handleSubmit: AgVal = _env["handleSubmit"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["GitPullRequest"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("PR #418 · Retry backoff")
-                        .font(.system(size: 13, weight: .medium))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("src/net/retry.ts:66")
-                        .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        ({ () -> AnyView in
-                            if (s_resolved).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(false)); return .null })()
-                                        }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reopen")
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: CommentThreadInlineView._agIcons["GitPullRequest"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("PR #418 · Retry backoff")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    Text("src/net/retry.ts:66")
+                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    ({ () -> AnyView in
+                                        if (s_resolved).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(false)); return .null })()
+                                                    }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: CommentThreadInlineView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Reopen")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
+                                        } else {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(true)); return .null })()
+                                                    }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: CommentThreadInlineView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Resolve thread")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
+                                        }
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    Text("src/net/retry.ts")
+                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    Spacer(minLength: 0)
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Text("L64–67")
+                                        .font(.system(size: 10.5, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        AgentCopyChip(text: ((s_highlightedLine).agInvoke("trim", [])).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
                                     }
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
-                            } else {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(true)); return .null })()
-                                        }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Resolve thread")
+                                .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
+                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 12) {
+                                            Text("65")
+                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .frame(width: 16)
+                                            .fixedSize(horizontal: true, vertical: false)
+                                            .opacity(0.55)
+                                            Text("const baseMs = opts.baseDelayMs ?? 250;")
+                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 12) {
+                                            Text("+")
+                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            .monospacedDigit()
+                                            .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                            .frame(width: 16)
+                                            .fixedSize(horizontal: true, vertical: false)
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                CommentThreadInlineView._agRenderVal(s_highlightedLine)
+                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            }
+                                        }
+                                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0800)))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 12) {
+                                            Text("67")
+                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .frame(width: 16)
+                                            .fixedSize(horizontal: true, vertical: false)
+                                            .opacity(0.55)
+                                            Text("await sleep(retryAfterMs ?? delay);")
+                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        if (s_resolved).isTruthy {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                        HStack(alignment: .center, spacing: 8) {
+                                            AgentCheckCircle(checked: (s_resolved).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                            Text("Thread resolved")
+                                            .font(.system(size: 12, weight: .medium))
+                                            Text(verbatim: ((["· ", ((s_comments)["length"]).strVal, " comments collapsed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 11, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        Spacer(minLength: 8)
+                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(false)); return .null })()
+                                                }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(spacing: 5) {
+                                                AgLucideIcon(paths: CommentThreadInlineView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Reopen")
+                                            }
+                                        }
+                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                                     }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
+                                    .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0600)))
+                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                    return AnyView(_sub)
+                                })()
                             }
-                        })()
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        Text("src/net/retry.ts")
-                        .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        Spacer(minLength: 0)
-                        HStack(alignment: .center, spacing: 6) {
-                            Text("L64–67")
-                            .font(.system(size: 10.5, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            AgentCopyChip(text: ((s_highlightedLine).agInvoke("trim", [])).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                            .clipped()
+                            .transition(.opacity.combined(with: .move(edge: .top))))
                         }
-                    }
-                    .padding(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 12) {
-                            Text("65")
-                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .frame(width: 16)
-                            .fixedSize(horizontal: true, vertical: false)
-                            .opacity(0.55)
-                            Text("const baseMs = opts.baseDelayMs ?? 250;")
-                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-                        AnyView(HStack(alignment: .center, spacing: 12) {
-                            Text("+")
-                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            .monospacedDigit()
-                            .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                            .frame(width: 16)
-                            .fixedSize(horizontal: true, vertical: false)
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                CommentThreadInlineView._agRenderVal(s_highlightedLine)
-                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            }
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0800))))
-                        HStack(alignment: .center, spacing: 12) {
-                            Text("67")
-                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .frame(width: 16)
-                            .fixedSize(horizontal: true, vertical: false)
-                            .opacity(0.55)
-                            Text("await sleep(retryAfterMs ?? delay);")
-                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
-                    }
-                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0)))
-                }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-                ({ () -> AnyView in
-                    if (s_resolved).isTruthy {
-                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .center, spacing: 8) {
-                                    AgentCheckCircle(checked: (s_resolved).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                    Text("Thread resolved")
-                                    .font(.system(size: 12, weight: .medium))
-                                    Text(verbatim: ((["· ", ((s_comments)["length"]).strVal, " comments collapsed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                }
-                                Spacer(minLength: 8)
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_resolved = _agResolveNext(s_resolved, AgVal.bool(false)); return .null })()
-                                        }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reopen")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                            }
-                            .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0600)))
-                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-                        }
-                        .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top))))
-                    }
-                    return AnyView(EmptyView())
-                })()
-                ({ () -> AnyView in
-                    if ((s_resolved).agNot).isTruthy {
-                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    Group {
-                                        ForEach(Array((s_comments).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                                            ({ () -> AnyView in
-                                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                                let v_comment: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                                let v_isAgent: AgVal = AgVal.bool(((v_comment)["role"]).agEq(AgVal.str("agent")))
-                                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    AnyView(HStack(alignment: .center, spacing: 6) {
+                        return AnyView(EmptyView())
+                    })()
+                    ({ () -> AnyView in
+                        if ((s_resolved).agNot).isTruthy {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                Group {
+                                                    ForEach(Array((s_comments).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                                         ({ () -> AnyView in
-                                                            if (v_isAgent).isTruthy {
-                                                                return AnyView(_AgToolBadgeClusterView(tools: (AgVal.arr([AgVal.str("code")])).agItems.map { $0.strVal }, iconMap: CommentThreadInlineView._agIcons))
-                                                            } else {
-                                                                return AnyView(Text("Y")
-                                                                .font(.system(size: 8.5, weight: .semibold))
-                                                                .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
-                                                                .frame(width: 15)
-                                                                .frame(height: 15)
-                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))))
-                                                            }
+                                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                            let v_comment: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                            let v_isAgent: AgVal = AgVal.bool(((v_comment)["role"]).agEq(AgVal.str("agent")))
+                                                            return AnyView(({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                            ({ () -> AnyView in
+                                                                                if (v_isAgent).isTruthy {
+                                                                                    return AnyView(_AgToolBadgeClusterView(tools: (AgVal.arr([AgVal.str("code")])).agItems.map { $0.strVal }, iconMap: CommentThreadInlineView._agIcons))
+                                                                                } else {
+                                                                                    return AnyView(Text("Y")
+                                                                                    .font(.system(size: 8.5, weight: .semibold))
+                                                                                    .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                                                                                    .frame(width: 15)
+                                                                                    .frame(height: 15)
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))))
+                                                                                }
+                                                                            })()
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                CommentThreadInlineView._agRenderVal((v_comment)["author"])
+                                                                                .font(.system(size: 11.5, weight: .medium))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            }
+                                                                            ({ () -> AnyView in
+                                                                                if ((v_comment)["commitRef"]).isTruthy {
+                                                                                    return AnyView(({ () -> AnyView in
+                                                                                        let _sub = HStack(alignment: .center, spacing: 2) {
+                                                                                            AgLucideIcon(paths: CommentThreadInlineView._agIcons["GitBranch"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                                                            CommentThreadInlineView._agRenderVal((v_comment)["commitRef"])
+                                                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
+                                                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                                                        return AnyView(_sub)
+                                                                                    })())
+                                                                                }
+                                                                                return AnyView(EmptyView())
+                                                                            })()
+                                                                            Text(verbatim: ((["· ", ((v_comment)["timestamp"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                            .font(.system(size: 10.5, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        CommentThreadInlineView._agRenderVal((v_comment)["body"])
+                                                                        .font(.system(size: 12, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                }
+                                                                .offset(x: 0, y: CommentThreadInlineView._agKeyframeOffset(AgVal.num(0)))
+                                                                .opacity(CommentThreadInlineView._agKeyframeScalar(AgVal.num(1)))
+                                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                                return AnyView(_sub)
+                                                            })())
                                                         })()
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            CommentThreadInlineView._agRenderVal((v_comment)["author"])
-                                                            .font(.system(size: 11.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                }
+                                                Group {
+                                                    ({ () -> AnyView in
+                                                        if (s_agentThinking).isTruthy {
+                                                            return AnyView(HStack(alignment: .center, spacing: 8) {
+                                                                AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                HStack(spacing: 0) {
+                                                                    Text("Refactor Agent is updating the patch…")
+                                                                    .font(.system(size: 11.5, weight: .regular))
+                                                                }
+                                                            }
+                                                            .offset(x: 0, y: CommentThreadInlineView._agKeyframeOffset(AgVal.num(0)))
+                                                            .opacity(CommentThreadInlineView._agKeyframeScalar(AgVal.num(1)))
+                                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                                         }
-                                                        ({ () -> AnyView in
-                                                            if ((v_comment)["commitRef"]).isTruthy {
-                                                                return AnyView(HStack(alignment: .center, spacing: 2) {
-                                                                    AgLucideIcon(paths: CommentThreadInlineView._agIcons["GitBranch"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                                                    CommentThreadInlineView._agRenderVal((v_comment)["commitRef"])
-                                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                        return AnyView(EmptyView())
+                                                    })()
+                                                }
+                                            }
+                                            .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 0))
+                                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairlineStrong, lineWidth: 1))
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                ForEach(Array((CommentThreadInlineView.m_QUICK_REPLIES).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                    ({ () -> AnyView in
+                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                        let v_prompt: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                        return (v_submitReply).call([v_prompt])
+                                                                    }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                HStack(alignment: .center, spacing: 0) {
+                                                                    CommentThreadInlineView._agRenderVal(v_prompt)
+                                                                    .font(.system(size: 10.5, weight: .regular))
                                                                     .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                 }
-                                                                .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                                .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
+                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                             }
-                                                            return AnyView(EmptyView())
-                                                        })()
-                                                        Text(verbatim: ((["· ", ((v_comment)["timestamp"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                        .font(.system(size: 10.5, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    })
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        CommentThreadInlineView._agRenderVal((v_comment)["body"])
-                                                        .font(.system(size: 12, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                    }
-                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                            .buttonStyle(.plain)
+                                                            .disabled((s_agentThinking).isTruthy)
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
                                                 }
-                                                .offset(x: 0, y: CommentThreadInlineView._agKeyframeOffset(AgVal.num(0)))
-                                                .opacity(CommentThreadInlineView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                            })()
-                                        }
-                                    }
-                                    Group {
-                                        ({ () -> AnyView in
-                                            if (s_agentThinking).isTruthy {
-                                                return AnyView(HStack(alignment: .center, spacing: 8) {
-                                                    AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
-                                                    HStack(spacing: 0) {
-                                                        Text("Refactor Agent is updating the patch…")
-                                                        .font(.system(size: 11.5, weight: .regular))
-                                                    }
-                                                }
-                                                .offset(x: 0, y: CommentThreadInlineView._agKeyframeOffset(AgVal.num(0)))
-                                                .opacity(CommentThreadInlineView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                             }
-                                            return AnyView(EmptyView())
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                ({ () -> AnyView in
+                                                    let _sub = ZStack(alignment: .topLeading) {
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            TextField((AgVal.str("Reply to Refactor Agent…")).strVal, text: Binding<String>(
+                                                            get: { (s_draft).strVal },
+                                                            set: { _nv in
+                                                                _ = (AgVal.makeFn { _args in
+                                                                    let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                    return ({ () -> AgVal in s_draft = _agResolveNext(s_draft, ((v_e)["target"])["value"]); return .null })()
+                                                                }).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
+                                                            }
+                                                            ))
+                                                            .textFieldStyle(.plain)
+                                                            .font(.system(size: 12, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .padding(EdgeInsets(top: 0, leading: 28, bottom: 0, trailing: 36))
+                                                            .frame(height: 32)
+                                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                        }
+                                                        HStack(spacing: 0) { AgLucideIcon(paths: CommentThreadInlineView._agIcons["MessageSquare"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                            .padding(.leading, 10); Spacer(minLength: 0) }
+                                                        HStack(spacing: 0) { Spacer(minLength: 0); ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    HStack(spacing: 2) {
+                                                                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["CornerDownLeft"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                                    }
+                                                                    .agentMonoCode(size: 10, weight: .medium)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    .padding(.horizontal, 5)
+                                                                    .frame(minWidth: 20, minHeight: 18)
+                                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                }
+                                                                .allowsHitTesting(false)
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            .padding(.trailing, 8) }
+                                                    }
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    return AnyView(_sub)
+                                                })()
+                                                Button(action: {  }) {
+                                                    HStack(spacing: 5) {
+                                                        AgLucideIcon(paths: CommentThreadInlineView._agIcons["Send"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                        Text("Reply")
+                                                    }
+                                                }
+                                                .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: false))
+                                                .disabled(((s_agentThinking).agOr(AgVal.bool((((s_draft).agInvoke("trim", []))["length"]).agEq(AgVal.num(0))))).isTruthy)
+                                            }
+                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                            .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                                            return AnyView(_sub)
                                         })()
                                     }
-                                }
-                                .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 0))
-                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairlineStrong, lineWidth: 1)))
-                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                    ForEach(Array((CommentThreadInlineView.m_QUICK_REPLIES).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                                        ({ () -> AnyView in
-                                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                            let v_prompt: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_submitReply).call([v_prompt])
-                                                    }).call([CommentThreadInlineView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    CommentThreadInlineView._agRenderVal(v_prompt)
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                }
-                                                .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            }
-                                            .buttonStyle(.plain)
-                                            .disabled((s_agentThinking).isTruthy)))
-                                        })()
-                                    }
-                                }
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                    AnyView(ZStack(alignment: .topLeading) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            TextField((AgVal.str("Reply to Refactor Agent…")).strVal, text: Binding<String>(
-                                            get: { (s_draft).strVal },
-                                            set: { _nv in
-                                                _ = (AgVal.makeFn { _args in
-                                                    let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    return ({ () -> AgVal in s_draft = _agResolveNext(s_draft, ((v_e)["target"])["value"]); return .null })()
-                                                }).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
-                                            }
-                                            ))
-                                            .textFieldStyle(.plain)
-                                            .font(.system(size: 12, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            .padding(EdgeInsets(top: 0, leading: 28, bottom: 0, trailing: 36))
-                                            .frame(height: 32)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                        }
-                                        HStack(spacing: 0) { AgLucideIcon(paths: CommentThreadInlineView._agIcons["MessageSquare"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                            .padding(.leading, 10); Spacer(minLength: 0) }
-                                        HStack(spacing: 0) { Spacer(minLength: 0); AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                HStack(spacing: 2) {
-                                                    AgLucideIcon(paths: CommentThreadInlineView._agIcons["CornerDownLeft"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                                }
-                                                .agentMonoCode(size: 10, weight: .medium)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                .padding(.horizontal, 5)
-                                                .frame(minWidth: 20, minHeight: 18)
-                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            }
-                                            .allowsHitTesting(false))
-                                            .padding(.trailing, 8) }
-                                    }
-                                    .frame(maxWidth: .infinity, alignment: .leading))
-                                    Button(action: {  }) {
-                                        HStack(spacing: 5) {
-                                            AgLucideIcon(paths: CommentThreadInlineView._agIcons["Send"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                            Text("Reply")
-                                        }
-                                    }
-                                    .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: false))
-                                    .disabled(((s_agentThinking).agOr(AgVal.bool((((s_draft).agInvoke("trim", []))["length"]).agEq(AgVal.num(0))))).isTruthy)
-                                }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleSubmit).call([.dict(["preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } })
+                                    .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                                    return AnyView(_sub)
+                                })()
                             }
-                            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
+                            .clipped()
+                            .transition(.opacity.combined(with: .move(edge: .top))))
                         }
-                        .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top))))
-                    }
-                    return AnyView(EmptyView())
-                })()
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (CommentThreadInlineView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                        return AnyView(EmptyView())
+                    })()
+                }
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (CommentThreadInlineView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

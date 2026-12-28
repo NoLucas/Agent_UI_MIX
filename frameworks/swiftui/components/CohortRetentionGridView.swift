@@ -133,300 +133,354 @@ public struct CohortRetentionGridView: View {
         let v_handleCellKeyDown: AgVal = _env["handleCellKeyDown"] ?? .null
         let v_readoutTitle: AgVal = _env["readoutTitle"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: CohortRetentionGridView._agIcons["Grid3X3"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
-                    Text("Eval Pass-Rate Matrix")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                }
-                Spacer(minLength: 8)
-                AnyView(HStack(alignment: .center, spacing: 6) {
-                    Text("75%")
-                    .font(.system(size: 10.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    AnyView(HStack(alignment: .center, spacing: 3) {
-                        Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.2000))
-                        .frame(width: 10)
-                        .frame(height: 10)
-                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.2000)))
-                        Rectangle().fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.2000))
-                        .frame(width: 10)
-                        .frame(height: 10)
-                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.2000)))
-                        Rectangle().fill(Color(.sRGB, red: 0.0784, green: 0.7216, blue: 0.6510, opacity: 0.1600))
-                        .frame(width: 10)
-                        .frame(height: 10)
-                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0784, green: 0.7216, blue: 0.6510, opacity: 0.1600)))
-                        Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1800))
-                        .frame(width: 10)
-                        .frame(height: 10)
-                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1800)))
-                        Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.3200))
-                        .frame(width: 10)
-                        .frame(height: 10)
-                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.3200)))
-                    })
-                    Text("99%")
-                    .font(.system(size: 10.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                })
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .center, spacing: 6) {
-                        Text("Prompt")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
-                        ForEach(Array((CohortRetentionGridView.m_SUITES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                            ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_suite: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_colIdx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                let v_colActive: AgVal = AgVal.bool(((v_active)["col"]).agEq(v_colIdx))
-                                return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
-                                    CohortRetentionGridView._agRenderVal(v_suite)
-                                    .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                }
-                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
-                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
-                                .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-[6px] py-1 text-center text-[11px] font-medium transition-colors duration-150"), ((v_colActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 6))))
-                            })()
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
+                            AgLucideIcon(paths: CohortRetentionGridView._agIcons["Grid3X3"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                            Text("Eval Pass-Rate Matrix")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(AgentUI.ColorToken.fg)
                         }
-                        Text("Avg")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0)))
-                    AnyView(VStack(alignment: .leading, spacing: 6) {
-                        ForEach(Array((CohortRetentionGridView.m_COHORTS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                            ({ () -> AnyView in
-                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                let v_cohort: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                let v_rowIdx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                                let v_rowActive: AgVal = AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))
-                                let v_rowAvg: AgVal = (AgVal.mathCall("round", [((((v_cohort)["cells"]).agInvoke("reduce", [AgVal.makeFn { _args in
-                                    let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                    let v_c: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
-                                    return (v_s).agAdd((v_c)["passRate"])
-                                }, AgVal.num(0)])).agDiv(((v_cohort)["cells"])["length"])).agMul(AgVal.num(10))])).agDiv(AgVal.num(10))
-                                return AnyView(AnyView(VStack(alignment: .center, spacing: 6) {
-                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            CohortRetentionGridView._agRenderVal((v_cohort)["version"])
-                                            .font(.system(size: 11.5, weight: .medium, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-code text-[11.5px] font-medium"), ((v_rowActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 0))
-                                        ({ () -> AnyView in
-                                            if ((v_cohort)["latest"]).isTruthy {
-                                                return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
-                                                .frame(width: 6)
-                                                .frame(height: 6)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                    }
-                                    .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
-                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
-                                    .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("flex items-center gap-1 rounded-[7px] px-1.5 py-2 transition-colors duration-150"), ((v_rowActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (AgVal.str("")))])).strVal, cornerRadius: 7)))
-                                    ForEach(Array(((v_cohort)["cells"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
-                                        ({ () -> AnyView in
-                                            let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                            let v_cell: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                            let v_colIdx: AgVal = (1 < _fa9.count ? _fa9[1] : AgVal.null)
-                                            let v_isExact: AgVal = (AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))).agAnd(AgVal.bool(((v_active)["col"]).agEq(v_colIdx)))
-                                            let v_isCrosshair: AgVal = (AgVal.bool(!(v_active).agEq(AgVal.null))).agAnd((AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))).agOr(AgVal.bool(((v_active)["col"]).agEq(v_colIdx))))
-                                            let v_isDimmed: AgVal = (AgVal.bool(!(v_active).agEq(AgVal.null))).agAnd((v_isCrosshair).agNot)
-                                            let v_flatIdx: AgVal = ((v_rowIdx).agMul((CohortRetentionGridView.m_SUITES)["length"])).agAdd(v_colIdx)
-                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return ({ () -> AgVal in s_pinned = _agResolveNext(s_pinned, AgVal.makeFn { _args in
-                                                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                return ((((v_prev).agAnd(AgVal.bool(((v_prev)["row"]).agEq(v_rowIdx)))).agAnd(AgVal.bool(((v_prev)["col"]).agEq(v_colIdx)))).isTruthy ? (AgVal.null) : (AgVal.dict(["row": v_rowIdx, "col": v_colIdx])))
-                                                            }); return .null })()
-                                                    }).call([CohortRetentionGridView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    CohortRetentionGridView._agRenderVal((v_cell)["passRate"])
-                                                    .font(.system(size: 12, weight: .medium))
-                                                    .monospacedDigit()
-                                                    Text("%")
-                                                    .font(.system(size: 12, weight: .medium))
-                                                    .monospacedDigit()
-                                                }
-                                                .frame(height: 36)
-                                                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-num relative flex h-[36px] cursor-pointer items-center justify-center rounded-[7px] text-[12px] font-medium transition-[box-shadow,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), (CohortRetentionGridView.m_getCellTone).call([(v_cell)["passRate"]]), ((v_isExact).isTruthy ? (AgVal.str("z-10 shadow-[0_0_0_1.5px_var(--fg)]")) : (((v_isCrosshair).isTruthy ? (AgVal.str("shadow-[0_0_0_0.5px_var(--hairline-strong)]")) : (AgVal.str("")))))])).strVal, cornerRadius: 7))
-                                                .scaleEffect(CohortRetentionGridView._agKeyframeScalar(((v_isExact).isTruthy ? (AgVal.num(1.035)) : (AgVal.num(1)))))
-                                                .opacity(CohortRetentionGridView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.4)) : (AgVal.num(1)))))
-                                                .animation(AgentUI.Motion.snappy, value: ((v_isExact).isTruthy ? (AgVal.num(1.035)) : (AgVal.num(1))))
-                                            }
-                                            .buttonStyle(.plain)
-                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_10"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_10"] = _ns } })
-                                            .contentShape(Rectangle())
-                                            .onContinuousHover { _phase in
-                                                switch _phase {
-                                                case .active(let _pt):
-                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                        _ = (AgVal.makeFn { _args in
-                                                            return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.dict(["row": v_rowIdx, "col": v_colIdx])); return .null })()
-                                                        }).call([CohortRetentionGridView._agMakePointerEvent(_pt, size: refSizes["__el_10"])])
-                                                    }
-                                                case .ended:
-                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                        _ = AgVal.null
-                                                    }
-                                                }
-                                            }
-                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                    _ = (AgVal.makeFn { _args in
-                                                        return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.dict(["row": v_rowIdx, "col": v_colIdx])); return .null })()
-                                                    }).call([CohortRetentionGridView._agMakePointerEvent(_v.location, size: refSizes["__el_10"])])
-                                                }
-                                            }.onEnded { _v in
-                                                withAnimation(AgentUI.Motion.snappy) {
-                                                    _ = _pointerDownActive.remove("__el_10")
-                                                }
-                                            })
-                                            .focusable()
-                                            .onKeyPress { _press in
-                                                let _ev = CohortRetentionGridView._agMakeKeyEvent(_press)
-                                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                        return (v_handleCellKeyDown).call([v_e, v_rowIdx, v_colIdx])
-                                                    }).call([_ev]) }
-                                                return .handled
-                                            }))
-                                        })()
-                                    }
-                                    Text(verbatim: (([((v_rowAvg).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                    .font(.system(size: 11.5, weight: .medium))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-num text-right text-[11.5px] transition-colors duration-150"), ((v_rowActive).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                                }))
-                            })()
-                        }
-                    })
-                }
-                .frame(minWidth: 360, alignment: .leading))
-            }
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_11"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_11"] = _ns } })
-            .contentShape(Rectangle())
-            .onContinuousHover { _phase in
-                switch _phase {
-                case .active(let _pt):
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
-                    }
-                case .ended:
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.null); return .null })()
-                        }).call([CohortRetentionGridView._agMakePointerEvent(.zero, size: refSizes["__el_11"])])
-                    }
-                }
-            }
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    _ = AgVal.null
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("__el_11")
-                    _ = (AgVal.makeFn { _args in
-                        return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.null); return .null })()
-                    }).call([CohortRetentionGridView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
-                }
-            }))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        _AgBlurSwapLabelView(text: (v_readoutTitle).strVal)
-                        .font(.system(size: 11.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    ({ () -> AnyView in
-                        if (v_activeCell).isTruthy {
-                            return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
-                                Text(verbatim: (([((v_activeCell)["passed"]).strVal, "/", ((v_activeCell)["total"]).strVal, " passed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                .font(.system(size: 11, weight: .regular))
-                                .monospacedDigit()
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                ({ () -> AnyView in
-                                    if (AgVal.bool(!((v_activeCell)["delta"]).agEq(AgVal.null))).isTruthy {
-                                        return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy {
-                                                    return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("+" + ((v_activeCell)["delta"]).strVal + "%"))
-                                                    .font(.system(size: 11, weight: .medium))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
-                                                } else {
-                                                    return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str(((v_activeCell)["delta"]).strVal + "%"))
-                                                    .font(.system(size: 11, weight: .medium))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
-                                                }
-                                            })()
-                                        }
-                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1000)))
-                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] font-medium"), ((AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")) : (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")))])).strVal, cornerRadius: 999))))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
-                            }))
-                        } else {
-                            return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(verbatim: ([(v_latestAvg).strVal, (AgVal.str("%")).strVal] as [String]).joined())
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                .monospacedDigit()
-                                .contentTransition(.numericText())
-                                .animation(AgentUI.Motion.snappy, value: (v_latestAvg).doubleVal)
-                                Text("mean (+10.6pp vs v9)")
-                                .font(.system(size: 11, weight: .medium))
-                                .monospacedDigit()
-                                .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                            })
-                        }
-                    })()
-                })
-                Group {
-                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Spacer(minLength: 8)
                         ({ () -> AnyView in
-                            if (v_activeCell).isTruthy {
-                                return AnyView(CohortRetentionGridView._agRenderVal((v_activeCell)["note"])
-                                .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                            } else {
-                                return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("Hover, click, or use arrow keys on any cell to lock crosshairs and inspect suite notes."))
-                                .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                Text("75%")
+                                .font(.system(size: 10.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 3) {
+                                        Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.2000))
+                                        .frame(width: 10)
+                                        .frame(height: 10)
+                                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.2000)))
+                                        Rectangle().fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.2000))
+                                        .frame(width: 10)
+                                        .frame(height: 10)
+                                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.2000)))
+                                        Rectangle().fill(Color(.sRGB, red: 0.0784, green: 0.7216, blue: 0.6510, opacity: 0.1600))
+                                        .frame(width: 10)
+                                        .frame(height: 10)
+                                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0784, green: 0.7216, blue: 0.6510, opacity: 0.1600)))
+                                        Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1800))
+                                        .frame(width: 10)
+                                        .frame(height: 10)
+                                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1800)))
+                                        Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.3200))
+                                        .frame(width: 10)
+                                        .frame(height: 10)
+                                        .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.3200)))
+                                    }
+                                    return AnyView(_sub)
+                                })()
+                                Text("99%")
+                                .font(.system(size: 10.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             }
+                            return AnyView(_sub)
                         })()
                     }
-                    .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("mt-0.5 text-[11.5px] leading-[1.45]"), ((v_activeCell).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                    .offset(x: 0, y: CohortRetentionGridView._agKeyframeOffset(AgVal.num(0)))
-                    .opacity(CohortRetentionGridView._agKeyframeScalar(AgVal.num(1)))
-                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .center, spacing: 6) {
+                                        Text("Prompt")
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .textCase(.uppercase)
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                                        ForEach(Array((CohortRetentionGridView.m_SUITES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                            ({ () -> AnyView in
+                                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                let v_suite: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                let v_colIdx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                                let v_colActive: AgVal = AgVal.bool(((v_active)["col"]).agEq(v_colIdx))
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 0) {
+                                                        CohortRetentionGridView._agRenderVal(v_suite)
+                                                        .font(.system(size: 11, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
+                                                    .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-[6px] py-1 text-center text-[11px] font-medium transition-colors duration-150"), ((v_colActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 6))
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
+                                        Text("Avg")
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                    return AnyView(_sub)
+                                })()
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 6) {
+                                        ForEach(Array((CohortRetentionGridView.m_COHORTS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                            ({ () -> AnyView in
+                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                let v_cohort: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                let v_rowIdx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                                let v_rowActive: AgVal = AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))
+                                                let v_rowAvg: AgVal = (AgVal.mathCall("round", [((((v_cohort)["cells"]).agInvoke("reduce", [AgVal.makeFn { _args in
+                                                    let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                    let v_c: AgVal = (1 < _args.count ? _args[1] : AgVal.null)
+                                                    return (v_s).agAdd((v_c)["passRate"])
+                                                }, AgVal.num(0)])).agDiv(((v_cohort)["cells"])["length"])).agMul(AgVal.num(10))])).agDiv(AgVal.num(10))
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 6) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    CohortRetentionGridView._agRenderVal((v_cohort)["version"])
+                                                                    .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                }
+                                                                .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-code text-[11.5px] font-medium"), ((v_rowActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)]")))])).strVal, cornerRadius: 0))
+                                                                ({ () -> AnyView in
+                                                                    if ((v_cohort)["latest"]).isTruthy {
+                                                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                                                                        .frame(width: 6)
+                                                                        .frame(height: 6)
+                                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
+                                                                    }
+                                                                    return AnyView(EmptyView())
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
+                                                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
+                                                            .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("flex items-center gap-1 rounded-[7px] px-1.5 py-2 transition-colors duration-150"), ((v_rowActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (AgVal.str("")))])).strVal, cornerRadius: 7))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ForEach(Array(((v_cohort)["cells"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                                            ({ () -> AnyView in
+                                                                let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                                                let v_cell: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                                                let v_colIdx: AgVal = (1 < _fa9.count ? _fa9[1] : AgVal.null)
+                                                                let v_isExact: AgVal = (AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))).agAnd(AgVal.bool(((v_active)["col"]).agEq(v_colIdx)))
+                                                                let v_isCrosshair: AgVal = (AgVal.bool(!(v_active).agEq(AgVal.null))).agAnd((AgVal.bool(((v_active)["row"]).agEq(v_rowIdx))).agOr(AgVal.bool(((v_active)["col"]).agEq(v_colIdx))))
+                                                                let v_isDimmed: AgVal = (AgVal.bool(!(v_active).agEq(AgVal.null))).agAnd((v_isCrosshair).agNot)
+                                                                let v_flatIdx: AgVal = ((v_rowIdx).agMul((CohortRetentionGridView.m_SUITES)["length"])).agAdd(v_colIdx)
+                                                                return AnyView(({ () -> AnyView in
+                                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                return ({ () -> AgVal in s_pinned = _agResolveNext(s_pinned, AgVal.makeFn { _args in
+                                                                                        let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                        return ((((v_prev).agAnd(AgVal.bool(((v_prev)["row"]).agEq(v_rowIdx)))).agAnd(AgVal.bool(((v_prev)["col"]).agEq(v_colIdx)))).isTruthy ? (AgVal.null) : (AgVal.dict(["row": v_rowIdx, "col": v_colIdx])))
+                                                                                    }); return .null })()
+                                                                            }).call([CohortRetentionGridView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                            CohortRetentionGridView._agRenderVal((v_cell)["passRate"])
+                                                                            .font(.system(size: 12, weight: .medium))
+                                                                            .monospacedDigit()
+                                                                            Text("%")
+                                                                            .font(.system(size: 12, weight: .medium))
+                                                                            .monospacedDigit()
+                                                                        }
+                                                                        .frame(height: 36)
+                                                                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-num relative flex h-[36px] cursor-pointer items-center justify-center rounded-[7px] text-[12px] font-medium transition-[box-shadow,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), (CohortRetentionGridView.m_getCellTone).call([(v_cell)["passRate"]]), ((v_isExact).isTruthy ? (AgVal.str("z-10 shadow-[0_0_0_1.5px_var(--fg)]")) : (((v_isCrosshair).isTruthy ? (AgVal.str("shadow-[0_0_0_0.5px_var(--hairline-strong)]")) : (AgVal.str("")))))])).strVal, cornerRadius: 7))
+                                                                        .scaleEffect(CohortRetentionGridView._agKeyframeScalar(((v_isExact).isTruthy ? (AgVal.num(1.035)) : (AgVal.num(1)))))
+                                                                        .opacity(CohortRetentionGridView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.4)) : (AgVal.num(1)))))
+                                                                        .animation(AgentUI.Motion.snappy, value: ((v_isExact).isTruthy ? (AgVal.num(1.035)) : (AgVal.num(1))))
+                                                                    }
+                                                                    .buttonStyle(.plain)
+                                                                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_10"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_10"] = _ns } })
+                                                                    .contentShape(Rectangle())
+                                                                    .onContinuousHover { _phase in
+                                                                        switch _phase {
+                                                                        case .active(let _pt):
+                                                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                                _ = (AgVal.makeFn { _args in
+                                                                                    return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.dict(["row": v_rowIdx, "col": v_colIdx])); return .null })()
+                                                                                }).call([CohortRetentionGridView._agMakePointerEvent(_pt, size: refSizes["__el_10"])])
+                                                                            }
+                                                                        case .ended:
+                                                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                                _ = AgVal.null
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                            _ = (AgVal.makeFn { _args in
+                                                                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.dict(["row": v_rowIdx, "col": v_colIdx])); return .null })()
+                                                                            }).call([CohortRetentionGridView._agMakePointerEvent(_v.location, size: refSizes["__el_10"])])
+                                                                        }
+                                                                    }.onEnded { _v in
+                                                                        withAnimation(AgentUI.Motion.snappy) {
+                                                                            _ = _pointerDownActive.remove("__el_10")
+                                                                        }
+                                                                    })
+                                                                    .focusable()
+                                                                    .onKeyPress { _press in
+                                                                        let _ev = CohortRetentionGridView._agMakeKeyEvent(_press)
+                                                                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                return (v_handleCellKeyDown).call([v_e, v_rowIdx, v_colIdx])
+                                                                            }).call([_ev]) }
+                                                                        return .handled
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })())
+                                                            })()
+                                                        }
+                                                        Text(verbatim: (([((v_rowAvg).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("font-mono-num text-right text-[11.5px] transition-colors duration-150"), ((v_rowActive).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                                                    }
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
+                                    }
+                                    return AnyView(_sub)
+                                })()
+                            }
+                            .frame(minWidth: 360, alignment: .leading)
+                            return AnyView(_sub)
+                        })()
+                    }
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_11"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_11"] = _ns } })
+                    .contentShape(Rectangle())
+                    .onContinuousHover { _phase in
+                        switch _phase {
+                        case .active(let _pt):
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = AgVal.null
+                            }
+                        case .ended:
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.null); return .null })()
+                                }).call([CohortRetentionGridView._agMakePointerEvent(.zero, size: refSizes["__el_11"])])
+                            }
+                        }
+                    }
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                            _ = AgVal.null
+                        }
+                    }.onEnded { _v in
+                        withAnimation(AgentUI.Motion.snappy) {
+                            _ = _pointerDownActive.remove("__el_11")
+                            _ = (AgVal.makeFn { _args in
+                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.null); return .null })()
+                            }).call([CohortRetentionGridView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
+                        }
+                    })
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    _AgBlurSwapLabelView(text: (v_readoutTitle).strVal)
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                }
+                                Spacer(minLength: 8)
+                                ({ () -> AnyView in
+                                    if (v_activeCell).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                Text(verbatim: (([((v_activeCell)["passed"]).strVal, "/", ((v_activeCell)["total"]).strVal, " passed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                .font(.system(size: 11, weight: .regular))
+                                                .monospacedDigit()
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                ({ () -> AnyView in
+                                                    if (AgVal.bool(!((v_activeCell)["delta"]).agEq(AgVal.null))).isTruthy {
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                ({ () -> AnyView in
+                                                                    if (AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy {
+                                                                        return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("+" + ((v_activeCell)["delta"]).strVal + "%"))
+                                                                        .font(.system(size: 11, weight: .medium))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
+                                                                    } else {
+                                                                        return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str(((v_activeCell)["delta"]).strVal + "%"))
+                                                                        .font(.system(size: 11, weight: .medium))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
+                                                                    }
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1000)))
+                                                            .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] font-medium"), ((AgVal.bool(((v_activeCell)["delta"]).agGte(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300")) : (AgVal.str("bg-rose-500/10 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300")))])).strVal, cornerRadius: 999))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    }
+                                                    return AnyView(EmptyView())
+                                                })()
+                                            }
+                                            return AnyView(_sub)
+                                        })())
+                                    } else {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                Text(verbatim: ([(v_latestAvg).strVal, (AgVal.str("%")).strVal] as [String]).joined())
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                                .monospacedDigit()
+                                                .contentTransition(.numericText())
+                                                .animation(AgentUI.Motion.snappy, value: (v_latestAvg).doubleVal)
+                                                Text("mean (+10.6pp vs v9)")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .monospacedDigit()
+                                                .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                            }
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                        Group {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    ({ () -> AnyView in
+                                        if (v_activeCell).isTruthy {
+                                            return AnyView(CohortRetentionGridView._agRenderVal((v_activeCell)["note"])
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                        } else {
+                                            return AnyView(CohortRetentionGridView._agRenderVal(AgVal.str("Hover, click, or use arrow keys on any cell to lock crosshairs and inspect suite notes."))
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                        }
+                                    })()
+                                }
+                                .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("mt-0.5 text-[11.5px] leading-[1.45]"), ((v_activeCell).isTruthy ? (AgVal.str("text-[var(--fg-muted)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                                .offset(x: 0, y: CohortRetentionGridView._agKeyframeOffset(AgVal.num(0)))
+                                .opacity(CohortRetentionGridView._agKeyframeScalar(AgVal.num(1)))
+                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                return AnyView(_sub)
+                            })()
+                        }
+                    }
+                    .frame(minHeight: 54)
+                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                    .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
             }
-            .frame(minHeight: 54)
-            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (CohortRetentionGridView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

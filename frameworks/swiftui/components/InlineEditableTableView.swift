@@ -221,320 +221,377 @@ public struct InlineEditableTableView: View {
         let v_tabs: AgVal = _env["tabs"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: InlineEditableTableView._agIcons["Table2"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Inline Editable Table")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        ({ () -> AnyView in
-                            if (v_isModified).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_rows = _agResolveNext(s_rows, InlineEditableTableView.m_INITIAL_ROWS); return .null })()
-                                            _ = ({ () -> AgVal in s_editingId = _agResolveNext(s_editingId, AgVal.null); return .null })()
-                                            return AgVal.null
-                                        }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: InlineEditableTableView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reset")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: InlineEditableTableView._agIcons["Table2"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Inline Editable Table")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                             }
-                            return AnyView(EmptyView())
-                        })()
-                        AnyView(HStack(alignment: .center, spacing: 2) {
-                            ForEach(Array((v_tabs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                                ({ () -> AnyView in
-                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                    let v_tab: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    let v_isActive: AgVal = AgVal.bool((s_filter).agEq((v_tab)["id"]))
-                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, (v_tab)["id"]); return .null })()
-                                            }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 6) {
-                                            ({ () -> AnyView in
-                                                if (v_isActive).isTruthy {
-                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    ({ () -> AnyView in
+                                        if (v_isModified).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        _ = ({ () -> AgVal in s_rows = _agResolveNext(s_rows, InlineEditableTableView.m_INITIAL_ROWS); return .null })()
+                                                        _ = ({ () -> AgVal in s_editingId = _agResolveNext(s_editingId, AgVal.null); return .null })()
+                                                        return AgVal.null
+                                                    }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: InlineEditableTableView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Reset")
                                                 }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                InlineEditableTableView._agRenderVal((v_tab)["label"])
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                             }
-                                            Text(verbatim: ((v_tab)["count"]).strVal)
-                                            .font(.system(size: 10.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: ((v_tab)["count"]).doubleVal)
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                                         }
-                                        .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                        .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                    }
-                                    .buttonStyle(.plain)))
-                                })()
-                            }
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .center, spacing: 10) {
-                        Text("ID")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text("Task")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text("Priority")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text("Status")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text("Spend")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .textCase(.uppercase)
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Group {
-                            ForEach(Array((v_visibleRows).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                                ({ () -> AnyView in
-                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                    let v_row: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                    let v_isEditing: AgVal = AgVal.bool((s_editingId).agEq((v_row)["id"]))
-                                    let v_isDone: AgVal = AgVal.bool(((v_row)["status"]).agEq(AgVal.str("done")))
-                                    let v_pMeta: AgVal = (InlineEditableTableView.m_PRIORITY_META)[(v_row)["priority"]]
-                                    let v_PIcon: AgVal = (v_pMeta)["Icon"]
-                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 10) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            InlineEditableTableView._agRenderVal((v_row)["key"])
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (v_isEditing).isTruthy {
-                                                    return AnyView(TextField((.str("")).strVal, text: Binding<String>(
-                                                    get: { (s_draftTitle).strVal },
-                                                    set: { _nv in
-                                                        _ = (AgVal.makeFn { _args in
-                                                            let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                            return ({ () -> AgVal in s_draftTitle = _agResolveNext(s_draftTitle, ((v_e)["target"])["value"]); return .null })()
-                                                        }).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
-                                                    }
-                                                    ))
-                                                    .textFieldStyle(.plain)
-                                                    .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Enter")))).isTruthy {
-                                                                    _ = (v_commitEdit).call([(v_row)["id"]])
-                                                                }
-                                                                if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Escape")))).isTruthy {
-                                                                    _ = ({ () -> AgVal in s_editingId = _agResolveNext(s_editingId, AgVal.null); return .null })()
-                                                                }
-                                                                return AgVal.null
-                                                            }).call([.dict(["key": .str("Enter"), "preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
-                                                    .font(.system(size: 12.5, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                                } else {
-                                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                return (v_startEdit).call([v_row])
-                                                            }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                        HStack(alignment: .center, spacing: 6) {
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                InlineEditableTableView._agRenderVal((v_row)["title"])
-                                                                .font(.system(size: 12.5, weight: .medium))
-                                                                .lineLimit(1)
-                                                                .truncationMode(.tail)
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("ui-strike-line truncate"), (v_isDone).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0))
-                                                            AgLucideIcon(paths: InlineEditableTableView._agIcons["Pencil"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
-                                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                                    }
-                                                    .buttonStyle(.plain)))
-                                                }
-                                            })()
-                                        })
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            Group {
-                                                Group {
-                                                    AnyView(Button(action: {  }) {
-                                                        HStack(alignment: .center, spacing: 6) {
-                                                            InlineEditableTableView._agRenderDynamicTag(v_PIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_pMeta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                InlineEditableTableView._agRenderVal((v_pMeta)["label"])
-                                                                .font(.system(size: 11.5, weight: .regular))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                        }
-                                                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                                    }
-                                                    .buttonStyle(.plain))
-                                                }
-                                                InlineEditableTableView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("start")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
-                                                        HStack(alignment: .center, spacing: 0) {
-                                                            Text("Set priority")
-                                                            .font(.system(size: 10.5, weight: .medium))
-                                                            .textCase(.uppercase)
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            Spacer(minLength: 0)
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                InlineEditableTableView._agRenderVal((v_row)["key"])
-                                                                .font(.system(size: 10.5, weight: .medium, design: .monospaced))
-                                                                .textCase(.uppercase)
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
-                                                        }
-                                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                            ForEach(Array((InlineEditableTableView.m_PRIORITY_ORDER).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                        return AnyView(EmptyView())
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 2) {
+                                            ForEach(Array((v_tabs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                ({ () -> AnyView in
+                                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                    let v_tab: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                    let v_isActive: AgVal = AgVal.bool((s_filter).agEq((v_tab)["id"]))
+                                                    return AnyView(({ () -> AnyView in
+                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, (v_tab)["id"]); return .null })()
+                                                                }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(alignment: .center, spacing: 6) {
                                                                 ({ () -> AnyView in
-                                                                    let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                                                    let v_level: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                                                    let v_meta: AgVal = (InlineEditableTableView.m_PRIORITY_META)[v_level]
-                                                                    let v_LevelIcon: AgVal = (v_meta)["Icon"]
-                                                                    let v_isSelected: AgVal = AgVal.bool(((v_row)["priority"]).agEq(v_level))
-                                                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                                return (v_setPriority).call([(v_row)["id"], v_level])
-                                                                            }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                                        HStack(alignment: .center, spacing: 0) {
-                                                                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                                                                InlineEditableTableView._agRenderDynamicTag(v_LevelIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_meta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
-                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                                    VStack(alignment: .leading, spacing: 0) {
-                                                                                        InlineEditableTableView._agRenderVal((v_meta)["label"])
-                                                                                        .font(.system(size: 12, weight: .medium))
+                                                                    if (v_isActive).isTruthy {
+                                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                                    }
+                                                                    return AnyView(EmptyView())
+                                                                })()
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    InlineEditableTableView._agRenderVal((v_tab)["label"])
+                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                Text(verbatim: ((v_tab)["count"]).strVal)
+                                                                .font(.system(size: 10.5, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                .monospacedDigit()
+                                                                .contentTransition(.numericText())
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_tab)["count"]).doubleVal)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                            .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                        }
+                                                        .buttonStyle(.plain)
+                                                        return AnyView(_sub)
+                                                    })())
+                                                })()
+                                            }
+                                        }
+                                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .center, spacing: 10) {
+                                    Text("ID")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    Text("Task")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    Text("Priority")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    Text("Status")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    Text("Spend")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Group {
+                                        ForEach(Array((v_visibleRows).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                            ({ () -> AnyView in
+                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                let v_row: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                let v_isEditing: AgVal = AgVal.bool((s_editingId).agEq((v_row)["id"]))
+                                                let v_isDone: AgVal = AgVal.bool(((v_row)["status"]).agEq(AgVal.str("done")))
+                                                let v_pMeta: AgVal = (InlineEditableTableView.m_PRIORITY_META)[(v_row)["priority"]]
+                                                let v_PIcon: AgVal = (v_pMeta)["Icon"]
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 10) {
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            InlineEditableTableView._agRenderVal((v_row)["key"])
+                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    if (v_isEditing).isTruthy {
+                                                                        return AnyView(TextField((.str("")).strVal, text: Binding<String>(
+                                                                        get: { (s_draftTitle).strVal },
+                                                                        set: { _nv in
+                                                                            _ = (AgVal.makeFn { _args in
+                                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                return ({ () -> AgVal in s_draftTitle = _agResolveNext(s_draftTitle, ((v_e)["target"])["value"]); return .null })()
+                                                                            }).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
+                                                                        }
+                                                                        ))
+                                                                        .textFieldStyle(.plain)
+                                                                        .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                    let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                    if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Enter")))).isTruthy {
+                                                                                        _ = (v_commitEdit).call([(v_row)["id"]])
+                                                                                    }
+                                                                                    if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Escape")))).isTruthy {
+                                                                                        _ = ({ () -> AgVal in s_editingId = _agResolveNext(s_editingId, AgVal.null); return .null })()
+                                                                                    }
+                                                                                    return AgVal.null
+                                                                                }).call([.dict(["key": .str("Enter"), "preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                                                                        .font(.system(size: 12.5, weight: .medium))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                                    } else {
+                                                                        return AnyView(({ () -> AnyView in
+                                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                        return (v_startEdit).call([v_row])
+                                                                                    }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                HStack(alignment: .center, spacing: 6) {
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        InlineEditableTableView._agRenderVal((v_row)["title"])
+                                                                                        .font(.system(size: 12.5, weight: .medium))
+                                                                                        .lineLimit(1)
+                                                                                        .truncationMode(.tail)
                                                                                         .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                                                     }
-                                                                                    VStack(alignment: .leading, spacing: 0) {
-                                                                                        InlineEditableTableView._agRenderVal((v_meta)["hint"])
-                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                    .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("ui-strike-line truncate"), (v_isDone).agAnd(AgVal.str("text-[var(--fg-muted)]"))])).strVal, cornerRadius: 0))
+                                                                                    AgLucideIcon(paths: InlineEditableTableView._agIcons["Pencil"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
+                                                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                                            }
+                                                                            .buttonStyle(.plain)
+                                                                            return AnyView(_sub)
+                                                                        })())
+                                                                    }
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                Group {
+                                                                    Group {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = Button(action: {  }) {
+                                                                                HStack(alignment: .center, spacing: 6) {
+                                                                                    InlineEditableTableView._agRenderDynamicTag(v_PIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_pMeta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        InlineEditableTableView._agRenderVal((v_pMeta)["label"])
+                                                                                        .font(.system(size: 11.5, weight: .regular))
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    }
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                                                            }
+                                                                            .buttonStyle(.plain)
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    InlineEditableTableView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("start")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
+                                                                            ({ () -> AnyView in
+                                                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                                    Text("Set priority")
+                                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                                    .textCase(.uppercase)
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    Spacer(minLength: 0)
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        InlineEditableTableView._agRenderVal((v_row)["key"])
+                                                                                        .font(.system(size: 10.5, weight: .medium, design: .monospaced))
+                                                                                        .textCase(.uppercase)
                                                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                                     }
                                                                                 }
-                                                                            })
-                                                                            Spacer(minLength: 0)
-                                                                            ({ () -> AnyView in
-                                                                                if (v_isSelected).isTruthy {
-                                                                                    return AnyView(AgLucideIcon(paths: InlineEditableTableView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fg))
-                                                                                }
-                                                                                return AnyView(EmptyView())
+                                                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                                                                return AnyView(_sub)
                                                                             })()
-                                                                        }
-                                                                        .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
-                                                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                                                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
-                                                                        .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("flex w-full cursor-pointer items-center justify-between rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150"), ((v_isSelected).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 7))
-                                                                    }
-                                                                    .buttonStyle(.plain)))
-                                                                })()
+                                                                            ({ () -> AnyView in
+                                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                    ForEach(Array((InlineEditableTableView.m_PRIORITY_ORDER).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                                                                        ({ () -> AnyView in
+                                                                                            let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                                                                            let v_level: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                                                                            let v_meta: AgVal = (InlineEditableTableView.m_PRIORITY_META)[v_level]
+                                                                                            let v_LevelIcon: AgVal = (v_meta)["Icon"]
+                                                                                            let v_isSelected: AgVal = AgVal.bool(((v_row)["priority"]).agEq(v_level))
+                                                                                            return AnyView(({ () -> AnyView in
+                                                                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                            return (v_setPriority).call([(v_row)["id"], v_level])
+                                                                                                        }).call([InlineEditableTableView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                                    HStack(alignment: .center, spacing: 0) {
+                                                                                                        ({ () -> AnyView in
+                                                                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                                                InlineEditableTableView._agRenderDynamicTag(v_LevelIcon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), InlineEditableTableView._agCn([AgVal.str("h-3.5 w-3.5 shrink-0"), (v_meta)["color"]]))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
+                                                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                                    VStack(alignment: .leading, spacing: 0) {
+                                                                                                                        InlineEditableTableView._agRenderVal((v_meta)["label"])
+                                                                                                                        .font(.system(size: 12, weight: .medium))
+                                                                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                                                    }
+                                                                                                                    VStack(alignment: .leading, spacing: 0) {
+                                                                                                                        InlineEditableTableView._agRenderVal((v_meta)["hint"])
+                                                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                            return AnyView(_sub)
+                                                                                                        })()
+                                                                                                        Spacer(minLength: 0)
+                                                                                                        ({ () -> AnyView in
+                                                                                                            if (v_isSelected).isTruthy {
+                                                                                                                return AnyView(AgLucideIcon(paths: InlineEditableTableView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fg))
+                                                                                                            }
+                                                                                                            return AnyView(EmptyView())
+                                                                                                        })()
+                                                                                                    }
+                                                                                                    .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
+                                                                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                                                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
+                                                                                                    .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("flex w-full cursor-pointer items-center justify-between rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150"), ((v_isSelected).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 7))
+                                                                                                }
+                                                                                                .buttonStyle(.plain)
+                                                                                                return AnyView(_sub)
+                                                                                            })())
+                                                                                        })()
+                                                                                    }
+                                                                                }
+                                                                                return AnyView(_sub)
+                                                                            })()
+                                                                        }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
+                                                                }
                                                             }
-                                                        })
-                                                    }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: InlineEditableTableView._agIcons)
-                                            }
-                                        })
-                                        HStack(alignment: .center, spacing: 0) {
-                                            Group {
-                                                _AgStatusPillView(status: ((v_row)["status"]).strVal, interactive: (AgVal.bool(true)).isTruthy) {
-                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return (v_cycleStatus).call([(v_row)["id"]])
-                                                        }).call([.dict([:])]) }
-                                                }
-                                            }
-                                            .help((AgVal.str("Click to cycle status")).strVal)
-                                        }
-                                        VStack(alignment: .trailing, spacing: 0) {
-                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: .num(2)))
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: ((v_row)["cost"]).doubleVal)
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            Group {
+                                                                _AgStatusPillView(status: ((v_row)["status"]).strVal, interactive: (AgVal.bool(true)).isTruthy) {
+                                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                            return (v_cycleStatus).call([(v_row)["id"]])
+                                                                        }).call([.dict([:])]) }
+                                                                }
+                                                            }
+                                                            .help((AgVal.str("Click to cycle status")).strVal)
+                                                        }
+                                                        VStack(alignment: .trailing, spacing: 0) {
+                                                            Text(InlineEditableTableView._agFormatCurrency((v_row)["cost"], decimals: .num(2)))
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            .monospacedDigit()
+                                                            .contentTransition(.numericText())
+                                                            .animation(AgentUI.Motion.snappy, value: ((v_row)["cost"]).doubleVal)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                                    .offset(x: 0, y: InlineEditableTableView._agKeyframeOffset(AgVal.num(0)))
+                                                    .opacity(InlineEditableTableView._agKeyframeScalar(AgVal.num(1)))
+                                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                                    .offset(x: 0, y: InlineEditableTableView._agKeyframeOffset(AgVal.num(0)))
-                                    .opacity(InlineEditableTableView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                })()
+                                    ({ () -> AnyView in
+                                        if (AgVal.bool(((v_visibleRows)["length"]).agEq(AgVal.num(0)))).isTruthy {
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = VStack(alignment: .center, spacing: 0) {
+                                                    Text("No tasks match the")
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    InlineEditableTableView._agRenderVal(AgVal.str(" "))
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        InlineEditableTableView._agRenderVal(s_filter)
+                                                        .font(.system(size: 12, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    }
+                                                    Text("filter.")
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
+                                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
+                                                return AnyView(_sub)
+                                            })())
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                }
+                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            Text("Click any title to edit inline · Click status to cycle")
+                            .font(.system(size: 11, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            Spacer(minLength: 8)
+                            HStack(alignment: .center, spacing: 6) {
+                                Text("Visible spend")
+                                .font(.system(size: 11, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: .num(2)))
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                .monospacedDigit()
+                                .contentTransition(.numericText())
+                                .animation(AgentUI.Motion.snappy, value: (v_visibleSpend).doubleVal)
                             }
                         }
-                        ({ () -> AnyView in
-                            if (AgVal.bool(((v_visibleRows)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
-                                    Text("No tasks match the")
-                                    .font(.system(size: 12, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    InlineEditableTableView._agRenderVal(AgVal.str(" "))
-                                    .font(.system(size: 12, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        InlineEditableTableView._agRenderVal(s_filter)
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    }
-                                    Text("filter.")
-                                    .font(.system(size: 12, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                }
-                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface)))
+                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    Text("Click any title to edit inline · Click status to cycle")
-                    .font(.system(size: 11, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    Spacer(minLength: 8)
-                    HStack(alignment: .center, spacing: 6) {
-                        Text("Visible spend")
-                        .font(.system(size: 11, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Text(InlineEditableTableView._agFormatCurrency(v_visibleSpend, decimals: .num(2)))
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: (v_visibleSpend).doubleVal)
-                    }
-                }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (InlineEditableTableView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

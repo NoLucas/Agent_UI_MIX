@@ -267,357 +267,374 @@ public struct AmbientCommandRailView: View {
         let v_handleResetDemo: AgVal = _env["handleResetDemo"] ?? .null
         let v_isMutated: AgVal = _env["isMutated"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: AmbientCommandRailView._agIcons["Layers"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                    Text("Agent Runs & Ambient Rail")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(verbatim: ((s_runs)["length"]).strVal)
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((s_runs)["length"]).doubleVal)
-                        Text("active")
-                        .font(.system(size: 10.5, weight: .regular))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                })
-                Spacer(minLength: 8)
-                AnyView(HStack(alignment: .center, spacing: 6) {
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_toggleAll).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
                         ({ () -> AnyView in
-                            if (v_allSelected).isTruthy {
-                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Clear all")))
-                            } else {
-                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Select all")))
-                            }
-                        })()
-                    }
-                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                    .disabled((AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy)
-                    ({ () -> AnyView in
-                        if (v_isMutated).isTruthy {
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(spacing: 5) {
-                                    AgLucideIcon(paths: AmbientCommandRailView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                    Text("Reset")
-                                }
-                            }
-                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                })
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-            ({ () -> AnyView in
-                if (AgVal.bool((s_undoState).isTruthy)).isTruthy {
-                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                        AnyView(HStack(alignment: .center, spacing: 8) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                AmbientCommandRailView._agRenderVal(((s_undoState)["message"]).agCoal(s_lastUndoMsg))
-                                .font(.system(size: 12, weight: .regular))
-                                .lineLimit(1)
-                                .truncationMode(.tail)
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            }
-                            Spacer(minLength: 8)
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUndo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: AmbientCommandRailView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Undo")
-                                        .font(.system(size: 12, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        HStack(spacing: 2) {
-                                            Text("Z")
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                        .agentMonoCode(size: 10, weight: .medium)
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        .padding(.horizontal, 5)
-                                        .frame(minWidth: 20, minHeight: 18)
-                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                        .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 0))
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_undoState = _agResolveNext(s_undoState, AgVal.null); return .null })()
-                                        }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        AgLucideIcon(paths: AmbientCommandRailView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .frame(width: 20)
-                                    .frame(height: 20)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            .fixedSize(horizontal: true, vertical: false))
-                        }
-                        .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                    }
-                    .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top))))
-                }
-                return AnyView(EmptyView())
-            })()
-            Group {
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Group {
-                            ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["Layers"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Agent Runs & Ambient Rail")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                                 ({ () -> AnyView in
-                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                    let v_run: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                    let v_checked: AgVal = (v_selectedSet).agInvoke("has", [(v_run)["id"]])
-                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
-                                        AnyView(HStack(alignment: .center, spacing: 10) {
-                                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                                ({ () -> AnyView in
-                                                    if (v_checked).isTruthy {
-                                                        return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                        .frame(width: 10)
-                                                        .frame(height: 10))
-                                                    }
-                                                    return AnyView(EmptyView())
-                                                })()
-                                            }
-                                            .frame(width: 16)
-                                            .frame(height: 16)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150"), ((v_checked).isTruthy ? (AgVal.str("bg-zinc-900 text-white shadow-none dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] shadow-[0_0_0_1px_var(--hairline-strong)] group-hover:shadow-[0_0_0_1px_rgba(113,113,122,0.5)]")))])).strVal, cornerRadius: 5)))
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        AmbientCommandRailView._agRenderVal((v_run)["name"])
-                                                        .font(.system(size: 12, weight: .medium, design: .monospaced))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    }
-                                                    _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: AmbientCommandRailView._agIcons)
-                                                    ForEach(Array(((v_run)["tags"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                                                        ({ () -> AnyView in
-                                                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                                            let v_tag: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                            return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                AmbientCommandRailView._agRenderVal(v_tag)
-                                                                .font(.system(size: 10, weight: .medium))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                            .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium"), ((AgVal.bool((v_tag).agEq(AgVal.str("priority")))).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))))
-                                                        })()
-                                                    }
-                                                })
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    AmbientCommandRailView._agRenderVal((v_run)["task"])
-                                                    .font(.system(size: 11.5, weight: .regular))
-                                                    .lineLimit(1)
-                                                    .truncationMode(.tail)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            })
-                                        })
-                                        Spacer(minLength: 12)
-                                        AnyView(HStack(alignment: .center, spacing: 10) {
-                                            _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
-                                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                                            }
-                                            VStack(alignment: .trailing, spacing: 0) {
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    AmbientCommandRailView._agRenderVal(AmbientCommandRailView._agFormatDuration((v_run)["durationSec"]))
-                                                    .font(.system(size: 11, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    AmbientCommandRailView._agRenderVal(AmbientCommandRailView._agDefaultFormatCost((v_run)["cost"]))
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                            }
-                                        }
-                                        .fixedSize(horizontal: true, vertical: false))
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("group flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 transition-colors duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35"), ((v_checked).isTruthy ? (AgVal.str("bg-sky-500/[0.06] dark:bg-sky-400/[0.08]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))
-                                    .offset(x: 0, y: AmbientCommandRailView._agKeyframeOffset(AgVal.num(0)))
-                                    .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                return (v_toggleRow).call([(v_run)["id"], v_idx, (v_e)["shiftKey"]])
-                                            }).call([AmbientCommandRailView._agMakePointerEvent(_tapPt, size: refSizes["__el_7"])]) } }
-                                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
-                                    .focusable()
-                                    .onKeyPress { _press in
-                                        let _ev = AmbientCommandRailView._agMakeKeyEvent(_press)
-                                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                if ((AgVal.bool(((v_e)["key"]).agEq(AgVal.str(" ")))).agOr(AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Enter"))))).isTruthy {
-                                                    _ = (v_e).agInvoke("preventDefault", [])
-                                                    _ = (v_toggleRow).call([(v_run)["id"], v_idx, (v_e)["shiftKey"]])
-                                                }
-                                                return AgVal.null
-                                            }).call([_ev]) }
-                                        return .handled
-                                    }))
-                                })()
-                            }
-                        }
-                        ({ () -> AnyView in
-                            if (AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
-                                    Text("All agent runs archived")
-                                    .font(.system(size: 12.5, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                    Text("Use Undo above or restore the sample queue.")
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(spacing: 5) {
-                                            AgLucideIcon(paths: AmbientCommandRailView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                            Text("Restore runs")
-                                        }
-                                    }
-                                    .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                }
-                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    })
-                }
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
-            }
-            AnyView(HStack(alignment: .center, spacing: 0) {
-                Group {
-                    ({ () -> AnyView in
-                        if (AgVal.bool((v_selectedCount).agGt(AgVal.num(0)))).isTruthy {
-                            return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
-                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        Text(verbatim: (v_selectedCount).strVal)
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        Text(verbatim: ((s_runs)["length"]).strVal)
+                                        .font(.system(size: 10.5, weight: .regular))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         .monospacedDigit()
                                         .contentTransition(.numericText())
-                                        .animation(AgentUI.Motion.snappy, value: (v_selectedCount).doubleVal)
-                                    }
-                                    Text("selected")
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_selectedIds = _agResolveNext(s_selectedIds, AgVal.arr([])); return .null })()
-                                            }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            AgLucideIcon(paths: AmbientCommandRailView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .frame(width: 20)
-                                        .frame(height: 20)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                                .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4)))
-                                Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
-                                .frame(width: 1)
-                                .frame(height: 16)
-                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                                .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handlePauseOrResume).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        ({ () -> AnyView in
-                                            if (v_allSelectedStopped).isTruthy {
-                                                return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
-                                            } else {
-                                                return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
-                                            }
-                                        })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            ({ () -> AnyView in
-                                                if (v_allSelectedStopped).isTruthy {
-                                                    return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Resume"))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg))
-                                                } else {
-                                                    return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Pause"))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg))
-                                                }
-                                            })()
-                                        }
-                                        HStack(spacing: 2) {
-                                            Text("P")
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                        .agentMonoCode(size: 10, weight: .medium)
+                                        .animation(AgentUI.Motion.snappy, value: ((s_runs)["length"]).doubleVal)
+                                        Text("active")
+                                        .font(.system(size: 10.5, weight: .regular))
+                                        .monospacedDigit()
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        .padding(.horizontal, 5)
-                                        .frame(minWidth: 20, minHeight: 18)
-                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                     }
+                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                    return AnyView(_sub)
+                                })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_toggleAll).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                    ({ () -> AnyView in
+                                        if (v_allSelected).isTruthy {
+                                            return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Clear all")))
+                                        } else {
+                                            return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Select all")))
+                                        }
+                                    })()
                                 }
                                 .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                Group {
-                                    Group {
-                                        Button(action: {  }) {
+                                .disabled((AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy)
+                                ({ () -> AnyView in
+                                    if (v_isMutated).isTruthy {
+                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                             HStack(spacing: 5) {
-                                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["Tag"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
-                                                Text("Tag")
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                                HStack(spacing: 2) {
-                                                    Text("T")
-                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                }
-                                                .agentMonoCode(size: 10, weight: .medium)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                .padding(.horizontal, 5)
-                                                .frame(minWidth: 20, minHeight: 18)
-                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Reset")
                                             }
                                         }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
                                     }
-                                    AmbientCommandRailView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("center")), .pair(.str("side"), AgVal.str("top")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(HStack(alignment: .center, spacing: 0) {
-                                                    Text(verbatim: ((["Toggle tag on ", (v_selectedCount).strVal, " ", (((AgVal.bool((v_selectedCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("run")) : (AgVal.str("runs")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                    .font(.system(size: 11, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    Spacer(minLength: 0)
+                                    return AnyView(EmptyView())
+                                })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                    }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    if (AgVal.bool((s_undoState).isTruthy)).isTruthy {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        AmbientCommandRailView._agRenderVal(((s_undoState)["message"]).agCoal(s_lastUndoMsg))
+                                        .font(.system(size: 12, weight: .regular))
+                                        .lineLimit(1)
+                                        .truncationMode(.tail)
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    }
+                                    Spacer(minLength: 8)
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUndo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: AmbientCommandRailView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Undo")
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                     HStack(spacing: 2) {
-                                                        Text("T")
-                                                        .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        Text("Z")
+                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    }
+                                                    .agentMonoCode(size: 10, weight: .medium)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .padding(.horizontal, 5)
+                                                    .frame(minWidth: 20, minHeight: 18)
+                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 0))
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_undoState = _agResolveNext(s_undoState, AgVal.null); return .null })()
+                                                    }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(alignment: .center, spacing: 0) {
+                                                    AgLucideIcon(paths: AmbientCommandRailView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                }
+                                                .frame(width: 20)
+                                                .frame(height: 20)
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
+                                        .fixedSize(horizontal: true, vertical: false)
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .clipped()
+                        .transition(.opacity.combined(with: .move(edge: .top))))
+                    }
+                    return AnyView(EmptyView())
+                })()
+                Group {
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Group {
+                                        ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                            ({ () -> AnyView in
+                                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                let v_run: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                                let v_checked: AgVal = (v_selectedSet).agInvoke("has", [(v_run)["id"]])
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                        ({ () -> AnyView in
+                                                                            if (v_checked).isTruthy {
+                                                                                return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                .frame(width: 10)
+                                                                                .frame(height: 10))
+                                                                            }
+                                                                            return AnyView(EmptyView())
+                                                                        })()
+                                                                    }
+                                                                    .frame(width: 16)
+                                                                    .frame(height: 16)
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                    .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,box-shadow] duration-150"), ((v_checked).isTruthy ? (AgVal.str("bg-zinc-900 text-white shadow-none dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] shadow-[0_0_0_1px_var(--hairline-strong)] group-hover:shadow-[0_0_0_1px_rgba(113,113,122,0.5)]")))])).strVal, cornerRadius: 5))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                    AmbientCommandRailView._agRenderVal((v_run)["name"])
+                                                                                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                                                                                    .lineLimit(1)
+                                                                                    .truncationMode(.tail)
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                }
+                                                                                _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: AmbientCommandRailView._agIcons)
+                                                                                ForEach(Array(((v_run)["tags"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                                                    ({ () -> AnyView in
+                                                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                                                        let v_tag: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                                                        return AnyView(({ () -> AnyView in
+                                                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                AmbientCommandRailView._agRenderVal(v_tag)
+                                                                                                .font(.system(size: 10, weight: .medium))
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                            }
+                                                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                                                            .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium"), ((AgVal.bool((v_tag).agEq(AgVal.str("priority")))).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
+                                                                                            return AnyView(_sub)
+                                                                                        })())
+                                                                                    })()
+                                                                                }
+                                                                            }
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            AmbientCommandRailView._agRenderVal((v_run)["task"])
+                                                                            .font(.system(size: 11.5, weight: .regular))
+                                                                            .lineLimit(1)
+                                                                            .truncationMode(.tail)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 12)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                }
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .trailing, spacing: 0) {
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            AmbientCommandRailView._agRenderVal(AmbientCommandRailView._agFormatDuration((v_run)["durationSec"]))
+                                                                            .font(.system(size: 11, weight: .regular))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            AmbientCommandRailView._agRenderVal(AmbientCommandRailView._agDefaultFormatCost((v_run)["cost"]))
+                                                                            .font(.system(size: 10.5, weight: .regular))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                                    .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("group flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 transition-colors duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35"), ((v_checked).isTruthy ? (AgVal.str("bg-sky-500/[0.06] dark:bg-sky-400/[0.08]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))
+                                                    .offset(x: 0, y: AmbientCommandRailView._agKeyframeOffset(AgVal.num(0)))
+                                                    .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
+                                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    .contentShape(Rectangle())
+                                                    .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                return (v_toggleRow).call([(v_run)["id"], v_idx, (v_e)["shiftKey"]])
+                                                            }).call([AmbientCommandRailView._agMakePointerEvent(_tapPt, size: refSizes["__el_7"])]) } }
+                                                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
+                                                    .focusable()
+                                                    .onKeyPress { _press in
+                                                        let _ev = AmbientCommandRailView._agMakeKeyEvent(_press)
+                                                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                if ((AgVal.bool(((v_e)["key"]).agEq(AgVal.str(" ")))).agOr(AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Enter"))))).isTruthy {
+                                                                    _ = (v_e).agInvoke("preventDefault", [])
+                                                                    _ = (v_toggleRow).call([(v_run)["id"], v_idx, (v_e)["shiftKey"]])
+                                                                }
+                                                                return AgVal.null
+                                                            }).call([_ev]) }
+                                                        return .handled
+                                                    }
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
+                                    }
+                                    ({ () -> AnyView in
+                                        if (AgVal.bool(((s_runs)["length"]).agEq(AgVal.num(0)))).isTruthy {
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = VStack(alignment: .center, spacing: 0) {
+                                                    Text("All agent runs archived")
+                                                    .font(.system(size: 12.5, weight: .medium))
+                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    Text("Use Undo above or restore the sample queue.")
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResetDemo).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(spacing: 5) {
+                                                            AgLucideIcon(paths: AmbientCommandRailView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                            Text("Restore runs")
+                                                        }
+                                                    }
+                                                    .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                }
+                                                .padding(EdgeInsets(top: 32, leading: 16, bottom: 32, trailing: 16))
+                                                return AnyView(_sub)
+                                            })())
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        return AnyView(_sub)
+                    })()
+                }
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 0) {
+                        Group {
+                            ({ () -> AnyView in
+                                if (AgVal.bool((v_selectedCount).agGt(AgVal.num(0)))).isTruthy {
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 4) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        Text(verbatim: (v_selectedCount).strVal)
+                                                        .font(.system(size: 12, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        .monospacedDigit()
+                                                        .contentTransition(.numericText())
+                                                        .animation(AgentUI.Motion.snappy, value: (v_selectedCount).doubleVal)
+                                                    }
+                                                    Text("selected")
+                                                    .font(.system(size: 12, weight: .medium))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    ({ () -> AnyView in
+                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return ({ () -> AgVal in s_selectedIds = _agResolveNext(s_selectedIds, AgVal.arr([])); return .null })()
+                                                                }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(alignment: .center, spacing: 0) {
+                                                                AgLucideIcon(paths: AmbientCommandRailView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            .frame(width: 20)
+                                                            .frame(height: 20)
+                                                        }
+                                                        .buttonStyle(.plain)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4))
+                                                return AnyView(_sub)
+                                            })()
+                                            Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
+                                            .frame(width: 1)
+                                            .frame(height: 16)
+                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
+                                            .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handlePauseOrResume).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    ({ () -> AnyView in
+                                                        if (v_allSelectedStopped).isTruthy {
+                                                            return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
+                                                        } else {
+                                                            return AnyView(AgLucideIcon(paths: AmbientCommandRailView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fg))
+                                                        }
+                                                    })()
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        ({ () -> AnyView in
+                                                            if (v_allSelectedStopped).isTruthy {
+                                                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Resume"))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg))
+                                                            } else {
+                                                                return AnyView(AmbientCommandRailView._agRenderVal(AgVal.str("Pause"))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg))
+                                                            }
+                                                        })()
+                                                    }
+                                                    HStack(spacing: 2) {
+                                                        Text("P")
+                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
                                                     }
                                                     .agentMonoCode(size: 10, weight: .medium)
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
@@ -626,93 +643,157 @@ public struct AmbientCommandRailView: View {
                                                     .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                                     .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                 }
-                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
-                                                AnyView(VStack(alignment: .leading, spacing: 4) {
-                                                    ForEach(Array((AmbientCommandRailView.m_AVAILABLE_TAGS).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
-                                                        ({ () -> AnyView in
-                                                            let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
-                                                            let v_tag: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
-                                                            let v_applied: AgVal = (v_selectedRuns).agInvoke("every", [AgVal.makeFn { _args in
-                                                                let v_r: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                return ((v_r)["tags"]).agInvoke("includes", [v_tag])
-                                                            }])
-                                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                        return (v_handleApplyTag).call([v_tag])
-                                                                    }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                                HStack(alignment: .center, spacing: 0) {
-                                                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                                                        Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
-                                                                        .frame(width: 6)
-                                                                        .frame(height: 6)
-                                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                                                        .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), ((AgVal.bool((v_tag).agEq(AgVal.str("priority")))).isTruthy ? (AgVal.str("bg-amber-500")) : (((AgVal.bool((v_tag).agEq(AgVal.str("audited")))).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500")))))])).strVal, cornerRadius: 999))
-                                                                        AmbientCommandRailView._agRenderVal(v_tag)
-                                                                        .font(.system(size: 12, weight: .regular))
-                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                                    })
-                                                                    Spacer(minLength: 0)
-                                                                    ({ () -> AnyView in
-                                                                        if (v_applied).isTruthy {
-                                                                            return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                                            .frame(width: 12)
-                                                                            .frame(height: 12))
-                                                                        }
-                                                                        return AnyView(EmptyView())
-                                                                    })()
-                                                                }
-                                                                .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
-                                                                .frame(maxWidth: .infinity, alignment: .leading)
-                                                            }
-                                                            .buttonStyle(.plain)))
-                                                        })()
-                                                    }
-                                                })
                                             }
-                                            .frame(maxWidth: .infinity, alignment: .leading))
-                                        }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: AmbientCommandRailView._agIcons)
-                                }
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleArchive).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: AmbientCommandRailView._agIcons["Archive"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
-                                        Text("Archive")
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        HStack(spacing: 2) {
-                                            Text("E")
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                            Group {
+                                                Group {
+                                                    Button(action: {  }) {
+                                                        HStack(spacing: 5) {
+                                                            AgLucideIcon(paths: AmbientCommandRailView._agIcons["Tag"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
+                                                            Text("Tag")
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            HStack(spacing: 2) {
+                                                                Text("T")
+                                                                .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                            .agentMonoCode(size: 10, weight: .medium)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .padding(.horizontal, 5)
+                                                            .frame(minWidth: 20, minHeight: 18)
+                                                            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                            .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                        }
+                                                    }
+                                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                }
+                                                AmbientCommandRailView._agRenderDynamicTag(AgVal.null, props: AgVal.buildDict([.pair(.str("align"), AgVal.str("center")), .pair(.str("side"), AgVal.str("top")), .pair(.str("children"), AgVal.makeView { AnyView(Group {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                        Text(verbatim: ((["Toggle tag on ", (v_selectedCount).strVal, " ", (((AgVal.bool((v_selectedCount).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("run")) : (AgVal.str("runs")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 11, weight: .medium))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        Spacer(minLength: 0)
+                                                                        HStack(spacing: 2) {
+                                                                            Text("T")
+                                                                            .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        .agentMonoCode(size: 10, weight: .medium)
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        .padding(.horizontal, 5)
+                                                                        .frame(minWidth: 20, minHeight: 18)
+                                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 4) {
+                                                                        ForEach(Array((AmbientCommandRailView.m_AVAILABLE_TAGS).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
+                                                                            ({ () -> AnyView in
+                                                                                let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
+                                                                                let v_tag: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
+                                                                                let v_applied: AgVal = (v_selectedRuns).agInvoke("every", [AgVal.makeFn { _args in
+                                                                                    let v_r: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                    return ((v_r)["tags"]).agInvoke("includes", [v_tag])
+                                                                                }])
+                                                                                return AnyView(({ () -> AnyView in
+                                                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                return (v_handleApplyTag).call([v_tag])
+                                                                                            }).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                                            ({ () -> AnyView in
+                                                                                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                                    Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
+                                                                                                    .frame(width: 6)
+                                                                                                    .frame(height: 6)
+                                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                                                                                    .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), ((AgVal.bool((v_tag).agEq(AgVal.str("priority")))).isTruthy ? (AgVal.str("bg-amber-500")) : (((AgVal.bool((v_tag).agEq(AgVal.str("audited")))).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500")))))])).strVal, cornerRadius: 999))
+                                                                                                    AmbientCommandRailView._agRenderVal(v_tag)
+                                                                                                    .font(.system(size: 12, weight: .regular))
+                                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                                }
+                                                                                                return AnyView(_sub)
+                                                                                            })()
+                                                                                            Spacer(minLength: 0)
+                                                                                            ({ () -> AnyView in
+                                                                                                if (v_applied).isTruthy {
+                                                                                                    return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                                    .frame(width: 12)
+                                                                                                    .frame(height: 12))
+                                                                                                }
+                                                                                                return AnyView(EmptyView())
+                                                                                            })()
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
+                                                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                                                    }
+                                                                                    .buttonStyle(.plain)
+                                                                                    return AnyView(_sub)
+                                                                                })())
+                                                                            })()
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }) })]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: AmbientCommandRailView._agIcons)
+                                            }
+                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleArchive).call([AmbientCommandRailView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: AmbientCommandRailView._agIcons["Archive"] ?? [], size: 12, color: AgentUI.ColorToken.fg)
+                                                    Text("Archive")
+                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    HStack(spacing: 2) {
+                                                        Text("E")
+                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                    .agentMonoCode(size: 10, weight: .medium)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .padding(.horizontal, 5)
+                                                    .frame(minWidth: 20, minHeight: 18)
+                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                                         }
-                                        .agentMonoCode(size: 10, weight: .medium)
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        .padding(.horizontal, 5)
-                                        .frame(minWidth: 20, minHeight: 18)
-                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    }
+                                        .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
+                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                        .scaleEffect(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
+                                        .offset(x: 0, y: AmbientCommandRailView._agKeyframeOffset(AgVal.num(0)))
+                                        .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
+                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                        return AnyView(_sub)
+                                    })())
+                                } else {
+                                    return AnyView(Text("Select one or more runs (Shift+click for range) to lift the contextual command rail.")
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                            }
-                            .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
-                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
-                            .scaleEffect(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                            .offset(x: 0, y: AmbientCommandRailView._agKeyframeOffset(AgVal.num(0)))
-                            .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                        } else {
-                            return AnyView(Text("Select one or more runs (Shift+click for range) to lift the contextual command rail.")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .opacity(AmbientCommandRailView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                            })()
                         }
-                    })()
-                }
+                    }
+                    .frame(minHeight: 44)
+                    .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
             }
-            .frame(minHeight: 44)
-            .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 24, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("surface-frame relative flex flex-col p-5 pb-6 outline-none"), v_clsName])).strVal, cornerRadius: 0))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } }))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 24, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (AmbientCommandRailView._agCn([AgVal.str("surface-frame relative flex flex-col p-5 pb-6 outline-none"), v_clsName])).strVal, cornerRadius: 0))
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["containerRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["containerRef"] = _ns } })
+            return AnyView(_sub)
+        })()
         )
     }
 

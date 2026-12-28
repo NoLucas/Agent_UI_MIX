@@ -113,185 +113,224 @@ public struct AgentCheckpointsView: View {
         let v_undoRestore: AgVal = _env["undoRestore"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentCheckpointsView._agIcons["History"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                        Text("Agent Checkpoints")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text(verbatim: ((["· HEAD at ", (((AgentCheckpointsView.m_CHECKPOINTS)[s_activeHeadIdx])["tag"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                        .font(.system(size: 11, weight: .regular, design: .monospaced))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Spacer(minLength: 8)
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
                     ({ () -> AnyView in
-                        if (AgVal.bool(!(s_previousHeadIdx).agEq(AgVal.null))).isTruthy {
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_undoRestore).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(spacing: 5) {
-                                    AgLucideIcon(paths: AgentCheckpointsView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                    Text("Undo restore")
-                                }
-                            }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(ZStack(alignment: .topLeading) {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), alignment: .leading, spacing: 8) {
-                        ForEach(Array((AgentCheckpointsView.m_CHECKPOINTS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_cp: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIdx))
-                                let v_isHead: AgVal = AgVal.bool((v_idx).agEq(s_activeHeadIdx))
-                                let v_isFuture: AgVal = AgVal.bool((v_idx).agGt(s_activeHeadIdx))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return (v_selectCheckpoint).call([v_idx])
-                                        }).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    VStack(alignment: .center, spacing: 0) {
-                                        AnyView(HStack(alignment: .center, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (v_isSelected).isTruthy {
-                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))
-                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
-                                            .frame(width: 10)
-                                            .frame(height: 10)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000)))
-                                            .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("relative h-2.5 w-2.5 rounded-full transition-colors duration-300"), ((v_isHead).isTruthy ? (AgVal.str("bg-sky-500")) : (((v_isSelected).isTruthy ? (AgVal.str("bg-zinc-900 dark:bg-zinc-100")) : (AgVal.str("bg-zinc-300 dark:bg-zinc-700")))))])).strVal, cornerRadius: 999))
-                                        }
-                                        .frame(width: 15)
-                                        .frame(height: 15))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentCheckpointsView._agRenderVal((v_cp)["label"])
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                        .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentCheckpointsView._agRenderVal((v_cp)["time"])
-                                            .font(.system(size: 10, weight: .regular))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentCheckpointsView._agIcons["History"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                    Text("Agent Checkpoints")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    Text(verbatim: ((["· HEAD at ", (((AgentCheckpointsView.m_CHECKPOINTS)[s_activeHeadIdx])["tag"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                if (AgVal.bool(!(s_previousHeadIdx).agEq(AgVal.null))).isTruthy {
+                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_undoRestore).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(spacing: 5) {
+                                            AgLucideIcon(paths: AgentCheckpointsView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                            Text("Undo restore")
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[8px] px-2 py-1.5 text-center transition-opacity duration-300 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_isFuture).agAnd(AgVal.str("opacity-45 hover:opacity-80"))])).strVal, cornerRadius: 8))
-                                    .opacity(0.45)
+                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                                 }
-                                .buttonStyle(.plain)))
+                                return AnyView(EmptyView())
                             })()
                         }
-                    }
-                    VStack(spacing: 0) { AnyView(VStack(alignment: .leading, spacing: 0) {
-                            Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.4500))
-                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.4500)))
-                            .scaleEffect(x: AgentCheckpointsView._agKeyframeScalar((s_selectedIdx).agDiv(AgVal.mathCall("max", [AgVal.num(1), ((AgentCheckpointsView.m_CHECKPOINTS)["length"]).agSub(AgVal.num(1))]))), y: 1.0)
-                            .animation(AgentUI.Motion.snappy, value: (s_selectedIdx).agDiv(AgVal.mathCall("max", [AgVal.num(1), ((AgentCheckpointsView.m_CHECKPOINTS)["length"]).agSub(AgVal.num(1))])))
-                        }
-                        .frame(height: 1)
-                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                        .allowsHitTesting(false))
-                        .padding(.top, 13); Spacer(minLength: 0) }
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Group {
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    AgentCheckpointsView._agRenderVal((v_selected)["note"])
-                                    .font(.system(size: 12, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                }
-                                Spacer(minLength: 8)
-                                ({ () -> AnyView in
-                                    if (v_isViewingPast).isTruthy {
-                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreSelected).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                            HStack(spacing: 5) {
-                                                AgLucideIcon(paths: AgentCheckpointsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                Text("Restore")
-                                                AgentCheckpointsView._agRenderVal((v_selected)["tag"])
-                                            }
-                                        }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true)))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
-                            }
-                            .frame(minHeight: 24))
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Array(((v_selected)["files"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = ZStack(alignment: .topLeading) {
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), alignment: .leading, spacing: 8) {
+                                ForEach(Array((AgentCheckpointsView.m_CHECKPOINTS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                     ({ () -> AnyView in
-                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                        let v_f: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                        let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                                        let v_timing: AgVal = AgVal.num(0)
-                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                AgLucideIcon(paths: AgentCheckpointsView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                AgentCheckpointsView._agRenderVal((v_f)["path"])
-                                                .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                                                .lineLimit(1)
-                                                .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            Spacer(minLength: 0)
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                Text(verbatim: ((["+", ((v_f)["added"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                .font(.system(size: 11, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                                ({ () -> AnyView in
-                                                    if (AgVal.bool(((v_f)["removed"]).agGt(AgVal.num(0)))).isTruthy {
-                                                        return AnyView(Text(verbatim: ((["-", ((v_f)["removed"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                        .font(.system(size: 11, weight: .regular))
+                                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                        let v_cp: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                        let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                        let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIdx))
+                                        let v_isHead: AgVal = AgVal.bool((v_idx).agEq(s_activeHeadIdx))
+                                        let v_isFuture: AgVal = AgVal.bool((v_idx).agGt(s_activeHeadIdx))
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return (v_selectCheckpoint).call([v_idx])
+                                                    }).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                VStack(alignment: .center, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                if (v_isSelected).isTruthy {
+                                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))
+                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500))))
+                                                                }
+                                                                return AnyView(EmptyView())
+                                                            })()
+                                                            Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
+                                                            .frame(width: 10)
+                                                            .frame(height: 10)
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000)))
+                                                            .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("relative h-2.5 w-2.5 rounded-full transition-colors duration-300"), ((v_isHead).isTruthy ? (AgVal.str("bg-sky-500")) : (((v_isSelected).isTruthy ? (AgVal.str("bg-zinc-900 dark:bg-zinc-100")) : (AgVal.str("bg-zinc-300 dark:bg-zinc-700")))))])).strVal, cornerRadius: 999))
+                                                        }
+                                                        .frame(width: 15)
+                                                        .frame(height: 15)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AgentCheckpointsView._agRenderVal((v_cp)["label"])
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AgentCheckpointsView._agRenderVal((v_cp)["time"])
+                                                        .font(.system(size: 10, weight: .regular))
                                                         .monospacedDigit()
-                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                }
+                                                .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
+                                                .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[8px] px-2 py-1.5 text-center transition-opacity duration-300 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_isFuture).agAnd(AgVal.str("opacity-45 hover:opacity-80"))])).strVal, cornerRadius: 8))
+                                                .opacity(0.45)
+                                            }
+                                            .buttonStyle(.plain)
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
+                                }
+                            }
+                            VStack(spacing: 0) { ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.4500))
+                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.4500)))
+                                        .scaleEffect(x: AgentCheckpointsView._agKeyframeScalar((s_selectedIdx).agDiv(AgVal.mathCall("max", [AgVal.num(1), ((AgentCheckpointsView.m_CHECKPOINTS)["length"]).agSub(AgVal.num(1))]))), y: 1.0)
+                                        .animation(AgentUI.Motion.snappy, value: (s_selectedIdx).agDiv(AgVal.mathCall("max", [AgVal.num(1), ((AgentCheckpointsView.m_CHECKPOINTS)["length"]).agSub(AgVal.num(1))])))
+                                    }
+                                    .frame(height: 1)
+                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
+                                    .allowsHitTesting(false)
+                                    return AnyView(_sub)
+                                })()
+                                .padding(.top, 13); Spacer(minLength: 0) }
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    AgentCheckpointsView._agRenderVal((v_selected)["note"])
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                }
+                                                Spacer(minLength: 8)
+                                                ({ () -> AnyView in
+                                                    if (v_isViewingPast).isTruthy {
+                                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_restoreSelected).call([AgentCheckpointsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(spacing: 5) {
+                                                                AgLucideIcon(paths: AgentCheckpointsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                Text("Restore")
+                                                                AgentCheckpointsView._agRenderVal((v_selected)["tag"])
+                                                            }
+                                                        }
+                                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true)))
                                                     }
                                                     return AnyView(EmptyView())
                                                 })()
                                             }
-                                            .fixedSize(horizontal: true, vertical: false))
-                                        }
-                                        .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                                        .offset(x: 0, y: AgentCheckpointsView._agKeyframeOffset(AgVal.num(0)))
-                                        .opacity(AgentCheckpointsView._agKeyframeScalar(AgVal.num(1)))
-                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                    })()
-                                }
+                                            .frame(minHeight: 24)
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ForEach(Array(((v_selected)["files"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                    ({ () -> AnyView in
+                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                        let v_f: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                        let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                                        let v_timing: AgVal = AgVal.num(0)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                HStack(alignment: .center, spacing: 6) {
+                                                                    AgLucideIcon(paths: AgentCheckpointsView._agIcons["FileCode2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                    AgentCheckpointsView._agRenderVal((v_f)["path"])
+                                                                    .font(.system(size: 11.5, weight: .regular, design: .monospaced))
+                                                                    .lineLimit(1)
+                                                                    .truncationMode(.tail)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                                Spacer(minLength: 0)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        Text(verbatim: ((["+", ((v_f)["added"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 11, weight: .regular))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                                                        ({ () -> AnyView in
+                                                                            if (AgVal.bool(((v_f)["removed"]).agGt(AgVal.num(0)))).isTruthy {
+                                                                                return AnyView(Text(verbatim: ((["-", ((v_f)["removed"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                .font(.system(size: 11, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000)))
+                                                                            }
+                                                                            return AnyView(EmptyView())
+                                                                        })()
+                                                                    }
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                                            .offset(x: 0, y: AgentCheckpointsView._agKeyframeOffset(AgVal.num(0)))
+                                                            .opacity(AgentCheckpointsView._agKeyframeScalar(AgVal.num(1)))
+                                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
+                                                }
+                                            }
+                                            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
+                                    }
+                                    .offset(x: 0, y: AgentCheckpointsView._agKeyframeOffset(AgVal.num(0)))
+                                    .opacity(AgentCheckpointsView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })()
                             }
-                            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                         }
-                        .offset(x: 0, y: AgentCheckpointsView._agKeyframeOffset(AgVal.num(0)))
-                        .opacity(AgentCheckpointsView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                        return AnyView(_sub)
+                    })()
+                }
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentCheckpointsView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                     }
-                }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentCheckpointsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentCheckpointsView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                }
-            }))
+                }.onEnded { _v in
+                    withAnimation(AgentUI.Motion.snappy) {
+                        _ = _pointerDownActive.remove("wrapRef")
+                    }
+                })
+                return AnyView(_sub)
+            })()
         }
         )
     }

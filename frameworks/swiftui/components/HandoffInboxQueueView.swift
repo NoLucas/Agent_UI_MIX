@@ -195,186 +195,327 @@ public struct HandoffInboxQueueView: View {
         let v_handleReset: AgVal = _env["handleReset"] ?? .null
         let v_firstVisibleSeen: AgVal = _env["firstVisibleSeen"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Inbox"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                    Text("Handoff Inbox")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    HStack(alignment: .center, spacing: 4) {
-                        Text(verbatim: ((v_openItems)["length"]).strVal)
-                        .font(.system(size: 10.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((v_openItems)["length"]).doubleVal)
-                        Text("waiting")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    }
-                    .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
-                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                })
-                Spacer(minLength: 8)
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    ({ () -> AnyView in
-                        if ((AgVal.bool(((s_stats)["approved"]).agGt(AgVal.num(0)))).agOr(AgVal.bool(((s_stats)["snoozed"]).agGt(AgVal.num(0))))).isTruthy {
-                            return AnyView(Text(verbatim: (([((s_stats)["approved"]).strVal, " approved · ", ((s_stats)["snoozed"]).strVal, " snoozed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                    ({ () -> AnyView in
-                        if (AgVal.bool(((v_openItems)["length"]).agLt((HandoffInboxQueueView.m_INITIAL_QUEUE)["length"]))).isTruthy {
-                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(spacing: 5) {
-                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                    Text("Reset")
-                                }
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Inbox"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Handoff Inbox")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 4) {
+                                        Text(verbatim: ((v_openItems)["length"]).strVal)
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
+                                        .animation(AgentUI.Motion.snappy, value: ((v_openItems)["length"]).doubleVal)
+                                        Text("waiting")
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    }
+                                    .padding(EdgeInsets(top: 1.5, leading: 8, bottom: 1.5, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                    return AnyView(_sub)
+                                })()
                             }
-                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                })
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array((HandoffInboxQueueView.m_INITIAL_QUEUE).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
-                    ({ () -> AnyView in
-                        let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                        let v_item: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                        let v_phase: AgVal = (s_phases)[(v_item)["id"]]
-                        let v_isOpenRow: AgVal = AgVal.bool(!(v_phase).agEq(AgVal.str("folded")))
-                        let v_isApproved: AgVal = AgVal.bool((v_phase).agEq(AgVal.str("confirming-approved")))
-                        let v_isSnoozed: AgVal = AgVal.bool((v_phase).agEq(AgVal.str("confirming-snoozed")))
-                        let v_isConfirming: AgVal = (v_isApproved).agOr(v_isSnoozed)
-                        let v_urgency: AgVal = (HandoffInboxQueueView.m_URGENCY_STYLES)[(v_item)["urgency"]]
-                        let v_needsTopRule: AgVal = (v_isOpenRow).agAnd(v_firstVisibleSeen)
-                        if (v_isOpenRow).isTruthy {
-                            v_firstVisibleSeen = AgVal.bool(true)
-                        }
-                        return AnyView(({ () -> AnyView in
-                            if (v_isOpenRow).isTruthy {
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(VStack(alignment: .leading, spacing: 10) {
-                                        AnyView(HStack(alignment: .top, spacing: 10) {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_handleAction).call([v_item, AgVal.str("approved")])
-                                                    }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    AgentCheckCircle(checked: (v_isApproved).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                }
-                                                .fixedSize(horizontal: true, vertical: false)
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                ({ () -> AnyView in
+                                    if ((AgVal.bool(((s_stats)["approved"]).agGt(AgVal.num(0)))).agOr(AgVal.bool(((s_stats)["snoozed"]).agGt(AgVal.num(0))))).isTruthy {
+                                        return AnyView(Text(verbatim: (([((s_stats)["approved"]).strVal, " approved · ", ((s_stats)["snoozed"]).strVal, " snoozed "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                                ({ () -> AnyView in
+                                    if (AgVal.bool(((v_openItems)["length"]).agLt((HandoffInboxQueueView.m_INITIAL_QUEUE)["length"]))).isTruthy {
+                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(spacing: 5) {
+                                                AgLucideIcon(paths: HandoffInboxQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Reset")
                                             }
-                                            .buttonStyle(.plain)
-                                            .disabled((v_isConfirming).isTruthy)
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                                    _AgToolBadgeClusterView(tools: ((v_item)["tools"]).agItems.map { $0.strVal }, iconMap: HandoffInboxQueueView._agIcons)
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        HandoffInboxQueueView._agRenderVal((v_item)["agent"])
-                                                        .font(.system(size: 11, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                    }
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        HandoffInboxQueueView._agRenderVal((v_urgency)["label"])
-                                                        .font(.system(size: 10, weight: .medium))
-                                                    }
-                                                    .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                    .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] text-[10px] font-medium"), (v_urgency)["cls"]])).strVal, cornerRadius: 999))
-                                                    Text(verbatim: ((["· ", ((v_item)["waiting"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                })
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        HandoffInboxQueueView._agRenderVal((v_item)["title"])
-                                                        .font(.system(size: 12.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("ui-strike-line"), (v_isApproved).agAnd(AgVal.str("text-[var(--fg-subtle)]"))])).strVal, cornerRadius: 0))
-                                                }
-                                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    HandoffInboxQueueView._agRenderVal((v_item)["detail"])
-                                                    .font(.system(size: 11, weight: .regular))
-                                                    .lineLimit(1)
-                                                    .truncationMode(.tail)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            }
-                                            .frame(maxWidth: .infinity, alignment: .leading))
                                         }
-                                        .frame(maxWidth: .infinity, alignment: .leading))
-                                        Spacer(minLength: 10)
-                                        AnyView(HStack(alignment: .center, spacing: 6) {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_handleAction).call([v_item, AgVal.str("snoozed")])
-                                                    }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(spacing: 5) {
-                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Clock"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                    Text("Snooze")
+                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                    }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array((HandoffInboxQueueView.m_INITIAL_QUEUE).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                            ({ () -> AnyView in
+                                let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
+                                let v_item: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                let v_phase: AgVal = (s_phases)[(v_item)["id"]]
+                                let v_isOpenRow: AgVal = AgVal.bool(!(v_phase).agEq(AgVal.str("folded")))
+                                let v_isApproved: AgVal = AgVal.bool((v_phase).agEq(AgVal.str("confirming-approved")))
+                                let v_isSnoozed: AgVal = AgVal.bool((v_phase).agEq(AgVal.str("confirming-snoozed")))
+                                let v_isConfirming: AgVal = (v_isApproved).agOr(v_isSnoozed)
+                                let v_urgency: AgVal = (HandoffInboxQueueView.m_URGENCY_STYLES)[(v_item)["urgency"]]
+                                let v_needsTopRule: AgVal = (v_isOpenRow).agAnd(v_firstVisibleSeen)
+                                if (v_isOpenRow).isTruthy {
+                                    v_firstVisibleSeen = AgVal.bool(true)
+                                }
+                                return AnyView(({ () -> AnyView in
+                                    if (v_isOpenRow).isTruthy {
+                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 10) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .top, spacing: 10) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                            return (v_handleAction).call([v_item, AgVal.str("approved")])
+                                                                        }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                    HStack(alignment: .center, spacing: 0) {
+                                                                        AgentCheckCircle(checked: (v_isApproved).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                    }
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                }
+                                                                .buttonStyle(.plain)
+                                                                .disabled((v_isConfirming).isTruthy)
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                            _AgToolBadgeClusterView(tools: ((v_item)["tools"]).agItems.map { $0.strVal }, iconMap: HandoffInboxQueueView._agIcons)
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                HandoffInboxQueueView._agRenderVal((v_item)["agent"])
+                                                                                .font(.system(size: 11, weight: .medium))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                            }
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                HandoffInboxQueueView._agRenderVal((v_urgency)["label"])
+                                                                                .font(.system(size: 10, weight: .medium))
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                            .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("rounded-full px-1.5 py-[1px] text-[10px] font-medium"), (v_urgency)["cls"]])).strVal, cornerRadius: 999))
+                                                                            Text(verbatim: ((["· ", ((v_item)["waiting"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                            .font(.system(size: 10.5, weight: .regular))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                HandoffInboxQueueView._agRenderVal((v_item)["title"])
+                                                                                .font(.system(size: 12.5, weight: .medium))
+                                                                                .lineLimit(1)
+                                                                                .truncationMode(.tail)
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                            .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("ui-strike-line"), (v_isApproved).agAnd(AgVal.str("text-[var(--fg-subtle)]"))])).strVal, cornerRadius: 0))
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    VStack(alignment: .leading, spacing: 0) {
+                                                                        HandoffInboxQueueView._agRenderVal((v_item)["detail"])
+                                                                        .font(.system(size: 11, weight: .regular))
+                                                                        .lineLimit(1)
+                                                                        .truncationMode(.tail)
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                }
+                                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    Spacer(minLength: 10)
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                        return (v_handleAction).call([v_item, AgVal.str("snoozed")])
+                                                                    }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                HStack(spacing: 5) {
+                                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Clock"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                    Text("Snooze")
+                                                                }
+                                                            }
+                                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                            .disabled((v_isConfirming).isTruthy)
+                                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                        return (v_handleAction).call([v_item, AgVal.str("approved")])
+                                                                    }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                HStack(spacing: 5) {
+                                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Check"] ?? [], size: 12, color: Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                                                    Text("Approve")
+                                                                }
+                                                            }
+                                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                            .disabled((v_isConfirming).isTruthy)
+                                                        }
+                                                        .fixedSize(horizontal: true, vertical: false)
+                                                        return AnyView(_sub)
+                                                    })()
                                                 }
-                                            }
-                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                            .disabled((v_isConfirming).isTruthy)
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_handleAction).call([v_item, AgVal.str("approved")])
-                                                    }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("flex flex-col justify-between gap-2.5 px-3.5 py-3 transition-[background-color,opacity] duration-200 sm:flex-row sm:items-center"), (v_needsTopRule).agAnd(AgVal.str("surface-hairline-row")), ((v_isSnoozed).isTruthy ? (AgVal.str("opacity-45")) : (((v_isApproved).isTruthy ? (AgVal.str("bg-emerald-500/[0.04]")) : (AgVal.str("hover:bg-[var(--surface-hover)]/55")))))])).strVal, cornerRadius: 0))
+                                                .opacity(0.45)
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .clipped()
+                                        .transition(.opacity.combined(with: .move(edge: .top))))
+                                    }
+                                    return AnyView(EmptyView())
+                                })())
+                            })()
+                        }
+                        ({ () -> AnyView in
+                            if (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy {
+                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                    ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .center, spacing: 0) {
+                                            AgentCheckCircle(checked: (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy, size: (AgVal.num(24)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                            Text("All handoffs triaged")
+                                            .font(.system(size: 12.5, weight: .medium))
+                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                            Text(verbatim: (([((s_stats)["approved"]).strVal, " approved and handed back · ", ((s_stats)["snoozed"]).strVal, " snoozed for 30m "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                 HStack(spacing: 5) {
-                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Check"] ?? [], size: 12, color: Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                                    Text("Approve")
+                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Restore demo queue")
                                                 }
                                             }
                                             .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                            .disabled((v_isConfirming).isTruthy)
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
                                         }
-                                        .fixedSize(horizontal: true, vertical: false))
-                                    }
-                                    .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("flex flex-col justify-between gap-2.5 px-3.5 py-3 transition-[background-color,opacity] duration-200 sm:flex-row sm:items-center"), (v_needsTopRule).agAnd(AgVal.str("surface-hairline-row")), ((v_isSnoozed).isTruthy ? (AgVal.str("opacity-45")) : (((v_isApproved).isTruthy ? (AgVal.str("bg-emerald-500/[0.04]")) : (AgVal.str("hover:bg-[var(--surface-hover)]/55")))))])).strVal, cornerRadius: 0))
-                                    .opacity(0.45))
+                                        .padding(EdgeInsets(top: 28, leading: 16, bottom: 28, trailing: 16))
+                                        return AnyView(_sub)
+                                    })()
                                 }
                                 .clipped()
                                 .transition(.opacity.combined(with: .move(edge: .top))))
                             }
                             return AnyView(EmptyView())
-                        })())
-                    })()
-                }
+                        })()
+                    }
+                    .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                    return AnyView(_sub)
+                })()
                 ({ () -> AnyView in
-                    if (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy {
+                    if (AgVal.bool(!(s_lastAction).agEq(AgVal.null))).isTruthy {
                         return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(VStack(alignment: .center, spacing: 0) {
-                                AgentCheckCircle(checked: (AgVal.bool((v_activeVisibleCount).agEq(AgVal.num(0)))).isTruthy, size: (AgVal.num(24)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                Text("All handoffs triaged")
-                                .font(.system(size: 12.5, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                Text(verbatim: (([((s_stats)["approved"]).strVal, " approved and handed back · ", ((s_stats)["snoozed"]).strVal, " snoozed for 30m "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: HandoffInboxQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Restore demo queue")
-                                    }
+                            ({ () -> AnyView in
+                                if (s_displayedAction).isTruthy {
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 8) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                                    ({ () -> AnyView in
+                                                        if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
+                                                            return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
+                                                        } else {
+                                                            return AnyView(HStack(alignment: .center, spacing: 0) {
+                                                                AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Clock"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            .frame(width: 16)
+                                                            .frame(height: 16)
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                        }
+                                                    })()
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
+                                                                            return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Approved"))
+                                                                            .font(.system(size: 11.5, weight: .medium))
+                                                                            .lineLimit(1)
+                                                                            .truncationMode(.tail)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg))
+                                                                        } else {
+                                                                            return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Snoozed 30m"))
+                                                                            .font(.system(size: 11.5, weight: .medium))
+                                                                            .lineLimit(1)
+                                                                            .truncationMode(.tail)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg))
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            HandoffInboxQueueView._agRenderVal(AgVal.str(" · "))
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .lineLimit(1)
+                                                            .truncationMode(.tail)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            HandoffInboxQueueView._agRenderVal(((s_displayedAction)["item"])["title"])
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .lineLimit(1)
+                                                            .truncationMode(.tail)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                            Spacer(minLength: 8)
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 4) {
+                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUndo).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(spacing: 5) {
+                                                            AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                            Text("Undo")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                        }
+                                                    }
+                                                    .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                return ({ () -> AgVal in s_lastAction = _agResolveNext(s_lastAction, AgVal.null); return .null })()
+                                                            }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            AgLucideIcon(paths: HandoffInboxQueueView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        .frame(width: 24)
+                                                        .frame(height: 24)
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                }
+                                                .fixedSize(horizontal: true, vertical: false)
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .surfaceInset(cornerRadius: 9, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                        return AnyView(_sub)
+                                    })())
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                            }
-                            .padding(EdgeInsets(top: 28, leading: 16, bottom: 28, trailing: 16)))
+                                return AnyView(EmptyView())
+                            })()
                         }
                         .clipped()
                         .transition(.opacity.combined(with: .move(edge: .top))))
@@ -382,94 +523,10 @@ public struct HandoffInboxQueueView: View {
                     return AnyView(EmptyView())
                 })()
             }
-            .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            ({ () -> AnyView in
-                if (AgVal.bool(!(s_lastAction).agEq(AgVal.null))).isTruthy {
-                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                        ({ () -> AnyView in
-                            if (s_displayedAction).isTruthy {
-                                return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
-                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                        ({ () -> AnyView in
-                                            if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
-                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
-                                            } else {
-                                                return AnyView(HStack(alignment: .center, spacing: 0) {
-                                                    AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Clock"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                                }
-                                                .frame(width: 16)
-                                                .frame(height: 16)
-                                                .fixedSize(horizontal: true, vertical: false)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                            }
-                                        })()
-                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                ({ () -> AnyView in
-                                                    if (AgVal.bool(((s_displayedAction)["kind"]).agEq(AgVal.str("approved")))).isTruthy {
-                                                        return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Approved"))
-                                                        .font(.system(size: 11.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg))
-                                                    } else {
-                                                        return AnyView(HandoffInboxQueueView._agRenderVal(AgVal.str("Snoozed 30m"))
-                                                        .font(.system(size: 11.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg))
-                                                    }
-                                                })()
-                                            }
-                                            HandoffInboxQueueView._agRenderVal(AgVal.str(" · "))
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            HandoffInboxQueueView._agRenderVal(((s_displayedAction)["item"])["title"])
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        })
-                                    })
-                                    Spacer(minLength: 8)
-                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUndo).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                            HStack(spacing: 5) {
-                                                AgLucideIcon(paths: HandoffInboxQueueView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                Text("Undo")
-                                                .font(.system(size: 11.5, weight: .regular))
-                                            }
-                                        }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                    return ({ () -> AgVal in s_lastAction = _agResolveNext(s_lastAction, AgVal.null); return .null })()
-                                                }).call([HandoffInboxQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                            HStack(alignment: .center, spacing: 0) {
-                                                AgLucideIcon(paths: HandoffInboxQueueView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                            }
-                                            .frame(width: 24)
-                                            .frame(height: 24)
-                                        }
-                                        .buttonStyle(.plain)
-                                    }
-                                    .fixedSize(horizontal: true, vertical: false))
-                                }
-                                .surfaceInset(cornerRadius: 9, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                    .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top))))
-                }
-                return AnyView(EmptyView())
-            })()
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (HandoffInboxQueueView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

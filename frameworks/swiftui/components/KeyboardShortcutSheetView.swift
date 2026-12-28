@@ -110,209 +110,254 @@ public struct KeyboardShortcutSheetView: View {
         let v_visibleCategories: AgVal = _env["visibleCategories"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: KeyboardShortcutSheetView._agIcons["Keyboard"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Keyboard Shortcuts")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("· Click any row or press key")
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        Group {
-                            ({ () -> AnyView in
-                                if (s_lastTriggered).isTruthy {
-                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            KeyboardShortcutSheetView._agRenderVal((s_lastTriggered)["label"])
-                                            .font(.system(size: 11, weight: .medium))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                        AnyView(HStack(alignment: .center, spacing: 2) {
-                                            ForEach(Array(((s_lastTriggered)["keys"]).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
-                                                ({ () -> AnyView in
-                                                    let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                                                    let v_k: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                                                    return AnyView(HStack(spacing: 2) {
-                                                        KeyboardShortcutSheetView._agRenderVal(v_k)
-                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                                    }
-                                                    .agentMonoCode(size: 10, weight: .medium)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    .padding(.horizontal, 5)
-                                                    .frame(minWidth: 20, minHeight: 18)
-                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                    .frame(height: 16)
-                                                    .frame(minWidth: 16, alignment: .leading)
-                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500)))
-                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("h-[16px] min-w-[16px] text-[9.5px]"), (AgVal.bool((s_litId).agEq((s_lastTriggered)["id"]))).agAnd(AgVal.str("bg-sky-500/15 text-sky-700 shadow-[0_0_0_0.5px_rgba(14,165,233,0.4)] dark:text-sky-300"))])).strVal, cornerRadius: 0)))
-                                                })()
-                                            }
-                                        })
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                    .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] transition-colors duration-200"), ((AgVal.bool((s_litId).agEq((s_lastTriggered)["id"]))).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
-                                    .offset(x: 0, y: KeyboardShortcutSheetView._agKeyframeOffset(AgVal.num(0)))
-                                    .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                } else {
-                                    return AnyView(Text("Try P · A · J · /")
-                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                                }
-                            })()
-                        }
-                    }
-                    .frame(height: 24))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 2) {
-                    ForEach(Array((KeyboardShortcutSheetView.m_FILTER_TABS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
-                        ({ () -> AnyView in
-                            let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
-                            let v_tab: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
-                            let v_active: AgVal = AgVal.bool((s_filter).agEq(v_tab))
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, v_tab); return .null })()
-                                    }).call([KeyboardShortcutSheetView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(alignment: .center, spacing: 0) {
-                                    ({ () -> AnyView in
-                                        if (v_active).isTruthy {
-                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .allowsHitTesting(false))
-                                        }
-                                        return AnyView(EmptyView())
-                                    })()
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        KeyboardShortcutSheetView._agRenderVal(v_tab)
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                }
-                                .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
-                                .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("relative cursor-pointer rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 7))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: KeyboardShortcutSheetView._agIcons["Keyboard"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Keyboard Shortcuts")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                Text("· Click any row or press key")
+                                .font(.system(size: 11.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             }
-                            .buttonStyle(.plain)))
-                        })()
-                    }
-                }
-                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((v_visibleCategories).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
-                        ({ () -> AnyView in
-                            let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
-                            let v_category: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
-                            let v_Icon: AgVal = (KeyboardShortcutSheetView.m_categoryIcon).call([v_category])
-                            let v_items: AgVal = (KeyboardShortcutSheetView.m_SHORTCUTS).agInvoke("filter", [AgVal.makeFn { _args in
-                                let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                return AgVal.bool(((v_s)["category"]).agEq(v_category))
-                            }])
-                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(HStack(alignment: .center, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 6) {
-                                        KeyboardShortcutSheetView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3 text-[var(--fg-subtle)]"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: KeyboardShortcutSheetView._agIcons)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            KeyboardShortcutSheetView._agRenderVal(v_category)
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                    }
-                                    Spacer(minLength: 0)
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        KeyboardShortcutSheetView._agRenderVal((v_items)["length"])
-                                        .font(.system(size: 10, weight: .regular))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                }
-                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    ForEach(Array((v_items).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    Group {
                                         ({ () -> AnyView in
-                                            let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
-                                            let v_item: AgVal = (0 < _fa13.count ? _fa13[0] : AgVal.null)
-                                            let v_isLit: AgVal = AgVal.bool((s_litId).agEq((v_item)["id"]))
-                                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_illuminate).call([v_item])
-                                                    }).call([KeyboardShortcutSheetView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(alignment: .center, spacing: 8) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        KeyboardShortcutSheetView._agRenderVal((v_item)["label"])
-                                                        .font(.system(size: 11.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    }
-                                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("truncate text-[11.5px] transition-colors duration-150"), ((v_isLit).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("")))])).strVal, cornerRadius: 0))
-                                                    Spacer(minLength: 8)
-                                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                                        ForEach(Array(((v_item)["keys"]).agItems.enumerated()), id: \.offset) { _fi14, _fe15 in
-                                                            ({ () -> AnyView in
-                                                                let _fa16: [AgVal] = [_fe15, .num(Double(_fi14))]
-                                                                let v_keycap: AgVal = (0 < _fa16.count ? _fa16[0] : AgVal.null)
-                                                                return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                                                    HStack(spacing: 2) {
-                                                                        KeyboardShortcutSheetView._agRenderVal(v_keycap)
-                                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                                                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                                                    }
-                                                                    .agentMonoCode(size: 10, weight: .medium)
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                    .padding(.horizontal, 5)
-                                                                    .frame(minWidth: 20, minHeight: 18)
-                                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                                    .frame(height: 20)
-                                                                    .frame(minWidth: 20, alignment: .leading)
-                                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("h-[20px] min-w-[20px] px-1.5 text-[10.5px] transition-[background-color,color,box-shadow] duration-150"), ((v_isLit).isTruthy ? (AgVal.str("bg-sky-500/16 text-sky-700 shadow-[0_0_0_1px_rgba(14,165,233,0.45),0_2px_8px_-2px_rgba(14,165,233,0.28)] dark:bg-sky-400/20 dark:text-sky-200 dark:shadow-[0_0_0_1px_rgba(56,189,248,0.48),0_2px_10px_-2px_rgba(56,189,248,0.24)]")) : (AgVal.str("bg-[var(--surface)]")))])).strVal, cornerRadius: 0))
-                                                                }
-                                                                .modifier(_AgDynamicMotionModifier(anim: KeyboardShortcutSheetView._agResolveMotionAnim(((v_isLit).isTruthy ? (AgVal.dict(["scale": AgVal.arr([AgVal.num(1), AgVal.num(0.92), AgVal.num(1.05), AgVal.num(1)])])) : (AgVal.dict(["scale": AgVal.num(1)]))), variants: AgVal.null, custom: AgVal.null)))))
-                                                            })()
+                                            if (s_lastTriggered).isTruthy {
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            KeyboardShortcutSheetView._agRenderVal((s_lastTriggered)["label"])
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .lineLimit(1)
+                                                            .truncationMode(.tail)
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                                         }
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 2) {
+                                                                ForEach(Array(((s_lastTriggered)["keys"]).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                                                                    ({ () -> AnyView in
+                                                                        let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                                                        let v_k: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                                                        return AnyView(HStack(spacing: 2) {
+                                                                            KeyboardShortcutSheetView._agRenderVal(v_k)
+                                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                            .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                                        }
+                                                                        .agentMonoCode(size: 10, weight: .medium)
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        .padding(.horizontal, 5)
+                                                                        .frame(minWidth: 20, minHeight: 18)
+                                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                        .frame(height: 16)
+                                                                        .frame(minWidth: 16, alignment: .leading)
+                                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1500)))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("h-[16px] min-w-[16px] text-[9.5px]"), (AgVal.bool((s_litId).agEq((s_lastTriggered)["id"]))).agAnd(AgVal.str("bg-sky-500/15 text-sky-700 shadow-[0_0_0_0.5px_rgba(14,165,233,0.4)] dark:text-sky-300"))])).strVal, cornerRadius: 0)))
+                                                                    })()
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
                                                     }
-                                                    .fixedSize(horizontal: true, vertical: false))
-                                                }
-                                                .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
-                                                .frame(maxWidth: .infinity, alignment: .leading)
-                                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                                .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("flex w-full cursor-pointer items-center justify-between gap-2 rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isLit).isTruthy ? (AgVal.str("bg-sky-500/[0.08] text-[var(--fg)] dark:bg-sky-400/[0.11]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 7))
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                    .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] transition-colors duration-200"), ((AgVal.bool((s_litId).agEq((s_lastTriggered)["id"]))).isTruthy ? (AgVal.str("bg-sky-500/12 text-sky-700 shadow-[inset_0_0_0_0.5px_rgba(14,165,233,0.3)] dark:bg-sky-400/15 dark:text-sky-300")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 999))
+                                                    .offset(x: 0, y: KeyboardShortcutSheetView._agKeyframeOffset(AgVal.num(0)))
+                                                    .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
+                                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    return AnyView(_sub)
+                                                })())
+                                            } else {
+                                                return AnyView(Text("Try P · A · J · /")
+                                                .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .opacity(KeyboardShortcutSheetView._agKeyframeScalar(AgVal.num(1)))
+                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
                                             }
-                                            .buttonStyle(.plain)))
                                         })()
                                     }
-                                })
+                                }
+                                .frame(height: 24)
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 2) {
+                            ForEach(Array((KeyboardShortcutSheetView.m_FILTER_TABS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
+                                ({ () -> AnyView in
+                                    let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
+                                    let v_tab: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
+                                    let v_active: AgVal = AgVal.bool((s_filter).agEq(v_tab))
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return ({ () -> AgVal in s_filter = _agResolveNext(s_filter, v_tab); return .null })()
+                                                }).call([KeyboardShortcutSheetView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    if (v_active).isTruthy {
+                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                        .allowsHitTesting(false))
+                                                    }
+                                                    return AnyView(EmptyView())
+                                                })()
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    KeyboardShortcutSheetView._agRenderVal(v_tab)
+                                                    .font(.system(size: 11, weight: .medium))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
+                                            }
+                                            .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
+                                            .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("relative cursor-pointer rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 7))
+                                        }
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
+                                    })())
+                                })()
                             }
-                            .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))))
-                        })()
-                    }
+                        }
+                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array((v_visibleCategories).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
+                                ({ () -> AnyView in
+                                    let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
+                                    let v_category: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
+                                    let v_Icon: AgVal = (KeyboardShortcutSheetView.m_categoryIcon).call([v_category])
+                                    let v_items: AgVal = (KeyboardShortcutSheetView.m_SHORTCUTS).agInvoke("filter", [AgVal.makeFn { _args in
+                                        let v_s: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                        return AgVal.bool(((v_s)["category"]).agEq(v_category))
+                                    }])
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                    HStack(alignment: .center, spacing: 6) {
+                                                        KeyboardShortcutSheetView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3 text-[var(--fg-subtle)]"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: KeyboardShortcutSheetView._agIcons)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            KeyboardShortcutSheetView._agRenderVal(v_category)
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                    }
+                                                    Spacer(minLength: 0)
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        KeyboardShortcutSheetView._agRenderVal((v_items)["length"])
+                                                        .font(.system(size: 10, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                }
+                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                                return AnyView(_sub)
+                                            })()
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ForEach(Array((v_items).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
+                                                        ({ () -> AnyView in
+                                                            let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
+                                                            let v_item: AgVal = (0 < _fa13.count ? _fa13[0] : AgVal.null)
+                                                            let v_isLit: AgVal = AgVal.bool((s_litId).agEq((v_item)["id"]))
+                                                            return AnyView(({ () -> AnyView in
+                                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                            return (v_illuminate).call([v_item])
+                                                                        }).call([KeyboardShortcutSheetView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                    HStack(alignment: .center, spacing: 8) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                KeyboardShortcutSheetView._agRenderVal((v_item)["label"])
+                                                                                .font(.system(size: 11.5, weight: .medium))
+                                                                                .lineLimit(1)
+                                                                                .truncationMode(.tail)
+                                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            }
+                                                                            .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("truncate text-[11.5px] transition-colors duration-150"), ((v_isLit).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("")))])).strVal, cornerRadius: 0))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        Spacer(minLength: 8)
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                                ForEach(Array(((v_item)["keys"]).agItems.enumerated()), id: \.offset) { _fi14, _fe15 in
+                                                                                    ({ () -> AnyView in
+                                                                                        let _fa16: [AgVal] = [_fe15, .num(Double(_fi14))]
+                                                                                        let v_keycap: AgVal = (0 < _fa16.count ? _fa16[0] : AgVal.null)
+                                                                                        return AnyView(({ () -> AnyView in
+                                                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                                                HStack(spacing: 2) {
+                                                                                                    KeyboardShortcutSheetView._agRenderVal(v_keycap)
+                                                                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                                                    .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                                                                }
+                                                                                                .agentMonoCode(size: 10, weight: .medium)
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                                .padding(.horizontal, 5)
+                                                                                                .frame(minWidth: 20, minHeight: 18)
+                                                                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                                .frame(height: 20)
+                                                                                                .frame(minWidth: 20, alignment: .leading)
+                                                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                                .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("h-[20px] min-w-[20px] px-1.5 text-[10.5px] transition-[background-color,color,box-shadow] duration-150"), ((v_isLit).isTruthy ? (AgVal.str("bg-sky-500/16 text-sky-700 shadow-[0_0_0_1px_rgba(14,165,233,0.45),0_2px_8px_-2px_rgba(14,165,233,0.28)] dark:bg-sky-400/20 dark:text-sky-200 dark:shadow-[0_0_0_1px_rgba(56,189,248,0.48),0_2px_10px_-2px_rgba(56,189,248,0.24)]")) : (AgVal.str("bg-[var(--surface)]")))])).strVal, cornerRadius: 0))
+                                                                                            }
+                                                                                            .modifier(_AgDynamicMotionModifier(anim: KeyboardShortcutSheetView._agResolveMotionAnim(((v_isLit).isTruthy ? (AgVal.dict(["scale": AgVal.arr([AgVal.num(1), AgVal.num(0.92), AgVal.num(1.05), AgVal.num(1)])])) : (AgVal.dict(["scale": AgVal.num(1)]))), variants: AgVal.null, custom: AgVal.null)))
+                                                                                            return AnyView(_sub)
+                                                                                        })())
+                                                                                    })()
+                                                                                }
+                                                                            }
+                                                                            .fixedSize(horizontal: true, vertical: false)
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
+                                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                                                    .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("flex w-full cursor-pointer items-center justify-between gap-2 rounded-[7px] px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isLit).isTruthy ? (AgVal.str("bg-sky-500/[0.08] text-[var(--fg)] dark:bg-sky-400/[0.11]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 7))
+                                                                }
+                                                                .buttonStyle(.plain)
+                                                                return AnyView(_sub)
+                                                            })())
+                                                        })()
+                                                    }
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
+                                        return AnyView(_sub)
+                                    })())
+                                })()
+                            }
+                        }
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("surface-inset grid overflow-hidden rounded-[10px] shadow-[var(--shadow-hairline)]"), ((AgVal.bool(((v_visibleCategories)["length"]).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("grid-cols-1")) : (AgVal.str("grid-cols-1 divide-y divide-[var(--hairline)] md:grid-cols-3 md:divide-x md:divide-y-0")))])).strVal, cornerRadius: 10))
+                        return AnyView(_sub)
+                    })()
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("surface-inset grid overflow-hidden rounded-[10px] shadow-[var(--shadow-hairline)]"), ((AgVal.bool(((v_visibleCategories)["length"]).agEq(AgVal.num(1)))).isTruthy ? (AgVal.str("grid-cols-1")) : (AgVal.str("grid-cols-1 divide-y divide-[var(--hairline)] md:grid-cols-3 md:divide-x md:divide-y-0")))])).strVal, cornerRadius: 10)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (KeyboardShortcutSheetView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

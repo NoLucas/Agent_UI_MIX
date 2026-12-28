@@ -104,210 +104,252 @@ public struct AgentHandoffView: View {
         let v_statusSummary: AgVal = _env["statusSummary"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRightLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                        Text("Agent Handoff")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("·")
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        _AgBlurSwapLabelView(text: (v_statusSummary).strVal)
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Spacer(minLength: 8)
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_replay).call([AgentHandoffView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(spacing: 5) {
-                            AgLucideIcon(paths: AgentHandoffView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                            Text("Replay")
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRightLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                    Text("Agent Handoff")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    Text("·")
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    _AgBlurSwapLabelView(text: (v_statusSummary).strVal)
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_replay).call([AgentHandoffView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                HStack(spacing: 5) {
+                                    AgLucideIcon(paths: AgentHandoffView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Replay")
+                                }
+                            }
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                         }
-                    }
-                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
-                    ForEach(Array((AgentHandoffView.m_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                        ({ () -> AnyView in
-                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                            let v_stage: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                            let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                            let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
-                            let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
-                            let v_timing: AgVal = AgVal.num(0)
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        return (v_selectStage).call([v_idx])
-                                    }).call([AgentHandoffView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(HStack(alignment: .center, spacing: 6) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentHandoffView._agRenderVal((v_stage)["agent"])
-                                            .font(.system(size: 12.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                        Spacer(minLength: 6)
-                                        ({ () -> AnyView in
-                                            if (v_isDone).isTruthy {
-                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
-                                            } else {
-                                                return AnyView(({ () -> AnyView in
-                                                    if (v_isActive).isTruthy {
-                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue))
-                                                    } else {
-                                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
-                                                        .frame(width: 8)
-                                                        .frame(height: 8)
-                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
+                            ForEach(Array((AgentHandoffView.m_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                ({ () -> AnyView in
+                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                    let v_stage: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                    let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                    let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
+                                    let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
+                                    let v_timing: AgVal = AgVal.num(0)
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_selectStage).call([v_idx])
+                                                }).call([AgentHandoffView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AgentHandoffView._agRenderVal((v_stage)["agent"])
+                                                            .font(.system(size: 12.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                        Spacer(minLength: 6)
+                                                        ({ () -> AnyView in
+                                                            if (v_isDone).isTruthy {
+                                                                return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(14)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
+                                                            } else {
+                                                                return AnyView(({ () -> AnyView in
+                                                                    if (v_isActive).isTruthy {
+                                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(13)).cgFloat, color: AgentUI.ColorToken.blue))
+                                                                    } else {
+                                                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))
+                                                                        .frame(width: 8)
+                                                                        .frame(height: 8)
+                                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.8314, green: 0.8314, blue: 0.8471, opacity: 1.0000))))
+                                                                    }
+                                                                })())
+                                                            }
+                                                        })()
                                                     }
-                                                })())
-                                            }
-                                        })()
-                                    })
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        AgentHandoffView._agRenderVal((v_stage)["model"])
-                                        .font(.system(size: 10.5, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                        ForEach(Array(((v_stage)["tools"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                                            ({ () -> AnyView in
-                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                                let v_tool: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    AgentHandoffView._agRenderVal(v_tool)
-                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                    return AnyView(_sub)
+                                                })()
+                                                VStack(alignment: .leading, spacing: 0) {
+                                                    AgentHandoffView._agRenderVal((v_stage)["model"])
+                                                    .font(.system(size: 10.5, weight: .regular))
                                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                 }
-                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                            })()
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                    ({ () -> AnyView in
-                                        if (v_isActive).isTruthy {
-                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
-                                                AgLucideIcon(paths: AgentHandoffView._agIcons["Package"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                                Text("Holding context")
-                                                .font(.system(size: 10, weight: .medium))
-                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
-                                        } else {
-                                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                                 ({ () -> AnyView in
-                                                    if (v_isDone).isTruthy {
-                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Passed →"))
-                                                        .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                    let _sub = HStack(alignment: .center, spacing: 4) {
+                                                        ForEach(Array(((v_stage)["tools"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                            ({ () -> AnyView in
+                                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                                let v_tool: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentHandoffView._agRenderVal(v_tool)
+                                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                            })()
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    if (v_isActive).isTruthy {
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                AgLucideIcon(paths: AgentHandoffView._agIcons["Package"] ?? [], size: 10, color: Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                                Text("Holding context")
+                                                                .font(.system(size: 10, weight: .medium))
+                                                                .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
+                                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })())
                                                     } else {
-                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Waiting"))
-                                                        .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    if (v_isDone).isTruthy {
+                                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Passed →"))
+                                                                        .font(.system(size: 10, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                    } else {
+                                                                        return AnyView(AgentHandoffView._agRenderVal(AgVal.str("Waiting"))
+                                                                        .font(.system(size: 10, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                    }
+                                                                })()
+                                                            }
+                                                            .frame(height: 19)
+                                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })())
                                                     }
                                                 })()
                                             }
-                                            .frame(height: 19)
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("relative flex cursor-pointer flex-col rounded-[8px] p-3 text-left transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.4)]")) : (AgVal.str("surface-inset hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
+                                            .offset(x: 0, y: AgentHandoffView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
                                         }
-                                    })()
-                                }
-                                .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("relative flex cursor-pointer flex-col rounded-[8px] p-3 text-left transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.4)]")) : (AgVal.str("surface-inset hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
-                                .offset(x: 0, y: AgentHandoffView._agKeyframeOffset(AgVal.num(0)))
-                                .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
+                                    })())
+                                })()
                             }
-                            .buttonStyle(.plain)))
-                        })()
-                    }
-                })
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Group {
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentHandoffView._agRenderVal((v_current)["agent"])
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    ({ () -> AnyView in
-                                        if (AgVal.bool((s_activeIdx).agLt(((AgentHandoffView.m_STAGES)["length"]).agSub(AgVal.num(1))))).isTruthy {
-                                            return AnyView(Group {
-                                                AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                        }
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AgentHandoffView._agRenderVal((v_current)["agent"])
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                        ({ () -> AnyView in
+                                                            if (AgVal.bool((s_activeIdx).agLt(((AgentHandoffView.m_STAGES)["length"]).agSub(AgVal.num(1))))).isTruthy {
+                                                                return AnyView(Group {
+                                                                    AgLucideIcon(paths: AgentHandoffView._agIcons["ArrowRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        AgentHandoffView._agRenderVal(((AgentHandoffView.m_STAGES)[(s_activeIdx).agAdd(AgVal.num(1))])["agent"])
+                                                                        .font(.system(size: 12, weight: .medium))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                    }
+                                                                })
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                Spacer(minLength: 8)
                                                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    AgentHandoffView._agRenderVal(((AgentHandoffView.m_STAGES)[(s_activeIdx).agAdd(AgVal.num(1))])["agent"])
-                                                    .font(.system(size: 12, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    Text(verbatim: ([((v_current)["contextTokens"]).strVal, (AgVal.str(" ctx tokens")).strVal] as [String]).joined())
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .monospacedDigit()
+                                                    .contentTransition(.numericText())
+                                                    .animation(AgentUI.Motion.snappy, value: ((v_current)["contextTokens"]).doubleVal)
                                                 }
-                                            })
-                                        }
-                                        return AnyView(EmptyView())
-                                    })()
-                                })
-                                Spacer(minLength: 8)
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text(verbatim: ([((v_current)["contextTokens"]).strVal, (AgVal.str(" ctx tokens")).strVal] as [String]).joined())
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .monospacedDigit()
-                                    .contentTransition(.numericText())
-                                    .animation(AgentUI.Motion.snappy, value: ((v_current)["contextTokens"]).doubleVal)
-                                }
-                            })
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                AgentHandoffView._agRenderVal((v_current)["handoffNote"])
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            }
-                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
-                                    ({ () -> AnyView in
-                                        let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                        let v_art: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentHandoffView._agRenderVal(v_art)
-                                            .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                            }
+                                            return AnyView(_sub)
+                                        })()
+                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            AgentHandoffView._agRenderVal((v_current)["handoffNote"])
+                                            .font(.system(size: 12, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                         }
-                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                                    })()
-                                }
+                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                                    ({ () -> AnyView in
+                                                        let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                                        let v_art: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AgentHandoffView._agRenderVal(v_art)
+                                                            .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        }
+                                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
+                                                    })()
+                                                }
+                                            }
+                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
+                                    }
+                                    .offset(x: 0, y: AgentHandoffView._agKeyframeOffset(AgVal.num(0)))
+                                    .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })()
                             }
-                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
                         }
-                        .offset(x: 0, y: AgentHandoffView._agKeyframeOffset(AgVal.num(0)))
-                        .opacity(AgentHandoffView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                        .clipped()
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                }
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentHandoffView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                     }
-                }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .clipped()
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentHandoffView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentHandoffView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                }
-            }))
+                }.onEnded { _v in
+                    withAnimation(AgentUI.Motion.snappy) {
+                        _ = _pointerDownActive.remove("wrapRef")
+                    }
+                })
+                return AnyView(_sub)
+            })()
         }
         )
     }

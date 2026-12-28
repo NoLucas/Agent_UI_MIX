@@ -68,115 +68,151 @@ public struct CopyableCodeBlockView: View {
         let v_rawText: AgVal = _env["rawText"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: CopyableCodeBlockView._agIcons["Terminal"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            ForEach(Array((CopyableCodeBlockView.m_SNIPPETS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                                ({ () -> AnyView in
-                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                    let v_snippet: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    let v_isActive: AgVal = AgVal.bool(((v_snippet)["id"]).agEq(s_activeRunner))
-                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_activeRunner = _agResolveNext(s_activeRunner, (v_snippet)["id"]); return .null })()
-                                            }).call([CopyableCodeBlockView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (v_isActive).isTruthy {
-                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                CopyableCodeBlockView._agRenderVal((v_snippet)["label"])
-                                                .font(.system(size: 11, weight: .medium, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                        }
-                                        .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
-                                        .modifier(_AgDynamicTwModifier(cls: (CopyableCodeBlockView._agCn([AgVal.str("font-mono-code relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                    }
-                                    .buttonStyle(.plain)))
-                                })()
-                            }
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                    })
-                    Spacer(minLength: 8)
-                    AgentCopyChip(text: (v_rawText).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                    .frame(minWidth: 76, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Group {
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Array(((v_current)["lines"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: CopyableCodeBlockView._agIcons["Terminal"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
                                     ({ () -> AnyView in
-                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                        let v_tokens: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                        let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                                        return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 0) {
-                                            VStack(alignment: .trailing, spacing: 0) {
-                                                CopyableCodeBlockView._agRenderVal((v_idx).agAdd(AgVal.num(1)))
-                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                .monospacedDigit()
-                                                .foregroundStyle(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.7500))
-                                            }
-                                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
-                                            .frame(width: 16)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 14))
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                ForEach(Array((v_tokens).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
-                                                    ({ () -> AnyView in
-                                                        let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                                        let v_tok: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                                        let v_tokenIdx: AgVal = (1 < _fa9.count ? _fa9[1] : AgVal.null)
-                                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            CopyableCodeBlockView._agRenderVal((v_tok)["text"])
-                                                            .font(.system(size: 12, weight: .regular, design: .monospaced))
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            ForEach(Array((CopyableCodeBlockView.m_SNIPPETS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                ({ () -> AnyView in
+                                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                    let v_snippet: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                    let v_isActive: AgVal = AgVal.bool(((v_snippet)["id"]).agEq(s_activeRunner))
+                                                    return AnyView(({ () -> AnyView in
+                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return ({ () -> AgVal in s_activeRunner = _agResolveNext(s_activeRunner, (v_snippet)["id"]); return .null })()
+                                                                }).call([CopyableCodeBlockView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(alignment: .center, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    if (v_isActive).isTruthy {
+                                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                                    }
+                                                                    return AnyView(EmptyView())
+                                                                })()
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    CopyableCodeBlockView._agRenderVal((v_snippet)["label"])
+                                                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                            }
+                                                            .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
+                                                            .modifier(_AgDynamicTwModifier(cls: (CopyableCodeBlockView._agCn([AgVal.str("font-mono-code relative cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                                         }
-                                                        .modifier(_AgDynamicTwModifier(cls: ((CopyableCodeBlockView.m_TOKEN_TONE_CLASS)[((v_tok)["tone"]).agCoal(AgVal.str("plain"))]).strVal, cornerRadius: 0)))
-                                                    })()
-                                                }
-                                            })
+                                                        .buttonStyle(.plain)
+                                                        return AnyView(_sub)
+                                                    })())
+                                                })()
+                                            }
                                         }
-                                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))))
+                                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                        return AnyView(_sub)
                                     })()
                                 }
-                            }
-                            .offset(x: 0, y: CopyableCodeBlockView._agKeyframeOffset(AgVal.num(0)))
-                            .opacity(CopyableCodeBlockView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            AgentCopyChip(text: (v_rawText).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                            .frame(minWidth: 76, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                         }
-                    }
-                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0)))
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            _AgBlurSwapLabelView(text: (AgVal.str(((v_current)["shell"]).strVal + " · quickstart")).strVal)
-                            .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Group {
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ForEach(Array(((v_current)["lines"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                    ({ () -> AnyView in
+                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                        let v_tokens: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                        let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .trailing, spacing: 0) {
+                                                                        CopyableCodeBlockView._agRenderVal((v_idx).agAdd(AgVal.num(1)))
+                                                                        .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.7500))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
+                                                                    .frame(width: 16)
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 14))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        ForEach(Array((v_tokens).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                                                            ({ () -> AnyView in
+                                                                                let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                                                                let v_tok: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                                                                let v_tokenIdx: AgVal = (1 < _fa9.count ? _fa9[1] : AgVal.null)
+                                                                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                    CopyableCodeBlockView._agRenderVal((v_tok)["text"])
+                                                                                    .font(.system(size: 12, weight: .regular, design: .monospaced))
+                                                                                }
+                                                                                .modifier(_AgDynamicTwModifier(cls: ((CopyableCodeBlockView.m_TOKEN_TONE_CLASS)[((v_tok)["tone"]).agCoal(AgVal.str("plain"))]).strVal, cornerRadius: 0)))
+                                                                            })()
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
+                                                }
+                                            }
+                                            .offset(x: 0, y: CopyableCodeBlockView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(CopyableCodeBlockView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        _AgBlurSwapLabelView(text: (AgVal.str(((v_current)["shell"]).strVal + " · quickstart")).strVal)
+                                        .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    Spacer(minLength: 0)
+                                    Text(verbatim: (([(((v_current)["lines"])["length"]).strVal, " lines · ", ((v_rawText)["length"]).strVal, " B "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                .padding(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                return AnyView(_sub)
+                            })()
                         }
-                        Spacer(minLength: 0)
-                        Text(verbatim: (([(((v_current)["lines"])["length"]).strVal, " lines · ", ((v_rawText)["length"]).strVal, " B "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                        .font(.system(size: 10.5, weight: .regular))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    .padding(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
-                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
+                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
                 }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
-            .modifier(_AgDynamicTwModifier(cls: (CopyableCodeBlockView._agCn([AgVal.str("surface-frame flex flex-col p-4"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
+                .modifier(_AgDynamicTwModifier(cls: (CopyableCodeBlockView._agCn([AgVal.str("surface-frame flex flex-col p-4"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

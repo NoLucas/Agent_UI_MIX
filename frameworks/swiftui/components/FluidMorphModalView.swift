@@ -128,312 +128,387 @@ public struct FluidMorphModalView: View {
         let v_isModified: AgVal = _env["isModified"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: FluidMorphModalView._agIcons["Layers"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Fluid Morph Modal")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        ({ () -> AnyView in
-                            if (v_isModified).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_cards = _agResolveNext(s_cards, FluidMorphModalView.m_INITIAL_CARDS); return .null })()
-                                            _ = ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
-                                            return AgVal.null
-                                        }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: FluidMorphModalView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reset")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: FluidMorphModalView._agIcons["Layers"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Fluid Morph Modal")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                             }
-                            return AnyView(EmptyView())
-                        })()
-                        AnyView(HStack(alignment: .center, spacing: 6) {
+                            Spacer(minLength: 8)
                             ({ () -> AnyView in
-                                if (v_selectedCard).isTruthy {
-                                    return AnyView(Group {
-                                        Text("Press")
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        HStack(spacing: 2) {
-                                            Text("Esc")
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    ({ () -> AnyView in
+                                        if (v_isModified).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        _ = ({ () -> AgVal in s_cards = _agResolveNext(s_cards, FluidMorphModalView.m_INITIAL_CARDS); return .null })()
+                                                        _ = ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
+                                                        return AgVal.null
+                                                    }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: FluidMorphModalView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Reset")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                                         }
-                                        .agentMonoCode(size: 10, weight: .medium)
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        .padding(.horizontal, 5)
-                                        .frame(minWidth: 20, minHeight: 18)
-                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                        Text("to close")
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    })
-                                } else {
-                                    return AnyView(FluidMorphModalView._agRenderVal(AgVal.str("Select a workspace to expand"))
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                }
-                            })()
-                        })
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 12) {
-                        ForEach(Array((s_cards).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                            ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_card: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_Icon: AgVal = (v_card)["Icon"]
-                                let v_isSelected: AgVal = AgVal.bool((s_selectedId).agEq((v_card)["id"]))
-                                if (v_isSelected).isTruthy {
-                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Rectangle().fill(Color.clear)
-                                            .frame(height: 20)
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    FluidMorphModalView._agRenderVal((v_card)["title"])
-                                                    .font(.system(size: 13, weight: .medium))
-                                                }
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    FluidMorphModalView._agRenderVal((v_card)["subtitle"])
-                                                    .font(.system(size: 11.5, weight: .regular))
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            }
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        Spacer(minLength: 0)
-                                        Rectangle().fill(Color.clear)
-                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                        .frame(height: 29)
-                                        .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
-                                    }
-                                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                                    .opacity(0)
-                                    .allowsHitTesting(false)))
-                                }
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, (v_card)["id"]); return .null })()
-                                        }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 8) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    FluidMorphModalView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
-                                                }
-                                                .frame(width: 20)
-                                                .frame(height: 20)
-                                                Spacer(minLength: 8)
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
-                                                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                                                    }
-                                                }
-                                            }
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    FluidMorphModalView._agRenderVal((v_card)["title"])
-                                                    .font(.system(size: 13, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                }
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    FluidMorphModalView._agRenderVal((v_card)["subtitle"])
-                                                    .font(.system(size: 11.5, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            }
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                        })
-                                        Spacer(minLength: 0)
-                                        AnyView(HStack(alignment: .center, spacing: 0) {
-                                            _AgToolBadgeClusterView(tools: ((v_card)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
-                                            Spacer(minLength: 0)
-                                            HStack(alignment: .center, spacing: 4) {
-                                                Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: .num(2)))
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                .monospacedDigit()
-                                                .contentTransition(.numericText())
-                                                .animation(AgentUI.Motion.snappy, value: ((v_card)["cost"]).doubleVal)
-                                                AgLucideIcon(paths: FluidMorphModalView._agIcons["ArrowUpRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                            }
-                                        }
-                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                        .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)))
-                                    }
-                                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                }
-                                .buttonStyle(.plain)))
-                            })()
-                        }
-                    })
-                    Group {
-                        ({ () -> AnyView in
-                            if (v_selectedCard).isTruthy {
-                                return AnyView(Group {
-                                    ZStack {
-                                        Rectangle().fill(.ultraThinMaterial)
-                                        Rectangle().fill(Color(.sRGB, red: 0.0353, green: 0.0353, blue: 0.0431, opacity: 0.1200))
-                                    }
-                                    .blur(radius: 0.7)
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(.ultraThinMaterial))
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0353, green: 0.0353, blue: 0.0431, opacity: 0.1200)))
-                                    .opacity(FluidMorphModalView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                                    AnyView(HStack(alignment: .center, spacing: 0) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            AnyView(HStack(alignment: .top, spacing: 12) {
-                                                AnyView(HStack(alignment: .top, spacing: 10) {
-                                                    HStack(alignment: .center, spacing: 0) {
-                                                        FluidMorphModalView._agRenderDynamicTag((v_selectedCard)["Icon"], props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-4 w-4"))]), size: 16, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
-                                                    }
-                                                    .frame(width: 20)
-                                                    .frame(height: 20)
-                                                    .fixedSize(horizontal: true, vertical: false)
-                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                        HStack(alignment: .center, spacing: 8) {
-                                                            VStack(alignment: .leading, spacing: 0) {
-                                                                FluidMorphModalView._agRenderVal((v_selectedCard)["title"])
-                                                                .font(.system(size: 13.5, weight: .medium))
-                                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                                            }
-                                                            VStack(alignment: .leading, spacing: 0) {
-                                                                _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
-                                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                                                                }
-                                                            }
+                                        return AnyView(EmptyView())
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            ({ () -> AnyView in
+                                                if (v_selectedCard).isTruthy {
+                                                    return AnyView(Group {
+                                                        Text("Press")
+                                                        .font(.system(size: 11, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        HStack(spacing: 2) {
+                                                            Text("Esc")
+                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
-                                                        Text(verbatim: (([((v_selectedCard)["subtitle"]).strVal, " · ", ((v_selectedCard)["duration"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .agentMonoCode(size: 10, weight: .medium)
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        .padding(.horizontal, 5)
+                                                        .frame(minWidth: 20, minHeight: 18)
+                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                        Text("to close")
+                                                        .font(.system(size: 11, weight: .regular))
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     })
-                                                })
-                                                Spacer(minLength: 12)
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
-                                                        }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                    AgLucideIcon(paths: FluidMorphModalView._agIcons["X"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                                } else {
+                                                    return AnyView(FluidMorphModalView._agRenderVal(AgVal.str("Select a workspace to expand"))
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
                                                 }
-                                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                            })
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    FluidMorphModalView._agRenderVal((v_selectedCard)["summary"])
-                                                    .font(.system(size: 12, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                }
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    ForEach(Array(((v_selectedCard)["agents"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                            })()
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 12) {
+                                    ForEach(Array((s_cards).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                        ({ () -> AnyView in
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_card: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_Icon: AgVal = (v_card)["Icon"]
+                                            let v_isSelected: AgVal = AgVal.bool((s_selectedId).agEq((v_card)["id"]))
+                                            if (v_isSelected).isTruthy {
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
                                                         ({ () -> AnyView in
-                                                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                                            let v_agent: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                Rectangle().fill(Color.clear)
+                                                                .frame(height: 20)
                                                                 VStack(alignment: .leading, spacing: 0) {
-                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        FluidMorphModalView._agRenderVal((v_agent)["name"])
-                                                                        .font(.system(size: 11.5, weight: .medium))
-                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                    VStack(alignment: .leading, spacing: 0) {
+                                                                        FluidMorphModalView._agRenderVal((v_card)["title"])
+                                                                        .font(.system(size: 13, weight: .medium))
                                                                     }
-                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        FluidMorphModalView._agRenderVal((v_agent)["role"])
+                                                                    VStack(alignment: .leading, spacing: 0) {
+                                                                        FluidMorphModalView._agRenderVal((v_card)["subtitle"])
                                                                         .font(.system(size: 11.5, weight: .regular))
-                                                                        .lineLimit(1)
-                                                                        .truncationMode(.tail)
-                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                     }
-                                                                    .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0))
+                                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                                                 }
-                                                                Spacer(minLength: 12)
-                                                                _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
-                                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 0)
+                                                        Rectangle().fill(Color.clear)
+                                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                        .frame(height: 29)
+                                                        .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                                                    }
+                                                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                                                    .opacity(0)
+                                                    .allowsHitTesting(false)
+                                                    return AnyView(_sub)
+                                                })())
+                                            }
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, (v_card)["id"]); return .null })()
+                                                        }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                            FluidMorphModalView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
+                                                                        }
+                                                                        .frame(width: 20)
+                                                                        .frame(height: 20)
+                                                                        Spacer(minLength: 8)
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            _AgStatusPillView(status: ((v_card)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            FluidMorphModalView._agRenderVal((v_card)["title"])
+                                                                            .font(.system(size: 13, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        }
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            FluidMorphModalView._agRenderVal((v_card)["subtitle"])
+                                                                            .font(.system(size: 11.5, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 0)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                _AgToolBadgeClusterView(tools: ((v_card)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
+                                                                Spacer(minLength: 0)
+                                                                HStack(alignment: .center, spacing: 4) {
+                                                                    Text(FluidMorphModalView._agFormatCurrency((v_card)["cost"], decimals: .num(2)))
+                                                                    .font(.system(size: 11, weight: .regular))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                    .monospacedDigit()
+                                                                    .contentTransition(.numericText())
+                                                                    .animation(AgentUI.Motion.snappy, value: ((v_card)["cost"]).doubleVal)
+                                                                    AgLucideIcon(paths: FluidMorphModalView._agIcons["ArrowUpRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
                                                                 }
                                                             }
-                                                            .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))))
+                                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                            .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
                                                         })()
                                                     }
+                                                    .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
                                                 }
-                                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                                AnyView(HStack(alignment: .center, spacing: 0) {
-                                                    AnyView(HStack(alignment: .center, spacing: 10) {
-                                                        _AgToolBadgeClusterView(tools: ((v_selectedCard)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
-                                                        Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
-                                                        .frame(width: 1)
-                                                        .frame(height: 12)
-                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
-                                                        Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: .num(2)))
-                                                        .font(.system(size: 12, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                        .monospacedDigit()
-                                                        .contentTransition(.numericText())
-                                                        .animation(AgentUI.Motion.snappy, value: ((v_selectedCard)["cost"]).doubleVal)
-                                                    })
-                                                    Spacer(minLength: 0)
-                                                    AnyView(HStack(alignment: .center, spacing: 6) {
-                                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
-                                                                }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            Text("Close")
-                                                        }
-                                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                                        ({ () -> AnyView in
-                                                            if ((v_selectedCard)["actionLabel"]).isTruthy {
-                                                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                            return (v_handleCardAction).call([(v_selectedCard)["id"]])
-                                                                        }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                                    HStack(spacing: 5) {
-                                                                        AgLucideIcon(paths: FluidMorphModalView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                                        FluidMorphModalView._agRenderVal((v_selectedCard)["actionLabel"])
-                                                                    }
-                                                                }
-                                                                .buttonStyle(AgentActionButtonStyle(variant: FluidMorphModalView._agButtonVariant(((AgVal.bool(((v_selectedCard)["status"]).agEq(AgVal.str("needs-you")))).isTruthy ? (AgVal.str("amber")) : (AgVal.str("primary")))), compact: true)))
-                                                            }
-                                                            return AnyView(EmptyView())
-                                                        })()
-                                                    })
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
-                                            }
-                                            .offset(x: 0, y: FluidMorphModalView._agKeyframeOffset(AgVal.num(0)))
-                                            .opacity(FluidMorphModalView._agKeyframeScalar(AgVal.num(1)))
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                                        }
-                                        .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
-                                        .clipped())
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
                                     }
-                                    .allowsHitTesting(false))
-                                })
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Group {
+                                ({ () -> AnyView in
+                                    if (v_selectedCard).isTruthy {
+                                        return AnyView(Group {
+                                            ZStack {
+                                                Rectangle().fill(.ultraThinMaterial)
+                                                Rectangle().fill(Color(.sRGB, red: 0.0353, green: 0.0353, blue: 0.0431, opacity: 0.1200))
+                                            }
+                                            .blur(radius: 0.7)
+                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(.ultraThinMaterial))
+                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0353, green: 0.0353, blue: 0.0431, opacity: 0.1200)))
+                                            .opacity(FluidMorphModalView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .top, spacing: 12) {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .top, spacing: 10) {
+                                                                            HStack(alignment: .center, spacing: 0) {
+                                                                                FluidMorphModalView._agRenderDynamicTag((v_selectedCard)["Icon"], props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-4 w-4"))]), size: 16, color: AgentUI.ColorToken.fgMuted, iconMap: FluidMorphModalView._agIcons)
+                                                                            }
+                                                                            .frame(width: 20)
+                                                                            .frame(height: 20)
+                                                                            .fixedSize(horizontal: true, vertical: false)
+                                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                            ({ () -> AnyView in
+                                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                    HStack(alignment: .center, spacing: 8) {
+                                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                                            FluidMorphModalView._agRenderVal((v_selectedCard)["title"])
+                                                                                            .font(.system(size: 13.5, weight: .medium))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                        }
+                                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                                            _AgStatusPillView(status: ((v_selectedCard)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                    Text(verbatim: (([((v_selectedCard)["subtitle"]).strVal, " · ", ((v_selectedCard)["duration"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                    .font(.system(size: 11.5, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                }
+                                                                                return AnyView(_sub)
+                                                                            })()
+                                                                        }
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    Spacer(minLength: 12)
+                                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
+                                                                            }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        AgLucideIcon(paths: FluidMorphModalView._agIcons["X"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                                                    }
+                                                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                                }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        FluidMorphModalView._agRenderVal((v_selectedCard)["summary"])
+                                                                        .font(.system(size: 12, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                    }
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                            ForEach(Array(((v_selectedCard)["agents"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                                                ({ () -> AnyView in
+                                                                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                                                    let v_agent: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                                                    return AnyView(({ () -> AnyView in
+                                                                                        let _sub = HStack(alignment: .center, spacing: 12) {
+                                                                                            ({ () -> AnyView in
+                                                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                        FluidMorphModalView._agRenderVal((v_agent)["name"])
+                                                                                                        .font(.system(size: 11.5, weight: .medium))
+                                                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                                    }
+                                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                        FluidMorphModalView._agRenderVal((v_agent)["role"])
+                                                                                                        .font(.system(size: 11.5, weight: .regular))
+                                                                                                        .lineLimit(1)
+                                                                                                        .truncationMode(.tail)
+                                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                                    }
+                                                                                                    .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 0))
+                                                                                                }
+                                                                                                return AnyView(_sub)
+                                                                                            })()
+                                                                                            Spacer(minLength: 12)
+                                                                                            _AgStatusPillView(status: ((v_agent)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                                            }
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                                                                        return AnyView(_sub)
+                                                                                    })())
+                                                                                })()
+                                                                            }
+                                                                        }
+                                                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                            ({ () -> AnyView in
+                                                                                let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                                    _AgToolBadgeClusterView(tools: ((v_selectedCard)["tools"]).agItems.map { $0.strVal }, iconMap: FluidMorphModalView._agIcons)
+                                                                                    Rectangle().fill(AgentUI.ColorToken.hairlineStrong)
+                                                                                    .frame(width: 1)
+                                                                                    .frame(height: 12)
+                                                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairlineStrong))
+                                                                                    Text(FluidMorphModalView._agFormatCurrency((v_selectedCard)["cost"], decimals: .num(2)))
+                                                                                    .font(.system(size: 12, weight: .medium))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                    .monospacedDigit()
+                                                                                    .contentTransition(.numericText())
+                                                                                    .animation(AgentUI.Motion.snappy, value: ((v_selectedCard)["cost"]).doubleVal)
+                                                                                }
+                                                                                return AnyView(_sub)
+                                                                            })()
+                                                                            Spacer(minLength: 0)
+                                                                            ({ () -> AnyView in
+                                                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                return ({ () -> AgVal in s_selectedId = _agResolveNext(s_selectedId, AgVal.null); return .null })()
+                                                                                            }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                        Text("Close")
+                                                                                    }
+                                                                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                                                    ({ () -> AnyView in
+                                                                                        if ((v_selectedCard)["actionLabel"]).isTruthy {
+                                                                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                        return (v_handleCardAction).call([(v_selectedCard)["id"]])
+                                                                                                    }).call([FluidMorphModalView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                                HStack(spacing: 5) {
+                                                                                                    AgLucideIcon(paths: FluidMorphModalView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                                                    FluidMorphModalView._agRenderVal((v_selectedCard)["actionLabel"])
+                                                                                                }
+                                                                                            }
+                                                                                            .buttonStyle(AgentActionButtonStyle(variant: FluidMorphModalView._agButtonVariant(((AgVal.bool(((v_selectedCard)["status"]).agEq(AgVal.str("needs-you")))).isTruthy ? (AgVal.str("amber")) : (AgVal.str("primary")))), compact: true)))
+                                                                                        }
+                                                                                        return AnyView(EmptyView())
+                                                                                    })()
+                                                                                }
+                                                                                return AnyView(_sub)
+                                                                            })()
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                }
+                                                                .offset(x: 0, y: FluidMorphModalView._agKeyframeOffset(AgVal.num(0)))
+                                                                .opacity(FluidMorphModalView._agKeyframeScalar(AgVal.num(1)))
+                                                                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
+                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
+                                                        .clipped()
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .allowsHitTesting(false)
+                                                return AnyView(_sub)
+                                            })()
+                                        })
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
                             }
-                            return AnyView(EmptyView())
-                        })()
-                    }
+                        }
+                        .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                        .frame(minHeight: 276)
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                .frame(minHeight: 276)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (FluidMorphModalView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (FluidMorphModalView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

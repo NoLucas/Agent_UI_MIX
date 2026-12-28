@@ -124,99 +124,114 @@ public struct AgentCursorsView: View {
         let v_handleBlockClick: AgVal = _env["handleBlockClick"] ?? .null
         let v_activeBlockByAgent: AgVal = _env["activeBlockByAgent"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: AgentCursorsView._agIcons["MousePointer2"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                    Text("Agent Cursors")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text("· 3 live · click a block to steer")
-                    .font(.system(size: 11.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                }
-                Spacer(minLength: 8)
-                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleTogglePlay).call([AgentCursorsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                    HStack(spacing: 5) {
-                        ({ () -> AnyView in
-                            if (AgVal.bool(autoPlayActive)).isTruthy {
-                                return AnyView(AgLucideIcon(paths: AgentCursorsView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
-                            } else {
-                                return AnyView(AgLucideIcon(paths: AgentCursorsView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
+                            AgLucideIcon(paths: AgentCursorsView._agIcons["MousePointer2"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                            Text("Agent Cursors")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            Text("· 3 live · click a block to steer")
+                            .font(.system(size: 11.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        }
+                        Spacer(minLength: 8)
+                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleTogglePlay).call([AgentCursorsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            HStack(spacing: 5) {
+                                ({ () -> AnyView in
+                                    if (AgVal.bool(autoPlayActive)).isTruthy {
+                                        return AnyView(AgLucideIcon(paths: AgentCursorsView._agIcons["Pause"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
+                                    } else {
+                                        return AnyView(AgLucideIcon(paths: AgentCursorsView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted))
+                                    }
+                                })()
+                                ({ () -> AnyView in
+                                    if (AgVal.bool(autoPlayActive)).isTruthy {
+                                        return AnyView(AgentCursorsView._agRenderVal(AgVal.str("Pause")))
+                                    } else {
+                                        return AnyView(AgentCursorsView._agRenderVal(AgVal.str("Play")))
+                                    }
+                                })()
                             }
-                        })()
-                        ({ () -> AnyView in
-                            if (AgVal.bool(autoPlayActive)).isTruthy {
-                                return AnyView(AgentCursorsView._agRenderVal(AgVal.str("Pause")))
-                            } else {
-                                return AnyView(AgentCursorsView._agRenderVal(AgVal.str("Play")))
-                            }
-                        })()
+                        }
+                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                     }
-                }
-                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), alignment: .leading, spacing: 8) {
-                    ForEach(Array((AgentCursorsView.m_BLOCKS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
                         ({ () -> AnyView in
-                            let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                            let v_b: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                            let v_editor: AgVal = (v_activeBlockByAgent)[(v_b)["id"]]
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                        return (v_handleBlockClick).call([(v_b)["id"], v_e])
-                                    }).call([AgentCursorsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        AgentCursorsView._agRenderVal((v_b)["title"])
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        AgentCursorsView._agRenderVal((v_b)["body"])
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                            let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), alignment: .leading, spacing: 8) {
+                                ForEach(Array((AgentCursorsView.m_BLOCKS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                                    ({ () -> AnyView in
+                                        let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                        let v_b: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                        let v_editor: AgVal = (v_activeBlockByAgent)[(v_b)["id"]]
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                        return (v_handleBlockClick).call([(v_b)["id"], v_e])
+                                                    }).call([AgentCursorsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                VStack(alignment: .leading, spacing: 0) {
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        AgentCursorsView._agRenderVal((v_b)["title"])
+                                                        .font(.system(size: 12, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        AgentCursorsView._agRenderVal((v_b)["body"])
+                                                        .font(.system(size: 11, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                }
+                                                .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.7500)))
+                                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("flex cursor-pointer flex-col justify-center rounded-[8px] border px-3 py-2.5 text-left transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_b)["span"], ((v_editor).isTruthy ? ((v_editor)["borderTint"]) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface)]/75 hover:border-[var(--hairline-strong)]")))])).strVal, cornerRadius: 8))
+                                            }
+                                            .buttonStyle(.plain)
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
                                 }
-                                .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.7500)))
-                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("flex cursor-pointer flex-col justify-center rounded-[8px] border px-3 py-2.5 text-left transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (v_b)["span"], ((v_editor).isTruthy ? ((v_editor)["borderTint"]) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface)]/75 hover:border-[var(--hairline-strong)]")))])).strVal, cornerRadius: 8))
                             }
-                            .buttonStyle(.plain)))
+                            return AnyView(_sub)
                         })()
+                        ForEach(Array((AgentCursorsView.m_AGENTS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
+                            ({ () -> AnyView in
+                                let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
+                                let v_agent: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
+                                let v_idx: AgVal = (1 < _fa7.count ? _fa7[1] : AgVal.null)
+                                let v_wp: AgVal = (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (s_manualTarget) : (((v_agent)["waypoints"])[s_step]))
+                                return AnyView(AnyView(sub_OlaCursor(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("targetX"), (((v_wp)["x"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["w"])), .pair(.str("targetY"), (((v_wp)["y"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["h"])), .pair(.str("durationMs"), (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (AgVal.num(760)) : ((AgVal.num(1050)).agAdd((v_idx).agMul(AgVal.num(140))))))]))))
+                            })()
+                        }
                     }
-                })
-                ForEach(Array((AgentCursorsView.m_AGENTS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
-                    ({ () -> AnyView in
-                        let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
-                        let v_agent: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
-                        let v_idx: AgVal = (1 < _fa7.count ? _fa7[1] : AgVal.null)
-                        let v_wp: AgVal = (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (s_manualTarget) : (((v_agent)["waypoints"])[s_step]))
-                        return AnyView(AnyView(sub_OlaCursor(AgVal.buildDict([.pair(.str("agent"), v_agent), .pair(.str("targetX"), (((v_wp)["x"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["w"])), .pair(.str("targetY"), (((v_wp)["y"]).agDiv(AgVal.num(100))).agMul((s_canvasSize)["h"])), .pair(.str("durationMs"), (((AgVal.bool(((v_agent)["id"]).agEq(AgVal.str("designer")))).agAnd(s_manualTarget)).isTruthy ? (AgVal.num(760)) : ((AgVal.num(1050)).agAdd((v_idx).agMul(AgVal.num(140))))))]))))
-                    })()
+                    .frame(height: 212)
+                    .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["canvasRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["canvasRef"] = _ns } })
+                    return AnyView(_sub)
+                })()
+            }
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentCursorsView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                 }
-            }
-            .frame(height: 212)
-            .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["canvasRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["canvasRef"] = _ns } }))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-        .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentCursorsView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-            }
-        }.onEnded { _v in
-            withAnimation(AgentUI.Motion.snappy) {
-                _ = _pointerDownActive.remove("wrapRef")
-            }
-        }))
+            }.onEnded { _v in
+                withAnimation(AgentUI.Motion.snappy) {
+                    _ = _pointerDownActive.remove("wrapRef")
+                }
+            })
+            return AnyView(_sub)
+        })()
         )
     }
 
@@ -304,32 +319,38 @@ public struct AgentCursorsView: View {
         let v_targetY: AgVal = _db8["targetY"]
         let v_durationMs: AgVal = (_db8["durationMs"]).agCoal(AgVal.num(1080))
         let v_pt: AgVal = AgVal.dict(["x": v_targetX, "y": v_targetY])
-        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-            Canvas { _ctx, _sz in
-                let _vb = AgentCursorsView._agParseViewBox((AgVal.str("0 0 18 18")).strVal, fallbackW: (AgVal.str("15")).cgFloat, fallbackH: (AgVal.str("15")).cgFloat)
-                let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                var _grads: [String: AgSvgFill] = [:]
-                AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: .num(1), stroke: AgVal.str("white"), strokeOp: .num(1), strokeW: AgVal.str("1.4"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-            }
-            .frame(width: Swift.max(1, (AgVal.str("15")).cgFloat), height: Swift.max(1, (AgVal.str("15")).cgFloat))
-            AnyView(HStack(alignment: .center, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    AgentCursorsView._agRenderVal((v_agent)["name"])
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+        return AnyView(({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                Canvas { _ctx, _sz in
+                    let _vb = AgentCursorsView._agParseViewBox((AgVal.str("0 0 18 18")).strVal, fallbackW: (AgVal.str("15")).cgFloat, fallbackH: (AgVal.str("15")).cgFloat)
+                    let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                    let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                    var _grads: [String: AgSvgFill] = [:]
+                    AgentCursorsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M2.5 2L7.4 15.2L9.8 9.9L15.2 7.5L2.5 2Z")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: (v_agent)["color"], fillOp: .num(1), stroke: AgVal.str("white"), strokeOp: .num(1), strokeW: AgVal.str("1.4"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
                 }
-                Text(verbatim: ((["· ", ((v_agent)["action"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
-                .opacity(0.75)
+                .frame(width: Swift.max(1, (AgVal.str("15")).cgFloat), height: Swift.max(1, (AgVal.str("15")).cgFloat))
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            AgentCursorsView._agRenderVal((v_agent)["name"])
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                        }
+                        Text(verbatim: ((["· ", ((v_agent)["action"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                        .opacity(0.75)
+                    }
+                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                    .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("ml-2.5 -mt-1 inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[2px] text-[10px] font-medium text-white whitespace-nowrap"), (v_agent)["pillBg"]])).strVal, cornerRadius: 5))
+                    .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
             }
-            .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-            .modifier(_AgDynamicTwModifier(cls: (AgentCursorsView._agCn([AgVal.str("ml-2.5 -mt-1 inline-flex items-center gap-1 rounded-[5px] px-1.5 py-[2px] text-[10px] font-medium text-white whitespace-nowrap"), (v_agent)["pillBg"]])).strVal, cornerRadius: 5))
-            .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0)))
-        }
-        .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
-        .allowsHitTesting(false)))
+            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translate3d(" + (((v_pt)["x"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, " + (((v_pt)["y"]).agInvoke("toFixed", [AgVal.num(1)])).strVal + "px, 0)")).strVal, origin: (.str("center")).strVal))
+            .allowsHitTesting(false)
+            return AnyView(_sub)
+        })())
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

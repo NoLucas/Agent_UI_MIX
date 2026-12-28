@@ -217,251 +217,293 @@ public struct SmartTagInputView: View {
         let v_armedTag: AgVal = _env["armedTag"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: SmartTagInputView._agIcons["Tag"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Capability Scopes")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(verbatim: ((s_tags)["length"]).strVal)
-                            .font(.system(size: 11, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((s_tags)["length"]).doubleVal)
-                            Text("/")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            SmartTagInputView._agRenderVal(SmartTagInputView.m_MAX_TAGS)
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        ({ () -> AnyView in
-                            if ((v_isDefault).agNot).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: SmartTagInputView._agIcons["RotateCcw"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reset")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: SmartTagInputView._agIcons["Tag"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Capability Scopes")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                             }
-                            return AnyView(EmptyView())
-                        })()
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 6) {
-                    Group {
-                        ForEach(Array((s_tags).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                            Spacer(minLength: 8)
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_tag: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_isArmed: AgVal = AgVal.bool((s_armedTagId).agEq((v_tag)["id"]))
-                                return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                    Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000))
-                                    .frame(width: 6)
-                                    .frame(height: 6)
-                                    .fixedSize(horizontal: true, vertical: false)
-                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-150"), ((v_isArmed).isTruthy ? (AgVal.str("bg-rose-500")) : ((v_tag)["dot"]))])).strVal, cornerRadius: 999))
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        SmartTagInputView._agRenderVal((v_tag)["label"])
-                                        .font(.system(size: 11.5, weight: .medium, design: .monospaced))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                _ = (v_e).agInvoke("stopPropagation", [])
-                                                _ = (v_removeTag).call([(v_tag)["id"]])
-                                                return AgVal.null
-                                            }).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            AgLucideIcon(paths: SmartTagInputView._agIcons["X"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            Text(verbatim: ((s_tags)["length"]).strVal)
+                                            .font(.system(size: 11, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: ((s_tags)["length"]).doubleVal)
+                                            Text("/")
+                                            .font(.system(size: 11, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            SmartTagInputView._agRenderVal(SmartTagInputView.m_MAX_TAGS)
+                                            .font(.system(size: 11, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                        .frame(width: 16)
-                                        .frame(height: 16)
-                                        .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-[4px] transition-colors duration-100 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isArmed).isTruthy ? (AgVal.str("text-rose-600 hover:bg-rose-500/15 dark:text-rose-300")) : (AgVal.str("text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 4))
-                                    }
-                                    .buttonStyle(.plain))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        if ((v_isDefault).agNot).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: SmartTagInputView._agIcons["RotateCcw"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Reset")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
-                                .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4))
-                                .frame(height: 25)
-                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("font-mono-code inline-flex h-[25px] items-center gap-1.5 rounded-[6px] pr-1 pl-2 text-[11.5px] font-medium transition-colors duration-150 select-none"), ((v_isArmed).isTruthy ? (AgVal.str("bg-rose-500/[0.1] text-rose-700 ring-[0.75px] ring-rose-500/40 dark:bg-rose-500/18 dark:text-rose-300")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg)] ring-[0.5px] ring-[var(--hairline-strong)]")))])).strVal, cornerRadius: 6))
-                                .scaleEffect(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
+                                return AnyView(_sub)
                             })()
                         }
-                    }
-                    TextField((((v_atLimit).isTruthy ? (AgVal.str("Scope limit reached")) : (((AgVal.bool(((s_tags)["length"]).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("Add capability scope…")) : (AgVal.str("Type or pick…")))))).strVal, text: Binding<String>(
-                    get: { (s_query).strVal },
-                    set: { _nv in
-                        _ = (v_handleInputChange).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
-                    }
-                    ))
-                    .textFieldStyle(.plain)
-                    .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([.dict(["key": .str("Enter"), "preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
-                    .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
-                    .frame(height: 25)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(minWidth: 96, alignment: .leading)
-                }
-                .frame(minHeight: 76)
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10))
-                .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("surface-inset flex min-h-[76px] cursor-text flex-wrap content-start items-center gap-1.5 p-2.5 ring-[0.5px] ring-[var(--hairline)] transition-shadow duration-150"), AgVal.str("focus-within:ring-[var(--hairline-strong)] focus-within:shadow-[0_0_0_3px_rgba(14,165,233,0.12)]")])).strVal, cornerRadius: 0))
-                .contentShape(Rectangle())
-                .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                            return (SmartTagInputView._agTargetElement(refSizes["inputRef"])).agInvoke("focus", [])
-                        }).call([SmartTagInputView._agMakePointerEvent(_tapPt, size: refSizes["__el_4"])]) } }
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_4"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_4"] = _ns } }))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        _AgBlurSwapLabelView(text: ((((s_query).agInvoke("trim", [])).isTruthy ? (AgVal.str("Matching scopes")) : (AgVal.str("Suggested capabilities")))).strVal)
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        Spacer(minLength: 0)
-                        ({ () -> AnyView in
-                            if (((AgVal.bool(!((s_query).agInvoke("trim", [])).agEq(AgVal.str("")))).agAnd(AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0))))).agAnd((v_atLimit).agNot)).isTruthy {
-                                return AnyView(Text(verbatim: ((["Press Enter to create \"", ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal, "\" "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0)))
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        Group {
-                            ForEach(Array((v_suggestions).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
-                                ({ () -> AnyView in
-                                    let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
-                                    let v_item: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
-                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return (v_addTag).call([v_item])
-                                            }).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 4) {
-                                            AgLucideIcon(paths: SmartTagInputView._agIcons["Plus"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                SmartTagInputView._agRenderVal((v_item)["label"])
-                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 6) {
+                            Group {
+                                ForEach(Array((s_tags).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                    ({ () -> AnyView in
+                                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                        let v_tag: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                        let v_isArmed: AgVal = AgVal.bool((s_armedTagId).agEq((v_tag)["id"]))
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000))
+                                                .frame(width: 6)
+                                                .frame(height: 6)
+                                                .fixedSize(horizontal: true, vertical: false)
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
+                                                .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-150"), ((v_isArmed).isTruthy ? (AgVal.str("bg-rose-500")) : ((v_tag)["dot"]))])).strVal, cornerRadius: 999))
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    SmartTagInputView._agRenderVal((v_tag)["label"])
+                                                    .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                }
+                                                ({ () -> AnyView in
+                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                _ = (v_e).agInvoke("stopPropagation", [])
+                                                                _ = (v_removeTag).call([(v_tag)["id"]])
+                                                                return AgVal.null
+                                                            }).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            AgLucideIcon(paths: SmartTagInputView._agIcons["X"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        .frame(width: 16)
+                                                        .frame(height: 16)
+                                                        .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-[4px] transition-colors duration-100 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isArmed).isTruthy ? (AgVal.str("text-rose-600 hover:bg-rose-500/15 dark:text-rose-300")) : (AgVal.str("text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 4))
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    return AnyView(_sub)
+                                                })()
                                             }
+                                            .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 4))
+                                            .frame(height: 25)
+                                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                            .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("font-mono-code inline-flex h-[25px] items-center gap-1.5 rounded-[6px] pr-1 pl-2 text-[11.5px] font-medium transition-colors duration-150 select-none"), ((v_isArmed).isTruthy ? (AgVal.str("bg-rose-500/[0.1] text-rose-700 ring-[0.75px] ring-rose-500/40 dark:bg-rose-500/18 dark:text-rose-300")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg)] ring-[0.5px] ring-[var(--hairline-strong)]")))])).strVal, cornerRadius: 6))
+                                            .scaleEffect(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                            .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
+                                }
+                            }
+                            TextField((((v_atLimit).isTruthy ? (AgVal.str("Scope limit reached")) : (((AgVal.bool(((s_tags)["length"]).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("Add capability scope…")) : (AgVal.str("Type or pick…")))))).strVal, text: Binding<String>(
+                            get: { (s_query).strVal },
+                            set: { _nv in
+                                _ = (v_handleInputChange).call([.dict(["target": .dict(["value": .str(_nv)]), "currentTarget": .dict(["value": .str(_nv)])])])
+                            }
+                            ))
+                            .textFieldStyle(.plain)
+                            .onSubmit { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([.dict(["key": .str("Enter"), "preventDefault": AgVal.noopFn, "stopPropagation": AgVal.noopFn])]) } }
+                            .font(.system(size: 11.5, weight: .regular, design: .monospaced))
+                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            .padding(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                            .frame(height: 25)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(minWidth: 96, alignment: .leading)
+                        }
+                        .frame(minHeight: 76)
+                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10))
+                        .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("surface-inset flex min-h-[76px] cursor-text flex-wrap content-start items-center gap-1.5 p-2.5 ring-[0.5px] ring-[var(--hairline)] transition-shadow duration-150"), AgVal.str("focus-within:ring-[var(--hairline-strong)] focus-within:shadow-[0_0_0_3px_rgba(14,165,233,0.12)]")])).strVal, cornerRadius: 0))
+                        .contentShape(Rectangle())
+                        .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    return (SmartTagInputView._agTargetElement(refSizes["inputRef"])).agInvoke("focus", [])
+                                }).call([SmartTagInputView._agMakePointerEvent(_tapPt, size: refSizes["__el_4"])]) } }
+                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_4"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_4"] = _ns } })
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    _AgBlurSwapLabelView(text: ((((s_query).agInvoke("trim", [])).isTruthy ? (AgVal.str("Matching scopes")) : (AgVal.str("Suggested capabilities")))).strVal)
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    Spacer(minLength: 0)
+                                    ({ () -> AnyView in
+                                        if (((AgVal.bool(!((s_query).agInvoke("trim", [])).agEq(AgVal.str("")))).agAnd(AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0))))).agAnd((v_atLimit).agNot)).isTruthy {
+                                            return AnyView(Text(verbatim: ((["Press Enter to create \"", ((SmartTagInputView.m_sanitizeTagLabel).call([s_query])).strVal, "\" "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                            .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                         }
-                                        .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                                        .frame(height: 24)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                        .scaleEffect(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                        .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                        return AnyView(EmptyView())
+                                    })()
+                                }
+                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    Group {
+                                        ForEach(Array((v_suggestions).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
+                                            ({ () -> AnyView in
+                                                let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
+                                                let v_item: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                return (v_addTag).call([v_item])
+                                                            }).call([SmartTagInputView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(alignment: .center, spacing: 4) {
+                                                            AgLucideIcon(paths: SmartTagInputView._agIcons["Plus"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                SmartTagInputView._agRenderVal((v_item)["label"])
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                        }
+                                                        .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+                                                        .frame(height: 24)
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                        .scaleEffect(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                                        .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    .disabled((v_atLimit).isTruthy)
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
                                     }
-                                    .buttonStyle(.plain)
-                                    .disabled((v_atLimit).isTruthy)))
+                                    ({ () -> AnyView in
+                                        if ((AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0)))).agAnd(AgVal.bool(((s_query).agInvoke("trim", [])).agEq(AgVal.str(""))))).isTruthy {
+                                            return AnyView(Text("All preset capabilities assigned")
+                                            .font(.system(size: 11, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                }
+                                .frame(minHeight: 26)
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    if (v_armedTag).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                Text("Press")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                HStack(spacing: 2) {
+                                                    Text("⌫")
+                                                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                }
+                                                .agentMonoCode(size: 10, weight: .medium)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .padding(.horizontal, 5)
+                                                .frame(minWidth: 20, minHeight: 18)
+                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+                                                Text("again to remove")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    SmartTagInputView._agRenderVal((v_armedTag)["label"])
+                                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
+                                                }
+                                            }
+                                            .offset(x: 0, y: SmartTagInputView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    } else {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                HStack(spacing: 2) {
+                                                    Text("Enter")
+                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
+                                                .agentMonoCode(size: 10, weight: .medium)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .padding(.horizontal, 5)
+                                                .frame(minWidth: 20, minHeight: 18)
+                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                Text("add")
+                                                .font(.system(size: 11, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                Text("·")
+                                                .font(.system(size: 11, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .opacity(0.45)
+                                                HStack(spacing: 2) {
+                                                    Text("⌫")
+                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
+                                                .agentMonoCode(size: 10, weight: .medium)
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                .padding(.horizontal, 5)
+                                                .frame(minWidth: 20, minHeight: 18)
+                                                .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                Text("highlight then delete")
+                                                .font(.system(size: 11, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            }
+                                            .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
                                 })()
                             }
                         }
-                        ({ () -> AnyView in
-                            if ((AgVal.bool(((v_suggestions)["length"]).agEq(AgVal.num(0)))).agAnd(AgVal.bool(((s_query).agInvoke("trim", [])).agEq(AgVal.str(""))))).isTruthy {
-                                return AnyView(Text("All preset capabilities assigned")
-                                .font(.system(size: 11, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                    .frame(minHeight: 26))
+                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                        .frame(minHeight: 18)
+                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 0) {
-                    Group {
-                        ({ () -> AnyView in
-                            if (v_armedTag).isTruthy {
-                                return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    Text("Press")
-                                    .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
-                                    HStack(spacing: 2) {
-                                        Text("⌫")
-                                        .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
-                                    }
-                                    .agentMonoCode(size: 10, weight: .medium)
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .padding(.horizontal, 5)
-                                    .frame(minWidth: 20, minHeight: 18)
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
-                                    Text("again to remove")
-                                    .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        SmartTagInputView._agRenderVal((v_armedTag)["label"])
-                                        .font(.system(size: 11, weight: .medium, design: .monospaced))
-                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 1.0000))
-                                    }
-                                }
-                                .offset(x: 0, y: SmartTagInputView._agKeyframeOffset(AgVal.num(0)))
-                                .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                            } else {
-                                return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                    HStack(spacing: 2) {
-                                        Text("Enter")
-                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .agentMonoCode(size: 10, weight: .medium)
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .padding(.horizontal, 5)
-                                    .frame(minWidth: 20, minHeight: 18)
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    Text("add")
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    Text("·")
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .opacity(0.45)
-                                    HStack(spacing: 2) {
-                                        Text("⌫")
-                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .agentMonoCode(size: 10, weight: .medium)
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    .padding(.horizontal, 5)
-                                    .frame(minWidth: 20, minHeight: 18)
-                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                    .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    Text("highlight then delete")
-                                    .font(.system(size: 11, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                }
-                                .opacity(SmartTagInputView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                            }
-                        })()
-                    }
-                }
-                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                .frame(minHeight: 18)
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (SmartTagInputView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

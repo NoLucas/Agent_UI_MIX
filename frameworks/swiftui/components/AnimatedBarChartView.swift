@@ -308,419 +308,494 @@ public struct AnimatedBarChartView: View {
         let v_appGradId: AgVal = _env["appGradId"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .top, spacing: 8) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 8) {
-                            AgLucideIcon(paths: AnimatedBarChartView._agIcons["BarChart3"] ?? [], size: 14, color: AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
-                            Text("Autonomy vs. Approvals")
-                            .font(.system(size: 13.5, weight: .medium))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        }
-                        VStack(alignment: .leading, spacing: 0) {
-                            _AgBlurSwapLabelView(text: (v_subtitle).strVal)
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 2) {
-                        ForEach(Array((AnimatedBarChartView.m_RANGES).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .top, spacing: 8) {
                             ({ () -> AnyView in
-                                let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                                let v_key: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((s_range).agEq(v_key))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_key); return .null })()
-                                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                                            return AgVal.null
-                                        }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AnimatedBarChartView._agRenderVal(v_key)
-                                            .font(.system(size: 12.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    HStack(alignment: .center, spacing: 8) {
+                                        AgLucideIcon(paths: AnimatedBarChartView._agIcons["BarChart3"] ?? [], size: 14, color: AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
+                                        Text("Autonomy vs. Approvals")
+                                        .font(.system(size: 13.5, weight: .medium))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                    VStack(alignment: .leading, spacing: 0) {
+                                        _AgBlurSwapLabelView(text: (v_subtitle).strVal)
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                 }
-                                .buttonStyle(.plain)))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 2) {
+                                    ForEach(Array((AnimatedBarChartView.m_RANGES).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                        ({ () -> AnyView in
+                                            let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
+                                            let v_key: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((s_range).agEq(v_key))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_key); return .null })()
+                                                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                                            return AgVal.null
+                                                        }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AnimatedBarChartView._agRenderVal(v_key)
+                                                            .font(.system(size: 12.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                return AnyView(_sub)
                             })()
                         }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 6) {
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return (v_toggleSeries).call([AgVal.str("autonomous")])
-                            }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
-                            .frame(width: 8)
-                            .frame(height: 8)
-                            .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 2.5))
-                            Text("Autonomous")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("approvals")))).isTruthy ? (AgVal.str("opacity-45 hover:opacity-80")) : (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
-                        .opacity(0.45)
-                    }
-                    .buttonStyle(.plain))
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return (v_toggleSeries).call([AgVal.str("approvals")])
-                            }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
-                            .frame(width: 8)
-                            .frame(height: 8)
-                            .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 2.5))
-                            Text("Approvals")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("autonomous")))).isTruthy ? (AgVal.str("opacity-45 hover:opacity-80")) : (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
-                        .opacity(0.45)
-                    }
-                    .buttonStyle(.plain))
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_showTrend = _agResolveNext(s_showTrend, AgVal.makeFn { _args in
-                                        let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                        return (v_prev).agNot
-                                    }); return .null })()
-                            }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-slate-line)"), fallback: Color.clear))
-                            .frame(width: 10)
-                            .frame(height: 2)
-                            .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-slate-line)"), cornerRadius: 999))
-                            Text("Total trend")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((s_showTrend).isTruthy ? (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")) : (AgVal.str("opacity-45 hover:opacity-80")))])).strVal, cornerRadius: 7))
-                        .opacity(0.45)
-                    }
-                    .buttonStyle(.plain))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Canvas { _ctx, _sz in
-                        let _vb = AnimatedBarChartView._agParseViewBox((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
-                        let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                        let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                        var _grads: [String: AgSvgFill] = [:]
-                        _grads[(v_trendFillId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.16")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
-                        _grads[(v_autoGradId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.92")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.62"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
-                        _grads[(v_appGradId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-amber)"), opacity: AgVal.str("0.92")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-amber)"), opacity: AgVal.str("0.64"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
-                        for (_si6, _se7) in ((v_stats)["yTicks"]).agItems.enumerated() {
-                            let _sa8: [AgVal] = [_se7, .num(Double(_si6))]
-                            let v_val: AgVal = (0 < _sa8.count ? _sa8[0] : AgVal.null)
-                            let v_y: AgVal = (AnimatedBarChartView.m_BASELINE_Y).agSub(((v_val).agDiv((v_stats)["niceCeiling"])).agMul(AnimatedBarChartView.m_PLOT_H))
-                            do {
-                                var _gCtx9 = _ctx
-                                AnimatedBarChartView._agDrawSvgShape(&_gCtx9, path: AnimatedBarChartView._agLinePath((AnimatedBarChartView.m_PAD)["left"], v_y, (AnimatedBarChartView.m_W).agSub((AnimatedBarChartView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                AnimatedBarChartView._agDrawSvgText(&_gCtx9, text: (v_val).strVal, x: ((AnimatedBarChartView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                            }
-                        }
-                        if (s_showTrend).isTruthy {
-                            AnimatedBarChartView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_layout)["trendAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_trendFillId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                        }
-                        do {
-                            var _gCtx10 = _ctx
-                            for (_si11, _se12) in ((v_layout)["cols"]).agItems.enumerated() {
-                                let _sa13: [AgVal] = [_se12, .num(Double(_si11))]
-                                let v_col: AgVal = (0 < _sa13.count ? _sa13[0] : AgVal.null)
-                                let v_idx: AgVal = (1 < _sa13.count ? _sa13[1] : AgVal.null)
-                                let v_isHovered: AgVal = AgVal.bool((s_hoverIdx).agEq(v_idx))
-                                let v_isDimmed: AgVal = (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).agAnd((v_isHovered).agNot)
-                                let _db14: AgVal = AgVal.num(0)
-                                let v_delay: AgVal = _db14["delay"]
-                                let v_duration: AgVal = _db14["duration"]
-                                let v_autoOpacity: AgVal = ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("approvals")))).isTruthy ? (AgVal.num(0.16)) : (((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (((v_isHovered).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.88)))))))
-                                let v_appOpacity: AgVal = ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("autonomous")))).isTruthy ? (AgVal.num(0.16)) : (((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (((v_isHovered).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.88)))))))
-                                do {
-                                    var _gCtx15 = _gCtx10
-                                    AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["autoX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_autoGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                    AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["appX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_appGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                }
-                            }
-                        }
-                        if (s_showTrend).isTruthy {
-                            do {
-                                var _gCtx16 = _ctx
-                                AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-slate-line)"), strokeOp: .num(1), strokeW: AgVal.str("1.65"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                            }
-                        }
-                        for (_si17, _se18) in ((v_layout)["cols"]).agItems.enumerated() {
-                            let _sa19: [AgVal] = [_se18, .num(Double(_si17))]
-                            let v_col: AgVal = (0 < _sa19.count ? _sa19[0] : AgVal.null)
-                            let v_idx: AgVal = (1 < _sa19.count ? _sa19[1] : AgVal.null)
-                            let v_showLabel: AgVal = ((AgVal.bool(!(s_range).agEq(AgVal.str("14d")))).agOr(AgVal.bool(((v_idx).agMod(AgVal.num(2))).agEq(AgVal.num(0))))).agOr(AgVal.bool((v_idx).agEq((((v_layout)["cols"])["length"]).agSub(AgVal.num(1)))))
-                            let v_isHovered: AgVal = AgVal.bool((s_hoverIdx).agEq(v_idx))
-                            if (((v_showLabel).agNot).agAnd((v_isHovered).agNot)).isTruthy {
-                                return AnyView(EmptyView())
-                            }
-                            AnimatedBarChartView._agDrawSvgText(&_ctx, text: ((v_col)["shortLabel"]).strVal, x: (v_col)["centerX"], y: (AnimatedBarChartView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("middle"), fill: ((v_isHovered).isTruthy ? (AgVal.str("var(--fg-strong)")) : (AgVal.str("var(--fg-subtle)"))), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                        }
-                    }
-                    .aspectRatio(AnimatedBarChartView._agSvgAspect((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
-                    .frame(maxWidth: .infinity)
-                    ({ () -> AnyView in
-                        if (v_activeCol).isTruthy {
-                            return AnyView(Group {
-                                Rectangle().fill(Color.clear)
-                                .frame(width: 1)
-                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.4000), lineWidth: 1))
-                                .allowsHitTesting(false)
-                                Rectangle().fill(AgentUI.ColorToken.surface)
-                                .frame(width: 9)
-                                .frame(height: 9)
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AnimatedBarChartView._agColorFromVal(v_dotColor, fallback: AgentUI.ColorToken.hairline), lineWidth: 1))
-                                .allowsHitTesting(false)
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 8) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
-                                            .font(.system(size: 10.5, weight: .regular))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Spacer(minLength: 8)
-                                        Text(verbatim: (([((v_activeCol)["autoPct"]).strVal, "% auto "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                    }
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(HStack(alignment: .center, spacing: 12) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
-                                                .frame(width: 8)
-                                                .frame(height: 8)
-                                                .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 2))
-                                                Text("Autonomous")
-                                                .font(.system(size: 11.5, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            Spacer(minLength: 12)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AnimatedBarChartView._agRenderVal(((v_activeCol)["autonomous"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                            }
-                                        })
-                                        AnyView(HStack(alignment: .center, spacing: 12) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
-                                                .frame(width: 8)
-                                                .frame(height: 8)
-                                                .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 2))
-                                                Text("Approvals")
-                                                .font(.system(size: 11.5, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            Spacer(minLength: 12)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AnimatedBarChartView._agRenderVal(((v_activeCol)["approvals"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                            }
-                                        })
-                                        AnyView(HStack(alignment: .center, spacing: 12) {
-                                            Text("Total runs")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Spacer(minLength: 12)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AnimatedBarChartView._agRenderVal(((v_activeCol)["totalVal"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                            }
-                                        }
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                                    }
-                                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
-                                }
-                                .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                                .frame(minWidth: 168, alignment: .leading)
-                                .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
-                                .allowsHitTesting(false))
-                            })
-                        }
-                        return AnyView(EmptyView())
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
                     })()
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["plotRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["plotRef"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_pt, size: refSizes["plotRef"])])
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 6) {
+                            ({ () -> AnyView in
+                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return (v_toggleSeries).call([AgVal.str("autonomous")])
+                                        }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
+                                        .frame(width: 8)
+                                        .frame(height: 8)
+                                        .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 2.5))
+                                        Text("Autonomous")
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    }
+                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                    .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("approvals")))).isTruthy ? (AgVal.str("opacity-45 hover:opacity-80")) : (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
+                                    .opacity(0.45)
+                                }
+                                .buttonStyle(.plain)
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return (v_toggleSeries).call([AgVal.str("approvals")])
+                                        }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
+                                        .frame(width: 8)
+                                        .frame(height: 8)
+                                        .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 2.5))
+                                        Text("Approvals")
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    }
+                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                    .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("autonomous")))).isTruthy ? (AgVal.str("opacity-45 hover:opacity-80")) : (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 7))
+                                    .opacity(0.45)
+                                }
+                                .buttonStyle(.plain)
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            return ({ () -> AgVal in s_showTrend = _agResolveNext(s_showTrend, AgVal.makeFn { _args in
+                                                    let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                    return (v_prev).agNot
+                                                }); return .null })()
+                                        }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-slate-line)"), fallback: Color.clear))
+                                        .frame(width: 10)
+                                        .frame(height: 2)
+                                        .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-slate-line)"), cornerRadius: 999))
+                                        Text("Total trend")
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    }
+                                    .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                    .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 transition-[opacity,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((s_showTrend).isTruthy ? (AgVal.str("bg-[var(--chart-tile)] hover:bg-[var(--surface-hover)]")) : (AgVal.str("opacity-45 hover:opacity-80")))])).strVal, cornerRadius: 7))
+                                    .opacity(0.45)
+                                }
+                                .buttonStyle(.plain)
+                                return AnyView(_sub)
+                            })()
                         }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                            }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: refSizes["plotRef"])])
-                        }
-                    }
-                }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        if !_pointerDownActive.contains("plotRef") { _ = _pointerDownActive.insert("plotRef"); _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_v.startLocation, size: refSizes["plotRef"])]) }
-                        _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("plotRef")
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                        }).call([AnimatedBarChartView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
-                    }
-                })
-                .focusable()
-                .onKeyPress { _press in
-                    let _ev = AnimatedBarChartView._agMakeKeyEvent(_press)
-                    withAnimation(AgentUI.Motion.snappy) { _ = (v_handlePlotKeyDown).call([_ev]) }
-                    return .handled
-                })
-                AnyView(VStack(alignment: .leading, spacing: 10) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Canvas { _ctx, _sz in
+                                let _vb = AnimatedBarChartView._agParseViewBox((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                                let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                                var _grads: [String: AgSvgFill] = [:]
+                                _grads[(v_trendFillId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.16")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
+                                _grads[(v_autoGradId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.92")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.62"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
+                                _grads[(v_appGradId).strVal] = AgSvgFill(colors: [AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-amber)"), opacity: AgVal.str("0.92")), AnimatedBarChartView._agResolveSvgColor(AgVal.str("var(--chart-amber)"), opacity: AgVal.str("0.64"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
+                                for (_si6, _se7) in ((v_stats)["yTicks"]).agItems.enumerated() {
+                                    let _sa8: [AgVal] = [_se7, .num(Double(_si6))]
+                                    let v_val: AgVal = (0 < _sa8.count ? _sa8[0] : AgVal.null)
+                                    let v_y: AgVal = (AnimatedBarChartView.m_BASELINE_Y).agSub(((v_val).agDiv((v_stats)["niceCeiling"])).agMul(AnimatedBarChartView.m_PLOT_H))
+                                    do {
+                                        var _gCtx9 = _ctx
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx9, path: AnimatedBarChartView._agLinePath((AnimatedBarChartView.m_PAD)["left"], v_y, (AnimatedBarChartView.m_W).agSub((AnimatedBarChartView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_val).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                        AnimatedBarChartView._agDrawSvgText(&_gCtx9, text: (v_val).strVal, x: ((AnimatedBarChartView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                    }
+                                }
+                                if (s_showTrend).isTruthy {
+                                    AnimatedBarChartView._agDrawSvgShape(&_ctx, path: _agParseSvgPath(((v_layout)["trendAreaPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_trendFillId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                }
+                                do {
+                                    var _gCtx10 = _ctx
+                                    for (_si11, _se12) in ((v_layout)["cols"]).agItems.enumerated() {
+                                        let _sa13: [AgVal] = [_se12, .num(Double(_si11))]
+                                        let v_col: AgVal = (0 < _sa13.count ? _sa13[0] : AgVal.null)
+                                        let v_idx: AgVal = (1 < _sa13.count ? _sa13[1] : AgVal.null)
+                                        let v_isHovered: AgVal = AgVal.bool((s_hoverIdx).agEq(v_idx))
+                                        let v_isDimmed: AgVal = (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).agAnd((v_isHovered).agNot)
+                                        let _db14: AgVal = AgVal.num(0)
+                                        let v_delay: AgVal = _db14["delay"]
+                                        let v_duration: AgVal = _db14["duration"]
+                                        let v_autoOpacity: AgVal = ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("approvals")))).isTruthy ? (AgVal.num(0.16)) : (((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (((v_isHovered).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.88)))))))
+                                        let v_appOpacity: AgVal = ((AgVal.bool((s_seriesFocus).agEq(AgVal.str("autonomous")))).isTruthy ? (AgVal.num(0.16)) : (((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (((v_isHovered).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.88)))))))
+                                        do {
+                                            var _gCtx15 = _gCtx10
+                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["autoX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_autoGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AnimatedBarChartView._agDrawSvgShape(&_gCtx15, path: AnimatedBarChartView._agRectPath((v_col)["appX"], .num(0), (v_layout)["barW"], .num(0), AgVal.num(3), _vb, _sx, _sy), size: _sz, fill: AgVal.str("url(#" + (v_appGradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                        }
+                                    }
+                                }
+                                if (s_showTrend).isTruthy {
+                                    do {
+                                        var _gCtx16 = _ctx
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                        AnimatedBarChartView._agDrawSvgShape(&_gCtx16, path: _agParseSvgPath(((v_layout)["trendPath"]).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-slate-line)"), strokeOp: .num(1), strokeW: AgVal.str("1.65"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                    }
+                                }
+                                for (_si17, _se18) in ((v_layout)["cols"]).agItems.enumerated() {
+                                    let _sa19: [AgVal] = [_se18, .num(Double(_si17))]
+                                    let v_col: AgVal = (0 < _sa19.count ? _sa19[0] : AgVal.null)
+                                    let v_idx: AgVal = (1 < _sa19.count ? _sa19[1] : AgVal.null)
+                                    let v_showLabel: AgVal = ((AgVal.bool(!(s_range).agEq(AgVal.str("14d")))).agOr(AgVal.bool(((v_idx).agMod(AgVal.num(2))).agEq(AgVal.num(0))))).agOr(AgVal.bool((v_idx).agEq((((v_layout)["cols"])["length"]).agSub(AgVal.num(1)))))
+                                    let v_isHovered: AgVal = AgVal.bool((s_hoverIdx).agEq(v_idx))
+                                    if (((v_showLabel).agNot).agAnd((v_isHovered).agNot)).isTruthy {
+                                        return AnyView(EmptyView())
+                                    }
+                                    AnimatedBarChartView._agDrawSvgText(&_ctx, text: ((v_col)["shortLabel"]).strVal, x: (v_col)["centerX"], y: (AnimatedBarChartView.m_H).agSub(AgVal.num(6)), fontSize: AgVal.str("10.5"), anchor: AgVal.str("middle"), fill: ((v_isHovered).isTruthy ? (AgVal.str("var(--fg-strong)")) : (AgVal.str("var(--fg-subtle)"))), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                }
+                            }
+                            .aspectRatio(AnimatedBarChartView._agSvgAspect((AgVal.str("0 0 " + (AnimatedBarChartView.m_W).strVal + " " + (AnimatedBarChartView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                            .frame(maxWidth: .infinity)
                             ({ () -> AnyView in
                                 if (v_activeCol).isTruthy {
-                                    return AnyView(AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
-                                    .font(.system(size: 11, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                } else {
-                                    return AnyView(AnimatedBarChartView._agRenderVal(AgVal.str("Total runs · " + (s_range).strVal))
-                                    .font(.system(size: 11, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                    return AnyView(Group {
+                                        Rectangle().fill(Color.clear)
+                                        .frame(width: 1)
+                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.4000), lineWidth: 1))
+                                        .allowsHitTesting(false)
+                                        Rectangle().fill(AgentUI.ColorToken.surface)
+                                        .frame(width: 9)
+                                        .frame(height: 9)
+                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                        .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AnimatedBarChartView._agColorFromVal(v_dotColor, fallback: AgentUI.ColorToken.hairline), lineWidth: 1))
+                                        .allowsHitTesting(false)
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
+                                                            .font(.system(size: 10.5, weight: .regular))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        Spacer(minLength: 8)
+                                                        Text(verbatim: (([((v_activeCol)["autoPct"]).strVal, "% auto "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 12) {
+                                                                HStack(alignment: .center, spacing: 6) {
+                                                                    Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
+                                                                    .frame(width: 8)
+                                                                    .frame(height: 8)
+                                                                    .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 2))
+                                                                    Text("Autonomous")
+                                                                    .font(.system(size: 11.5, weight: .regular))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                }
+                                                                Spacer(minLength: 12)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AnimatedBarChartView._agRenderVal(((v_activeCol)["autonomous"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
+                                                                    .font(.system(size: 11.5, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 12) {
+                                                                HStack(alignment: .center, spacing: 6) {
+                                                                    Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
+                                                                    .frame(width: 8)
+                                                                    .frame(height: 8)
+                                                                    .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 2))
+                                                                    Text("Approvals")
+                                                                    .font(.system(size: 11.5, weight: .regular))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                }
+                                                                Spacer(minLength: 12)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AnimatedBarChartView._agRenderVal(((v_activeCol)["approvals"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
+                                                                    .font(.system(size: 11.5, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 12) {
+                                                                Text("Total runs")
+                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                Spacer(minLength: 12)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AnimatedBarChartView._agRenderVal(((v_activeCol)["totalVal"]).agInvoke("toLocaleString", [AgVal.str("en-US")]))
+                                                                    .font(.system(size: 11.5, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                                }
+                                                            }
+                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                            .frame(minWidth: 168, alignment: .leading)
+                                            .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
+                                            .allowsHitTesting(false)
+                                            return AnyView(_sub)
+                                        })()
+                                    })
                                 }
+                                return AnyView(EmptyView())
                             })()
                         }
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(verbatim: (v_displayTotal).strVal)
-                                .font(.system(size: 18, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                .monospacedDigit()
-                                .contentTransition(.numericText())
-                                .animation(AgentUI.Motion.snappy, value: (v_displayTotal).doubleVal)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["plotRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["plotRef"] = _ns } })
+                        .contentShape(Rectangle())
+                        .onContinuousHover { _phase in
+                            switch _phase {
+                            case .active(let _pt):
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_pt, size: refSizes["plotRef"])])
+                                }
+                            case .ended:
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = (AgVal.makeFn { _args in
+                                        return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                    }).call([AnimatedBarChartView._agMakePointerEvent(.zero, size: refSizes["plotRef"])])
+                                }
                             }
-                            Text("runs")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                    }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
-                            .frame(width: 6)
-                            .frame(height: 6)
-                            .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 999))
-                            Text("Autonomous")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        AnyView(HStack(alignment: .center, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(verbatim: (v_displayAuto).strVal)
-                                .font(.system(size: 18, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                .monospacedDigit()
-                                .contentTransition(.numericText())
-                                .animation(AgentUI.Motion.snappy, value: (v_displayAuto).doubleVal)
+                        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                if !_pointerDownActive.contains("plotRef") { _ = _pointerDownActive.insert("plotRef"); _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_v.startLocation, size: refSizes["plotRef"])]) }
+                                _ = (v_handlePointerMove).call([AnimatedBarChartView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
                             }
-                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(verbatim: ([(v_displayAutoPct).strVal, (AgVal.str("%")).strVal] as [String]).joined())
-                                .font(.system(size: 10.5, weight: .medium))
-                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                .monospacedDigit()
-                                .contentTransition(.numericText())
-                                .animation(AgentUI.Motion.snappy, value: (v_displayAutoPct).doubleVal)
+                        }.onEnded { _v in
+                            withAnimation(AgentUI.Motion.snappy) {
+                                _ = _pointerDownActive.remove("plotRef")
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                }).call([AnimatedBarChartView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
                             }
-                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200))))
+                        })
+                        .focusable()
+                        .onKeyPress { _press in
+                            let _ev = AnimatedBarChartView._agMakeKeyEvent(_press)
+                            withAnimation(AgentUI.Motion.snappy) { _ = (v_handlePlotKeyDown).call([_ev]) }
+                            return .handled
                         }
-                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                    }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .center, spacing: 6) {
-                            Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
-                            .frame(width: 6)
-                            .frame(height: 6)
-                            .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 999))
-                            Text("Human approvals")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 10) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                if (v_activeCol).isTruthy {
+                                                    return AnyView(AnimatedBarChartView._agRenderVal((v_activeCol)["label"])
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .monospacedDigit()
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                } else {
+                                                    return AnyView(AnimatedBarChartView._agRenderVal(AgVal.str("Total runs · " + (s_range).strVal))
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .monospacedDigit()
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                }
+                                            })()
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                Text(verbatim: (v_displayTotal).strVal)
+                                                .font(.system(size: 18, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                .monospacedDigit()
+                                                .contentTransition(.numericText())
+                                                .animation(AgentUI.Motion.snappy, value: (v_displayTotal).doubleVal)
+                                            }
+                                            Text("runs")
+                                            .font(.system(size: 11, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
+                                        .frame(width: 6)
+                                        .frame(height: 6)
+                                        .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 999))
+                                        Text("Autonomous")
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                Text(verbatim: (v_displayAuto).strVal)
+                                                .font(.system(size: 18, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                .monospacedDigit()
+                                                .contentTransition(.numericText())
+                                                .animation(AgentUI.Motion.snappy, value: (v_displayAuto).doubleVal)
+                                            }
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    Text(verbatim: ([(v_displayAutoPct).strVal, (AgVal.str("%")).strVal] as [String]).joined())
+                                                    .font(.system(size: 10.5, weight: .medium))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                    .monospacedDigit()
+                                                    .contentTransition(.numericText())
+                                                    .animation(AgentUI.Motion.snappy, value: (v_displayAutoPct).doubleVal)
+                                                }
+                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AnimatedBarChartView._agColorFromVal(AgVal.str("var(--chart-amber)"), fallback: Color.clear))
+                                        .frame(width: 6)
+                                        .frame(height: 6)
+                                        .background(AnimatedBarChartView._agBackgroundView(AgVal.str("var(--chart-amber)"), cornerRadius: 999))
+                                        Text("Human approvals")
+                                        .font(.system(size: 11, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                Text(verbatim: (v_displayApprovals).strVal)
+                                                .font(.system(size: 18, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                .monospacedDigit()
+                                                .contentTransition(.numericText())
+                                                .animation(AgentUI.Motion.snappy, value: (v_displayApprovals).doubleVal)
+                                            }
+                                            Text("gates")
+                                            .font(.system(size: 11, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                return AnyView(_sub)
+                            })()
                         }
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text(verbatim: (v_displayApprovals).strVal)
-                                .font(.system(size: 18, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                .monospacedDigit()
-                                .contentTransition(.numericText())
-                                .animation(AgentUI.Motion.snappy, value: (v_displayApprovals).doubleVal)
-                            }
-                            Text("gates")
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                    }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AnimatedBarChartView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

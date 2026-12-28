@@ -62,98 +62,119 @@ public struct InstallCommandBarView: View {
         let v_active: AgVal = _env["active"] ?? .null
         let v_command: AgVal = _env["command"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: InstallCommandBarView._agIcons["Terminal"] ?? [], size: 16, color: AgentUI.ColorToken.fgMuted)
-                    Text("Install CLI")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                }
-                Spacer(minLength: 8)
-                Group {
-                    AnyView(HStack(alignment: .center, spacing: 2) {
-                        ForEach(Array((InstallCommandBarView.m_RUNNERS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
+                            AgLucideIcon(paths: InstallCommandBarView._agIcons["Terminal"] ?? [], size: 16, color: AgentUI.ColorToken.fgMuted)
+                            Text("Install CLI")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                        }
+                        Spacer(minLength: 8)
+                        Group {
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_isActive: AgVal = AgVal.bool(((v_item)["key"]).agEq(s_runner))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_runner = _agResolveNext(s_runner, (v_item)["key"]); return .null })()
-                                        }).call([InstallCommandBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
+                                let _sub = HStack(alignment: .center, spacing: 2) {
+                                    ForEach(Array((InstallCommandBarView.m_RUNNERS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
-                                            if (v_isActive).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_isActive: AgVal = AgVal.bool(((v_item)["key"]).agEq(s_runner))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_runner = _agResolveNext(s_runner, (v_item)["key"]); return .null })()
+                                                        }).call([InstallCommandBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_isActive).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        InstallCommandBarView._agRenderVal((v_item)["label"])
+                                                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("font-mono-code relative z-10 cursor-pointer rounded-[5px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 5))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
                                         })()
-                                        InstallCommandBarView._agRenderVal((v_item)["label"])
-                                        .font(.system(size: 11, weight: .medium, design: .monospaced))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("font-mono-code relative z-10 cursor-pointer rounded-[5px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 5))
                                 }
-                                .buttonStyle(.plain)))
+                                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                return AnyView(_sub)
                             })()
                         }
                     }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)))
-                }
-            })
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    Text("$")
-                    .font(.system(size: 12, weight: .regular, design: .monospaced))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    VStack(alignment: .leading, spacing: 0) {
-                        _AgBlurSwapLabelView(text: (v_command).strVal)
-                        .font(.system(size: 12, weight: .regular, design: .monospaced))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
+                            Text("$")
+                            .font(.system(size: 12, weight: .regular, design: .monospaced))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            VStack(alignment: .leading, spacing: 0) {
+                                _AgBlurSwapLabelView(text: (v_command).strVal)
+                                .font(.system(size: 12, weight: .regular, design: .monospaced))
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                            }
+                        }
+                        .clipped()
+                        Spacer(minLength: 8)
+                        AgentCopyChip(text: (v_command).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                        .fixedSize(horizontal: true, vertical: false)
                     }
-                }
-                .clipped()
-                Spacer(minLength: 8)
-                AgentCopyChip(text: (v_command).strVal, label: (AgVal.str("Copy")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                .fixedSize(horizontal: true, vertical: false)
-            }
-            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    _AgBlurSwapLabelView(text: ((v_active)["hint"]).strVal)
-                    .font(.system(size: 11.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                }
-                Spacer(minLength: 8)
-                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_skipPrompts = _agResolveNext(s_skipPrompts, AgVal.makeFn { _args in
-                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                    return (v_v).agNot
-                                }); return .null })()
-                        }).call([InstallCommandBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                    HStack(alignment: .center, spacing: 0) {
-                        Text("--yes")
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                    .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            _AgBlurSwapLabelView(text: ((v_active)["hint"]).strVal)
+                            .font(.system(size: 11.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                        }
+                        Spacer(minLength: 8)
+                        ({ () -> AnyView in
+                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                        return ({ () -> AgVal in s_skipPrompts = _agResolveNext(s_skipPrompts, AgVal.makeFn { _args in
+                                                let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                return (v_v).agNot
+                                            }); return .null })()
+                                    }).call([InstallCommandBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                HStack(alignment: .center, spacing: 0) {
+                                    Text("--yes")
+                                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("font-mono-code cursor-pointer rounded-[6px] border-[0.5px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((s_skipPrompts).isTruthy ? (AgVal.str("border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--fg-strong)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
+                            }
+                            .buttonStyle(.plain)
+                            return AnyView(_sub)
+                        })()
                     }
-                    .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("font-mono-code cursor-pointer rounded-[6px] border-[0.5px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((s_skipPrompts).isTruthy ? (AgVal.str("border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--fg-strong)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
-                }
-                .buttonStyle(.plain))
+                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                    .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
             }
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("surface-frame p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (InstallCommandBarView._agCn([AgVal.str("surface-frame p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

@@ -99,175 +99,199 @@ public struct CleanAreaTrendCardView: View {
         let v_smoothY: AgVal = _env["smoothY"] ?? .null
         let v_onMove: AgVal = _env["onMove"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .top, spacing: 12) {
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Text("Daily completed runs")
-                    .font(.system(size: 11.5, weight: .medium))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(verbatim: ((v_active)["value"]).strVal)
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((v_active)["value"]).doubleVal)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            CleanAreaTrendCardView._agRenderVal((v_series)["delta"])
-                            .font(.system(size: 11, weight: .medium))
-                            .monospacedDigit()
-                            .foregroundStyle(Color(.sRGB, red: 0.0235, green: 0.3725, blue: 0.2745, opacity: 1.0000))
-                        }
-                        .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            ({ () -> AnyView in
-                                if (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).isTruthy {
-                                    return AnyView(CleanAreaTrendCardView._agRenderVal((v_active)["label"])
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                } else {
-                                    return AnyView(CleanAreaTrendCardView._agRenderVal(AgVal.str("Latest · " + ((v_active)["label"]).strVal))
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                }
-                            })()
-                        }
-                    }
-                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                })
-                Spacer(minLength: 12)
-                Group {
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        ForEach(Array((AgVal.arr([AgVal.str("7D"), AgVal.str("30D")])).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
-                            ({ () -> AnyView in
-                                let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                                let v_r: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
-                                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                                            return AgVal.null
-                                        }).call([CleanAreaTrendCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (AgVal.bool((s_range).agEq(v_r))).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        CleanAreaTrendCardView._agRenderVal(v_r)
-                                        .font(.system(size: 11, weight: .medium))
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .top, spacing: 12) {
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                Text("Daily completed runs")
+                                .font(.system(size: 11.5, weight: .medium))
+                                .monospacedDigit()
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                        Text(verbatim: ((v_active)["value"]).strVal)
+                                        .font(.system(size: 22, weight: .semibold))
+                                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
                                         .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .contentTransition(.numericText())
+                                        .animation(AgentUI.Motion.snappy, value: ((v_active)["value"]).doubleVal)
+                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            CleanAreaTrendCardView._agRenderVal((v_series)["delta"])
+                                            .font(.system(size: 11, weight: .medium))
+                                            .monospacedDigit()
+                                            .foregroundStyle(Color(.sRGB, red: 0.0235, green: 0.3725, blue: 0.2745, opacity: 1.0000))
+                                        }
+                                        .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                ({ () -> AnyView in
+                                                    if (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).isTruthy {
+                                                        return AnyView(CleanAreaTrendCardView._agRenderVal((v_active)["label"])
+                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
+                                                    } else {
+                                                        return AnyView(CleanAreaTrendCardView._agRenderVal(AgVal.str("Latest · " + ((v_active)["label"]).strVal))
+                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
+                                                    }
+                                                })()
+                                            }
+                                            return AnyView(_sub)
+                                        })()
                                     }
-                                    .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-1 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), ((AgVal.bool((s_range).agEq(v_r))).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
+                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                    return AnyView(_sub)
+                                })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 12)
+                        Group {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    ForEach(Array((AgVal.arr([AgVal.str("7D"), AgVal.str("30D")])).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                                        ({ () -> AnyView in
+                                            let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                            let v_r: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
+                                                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                                            return AgVal.null
+                                                        }).call([CleanAreaTrendCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (AgVal.bool((s_range).agEq(v_r))).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        CleanAreaTrendCardView._agRenderVal(v_r)
+                                                        .font(.system(size: 11, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    }
+                                                    .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-1 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"), ((AgVal.bool((s_range).agEq(v_r))).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
                                 }
-                                .buttonStyle(.plain)))
+                                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                return AnyView(_sub)
                             })()
                         }
                     }
-                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)))
-                }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        Canvas { _ctx, _sz in
+                            let _vb = CleanAreaTrendCardView._agParseViewBox((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                            let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                            let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                            var _grads: [String: AgSvgFill] = [:]
+                            _grads[(AgVal.str("clean-area-" + (AgVal.str("uid_uid")).strVal)).strVal] = AgSvgFill(colors: [CleanAreaTrendCardView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.22")), CleanAreaTrendCardView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.01"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
+                            for (_si5, _se6) in (AgVal.arr([AgVal.num(0), AgVal.num(3500), AgVal.num(7000)])).agItems.enumerated() {
+                                let _sa7: [AgVal] = [_se6, .num(Double(_si5))]
+                                let v_t: AgVal = (0 < _sa7.count ? _sa7[0] : AgVal.null)
+                                let v_y: AgVal = (((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)).agSub(((v_t).agDiv(CleanAreaTrendCardView.m_Y_MAX)).agMul(CleanAreaTrendCardView.m_PH))
+                                do {
+                                    var _gCtx8 = _ctx
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx8, path: CleanAreaTrendCardView._agLinePath((CleanAreaTrendCardView.m_PAD)["left"], v_y, (CleanAreaTrendCardView.m_W).agSub((CleanAreaTrendCardView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("0.75"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                    CleanAreaTrendCardView._agDrawSvgText(&_gCtx8, text: (((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("0")) : (AgVal.str((((v_t).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal + "k")))).strVal, x: ((CleanAreaTrendCardView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                }
+                            }
+                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#clean-area-" + (AgVal.str("uid_uid")).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                            CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                            if (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).isTruthy {
+                                do {
+                                    var _gCtx9 = _ctx
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agLinePath(v_smoothX, (CleanAreaTrendCardView.m_PAD)["top"], v_smoothX, ((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH), _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--hairline-strong)"), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: AgVal.str("2.5 2.5"), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                    CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agEllipsePath(v_smoothX, v_smoothY, AgVal.str("4"), AgVal.str("4"), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--chart-blue)"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                }
+                            }
+                            for (_si10, _se11) in (AgVal.arr([AgVal.num(0), AgVal.mathCall("floor", [(((v_pts)["length"]).agSub(AgVal.num(1))).agDiv(AgVal.num(2))]), ((v_pts)["length"]).agSub(AgVal.num(1))])).agItems.enumerated() {
+                                let _sa12: [AgVal] = [_se11, .num(Double(_si10))]
+                                let v_idx: AgVal = (0 < _sa12.count ? _sa12[0] : AgVal.null)
+                                CleanAreaTrendCardView._agDrawSvgText(&_ctx, text: (((v_pts)[v_idx])["label"]).strVal, x: ((v_pts)[v_idx])["x"], y: (CleanAreaTrendCardView.m_H).agSub(AgVal.num(4)), fontSize: AgVal.str("10"), anchor: ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((AgVal.bool((v_idx).agEq(((v_pts)["length"]).agSub(AgVal.num(1))))).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                            }
+                        }
+                        .aspectRatio(CleanAreaTrendCardView._agSvgAspect((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                        .frame(maxWidth: .infinity)
+                    }
+                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 10, bottom: 6, trailing: 10))
+                    .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                    .contentShape(Rectangle())
+                    .onContinuousHover { _phase in
+                        switch _phase {
+                        case .active(let _pt):
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (v_onMove).call([CleanAreaTrendCardView._agMakePointerEvent(_pt, size: refSizes["wrapRef"])])
+                            }
+                        case .ended:
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                }).call([CleanAreaTrendCardView._agMakePointerEvent(.zero, size: refSizes["wrapRef"])])
+                            }
+                        }
+                    }
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                            _ = (v_onMove).call([CleanAreaTrendCardView._agMakePointerEvent(_v.location, size: refSizes["wrapRef"])])
+                        }
+                    }.onEnded { _v in
+                        withAnimation(AgentUI.Motion.snappy) {
+                            _ = _pointerDownActive.remove("wrapRef")
+                            _ = (AgVal.makeFn { _args in
+                                return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                            }).call([CleanAreaTrendCardView._agMakePointerEvent(_v.location, size: refSizes["wrapRef"])])
+                        }
+                    })
+                    .focusable()
+                    .onKeyPress { _press in
+                        let _ev = CleanAreaTrendCardView._agMakeKeyEvent(_press)
+                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("ArrowRight")))).isTruthy {
+                                    _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.makeFn { _args in
+                                            let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                            return ((AgVal.bool((v_p).agEq(AgVal.null))).isTruthy ? (AgVal.num(0)) : (AgVal.mathCall("min", [((v_pts)["length"]).agSub(AgVal.num(1)), (v_p).agAdd(AgVal.num(1))])))
+                                        }); return .null })()
+                                }
+                                if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("ArrowLeft")))).isTruthy {
+                                    _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.makeFn { _args in
+                                            let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                            return ((AgVal.bool((v_p).agEq(AgVal.null))).isTruthy ? (((v_pts)["length"]).agSub(AgVal.num(1))) : (AgVal.mathCall("max", [AgVal.num(0), (v_p).agSub(AgVal.num(1))])))
+                                        }); return .null })()
+                                }
+                                if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Escape")))).isTruthy {
+                                    _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
+                                }
+                                return AgVal.null
+                            }).call([_ev]) }
+                        return .handled
+                    }
+                    return AnyView(_sub)
+                })()
             }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                Canvas { _ctx, _sz in
-                    let _vb = CleanAreaTrendCardView._agParseViewBox((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
-                    let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                    let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                    var _grads: [String: AgSvgFill] = [:]
-                    _grads[(AgVal.str("clean-area-" + (AgVal.str("uid_uid")).strVal)).strVal] = AgSvgFill(colors: [CleanAreaTrendCardView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.22")), CleanAreaTrendCardView._agResolveSvgColor(AgVal.str("var(--chart-blue)"), opacity: AgVal.str("0.01"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
-                    for (_si5, _se6) in (AgVal.arr([AgVal.num(0), AgVal.num(3500), AgVal.num(7000)])).agItems.enumerated() {
-                        let _sa7: [AgVal] = [_se6, .num(Double(_si5))]
-                        let v_t: AgVal = (0 < _sa7.count ? _sa7[0] : AgVal.null)
-                        let v_y: AgVal = (((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH)).agSub(((v_t).agDiv(CleanAreaTrendCardView.m_Y_MAX)).agMul(CleanAreaTrendCardView.m_PH))
-                        do {
-                            var _gCtx8 = _ctx
-                            CleanAreaTrendCardView._agDrawSvgShape(&_gCtx8, path: CleanAreaTrendCardView._agLinePath((CleanAreaTrendCardView.m_PAD)["left"], v_y, (CleanAreaTrendCardView.m_W).agSub((CleanAreaTrendCardView.m_PAD)["right"]), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("0.75"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            CleanAreaTrendCardView._agDrawSvgText(&_gCtx8, text: (((AgVal.bool((v_t).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("0")) : (AgVal.str((((v_t).agDiv(AgVal.num(1000))).agInvoke("toFixed", [AgVal.num(1)])).strVal + "k")))).strVal, x: ((CleanAreaTrendCardView.m_PAD)["left"]).agSub(AgVal.num(8)), y: (v_y).agAdd(AgVal.num(3.5)), fontSize: AgVal.str("10"), anchor: AgVal.str("end"), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                        }
-                    }
-                    CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#clean-area-" + (AgVal.str("uid_uid")).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                    CleanAreaTrendCardView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-blue)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                    if (AgVal.bool(!(s_hoverIdx).agEq(AgVal.null))).isTruthy {
-                        do {
-                            var _gCtx9 = _ctx
-                            CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agLinePath(v_smoothX, (CleanAreaTrendCardView.m_PAD)["top"], v_smoothX, ((CleanAreaTrendCardView.m_PAD)["top"]).agAdd(CleanAreaTrendCardView.m_PH), _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--hairline-strong)"), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: AgVal.str("2.5 2.5"), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            CleanAreaTrendCardView._agDrawSvgShape(&_gCtx9, path: CleanAreaTrendCardView._agEllipsePath(v_smoothX, v_smoothY, AgVal.str("4"), AgVal.str("4"), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--chart-blue)"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("2"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                        }
-                    }
-                    for (_si10, _se11) in (AgVal.arr([AgVal.num(0), AgVal.mathCall("floor", [(((v_pts)["length"]).agSub(AgVal.num(1))).agDiv(AgVal.num(2))]), ((v_pts)["length"]).agSub(AgVal.num(1))])).agItems.enumerated() {
-                        let _sa12: [AgVal] = [_se11, .num(Double(_si10))]
-                        let v_idx: AgVal = (0 < _sa12.count ? _sa12[0] : AgVal.null)
-                        CleanAreaTrendCardView._agDrawSvgText(&_ctx, text: (((v_pts)[v_idx])["label"]).strVal, x: ((v_pts)[v_idx])["x"], y: (CleanAreaTrendCardView.m_H).agSub(AgVal.num(4)), fontSize: AgVal.str("10"), anchor: ((AgVal.bool((v_idx).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("start")) : (((AgVal.bool((v_idx).agEq(((v_pts)["length"]).agSub(AgVal.num(1))))).isTruthy ? (AgVal.str("end")) : (AgVal.str("middle"))))), fill: AgVal.str("var(--fg-muted)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                    }
-                }
-                .aspectRatio(CleanAreaTrendCardView._agSvgAspect((AgVal.str("0 0 " + (CleanAreaTrendCardView.m_W).strVal + " " + (CleanAreaTrendCardView.m_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
-                .frame(maxWidth: .infinity)
-            }
-            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 10, bottom: 6, trailing: 10))
-            .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .onContinuousHover { _phase in
-                switch _phase {
-                case .active(let _pt):
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (v_onMove).call([CleanAreaTrendCardView._agMakePointerEvent(_pt, size: refSizes["wrapRef"])])
-                    }
-                case .ended:
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                        }).call([CleanAreaTrendCardView._agMakePointerEvent(.zero, size: refSizes["wrapRef"])])
-                    }
-                }
-            }
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    _ = (v_onMove).call([CleanAreaTrendCardView._agMakePointerEvent(_v.location, size: refSizes["wrapRef"])])
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                    _ = (AgVal.makeFn { _args in
-                        return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                    }).call([CleanAreaTrendCardView._agMakePointerEvent(_v.location, size: refSizes["wrapRef"])])
-                }
-            })
-            .focusable()
-            .onKeyPress { _press in
-                let _ev = CleanAreaTrendCardView._agMakeKeyEvent(_press)
-                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                        let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                        if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("ArrowRight")))).isTruthy {
-                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.makeFn { _args in
-                                    let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                    return ((AgVal.bool((v_p).agEq(AgVal.null))).isTruthy ? (AgVal.num(0)) : (AgVal.mathCall("min", [((v_pts)["length"]).agSub(AgVal.num(1)), (v_p).agAdd(AgVal.num(1))])))
-                                }); return .null })()
-                        }
-                        if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("ArrowLeft")))).isTruthy {
-                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.makeFn { _args in
-                                    let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                    return ((AgVal.bool((v_p).agEq(AgVal.null))).isTruthy ? (((v_pts)["length"]).agSub(AgVal.num(1))) : (AgVal.mathCall("max", [AgVal.num(0), (v_p).agSub(AgVal.num(1))])))
-                                }); return .null })()
-                        }
-                        if (AgVal.bool(((v_e)["key"]).agEq(AgVal.str("Escape")))).isTruthy {
-                            _ = ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
-                        }
-                        return AgVal.null
-                    }).call([_ev]) }
-                return .handled
-            })
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("surface-frame font-mono-num p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (CleanAreaTrendCardView._agCn([AgVal.str("surface-frame font-mono-num p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

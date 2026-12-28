@@ -118,230 +118,266 @@ public struct DistributionDonutCardView: View {
         let v_activeSlice: AgVal = _env["activeSlice"] ?? .null
         let v_segments: AgVal = _env["segments"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: DistributionDonutCardView._agIcons["PieChart"] ?? [], size: 14, color: DistributionDonutCardView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
-                    Text("Tool Invocation Share")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                }
-                Spacer(minLength: 8)
-                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                            _ = ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.null); return .null })()
-                            _ = ({ () -> AgVal in s_replayNonce = _agResolveNext(s_replayNonce, AgVal.makeFn { _args in
-                                    let v_n: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                    return (v_n).agAdd(AgVal.num(1))
-                                }); return .null })()
-                            return AgVal.null
-                        }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                    HStack(spacing: 5) {
-                        AgLucideIcon(paths: DistributionDonutCardView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                        Text("Replay")
-                    }
-                }
-                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-            AnyView(VStack(alignment: .center, spacing: 20) {
-                AnyView(ZStack(alignment: .topLeading) {
-                    HStack(alignment: .center, spacing: 0) {
-                        Canvas { _ctx, _sz in
-                            let _vb = DistributionDonutCardView._agParseViewBox((AgVal.str("0 0 " + (DistributionDonutCardView.m_SVG_SIZE).strVal + " " + (DistributionDonutCardView.m_SVG_SIZE).strVal)).strVal, fallbackW: (DistributionDonutCardView.m_SVG_SIZE).cgFloat, fallbackH: (DistributionDonutCardView.m_SVG_SIZE).cgFloat)
-                            let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                            let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                            var _grads: [String: AgSvgFill] = [:]
-                            DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: DistributionDonutCardView.m_STROKE_BASE, dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            for (_si1, _se2) in (v_segments).agItems.enumerated() {
-                                let _sa3: [AgVal] = [_se2, .num(Double(_si1))]
-                                let v_seg: AgVal = (0 < _sa3.count ? _sa3[0] : AgVal.null)
-                                let v_isActive: AgVal = AgVal.bool((v_activeId).agEq((v_seg)["id"]))
-                                let v_isDimmed: AgVal = (AgVal.bool(!(v_activeId).agEq(AgVal.null))).agAnd((v_isActive).agNot)
-                                let _db4: AgVal = AgVal.num(0)
-                                let v_delay: AgVal = _db4["delay"]
-                                DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_seg)["color"], strokeOp: .num(1), strokeW: .num(1.5), dash: DistributionDonutCardView.m_CIRCUMFERENCE, dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
-                            }
-                            do {
-                                var _gCtx5 = _ctx
-                                for (_si6, _se7) in (v_segments).agItems.enumerated() {
-                                    let _sa8: [AgVal] = [_se7, .num(Double(_si6))]
-                                    let v_seg: AgVal = (0 < _sa8.count ? _sa8[0] : AgVal.null)
-                                    DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agLinePath((v_seg)["sepX1"], (v_seg)["sepY1"], (v_seg)["sepX2"], (v_seg)["sepY2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.num(2.75), dash: .str(""), dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
-                                }
-                                DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_INNER_KNOCKOUT_R, DistributionDonutCardView.m_INNER_KNOCKOUT_R, _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: AgVal.num(0.75), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            }
-                        }
-                        .frame(width: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat), height: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat))
-                    }
-                    AnyView(VStack(alignment: .center, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text(verbatim: ([(((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).strVal, (((v_activeSlice).isTruthy ? (AgVal.str("%")) : (AgVal.str("")))).strVal] as [String]).joined())
-                            .font(.system(size: 21, weight: .semibold))
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
+                            AgLucideIcon(paths: DistributionDonutCardView._agIcons["PieChart"] ?? [], size: 14, color: DistributionDonutCardView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
+                            Text("Tool Invocation Share")
+                            .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(AgentUI.ColorToken.fg)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: (((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).doubleVal)
                         }
-                        AnyView(HStack(alignment: .center, spacing: 6) {
-                            ({ () -> AnyView in
-                                if (v_activeSlice).isTruthy {
-                                    return AnyView(Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_activeSlice)["color"], fallback: Color.clear))
-                                    .frame(width: 6)
-                                    .frame(height: 6)
-                                    .background(DistributionDonutCardView._agBackgroundView((v_activeSlice)["color"], cornerRadius: 999)))
-                                }
-                                return AnyView(EmptyView())
-                            })()
-                            _AgBlurSwapLabelView(text: (((v_activeSlice).isTruthy ? ((v_activeSlice)["label"]) : (AgVal.str("Total calls")))).strVal)
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                        Spacer(minLength: 8)
+                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                    _ = ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.null); return .null })()
+                                    _ = ({ () -> AgVal in s_replayNonce = _agResolveNext(s_replayNonce, AgVal.makeFn { _args in
+                                            let v_n: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                            return (v_n).agAdd(AgVal.num(1))
+                                        }); return .null })()
+                                    return AgVal.null
+                                }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                            HStack(spacing: 5) {
+                                AgLucideIcon(paths: DistributionDonutCardView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                Text("Replay")
+                            }
                         }
-                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            ({ () -> AnyView in
-                                if (v_activeSlice).isTruthy {
-                                    return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str((((v_activeSlice)["calls"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " runs"))
-                                    .font(.system(size: 10, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                } else {
-                                    return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str("Last 24h"))
-                                    .font(.system(size: 10, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                }
-                            })()
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
+                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                     }
-                    .allowsHitTesting(false))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-                .fixedSize(horizontal: true, vertical: false))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((DistributionDonutCardView.m_SLICES).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .center, spacing: 20) {
                         ({ () -> AnyView in
-                            let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
-                            let v_slice: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
-                            let v_isActive: AgVal = AgVal.bool((v_activeId).agEq((v_slice)["id"]))
-                            let v_isDimmed: AgVal = (AgVal.bool(!(v_activeId).agEq(AgVal.null))).agAnd((v_isActive).agNot)
-                            let v_isPinned: AgVal = AgVal.bool((s_pinnedId).agEq((v_slice)["id"]))
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.makeFn { _args in
-                                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                return ((AgVal.bool((v_prev).agEq((v_slice)["id"]))).isTruthy ? (AgVal.null) : ((v_slice)["id"]))
-                                            }); return .null })()
-                                    }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(alignment: .center, spacing: 8) {
-                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                        Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_slice)["color"], fallback: Color.clear))
-                                        .frame(width: 8)
-                                        .frame(height: 8)
-                                        .fixedSize(horizontal: true, vertical: false)
-                                        .background(DistributionDonutCardView._agBackgroundView((v_slice)["color"], cornerRadius: 999))
-                                        _AgToolBadgeClusterView(tools: (AgVal.arr([(v_slice)["tool"]])).agItems.map { $0.strVal }, iconMap: DistributionDonutCardView._agIcons)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            DistributionDonutCardView._agRenderVal((v_slice)["label"])
-                                            .font(.system(size: 12, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                            let _sub = ZStack(alignment: .topLeading) {
+                                HStack(alignment: .center, spacing: 0) {
+                                    Canvas { _ctx, _sz in
+                                        let _vb = DistributionDonutCardView._agParseViewBox((AgVal.str("0 0 " + (DistributionDonutCardView.m_SVG_SIZE).strVal + " " + (DistributionDonutCardView.m_SVG_SIZE).strVal)).strVal, fallbackW: (DistributionDonutCardView.m_SVG_SIZE).cgFloat, fallbackH: (DistributionDonutCardView.m_SVG_SIZE).cgFloat)
+                                        let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                                        let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                                        var _grads: [String: AgSvgFill] = [:]
+                                        DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: DistributionDonutCardView.m_STROKE_BASE, dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                        for (_si1, _se2) in (v_segments).agItems.enumerated() {
+                                            let _sa3: [AgVal] = [_se2, .num(Double(_si1))]
+                                            let v_seg: AgVal = (0 < _sa3.count ? _sa3[0] : AgVal.null)
+                                            let v_isActive: AgVal = AgVal.bool((v_activeId).agEq((v_seg)["id"]))
+                                            let v_isDimmed: AgVal = (AgVal.bool(!(v_activeId).agEq(AgVal.null))).agAnd((v_isActive).agNot)
+                                            let _db4: AgVal = AgVal.num(0)
+                                            let v_delay: AgVal = _db4["delay"]
+                                            DistributionDonutCardView._agDrawSvgShape(&_ctx, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_RADIUS, DistributionDonutCardView.m_RADIUS, _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_seg)["color"], strokeOp: .num(1), strokeW: .num(1.5), dash: DistributionDonutCardView.m_CIRCUMFERENCE, dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
                                         }
-                                        ({ () -> AnyView in
-                                            if (v_isPinned).isTruthy {
-                                                return AnyView(Text("Pinned")
-                                                .font(.system(size: 9.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                        do {
+                                            var _gCtx5 = _ctx
+                                            for (_si6, _se7) in (v_segments).agItems.enumerated() {
+                                                let _sa8: [AgVal] = [_se7, .num(Double(_si6))]
+                                                let v_seg: AgVal = (0 < _sa8.count ? _sa8[0] : AgVal.null)
+                                                DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agLinePath((v_seg)["sepX1"], (v_seg)["sepY1"], (v_seg)["sepX2"], (v_seg)["sepY2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.num(2.75), dash: .str(""), dashOff: .num(0), cap: AgVal.str("butt"), opacity: .num(1), grads: _grads)
                                             }
-                                            return AnyView(EmptyView())
+                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_INNER_KNOCKOUT_R, DistributionDonutCardView.m_INNER_KNOCKOUT_R, _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            DistributionDonutCardView._agDrawSvgShape(&_gCtx5, path: DistributionDonutCardView._agEllipsePath(DistributionDonutCardView.m_CENTER, DistributionDonutCardView.m_CENTER, (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), (DistributionDonutCardView.m_INNER_KNOCKOUT_R).agSub(AgVal.num(5.5)), _vb, _sx, _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--chart-grid)"), strokeOp: .num(1), strokeW: AgVal.num(0.75), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                        }
+                                    }
+                                    .frame(width: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat), height: Swift.max(1, (DistributionDonutCardView.m_SVG_SIZE).cgFloat))
+                                }
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .center, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                Text(verbatim: ([(((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).strVal, (((v_activeSlice).isTruthy ? (AgVal.str("%")) : (AgVal.str("")))).strVal] as [String]).joined())
+                                                .font(.system(size: 21, weight: .semibold))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                .monospacedDigit()
+                                                .contentTransition(.numericText())
+                                                .animation(AgentUI.Motion.snappy, value: (((v_activeSlice).isTruthy ? ((v_activeSlice)["pct"]) : (DistributionDonutCardView.m_TOTAL_CALLS))).doubleVal)
+                                            }
+                                            return AnyView(_sub)
                                         })()
-                                    })
-                                    Spacer(minLength: 8)
-                                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                        Text(verbatim: (([((v_slice)["avgMs"]).strVal, "ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 10.5, weight: .regular))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Text(verbatim: (([((v_slice)["pct"]).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 12, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        .frame(width: 32)
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                ({ () -> AnyView in
+                                                    if (v_activeSlice).isTruthy {
+                                                        return AnyView(Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_activeSlice)["color"], fallback: Color.clear))
+                                                        .frame(width: 6)
+                                                        .frame(height: 6)
+                                                        .background(DistributionDonutCardView._agBackgroundView((v_activeSlice)["color"], cornerRadius: 999)))
+                                                    }
+                                                    return AnyView(EmptyView())
+                                                })()
+                                                _AgBlurSwapLabelView(text: (((v_activeSlice).isTruthy ? ((v_activeSlice)["label"]) : (AgVal.str("Total calls")))).strVal)
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            }
+                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    if (v_activeSlice).isTruthy {
+                                                        return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str((((v_activeSlice)["calls"]).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal + " runs"))
+                                                        .font(.system(size: 10, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                    } else {
+                                                        return AnyView(DistributionDonutCardView._agRenderVal(AgVal.str("Last 24h"))
+                                                        .font(.system(size: 10, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                    }
+                                                })()
+                                            }
+                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
                                     }
-                                }
-                                .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
-                                .modifier(_AgDynamicTwModifier(cls: (DistributionDonutCardView._agCn([AgVal.str("group flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]/70")))])).strVal, cornerRadius: 0))
-                                .opacity(DistributionDonutCardView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (AgVal.num(1)))))
-                                .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (AgVal.num(1))))
+                                    .allowsHitTesting(false)
+                                    return AnyView(_sub)
+                                })()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
                             }
-                            .buttonStyle(.plain)
-                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_12"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_12"] = _ns } })
-                            .contentShape(Rectangle())
-                            .onContinuousHover { _phase in
-                                switch _phase {
-                                case .active(let _pt):
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_slice)["id"]); return .null })()
-                                        }).call([DistributionDonutCardView._agMakePointerEvent(_pt, size: refSizes["__el_12"])])
-                                    }
-                                case .ended:
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = AgVal.null
-                                    }
+                            .fixedSize(horizontal: true, vertical: false)
+                            return AnyView(_sub)
+                        })()
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                ForEach(Array((DistributionDonutCardView.m_SLICES).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
+                                    ({ () -> AnyView in
+                                        let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
+                                        let v_slice: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
+                                        let v_isActive: AgVal = AgVal.bool((v_activeId).agEq((v_slice)["id"]))
+                                        let v_isDimmed: AgVal = (AgVal.bool(!(v_activeId).agEq(AgVal.null))).agAnd((v_isActive).agNot)
+                                        let v_isPinned: AgVal = AgVal.bool((s_pinnedId).agEq((v_slice)["id"]))
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, AgVal.makeFn { _args in
+                                                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                return ((AgVal.bool((v_prev).agEq((v_slice)["id"]))).isTruthy ? (AgVal.null) : ((v_slice)["id"]))
+                                                            }); return .null })()
+                                                    }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(alignment: .center, spacing: 8) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 8) {
+                                                            Rectangle().fill(DistributionDonutCardView._agColorFromVal((v_slice)["color"], fallback: Color.clear))
+                                                            .frame(width: 8)
+                                                            .frame(height: 8)
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            .background(DistributionDonutCardView._agBackgroundView((v_slice)["color"], cornerRadius: 999))
+                                                            _AgToolBadgeClusterView(tools: (AgVal.arr([(v_slice)["tool"]])).agItems.map { $0.strVal }, iconMap: DistributionDonutCardView._agIcons)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                DistributionDonutCardView._agRenderVal((v_slice)["label"])
+                                                                .font(.system(size: 12, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                            ({ () -> AnyView in
+                                                                if (v_isPinned).isTruthy {
+                                                                    return AnyView(Text("Pinned")
+                                                                    .font(.system(size: 9.5, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
+                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                                }
+                                                                return AnyView(EmptyView())
+                                                            })()
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    Spacer(minLength: 8)
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                                            Text(verbatim: (([((v_slice)["avgMs"]).strVal, "ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                            .font(.system(size: 10.5, weight: .regular))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            Text(verbatim: (([((v_slice)["pct"]).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .frame(width: 32)
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
+                                                .modifier(_AgDynamicTwModifier(cls: (DistributionDonutCardView._agCn([AgVal.str("group flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (AgVal.str("hover:bg-[var(--surface-hover)]/70")))])).strVal, cornerRadius: 0))
+                                                .opacity(DistributionDonutCardView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (AgVal.num(1)))))
+                                                .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.42)) : (AgVal.num(1))))
+                                            }
+                                            .buttonStyle(.plain)
+                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_12"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_12"] = _ns } })
+                                            .contentShape(Rectangle())
+                                            .onContinuousHover { _phase in
+                                                switch _phase {
+                                                case .active(let _pt):
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_slice)["id"]); return .null })()
+                                                        }).call([DistributionDonutCardView._agMakePointerEvent(_pt, size: refSizes["__el_12"])])
+                                                    }
+                                                case .ended:
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = AgVal.null
+                                                    }
+                                                }
+                                            }
+                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_slice)["id"]); return .null })()
+                                                    }).call([DistributionDonutCardView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
+                                                }
+                                            }.onEnded { _v in
+                                                withAnimation(AgentUI.Motion.snappy) {
+                                                    _ = _pointerDownActive.remove("__el_12")
+                                                }
+                                            })
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
                                 }
                             }
-                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                    _ = (AgVal.makeFn { _args in
-                                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_slice)["id"]); return .null })()
-                                    }).call([DistributionDonutCardView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
-                                }
-                            }.onEnded { _v in
-                                withAnimation(AgentUI.Motion.snappy) {
-                                    _ = _pointerDownActive.remove("__el_12")
-                                }
-                            })))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                            return AnyView(_sub)
                         })()
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            }
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_13"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_13"] = _ns } })
-            .contentShape(Rectangle())
-            .onContinuousHover { _phase in
-                switch _phase {
-                case .active(let _pt):
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_13"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_13"] = _ns } })
+                    .contentShape(Rectangle())
+                    .onContinuousHover { _phase in
+                        switch _phase {
+                        case .active(let _pt):
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = AgVal.null
+                            }
+                        case .ended:
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: refSizes["__el_13"])])
+                            }
+                        }
                     }
-                case .ended:
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                        }).call([DistributionDonutCardView._agMakePointerEvent(.zero, size: refSizes["__el_13"])])
-                    }
-                }
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                            _ = AgVal.null
+                        }
+                    }.onEnded { _v in
+                        withAnimation(AgentUI.Motion.snappy) {
+                            _ = _pointerDownActive.remove("__el_13")
+                            _ = (AgVal.makeFn { _args in
+                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                            }).call([DistributionDonutCardView._agMakePointerEvent(_v.location, size: refSizes["__el_13"])])
+                        }
+                    })
+                    return AnyView(_sub)
+                })()
             }
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    _ = AgVal.null
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("__el_13")
-                    _ = (AgVal.makeFn { _args in
-                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                    }).call([DistributionDonutCardView._agMakePointerEvent(_v.location, size: refSizes["__el_13"])])
-                }
-            }))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (DistributionDonutCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (DistributionDonutCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

@@ -111,217 +111,268 @@ public struct AgentPipelineStageView: View {
         let v_currentStatus: AgVal = _env["currentStatus"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentPipelineStageView._agIcons["Layers"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
-                        Text("Agent Pipeline")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text("·")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            _AgBlurSwapLabelView(text: (((s_completedAll).isTruthy ? (AgVal.str("5/5 deployed")) : (AgVal.str("Stage " + ((s_activeIdx).agAdd(AgVal.num(1))).strVal + "/" + ((AgentPipelineStageView.m_PIPELINE_STAGES)["length"]).strVal + " · " + ((v_current)["label"]).strVal)))).strVal)
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        }
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        ({ () -> AnyView in
-                            if ((s_completedAll).agNot).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_advanceStage).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        ({ () -> AnyView in
-                                            if (AgVal.bool((s_activeIdx).agEq(((AgentPipelineStageView.m_PIPELINE_STAGES)["length"]).agSub(AgVal.num(1))))).isTruthy {
-                                                return AnyView(AgentPipelineStageView._agRenderVal(AgVal.str("Promote Prod")))
-                                            } else {
-                                                return AnyView(AgentPipelineStageView._agRenderVal(AgVal.str("Advance stage")))
-                                            }
-                                        })()
-                                        AgLucideIcon(paths: AgentPipelineStageView._agIcons["ArrowRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_replay).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(spacing: 5) {
-                                AgLucideIcon(paths: AgentPipelineStageView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                Text("Replay")
-                            }
-                        }
-                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(ZStack(alignment: .topLeading) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), alignment: .leading, spacing: 4) {
-                            ForEach(Array((AgentPipelineStageView.m_PIPELINE_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                                ({ () -> AnyView in
-                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                    let v_stage: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                    let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
-                                    let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
-                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return (v_selectStage).call([v_idx])
-                                            }).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        VStack(alignment: .center, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (v_isActive).isTruthy {
-                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surfaceSubtle)
-                                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                    .allowsHitTesting(false))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                                ({ () -> AnyView in
-                                                    if (v_isDone).isTruthy {
-                                                        return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(18)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
-                                                    } else {
-                                                        return AnyView(({ () -> AnyView in
-                                                            if (v_isActive).isTruthy {
-                                                                return AnyView(HStack(alignment: .center, spacing: 0) {
-                                                                    AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
-                                                                }
-                                                                .frame(width: 18)
-                                                                .frame(height: 18)
-                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200))))
-                                                            } else {
-                                                                return AnyView(HStack(alignment: .center, spacing: 0) {
-                                                                    Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7000))
-                                                                    .frame(width: 6)
-                                                                    .frame(height: 6)
-                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7000)))
-                                                                }
-                                                                .frame(width: 18)
-                                                                .frame(height: 18)
-                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                                            }
-                                                        })())
-                                                    }
-                                                })()
-                                            }
-                                            .frame(width: 20)
-                                            .frame(height: 20)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface)))
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                ({ () -> AnyView in
-                                                    if (v_isActive).isTruthy {
-                                                        return AnyView(HStack(spacing: 0) {
-                                                            AgentPipelineStageView._agRenderVal((v_stage)["label"])
-                                                            .font(.system(size: 11.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        })
-                                                    } else {
-                                                        return AnyView(AgentPipelineStageView._agRenderVal((v_stage)["label"])
-                                                        .font(.system(size: 11.5, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                    }
-                                                })()
-                                            }
-                                            .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative z-10 mt-1.5 text-[11.5px] font-medium"), (((v_isActive).agOr(v_isDone)).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentPipelineStageView._agRenderVal((v_stage)["duration"])
-                                                .font(.system(size: 10, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                        }
-                                        .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[8px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
-                                    }
-                                    .buttonStyle(.plain)))
-                                })()
-                            }
-                        })
-                    }
-                    VStack(spacing: 0) { AnyView(VStack(alignment: .leading, spacing: 0) {
-                            Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000))
-                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000)))
-                            .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((s_completedAll).isTruthy ? (AgVal.str("bg-emerald-500/80")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
-                            .scaleEffect(x: AgentPipelineStageView._agKeyframeScalar(v_progressRatio), y: 1.0)
-                            .animation(AgentUI.Motion.snappy, value: v_progressRatio)
-                        }
-                        .frame(height: 1.5)
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                        .allowsHitTesting(false))
-                        .padding(.top, 18)
-                        .padding(.leading, 28)
-                        .padding(.trailing, 28); Spacer(minLength: 0) }
-                })
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Group {
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                AnyView(HStack(alignment: .center, spacing: 8) {
-                                    Text(verbatim: (([((v_current)["label"]).strVal, " · ", ((v_current)["agent"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                    .font(.system(size: 12.5, weight: .medium))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentPipelineStageView._agIcons["Layers"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
+                                    Text("Agent Pipeline")
+                                    .font(.system(size: 13, weight: .medium))
                                     .foregroundStyle(AgentUI.ColorToken.fg)
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentPipelineStageView._agRenderVal((v_current)["model"])
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    _AgToolBadgeClusterView(tools: ((v_current)["tools"]).agItems.map { $0.strVal }, iconMap: AgentPipelineStageView._agIcons)
-                                })
-                                Spacer(minLength: 8)
-                                _AgStatusPillView(status: (v_currentStatus).strVal, interactive: (.bool(false)).isTruthy) {
-                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                                }
-                            })
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                AgentPipelineStageView._agRenderVal((v_current)["summary"])
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            }
-                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                     ({ () -> AnyView in
-                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                        let v_artifact: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                            AgLucideIcon(paths: AgentPipelineStageView._agIcons["FileText"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentPipelineStageView._agRenderVal((v_artifact)["name"])
-                                                .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentPipelineStageView._agRenderVal((v_artifact)["meta"])
-                                                .font(.system(size: 10, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            Text("·")
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            _AgBlurSwapLabelView(text: (((s_completedAll).isTruthy ? (AgVal.str("5/5 deployed")) : (AgVal.str("Stage " + ((s_activeIdx).agAdd(AgVal.num(1))).strVal + "/" + ((AgentPipelineStageView.m_PIPELINE_STAGES)["length"]).strVal + " · " + ((v_current)["label"]).strVal)))).strVal)
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))))
+                                        return AnyView(_sub)
                                     })()
                                 }
-                            }
-                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    ({ () -> AnyView in
+                                        if ((s_completedAll).agNot).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_advanceStage).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    ({ () -> AnyView in
+                                                        if (AgVal.bool((s_activeIdx).agEq(((AgentPipelineStageView.m_PIPELINE_STAGES)["length"]).agSub(AgVal.num(1))))).isTruthy {
+                                                            return AnyView(AgentPipelineStageView._agRenderVal(AgVal.str("Promote Prod")))
+                                                        } else {
+                                                            return AnyView(AgentPipelineStageView._agRenderVal(AgVal.str("Advance stage")))
+                                                        }
+                                                    })()
+                                                    AgLucideIcon(paths: AgentPipelineStageView._agIcons["ArrowRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true)))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_replay).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(spacing: 5) {
+                                            AgLucideIcon(paths: AgentPipelineStageView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                            Text("Replay")
+                                        }
+                                    }
+                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                }
+                                return AnyView(_sub)
+                            })()
                         }
-                        .offset(x: AgentPipelineStageView._agKeyframeOffset(AgVal.num(0)), y: 0)
-                        .opacity(AgentPipelineStageView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                    }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = ZStack(alignment: .topLeading) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), alignment: .leading, spacing: 4) {
+                                        ForEach(Array((AgentPipelineStageView.m_PIPELINE_STAGES).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                            ({ () -> AnyView in
+                                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                let v_stage: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                                let v_isDone: AgVal = (s_completedAll).agOr(AgVal.bool((v_idx).agLt(s_activeIdx)))
+                                                let v_isActive: AgVal = ((s_completedAll).agNot).agAnd(AgVal.bool((v_idx).agEq(s_activeIdx)))
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                return (v_selectStage).call([v_idx])
+                                                            }).call([AgentPipelineStageView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        VStack(alignment: .center, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                if (v_isActive).isTruthy {
+                                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surfaceSubtle)
+                                                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                    .allowsHitTesting(false))
+                                                                }
+                                                                return AnyView(EmptyView())
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (v_isDone).isTruthy {
+                                                                            return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(18)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))))
+                                                                        } else {
+                                                                            return AnyView(({ () -> AnyView in
+                                                                                if (v_isActive).isTruthy {
+                                                                                    return AnyView(HStack(alignment: .center, spacing: 0) {
+                                                                                        AgentRaySpinner(size: (AgVal.num(12)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                    }
+                                                                                    .frame(width: 18)
+                                                                                    .frame(height: 18)
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200))))
+                                                                                } else {
+                                                                                    return AnyView(HStack(alignment: .center, spacing: 0) {
+                                                                                        Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7000))
+                                                                                        .frame(width: 6)
+                                                                                        .frame(height: 6)
+                                                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7000)))
+                                                                                    }
+                                                                                    .frame(width: 18)
+                                                                                    .frame(height: 18)
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                                                }
+                                                                            })())
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                .frame(width: 20)
+                                                                .frame(height: 20)
+                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (v_isActive).isTruthy {
+                                                                            return AnyView(HStack(spacing: 0) {
+                                                                                AgentPipelineStageView._agRenderVal((v_stage)["label"])
+                                                                                .font(.system(size: 11.5, weight: .medium))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            })
+                                                                        } else {
+                                                                            return AnyView(AgentPipelineStageView._agRenderVal((v_stage)["label"])
+                                                                            .font(.system(size: 11.5, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative z-10 mt-1.5 text-[11.5px] font-medium"), (((v_isActive).agOr(v_isDone)).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                                                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentPipelineStageView._agRenderVal((v_stage)["duration"])
+                                                                .font(.system(size: 10, weight: .regular))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                        }
+                                                        .padding(EdgeInsets(top: 8, leading: 6, bottom: 8, trailing: 6))
+                                                        .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("relative flex cursor-pointer flex-col items-center rounded-[8px] px-1.5 py-2 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 8))
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
+                                    }
+                                    return AnyView(_sub)
+                                })()
+                            }
+                            VStack(spacing: 0) { ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000))
+                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000)))
+                                        .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((s_completedAll).isTruthy ? (AgVal.str("bg-emerald-500/80")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
+                                        .scaleEffect(x: AgentPipelineStageView._agKeyframeScalar(v_progressRatio), y: 1.0)
+                                        .animation(AgentUI.Motion.snappy, value: v_progressRatio)
+                                    }
+                                    .frame(height: 1.5)
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                    .allowsHitTesting(false)
+                                    return AnyView(_sub)
+                                })()
+                                .padding(.top, 18)
+                                .padding(.leading, 28)
+                                .padding(.trailing, 28); Spacer(minLength: 0) }
+                        }
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                        Text(verbatim: (([((v_current)["label"]).strVal, " · ", ((v_current)["agent"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                        .font(.system(size: 12.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AgentPipelineStageView._agRenderVal((v_current)["model"])
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        _AgToolBadgeClusterView(tools: ((v_current)["tools"]).agItems.map { $0.strVal }, iconMap: AgentPipelineStageView._agIcons)
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                Spacer(minLength: 8)
+                                                _AgStatusPillView(status: (v_currentStatus).strVal, interactive: (.bool(false)).isTruthy) {
+                                                    withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                }
+                                            }
+                                            return AnyView(_sub)
+                                        })()
+                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            AgentPipelineStageView._agRenderVal((v_current)["summary"])
+                                            .font(.system(size: 12, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        }
+                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                ForEach(Array(((v_current)["artifacts"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                    ({ () -> AnyView in
+                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                        let v_artifact: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                AgLucideIcon(paths: AgentPipelineStageView._agIcons["FileText"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentPipelineStageView._agRenderVal((v_artifact)["name"])
+                                                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentPipelineStageView._agRenderVal((v_artifact)["meta"])
+                                                                    .font(.system(size: 10, weight: .regular))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
+                                                }
+                                            }
+                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                            return AnyView(_sub)
+                                        })()
+                                    }
+                                    .offset(x: AgentPipelineStageView._agKeyframeOffset(AgVal.num(0)), y: 0)
+                                    .opacity(AgentPipelineStageView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })()
+                            }
+                        }
+                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentPipelineStageView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

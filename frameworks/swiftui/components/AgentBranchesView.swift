@@ -108,273 +108,330 @@ public struct AgentBranchesView: View {
         let v_handleUnmerge: AgVal = _env["handleUnmerge"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentBranchesView._agIcons["GitBranch"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                        Text("Agent Branches")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("·")
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        _AgBlurSwapLabelView(text: (((s_mergedId).isTruthy ? (AgVal.str("Merged into main")) : (AgVal.str("2 parallel forks")))).strVal)
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Spacer(minLength: 8)
-                    Group {
-                        ({ () -> AnyView in
-                            if (s_mergedId).isTruthy {
-                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUnmerge).call([AgentBranchesView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(spacing: 5) {
-                                            AgLucideIcon(paths: AgentBranchesView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                            Text("Unmerge")
-                                        }
-                                    }
-                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                }
-                                .scaleEffect(AgentBranchesView._agKeyframeScalar(AgVal.num(1)))
-                                .opacity(AgentBranchesView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        Text("main")
-                        .font(.system(size: 10, weight: .medium, design: .monospaced))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                        .fixedSize(horizontal: true, vertical: false)
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                        Text("Split users table without downtime")
-                        .font(.system(size: 12, weight: .medium))
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    Text("Forked at step 2")
-                    .font(.system(size: 11, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    .fixedSize(horizontal: true, vertical: false)
-                }
-                .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Canvas { _ctx, _sz in
-                        let _vb = AgentBranchesView._agParseViewBox((AgVal.str("0 0 400 24")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
-                        let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                        let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                        var _grads: [String: AgSvgFill] = [:]
-                        AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((.str("")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                        AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                    }
-                    .aspectRatio(AgentBranchesView._agSvgAspect((AgVal.str("0 0 400 24")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
-                    .frame(maxWidth: .infinity)
-                }
-                .frame(height: 24)
-                .frame(maxWidth: .infinity, alignment: .leading))
-                AnyView(VStack(alignment: .leading, spacing: 10) {
-                    Group {
-                        ForEach(Array((v_visibleBranches).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_branch: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                let v_isWinner: AgVal = AgVal.bool((s_mergedId).agEq((v_branch)["id"]))
-                                let v_isHighlighted: AgVal = (AgVal.bool((v_hoveredId).agEq((v_branch)["id"]))).agAnd((s_mergedId).agNot)
-                                let v_isDimmed: AgVal = ((AgVal.bool(!(v_hoveredId).agEq(AgVal.null))).agAnd(AgVal.bool(!(v_hoveredId).agEq((v_branch)["id"])))).agAnd((s_mergedId).agNot)
-                                let v_timing: AgVal = AgVal.num(0)
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(HStack(alignment: .top, spacing: 8) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                AgentBranchesView._agRenderVal((v_branch)["strategy"])
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            Text(verbatim: (([((v_branch)["label"]).strVal, " · ", ((v_branch)["model"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                            .font(.system(size: 10.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        Spacer(minLength: 8)
-                                        ({ () -> AnyView in
-                                            if (v_isWinner).isTruthy {
-                                                return AnyView(AnyView(HStack(alignment: .center, spacing: 4) {
-                                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                                    Text("Merged")
-                                                    .font(.system(size: 10.5, weight: .medium))
-                                                    .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))))
-                                            } else {
-                                                return AnyView(Text(verbatim: (([((v_branch)["score"]).strVal, "/100 "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                .font(.system(size: 10.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                            }
-                                        })()
-                                    })
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentBranchesView._agRenderVal((v_branch)["summary"])
-                                        .font(.system(size: 12, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    }
-                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                        ForEach(Array(((v_branch)["tags"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                                            ({ () -> AnyView in
-                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                                let v_tag: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    AgentBranchesView._agRenderVal(v_tag)
-                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                            })()
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0)))
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000))
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000)))
-                                            .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("h-full origin-left rounded-full"), ((v_isWinner).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
-                                            .scaleEffect(x: AgentBranchesView._agKeyframeScalar(((v_branch)["score"]).agDiv(AgVal.num(100))), y: 1.0)
-                                            .animation(AgentUI.Motion.snappy, value: ((v_branch)["score"]).agDiv(AgVal.num(100)))
-                                        }
-                                        .frame(height: 3)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
-                                        AnyView(HStack(alignment: .center, spacing: 0) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentBranchesView._agRenderVal((v_branch)["tradeoff"])
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                            Spacer(minLength: 0)
-                                            AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                Text(AgentBranchesView._agFormatCurrency((v_branch)["cost"], decimals: .num(2)))
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                .monospacedDigit()
-                                                .contentTransition(.numericText())
-                                                .animation(AgentUI.Motion.snappy, value: ((v_branch)["cost"]).doubleVal)
-                                                Text("·")
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                AgentBranchesView._agRenderVal((v_branch)["latencySec"])
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                Text("s")
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            })
-                                        }
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
-                                    }
-                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-                                    ({ () -> AnyView in
-                                        if ((v_isWinner).agNot).isTruthy {
-                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return (v_handleMerge).call([(v_branch)["id"]])
-                                                        }).call([AgentBranchesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentBranchesView._agIcons["GitBranch"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                    Text("Agent Branches")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    Text("·")
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    _AgBlurSwapLabelView(text: (((s_mergedId).isTruthy ? (AgVal.str("Merged into main")) : (AgVal.str("2 parallel forks")))).strVal)
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Group {
+                                ({ () -> AnyView in
+                                    if (s_mergedId).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleUnmerge).call([AgentBranchesView._agMakePointerEvent(.zero, size: nil)]) } }) {
                                                     HStack(spacing: 5) {
-                                                        AgLucideIcon(paths: AgentBranchesView._agIcons["GitMerge"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                        Text("Merge into main")
+                                                        AgLucideIcon(paths: AgentBranchesView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                        Text("Unmerge")
                                                     }
                                                 }
-                                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
                                             }
-                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
-                                        } else {
-                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                                AgLucideIcon(paths: AgentBranchesView._agIcons["Check"] ?? [], size: 12, color: Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                Text("Promoted to active execution path · alternate branch archived")
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                            .scaleEffect(AgentBranchesView._agKeyframeScalar(AgVal.num(1)))
+                                            .opacity(AgentBranchesView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                            }
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    Text("main")
+                                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                    .fixedSize(horizontal: true, vertical: false)
+                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                    Text("Split users table without downtime")
+                                    .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Text("Forked at step 2")
+                            .font(.system(size: 11, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            .fixedSize(horizontal: true, vertical: false)
+                        }
+                        .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Canvas { _ctx, _sz in
+                                let _vb = AgentBranchesView._agParseViewBox((AgVal.str("0 0 400 24")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                                let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                                var _grads: [String: AgSvgFill] = [:]
+                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((.str("")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                AgentBranchesView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((AgVal.str("M 200 0 L 200 10 Q 200 14 210 14 L 290 14 Q 300 14 300 18 L 300 24")).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--ui-agtc-link)"), strokeOp: .num(1), strokeW: AgVal.str("1.5"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                            }
+                            .aspectRatio(AgentBranchesView._agSvgAspect((AgVal.str("0 0 400 24")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                            .frame(maxWidth: .infinity)
+                        }
+                        .frame(height: 24)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 10) {
+                            Group {
+                                ForEach(Array((v_visibleBranches).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                    ({ () -> AnyView in
+                                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                        let v_branch: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                        let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                        let v_isWinner: AgVal = AgVal.bool((s_mergedId).agEq((v_branch)["id"]))
+                                        let v_isHighlighted: AgVal = (AgVal.bool((v_hoveredId).agEq((v_branch)["id"]))).agAnd((s_mergedId).agNot)
+                                        let v_isDimmed: AgVal = ((AgVal.bool(!(v_hoveredId).agEq(AgVal.null))).agAnd(AgVal.bool(!(v_hoveredId).agEq((v_branch)["id"])))).agAnd((s_mergedId).agNot)
+                                        let v_timing: AgVal = AgVal.num(0)
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .top, spacing: 8) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                    AgentBranchesView._agRenderVal((v_branch)["strategy"])
+                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                                Text(verbatim: (([((v_branch)["label"]).strVal, " · ", ((v_branch)["model"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 8)
+                                                        ({ () -> AnyView in
+                                                            if (v_isWinner).isTruthy {
+                                                                return AnyView(({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                        AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(12)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                                        Text("Merged")
+                                                                        .font(.system(size: 10.5, weight: .medium))
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1200)))
+                                                                    return AnyView(_sub)
+                                                                })())
+                                                            } else {
+                                                                return AnyView(Text(verbatim: (([((v_branch)["score"]).strVal, "/100 "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                .font(.system(size: 10.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                            }
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    AgentBranchesView._agRenderVal((v_branch)["summary"])
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                }
+                                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 4) {
+                                                        ForEach(Array(((v_branch)["tags"]).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                            ({ () -> AnyView in
+                                                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                                let v_tag: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                                return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentBranchesView._agRenderVal(v_tag)
+                                                                    .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                            })()
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000))
+                                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.8000)))
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("h-full origin-left rounded-full"), ((v_isWinner).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500/80")))])).strVal, cornerRadius: 999))
+                                                                .scaleEffect(x: AgentBranchesView._agKeyframeScalar(((v_branch)["score"]).agDiv(AgVal.num(100))), y: 1.0)
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_branch)["score"]).agDiv(AgVal.num(100)))
+                                                            }
+                                                            .frame(height: 3)
+                                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                            .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentBranchesView._agRenderVal((v_branch)["tradeoff"])
+                                                                    .font(.system(size: 10.5, weight: .regular))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                Spacer(minLength: 0)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        Text(AgentBranchesView._agFormatCurrency((v_branch)["cost"], decimals: .num(2)))
+                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        .monospacedDigit()
+                                                                        .contentTransition(.numericText())
+                                                                        .animation(AgentUI.Motion.snappy, value: ((v_branch)["cost"]).doubleVal)
+                                                                        Text("·")
+                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        AgentBranchesView._agRenderVal((v_branch)["latencySec"])
+                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        Text("s")
+                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    if ((v_isWinner).agNot).isTruthy {
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                            return (v_handleMerge).call([(v_branch)["id"]])
+                                                                        }).call([AgentBranchesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                    HStack(spacing: 5) {
+                                                                        AgLucideIcon(paths: AgentBranchesView._agIcons["GitMerge"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                        Text("Merge into main")
+                                                                    }
+                                                                }
+                                                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                            }
+                                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    } else {
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                AgLucideIcon(paths: AgentBranchesView._agIcons["Check"] ?? [], size: 12, color: Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                Text("Promoted to active execution path · alternate branch archived")
+                                                                .font(.system(size: 11, weight: .regular))
+                                                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                            }
+                                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                            .overlay(alignment: .top) { Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1500)).frame(height: 1) }
+                                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    }
+                                                })()
                                             }
-                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                            .overlay(alignment: .top) { Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.1500)).frame(height: 1) }
-                                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))))
-                                        }
+                                            .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                                            .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("flex flex-col rounded-[8px] p-3.5 transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"), ((v_isWinner).isTruthy ? (AgVal.str("bg-emerald-500/[0.05] shadow-[inset_0_0_0_0.5px_rgba(16,185,129,0.34)]")) : (((v_isHighlighted).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.32)]")) : (AgVal.str("surface-inset hover:bg-[var(--surface-hover)]")))))])).strVal, cornerRadius: 8))
+                                            .offset(x: 0, y: AgentBranchesView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(AgentBranchesView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.58)) : (AgVal.num(1)))))
+                                            .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.58)) : (AgVal.num(1))))
+                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
+                                            .contentShape(Rectangle())
+                                            .onContinuousHover { _phase in
+                                                switch _phase {
+                                                case .active(let _pt):
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, (v_branch)["id"]); return .null })()
+                                                        }).call([AgentBranchesView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
+                                                    }
+                                                case .ended:
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, AgVal.null); return .null })()
+                                                        }).call([AgentBranchesView._agMakePointerEvent(.zero, size: refSizes["__el_7"])])
+                                                    }
+                                                }
+                                            }
+                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, (v_branch)["id"]); return .null })()
+                                                    }).call([AgentBranchesView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
+                                                }
+                                            }.onEnded { _v in
+                                                withAnimation(AgentUI.Motion.snappy) {
+                                                    _ = _pointerDownActive.remove("__el_7")
+                                                    _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, AgVal.null); return .null })()
+                                                    }).call([AgentBranchesView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
+                                                }
+                                            })
+                                            return AnyView(_sub)
+                                        })())
                                     })()
                                 }
-                                .surfaceInset(cornerRadius: 8, padding: EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("flex flex-col rounded-[8px] p-3.5 transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"), ((v_isWinner).isTruthy ? (AgVal.str("bg-emerald-500/[0.05] shadow-[inset_0_0_0_0.5px_rgba(16,185,129,0.34)]")) : (((v_isHighlighted).isTruthy ? (AgVal.str("bg-[var(--surface)] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.32)]")) : (AgVal.str("surface-inset hover:bg-[var(--surface-hover)]")))))])).strVal, cornerRadius: 8))
-                                .offset(x: 0, y: AgentBranchesView._agKeyframeOffset(AgVal.num(0)))
-                                .opacity(AgentBranchesView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.58)) : (AgVal.num(1)))))
-                                .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.58)) : (AgVal.num(1))))
-                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
-                                .contentShape(Rectangle())
-                                .onContinuousHover { _phase in
-                                    switch _phase {
-                                    case .active(let _pt):
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, (v_branch)["id"]); return .null })()
-                                            }).call([AgentBranchesView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
-                                        }
-                                    case .ended:
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, AgVal.null); return .null })()
-                                            }).call([AgentBranchesView._agMakePointerEvent(.zero, size: refSizes["__el_7"])])
-                                        }
-                                    }
-                                }
-                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, (v_branch)["id"]); return .null })()
-                                        }).call([AgentBranchesView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
-                                    }
-                                }.onEnded { _v in
-                                    withAnimation(AgentUI.Motion.snappy) {
-                                        _ = _pointerDownActive.remove("__el_7")
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_manualHoverId = _agResolveNext(s_manualHoverId, AgVal.null); return .null })()
-                                        }).call([AgentBranchesView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
-                                    }
-                                })))
-                            })()
+                            }
                         }
+                        .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("grid gap-2.5"), ((s_mergedId).isTruthy ? (AgVal.str("grid-cols-1")) : (AgVal.str("grid-cols-1 sm:grid-cols-2")))])).strVal, cornerRadius: 0))
+                        return AnyView(_sub)
+                    })()
+                }
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentBranchesView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                     }
-                }
-                .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("grid gap-2.5"), ((s_mergedId).isTruthy ? (AgVal.str("grid-cols-1")) : (AgVal.str("grid-cols-1 sm:grid-cols-2")))])).strVal, cornerRadius: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentBranchesView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentBranchesView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                }
-            }))
+                }.onEnded { _v in
+                    withAnimation(AgentUI.Motion.snappy) {
+                        _ = _pointerDownActive.remove("wrapRef")
+                    }
+                })
+                return AnyView(_sub)
+            })()
         }
         )
     }

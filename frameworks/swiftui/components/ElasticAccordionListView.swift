@@ -115,197 +115,245 @@ public struct ElasticAccordionListView: View {
         let v_toggleAllMulti: AgVal = _env["toggleAllMulti"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: ElasticAccordionListView._agIcons["BookOpen"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Agent Runbook")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .center, spacing: 0) {
-                            Text(verbatim: ((s_openIds)["length"]).strVal)
-                            .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((s_openIds)["length"]).doubleVal)
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-                        .frame(height: 18)
-                        .frame(minWidth: 20, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_mode).agEq(AgVal.str("multi")))).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_toggleAllMulti).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: ElasticAccordionListView._agIcons["BookOpen"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Agent Runbook")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
                                     ({ () -> AnyView in
-                                        if (v_allExpanded).isTruthy {
-                                            return AnyView(ElasticAccordionListView._agRenderVal(AgVal.str("Collapse all")))
-                                        } else {
-                                            return AnyView(ElasticAccordionListView._agRenderVal(AgVal.str("Expand all")))
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            Text(verbatim: ((s_openIds)["length"]).strVal)
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: ((s_openIds)["length"]).doubleVal)
                                         }
+                                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                                        .frame(height: 18)
+                                        .frame(minWidth: 20, alignment: .leading)
+                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                        return AnyView(_sub)
                                     })()
                                 }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            ForEach(Array((AgVal.arr([AgVal.str("single"), AgVal.str("multi")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    ({ () -> AnyView in
+                                        if (AgVal.bool((s_mode).agEq(AgVal.str("multi")))).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_toggleAllMulti).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                ({ () -> AnyView in
+                                                    if (v_allExpanded).isTruthy {
+                                                        return AnyView(ElasticAccordionListView._agRenderVal(AgVal.str("Collapse all")))
+                                                    } else {
+                                                        return AnyView(ElasticAccordionListView._agRenderVal(AgVal.str("Expand all")))
+                                                    }
+                                                })()
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            ForEach(Array((AgVal.arr([AgVal.str("single"), AgVal.str("multi")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                ({ () -> AnyView in
+                                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                    let v_option: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                    let v_active: AgVal = AgVal.bool((s_mode).agEq(v_option))
+                                                    return AnyView(({ () -> AnyView in
+                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    return (v_handleModeChange).call([v_option])
+                                                                }).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(alignment: .center, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    if (v_active).isTruthy {
+                                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                                    }
+                                                                    return AnyView(EmptyView())
+                                                                })()
+                                                                ElasticAccordionListView._agRenderVal(v_option)
+                                                                .font(.system(size: 11, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                            .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium capitalize transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                        }
+                                                        .buttonStyle(.plain)
+                                                        return AnyView(_sub)
+                                                    })())
+                                                })()
+                                            }
+                                        }
+                                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array((ElasticAccordionListView.m_RUNBOOK_ITEMS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                 ({ () -> AnyView in
-                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                    let v_option: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                    let v_active: AgVal = AgVal.bool((s_mode).agEq(v_option))
-                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                return (v_handleModeChange).call([v_option])
-                                            }).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(alignment: .center, spacing: 0) {
+                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                    let v_item: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                    let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                    let v_isOpen: AgVal = (s_openIds).agInvoke("includes", [(v_item)["id"]])
+                                    let v_Icon: AgVal = (v_item)["Icon"]
+                                    let v_panelId: AgVal = AgVal.str(((v_item)["id"]).strVal + "-panel")
+                                    let v_triggerId: AgVal = AgVal.str(((v_item)["id"]).strVal + "-trigger")
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
-                                                if (v_active).isTruthy {
-                                                    return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return (v_toggleItem).call([(v_item)["id"]])
+                                                        }).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 12) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                        ElasticAccordionListView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgMuted, iconMap: ElasticAccordionListView._agIcons)
+                                                                    }
+                                                                    .frame(width: 24)
+                                                                    .frame(height: 24)
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                    .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150"), ((v_isOpen).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 7))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    ElasticAccordionListView._agRenderVal((v_item)["step"])
+                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .fixedSize(horizontal: true, vertical: false)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    ElasticAccordionListView._agRenderVal((v_item)["title"])
+                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                    .lineLimit(1)
+                                                                    .truncationMode(.tail)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 12)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    ElasticAccordionListView._agRenderVal((v_item)["tag"])
+                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                }
+                                                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                                .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("hidden rounded-full px-2 py-[2px] text-[10.5px] font-medium sm:inline-flex"), (v_item)["tagTone"]])).strVal, cornerRadius: 999))
+                                                                HStack(alignment: .center, spacing: 0) {
+                                                                    AgLucideIcon(paths: ElasticAccordionListView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .frame(width: 20)
+                                                                .frame(height: 20)
+                                                                .rotationEffect(.degrees((((v_isOpen).isTruthy ? (AgVal.num(180)) : (AgVal.num(0)))).doubleVal))
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_isOpen).isTruthy ? (AgVal.num(180)) : (AgVal.num(0))))
+                                                            }
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })()
+                                            ({ () -> AnyView in
+                                                if (v_isOpen).isTruthy {
+                                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            ElasticAccordionListView._agRenderVal((v_item)["summary"])
+                                                                            .font(.system(size: 12, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                        }
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                VStack(alignment: .leading, spacing: 0) {
+                                                                                    ElasticAccordionListView._agRenderVal((v_item)["command"])
+                                                                                    .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                                    .lineLimit(1)
+                                                                                    .truncationMode(.tail)
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                }
+                                                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                                                Spacer(minLength: 8)
+                                                                                AgentCopyChip(text: ((v_item)["command"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
+                                                                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        HStack(alignment: .center, spacing: 8) {
+                                                                            _AgToolBadgeClusterView(tools: ((v_item)["tools"]).agItems.map { $0.strVal }, iconMap: ElasticAccordionListView._agIcons)
+                                                                            Spacer(minLength: 8)
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                ElasticAccordionListView._agRenderVal((v_item)["sla"])
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 14, bottom: 14, trailing: 14))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .clipped()
+                                                    .transition(.opacity.combined(with: .move(edge: .top))))
                                                 }
                                                 return AnyView(EmptyView())
                                             })()
-                                            ElasticAccordionListView._agRenderVal(v_option)
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                         }
-                                        .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                        .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium capitalize transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                    }
-                                    .buttonStyle(.plain)))
+                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.6500)))
+                                        .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("transition-colors duration-150"), (AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row")), ((v_isOpen).isTruthy ? (AgVal.str("bg-[var(--surface)]/65")) : (AgVal.str("hover:bg-[var(--surface-hover)]/45")))])).strVal, cornerRadius: 0))
+                                        return AnyView(_sub)
+                                    })())
                                 })()
                             }
                         }
-                        .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                    })
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((ElasticAccordionListView.m_RUNBOOK_ITEMS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                        ({ () -> AnyView in
-                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                            let v_item: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                            let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                            let v_isOpen: AgVal = (s_openIds).agInvoke("includes", [(v_item)["id"]])
-                            let v_Icon: AgVal = (v_item)["Icon"]
-                            let v_panelId: AgVal = AgVal.str(((v_item)["id"]).strVal + "-panel")
-                            let v_triggerId: AgVal = AgVal.str(((v_item)["id"]).strVal + "-trigger")
-                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return (v_toggleItem).call([(v_item)["id"]])
-                                        }).call([ElasticAccordionListView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 12) {
-                                        AnyView(HStack(alignment: .center, spacing: 10) {
-                                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                                ElasticAccordionListView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgMuted, iconMap: ElasticAccordionListView._agIcons)
-                                            }
-                                            .frame(width: 24)
-                                            .frame(height: 24)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150"), ((v_isOpen).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)]")))])).strVal, cornerRadius: 7)))
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                ElasticAccordionListView._agRenderVal((v_item)["step"])
-                                                .font(.system(size: 10.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                            .fixedSize(horizontal: true, vertical: false)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                ElasticAccordionListView._agRenderVal((v_item)["title"])
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .lineLimit(1)
-                                                .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                        })
-                                        Spacer(minLength: 12)
-                                        AnyView(HStack(alignment: .center, spacing: 8) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                ElasticAccordionListView._agRenderVal((v_item)["tag"])
-                                                .font(.system(size: 10.5, weight: .medium))
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                            .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("hidden rounded-full px-2 py-[2px] text-[10.5px] font-medium sm:inline-flex"), (v_item)["tagTone"]])).strVal, cornerRadius: 999))
-                                            HStack(alignment: .center, spacing: 0) {
-                                                AgLucideIcon(paths: ElasticAccordionListView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                                            }
-                                            .frame(width: 20)
-                                            .frame(height: 20)
-                                            .rotationEffect(.degrees((((v_isOpen).isTruthy ? (AgVal.num(180)) : (AgVal.num(0)))).doubleVal))
-                                            .animation(AgentUI.Motion.snappy, value: ((v_isOpen).isTruthy ? (AgVal.num(180)) : (AgVal.num(0))))
-                                        }
-                                        .fixedSize(horizontal: true, vertical: false))
-                                    }
-                                    .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                .buttonStyle(.plain))
-                                ({ () -> AnyView in
-                                    if (v_isOpen).isTruthy {
-                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        ElasticAccordionListView._agRenderVal((v_item)["summary"])
-                                                        .font(.system(size: 12, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                    }
-                                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                                        VStack(alignment: .leading, spacing: 0) {
-                                                            ElasticAccordionListView._agRenderVal((v_item)["command"])
-                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                            .lineLimit(1)
-                                                            .truncationMode(.tail)
-                                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                                        }
-                                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                                        Spacer(minLength: 8)
-                                                        AgentCopyChip(text: ((v_item)["command"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
-                                                    }
-                                                    .padding(EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10))
-                                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                                    HStack(alignment: .center, spacing: 8) {
-                                                        _AgToolBadgeClusterView(tools: ((v_item)["tools"]).agItems.map { $0.strVal }, iconMap: ElasticAccordionListView._agIcons)
-                                                        Spacer(minLength: 8)
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            ElasticAccordionListView._agRenderVal((v_item)["sla"])
-                                                            .font(.system(size: 10.5, weight: .regular))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                    }
-                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                                }
-                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 14, bottom: 14, trailing: 14)))
-                                        }
-                                        .clipped()
-                                        .transition(.opacity.combined(with: .move(edge: .top))))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
-                            }
-                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.6500)))
-                            .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("transition-colors duration-150"), (AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row")), ((v_isOpen).isTruthy ? (AgVal.str("bg-[var(--surface)]/65")) : (AgVal.str("hover:bg-[var(--surface-hover)]/45")))])).strVal, cornerRadius: 0))))
-                        })()
-                    }
-                }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (ElasticAccordionListView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

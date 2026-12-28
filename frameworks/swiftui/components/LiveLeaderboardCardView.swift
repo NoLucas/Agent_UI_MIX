@@ -99,295 +99,343 @@ public struct LiveLeaderboardCardView: View {
         let v_getRelativeScoreRatio: AgVal = _env["getRelativeScoreRatio"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: LiveLeaderboardCardView._agIcons["Trophy"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
-                        Text("Agent Efficiency Leaderboard")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        ForEach(Array((LiveLeaderboardCardView.m_METRIC_TABS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: LiveLeaderboardCardView._agIcons["Trophy"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000))
+                                Text("Agent Efficiency Leaderboard")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                            }
+                            Spacer(minLength: 8)
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_tab: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((s_metric).agEq((v_tab)["id"]))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_metric = _agResolveNext(s_metric, (v_tab)["id"]); return .null })()
-                                        }).call([LiveLeaderboardCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    ForEach(Array((LiveLeaderboardCardView.m_METRIC_TABS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_tab: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((s_metric).agEq((v_tab)["id"]))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_metric = _agResolveNext(s_metric, (v_tab)["id"]); return .null })()
+                                                        }).call([LiveLeaderboardCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            LiveLeaderboardCardView._agRenderVal((v_tab)["label"])
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 3, leading: 10, bottom: 3, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-[3px] text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
                                         })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            LiveLeaderboardCardView._agRenderVal((v_tab)["label"])
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
                                     }
-                                    .padding(EdgeInsets(top: 3, leading: 10, bottom: 3, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-[3px] text-[11px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
                                 }
-                                .buttonStyle(.plain)))
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                return AnyView(_sub)
                             })()
                         }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    HStack(alignment: .center, spacing: 0) {
+                        _AgBlurSwapLabelView(text: ((v_activeTabMeta)["hint"]).strVal)
+                        .font(.system(size: 11.5, weight: .regular))
+                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        Spacer(minLength: 0)
+                        Text("4 active models")
+                        .font(.system(size: 11.5, weight: .regular))
+                        .monospacedDigit()
+                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                     }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                HStack(alignment: .center, spacing: 0) {
-                    _AgBlurSwapLabelView(text: ((v_activeTabMeta)["hint"]).strVal)
-                    .font(.system(size: 11.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    Spacer(minLength: 0)
-                    Text("4 active models")
-                    .font(.system(size: 11.5, weight: .regular))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((v_ranked).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                        ({ () -> AnyView in
-                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                            let v_model: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                            let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                            let v_rank: AgVal = (v_idx).agAdd(AgVal.num(1))
-                            let v_isLeader: AgVal = AgVal.bool((v_rank).agEq(AgVal.num(1)))
-                            let v_isHovered: AgVal = AgVal.bool((s_hoveredId).agEq((v_model)["id"]))
-                            let v_barRatio: AgVal = (v_getRelativeScoreRatio).call([v_model])
-                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 8) {
-                                AnyView(HStack(alignment: .center, spacing: 12) {
-                                    AnyView(HStack(alignment: .center, spacing: 10) {
-                                        AnyView(HStack(alignment: .center, spacing: 0) {
-                                            LiveLeaderboardCardView._agRenderVal(v_rank)
-                                            .font(.system(size: 11, weight: .medium))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array((v_ranked).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                ({ () -> AnyView in
+                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                    let v_model: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                    let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                    let v_rank: AgVal = (v_idx).agAdd(AgVal.num(1))
+                                    let v_isLeader: AgVal = AgVal.bool((v_rank).agEq(AgVal.num(1)))
+                                    let v_isHovered: AgVal = AgVal.bool((s_hoveredId).agEq((v_model)["id"]))
+                                    let v_barRatio: AgVal = (v_getRelativeScoreRatio).call([v_model])
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 8) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 12) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 10) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                    LiveLeaderboardCardView._agRenderVal(v_rank)
+                                                                    .font(.system(size: 11, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .frame(width: 20)
+                                                                .frame(height: 20)
+                                                                .fixedSize(horizontal: true, vertical: false)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                                .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("font-mono-num inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] text-[11px] font-medium transition-colors duration-150"), ((v_isLeader).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 6))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                            Rectangle().fill(Color.clear)
+                                                                            .frame(width: 6)
+                                                                            .frame(height: 6)
+                                                                            .fixedSize(horizontal: true, vertical: false)
+                                                                            .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("h-1.5 w-1.5 shrink-0 rounded-full"), (v_model)["dot"]])).strVal, cornerRadius: 999))
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                LiveLeaderboardCardView._agRenderVal((v_model)["name"])
+                                                                                .font(.system(size: 12.5, weight: .medium))
+                                                                                .lineLimit(1)
+                                                                                .truncationMode(.tail)
+                                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            }
+                                                                            ({ () -> AnyView in
+                                                                                if (v_isLeader).isTruthy {
+                                                                                    return AnyView(Text("Best")
+                                                                                    .font(.system(size: 10, weight: .medium))
+                                                                                    .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                                    .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
+                                                                                }
+                                                                                return AnyView(EmptyView())
+                                                                            })()
+                                                                        }
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                            AnyView(Group {
+                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                    LiveLeaderboardCardView._agRenderVal((v_model)["provider"])
+                                                                                    .font(.system(size: 10.5, weight: .regular))
+                                                                                    .monospacedDigit()
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                }
+                                                                                Text("·")
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                ({ () -> AnyView in
+                                                                                    if (AgVal.bool(!(s_metric).agEq(AgVal.str("success")))).isTruthy {
+                                                                                        return AnyView(Text(verbatim: (([(((v_model)["successPct"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% pass"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                                ({ () -> AnyView in
+                                                                                    if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
+                                                                                        return AnyView(Text(verbatim: ((["p50 ", (((v_model)["latencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                                Text("·")
+                                                                                .font(.system(size: 10.5, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                ({ () -> AnyView in
+                                                                                    if (AgVal.bool(!(s_metric).agEq(AgVal.str("cost")))).isTruthy {
+                                                                                        return AnyView(Text(verbatim: ((["$", (((v_model)["costPerRun"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "/run"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                            })
+                                                                            AnyView(Group {
+                                                                                ({ () -> AnyView in
+                                                                                    if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
+                                                                                        return AnyView(Text(verbatim: (([((v_model)["speedTokSec"]).strVal, " tok/s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                            })
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    Spacer(minLength: 12)
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .trailing, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
+                                                                            return AnyView(Text(verbatim: ([((v_model)["successPct"]).strVal, (AgVal.str("%")).strVal] as [String]).joined())
+                                                                            .font(.system(size: 14, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            .monospacedDigit()
+                                                                            .contentTransition(.numericText())
+                                                                            .animation(AgentUI.Motion.snappy, value: ((v_model)["successPct"]).doubleVal))
+                                                                        }
+                                                                        return AnyView(EmptyView())
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool((s_metric).agEq(AgVal.str("speed")))).isTruthy {
+                                                                            return AnyView(Text(verbatim: ([((v_model)["speedTokSec"]).strVal, (AgVal.str(" tok/s")).strVal] as [String]).joined())
+                                                                            .font(.system(size: 14, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            .monospacedDigit()
+                                                                            .contentTransition(.numericText())
+                                                                            .animation(AgentUI.Motion.snappy, value: ((v_model)["speedTokSec"]).doubleVal))
+                                                                        }
+                                                                        return AnyView(EmptyView())
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
+                                                                            return AnyView(Text(LiveLeaderboardCardView._agFormatCurrency((v_model)["costPerRun"], decimals: .num(2)))
+                                                                            .font(.system(size: 14, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            .monospacedDigit()
+                                                                            .contentTransition(.numericText())
+                                                                            .animation(AgentUI.Motion.snappy, value: ((v_model)["costPerRun"]).doubleVal))
+                                                                        }
+                                                                        return AnyView(EmptyView())
+                                                                    })()
+                                                                }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .fixedSize(horizontal: true, vertical: false)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                if (v_isLeader).isTruthy {
+                                                                    return AnyView(Rectangle().fill(Color.clear)
+                                                                    .allowsHitTesting(false))
+                                                                }
+                                                                return AnyView(EmptyView())
+                                                            })()
+                                                        }
+                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7500)))
+                                                        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                                        .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative h-full w-full overflow-hidden rounded-full transition-colors duration-200"), ((v_isLeader).isTruthy ? (AgVal.str("bg-zinc-900 dark:bg-zinc-100")) : (AgVal.str("bg-zinc-400/75 dark:bg-zinc-500/75")))])).strVal, cornerRadius: 999))
+                                                        .scaleEffect(x: LiveLeaderboardCardView._agKeyframeScalar(v_barRatio), y: 1.0)
+                                                        .animation(AgentUI.Motion.snappy, value: v_barRatio)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .frame(height: 4)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                                return AnyView(_sub)
+                                            })()
                                         }
-                                        .frame(width: 20)
-                                        .frame(height: 20)
-                                        .fixedSize(horizontal: true, vertical: false)
-                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                        .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("font-mono-num inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] text-[11px] font-medium transition-colors duration-150"), ((v_isLeader).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 6)))
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                Rectangle().fill(Color.clear)
-                                                .frame(width: 6)
-                                                .frame(height: 6)
-                                                .fixedSize(horizontal: true, vertical: false)
-                                                .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("h-1.5 w-1.5 shrink-0 rounded-full"), (v_model)["dot"]])).strVal, cornerRadius: 999))
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    LiveLeaderboardCardView._agRenderVal((v_model)["name"])
-                                                    .font(.system(size: 12.5, weight: .medium))
-                                                    .lineLimit(1)
-                                                    .truncationMode(.tail)
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                        .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                        .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative flex flex-col gap-2 px-3.5 py-2.5 transition-colors duration-150"), ((v_isHovered).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (((v_isLeader).isTruthy ? (AgVal.str("bg-[var(--surface)]/65")) : (AgVal.str("bg-transparent")))))])).strVal, cornerRadius: 0))
+                                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
+                                        .contentShape(Rectangle())
+                                        .onContinuousHover { _phase in
+                                            switch _phase {
+                                            case .active(let _pt):
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_model)["id"]); return .null })()
+                                                    }).call([LiveLeaderboardCardView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
                                                 }
-                                                ({ () -> AnyView in
-                                                    if (v_isLeader).isTruthy {
-                                                        return AnyView(Text("Best")
-                                                        .font(.system(size: 10, weight: .medium))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
-                                                    }
-                                                    return AnyView(EmptyView())
-                                                })()
-                                            })
-                                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                                AnyView(Group {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        LiveLeaderboardCardView._agRenderVal((v_model)["provider"])
-                                                        .font(.system(size: 10.5, weight: .regular))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    Text("·")
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    ({ () -> AnyView in
-                                                        if (AgVal.bool(!(s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                            return AnyView(Text(verbatim: (([(((v_model)["successPct"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "% pass"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                            .font(.system(size: 10.5, weight: .regular))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                    ({ () -> AnyView in
-                                                        if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                            return AnyView(Text(verbatim: ((["p50 ", (((v_model)["latencySec"]).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                            .font(.system(size: 10.5, weight: .regular))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                    Text("·")
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    ({ () -> AnyView in
-                                                        if (AgVal.bool(!(s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                            return AnyView(Text(verbatim: ((["$", (((v_model)["costPerRun"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "/run"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                            .font(.system(size: 10.5, weight: .regular))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                })
-                                                AnyView(Group {
-                                                    ({ () -> AnyView in
-                                                        if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                            return AnyView(Text(verbatim: (([((v_model)["speedTokSec"]).strVal, " tok/s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                            .font(.system(size: 10.5, weight: .regular))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                })
+                                            case .ended:
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    _ = AgVal.null
+                                                }
                                             }
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
-                                        })
-                                    })
-                                    Spacer(minLength: 12)
-                                    AnyView(VStack(alignment: .trailing, spacing: 0) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool((s_metric).agEq(AgVal.str("success")))).isTruthy {
-                                                    return AnyView(Text(verbatim: ([((v_model)["successPct"]).strVal, (AgVal.str("%")).strVal] as [String]).joined())
-                                                    .font(.system(size: 14, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: ((v_model)["successPct"]).doubleVal))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool((s_metric).agEq(AgVal.str("speed")))).isTruthy {
-                                                    return AnyView(Text(verbatim: ([((v_model)["speedTokSec"]).strVal, (AgVal.str(" tok/s")).strVal] as [String]).joined())
-                                                    .font(.system(size: 14, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: ((v_model)["speedTokSec"]).doubleVal))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool((s_metric).agEq(AgVal.str("cost")))).isTruthy {
-                                                    return AnyView(Text(LiveLeaderboardCardView._agFormatCurrency((v_model)["costPerRun"], decimals: .num(2)))
-                                                    .font(.system(size: 14, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: ((v_model)["costPerRun"]).doubleVal))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                        })
-                                    }
-                                    .fixedSize(horizontal: true, vertical: false))
-                                })
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_isLeader).isTruthy {
-                                                return AnyView(Rectangle().fill(Color.clear)
-                                                .allowsHitTesting(false))
+                                        }
+                                        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                _ = (AgVal.makeFn { _args in
+                                                    return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_model)["id"]); return .null })()
+                                                }).call([LiveLeaderboardCardView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
                                             }
-                                            return AnyView(EmptyView())
-                                        })()
-                                    }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 0.7500)))
-                                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                                    .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative h-full w-full overflow-hidden rounded-full transition-colors duration-200"), ((v_isLeader).isTruthy ? (AgVal.str("bg-zinc-900 dark:bg-zinc-100")) : (AgVal.str("bg-zinc-400/75 dark:bg-zinc-500/75")))])).strVal, cornerRadius: 999))
-                                    .scaleEffect(x: LiveLeaderboardCardView._agKeyframeScalar(v_barRatio), y: 1.0)
-                                    .animation(AgentUI.Motion.snappy, value: v_barRatio))
-                                }
-                                .frame(height: 4)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
+                                        }.onEnded { _v in
+                                            withAnimation(AgentUI.Motion.snappy) {
+                                                _ = _pointerDownActive.remove("__el_7")
+                                            }
+                                        })
+                                        return AnyView(_sub)
+                                    })())
+                                })()
                             }
-                            .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                            .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("relative flex flex-col gap-2 px-3.5 py-2.5 transition-colors duration-150"), ((v_isHovered).isTruthy ? (AgVal.str("bg-[var(--surface-hover)]")) : (((v_isLeader).isTruthy ? (AgVal.str("bg-[var(--surface)]/65")) : (AgVal.str("bg-transparent")))))])).strVal, cornerRadius: 0))
-                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
-                            .contentShape(Rectangle())
-                            .onContinuousHover { _phase in
-                                switch _phase {
-                                case .active(let _pt):
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_model)["id"]); return .null })()
-                                        }).call([LiveLeaderboardCardView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
-                                    }
-                                case .ended:
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = AgVal.null
-                                    }
+                        }
+                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_8"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_8"] = _ns } })
+                        .contentShape(Rectangle())
+                        .onContinuousHover { _phase in
+                            switch _phase {
+                            case .active(let _pt):
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = AgVal.null
                                 }
-                            }
-                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                            case .ended:
                                 withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                                     _ = (AgVal.makeFn { _args in
-                                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_model)["id"]); return .null })()
-                                    }).call([LiveLeaderboardCardView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
+                                        return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                    }).call([LiveLeaderboardCardView._agMakePointerEvent(.zero, size: refSizes["__el_8"])])
                                 }
-                            }.onEnded { _v in
-                                withAnimation(AgentUI.Motion.snappy) {
-                                    _ = _pointerDownActive.remove("__el_7")
-                                }
-                            })))
-                        })()
-                    }
-                }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_8"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_8"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = AgVal.null
+                            }
                         }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                            }).call([LiveLeaderboardCardView._agMakePointerEvent(.zero, size: refSizes["__el_8"])])
-                        }
-                    }
+                        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = AgVal.null
+                            }
+                        }.onEnded { _v in
+                            withAnimation(AgentUI.Motion.snappy) {
+                                _ = _pointerDownActive.remove("__el_8")
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                }).call([LiveLeaderboardCardView._agMakePointerEvent(_v.location, size: refSizes["__el_8"])])
+                            }
+                        })
+                        return AnyView(_sub)
+                    })()
                 }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("__el_8")
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                        }).call([LiveLeaderboardCardView._agMakePointerEvent(_v.location, size: refSizes["__el_8"])])
-                    }
-                }))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (LiveLeaderboardCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

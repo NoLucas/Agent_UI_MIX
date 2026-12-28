@@ -136,289 +136,376 @@ public struct StructuredOutputViewerView: View {
         let v_jsonLines: AgVal = _env["jsonLines"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: StructuredOutputViewerView._agIcons["Braces"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Structured Output")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Group {
-                            HStack(alignment: .center, spacing: 4) {
-                                AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                .frame(width: 10)
-                                .frame(height: 10)
-                                Text("Schema valid")
-                                .font(.system(size: 10.5, weight: .medium))
-                                .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                            }
-                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
-                        }
-                        .help((AgVal.str("Validated against Zod schema AuditSummaryV2 (strict)")).strVal)
-                    })
-                    Spacer(minLength: 8)
-                    AgentCopyChip(text: (StructuredOutputViewerView.m_RAW_JSON).strVal, label: (AgVal.str("Copy JSON")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
-                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("formatted"), "label": AgVal.str("Formatted"), "Icon": AgVal.dict(["__agIcon": .str("ListTree")])]), AgVal.dict(["id": AgVal.str("json"), "label": AgVal.str("Raw JSON"), "Icon": AgVal.dict(["__agIcon": .str("Code2")])])])).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                                let _db5: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                                let v_id: AgVal = _db5["id"]
-                                let v_label: AgVal = _db5["label"]
-                                let v_Icon: AgVal = _db5["Icon"]
-                                let v_active: AgVal = AgVal.bool((s_view).agEq(v_id))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_view = _agResolveNext(s_view, v_id); return .null })()
-                                        }).call([StructuredOutputViewerView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 6) {
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: StructuredOutputViewerView._agIcons["Braces"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Structured Output")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    Group {
                                         ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        StructuredOutputViewerView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("relative z-10 h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: StructuredOutputViewerView._agIcons)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            StructuredOutputViewerView._agRenderVal(v_label)
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("relative inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 7))
-                                }
-                                .buttonStyle(.plain)))
-                            })()
-                        }
-                    }
-                    .padding(EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3))
-                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                    Spacer(minLength: 8)
-                    Text(verbatim: (([((StructuredOutputViewerView.m_PAYLOAD)["schema"]).strVal, " · ", ((StructuredOutputViewerView.m_PAYLOAD)["latency_ms"]).strVal, "ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                    .font(.system(size: 11, weight: .regular))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Group {
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_view).agEq(AgVal.str("formatted")))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                        AnyView(HStack(alignment: .center, spacing: 8) {
-                                            Text("verdict")
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_PAYLOAD)["verdict"])
-                                                .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                .frame(width: 10)
+                                                .frame(height: 10)
+                                                Text("Schema valid")
+                                                .font(.system(size: 10.5, weight: .medium))
                                                 .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
                                             }
-                                            .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
-                                        })
-                                        Spacer(minLength: 8)
-                                        AnyView(HStack(alignment: .center, spacing: 8) {
-                                            Text("confidence")
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    GeometryReader { _barGeo in
-                                                        Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000))
-                                                        .frame(width: Swift.max(0, (AgVal.str((AgVal.mathCall("round", [((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agMul(AgVal.num(100))])).strVal + "%")).cgFloat))
-                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000)))
-                                                        .frame(width: StructuredOutputViewerView._agResolveBarWidth(AgVal.str((AgVal.mathCall("round", [((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agMul(AgVal.num(100))])).strVal + "%"), total: _barGeo.size.width), alignment: .leading)
-                                                        .frame(maxHeight: .infinity)
-                                                    }
-                                                    .frame(height: 10)
-                                                }
-                                                .frame(width: 56)
-                                                .frame(height: 4)
-                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    StructuredOutputViewerView._agRenderVal(((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agInvoke("toFixed", [AgVal.num(2)]))
-                                                    .font(.system(size: 11.5, weight: .medium))
-                                                    .monospacedDigit()
-                                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                                }
-                                            })
-                                        })
+                                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                            return AnyView(_sub)
+                                        })()
                                     }
-                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            Text("summary")
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Spacer(minLength: 0)
-                                            Text("string")
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 4, trailing: 0))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_PAYLOAD)["summary"])
-                                            .font(.system(size: 12, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14)))
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            Text("issues")
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Spacer(minLength: 0)
-                                            Text(verbatim: ((["Issue[", (((StructuredOutputViewerView.m_PAYLOAD)["issues"])["length"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .padding(EdgeInsets(top: 10, leading: 14, bottom: 6, trailing: 14))
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            ForEach(Array(((StructuredOutputViewerView.m_PAYLOAD)["issues"]).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
-                                                ({ () -> AnyView in
-                                                    let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
-                                                    let v_issue: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
-                                                    let v_idx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
-                                                    let v_isOpen: AgVal = AgVal.bool((s_expandedIssue).agEq((v_issue)["id"]))
-                                                    return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    return ({ () -> AgVal in s_expandedIssue = _agResolveNext(s_expandedIssue, ((v_isOpen).isTruthy ? (AgVal.null) : ((v_issue)["id"]))); return .null })()
-                                                                }).call([StructuredOutputViewerView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            HStack(alignment: .center, spacing: 8) {
-                                                                AnyView(HStack(alignment: .center, spacing: 8) {
-                                                                    AgLucideIcon(paths: StructuredOutputViewerView._agIcons["ChevronRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                                    .rotationEffect(.degrees(90))
-                                                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("h-3 w-3 shrink-0 text-[var(--fg-subtle)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"), (v_isOpen).agAnd(AgVal.str("rotate-90"))])).strVal, cornerRadius: 0))
-                                                                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        StructuredOutputViewerView._agRenderVal((v_issue)["severity"])
-                                                                        .font(.system(size: 10, weight: .medium))
-                                                                        .textCase(.uppercase)
-                                                                        .foregroundStyle(Color(.sRGB, red: 0.3216, green: 0.3216, blue: 0.3569, opacity: 1.0000))
-                                                                    }
-                                                                    .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                                    .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.1000)))
-                                                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("rounded-[4px] px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.02em]"), ((AgVal.bool(((v_issue)["severity"]).agEq(AgVal.str("medium")))).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-zinc-500/10 text-zinc-600 dark:bg-zinc-400/12 dark:text-zinc-400")))])).strVal, cornerRadius: 4)))
-                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        StructuredOutputViewerView._agRenderVal((v_issue)["file"])
-                                                                        .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                                        .lineLimit(1)
-                                                                        .truncationMode(.tail)
-                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                                        Text(verbatim: (([":", ((v_issue)["line"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                                        .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                                        .lineLimit(1)
-                                                                        .truncationMode(.tail)
-                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                    }
-                                                                })
-                                                                Spacer(minLength: 8)
-                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                    StructuredOutputViewerView._agRenderVal((v_issue)["id"])
-                                                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                }
-                                                                .fixedSize(horizontal: true, vertical: false)
-                                                            }
-                                                            .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
-                                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                                        }
-                                                        .buttonStyle(.plain))
+                                    .help((AgVal.str("Validated against Zod schema AuditSummaryV2 (strict)")).strVal)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            AgentCopyChip(text: (StructuredOutputViewerView.m_RAW_JSON).strVal, label: (AgVal.str("Copy JSON")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("formatted"), "label": AgVal.str("Formatted"), "Icon": AgVal.dict(["__agIcon": .str("ListTree")])]), AgVal.dict(["id": AgVal.str("json"), "label": AgVal.str("Raw JSON"), "Icon": AgVal.dict(["__agIcon": .str("Code2")])])])).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                                        ({ () -> AnyView in
+                                            let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                            let _db5: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                            let v_id: AgVal = _db5["id"]
+                                            let v_label: AgVal = _db5["label"]
+                                            let v_Icon: AgVal = _db5["Icon"]
+                                            let v_active: AgVal = AgVal.bool((s_view).agEq(v_id))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_view = _agResolveNext(s_view, v_id); return .null })()
+                                                        }).call([StructuredOutputViewerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 6) {
                                                         ({ () -> AnyView in
-                                                            if (v_isOpen).isTruthy {
-                                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        StructuredOutputViewerView._agRenderVal((v_issue)["note"])
-                                                                        .font(.system(size: 11.5, weight: .regular))
-                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                    }
-                                                                    .padding(EdgeInsets(top: 8, leading: 32, bottom: 8, trailing: 14))
-                                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
-                                                                }
-                                                                .clipped()
-                                                                .transition(.opacity.combined(with: .move(edge: .top))))
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
                                                             }
                                                             return AnyView(EmptyView())
                                                         })()
+                                                        StructuredOutputViewerView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("relative z-10 h-3 w-3"))]), size: 12, color: AgentUI.ColorToken.fgSubtle, iconMap: StructuredOutputViewerView._agIcons)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            StructuredOutputViewerView._agRenderVal(v_label)
+                                                            .font(.system(size: 11.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
                                                     }
-                                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([(AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row"))])).strVal, cornerRadius: 0))))
-                                                })()
-                                            }
-                                        })
-                                    })
-                                    AnyView(HStack(alignment: .center, spacing: 0) {
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            Text("strict_mode:")
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                StructuredOutputViewerView._agRenderVal(AgVal.str(((StructuredOutputViewerView.m_PAYLOAD)["strict_mode"]).strVal))
-                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
-                                            }
-                                        }
-                                        Spacer(minLength: 0)
-                                        Text("7 fields · 184 tok")
-                                        .font(.system(size: 11, weight: .regular))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    .padding(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("relative inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 7))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
                                     }
-                                    .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14)))
                                 }
-                                .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
-                                .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                            } else {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        ForEach(Array((v_jsonLines).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
-                                            ({ () -> AnyView in
-                                                let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
-                                                let v_line: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
-                                                let v_i: AgVal = (1 < _fa11.count ? _fa11[1] : AgVal.null)
-                                                return AnyView(HStack(alignment: .center, spacing: 12) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        StructuredOutputViewerView._agRenderVal((v_i).agAdd(AgVal.num(1)))
-                                                        .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                .padding(EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3))
+                                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Text(verbatim: (([((StructuredOutputViewerView.m_PAYLOAD)["schema"]).strVal, " · ", ((StructuredOutputViewerView.m_PAYLOAD)["latency_ms"]).strVal, "ms "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                            .font(.system(size: 11, weight: .regular))
+                            .monospacedDigit()
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    if (AgVal.bool((s_view).agEq(AgVal.str("formatted")))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                Text("verdict")
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_PAYLOAD)["verdict"])
+                                                                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 8)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                Text("confidence")
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                GeometryReader { _barGeo in
+                                                                                    Rectangle().fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000))
+                                                                                    .frame(width: Swift.max(0, (AgVal.str((AgVal.mathCall("round", [((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agMul(AgVal.num(100))])).strVal + "%")).cgFloat))
+                                                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.8000)))
+                                                                                    .frame(width: StructuredOutputViewerView._agResolveBarWidth(AgVal.str((AgVal.mathCall("round", [((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agMul(AgVal.num(100))])).strVal + "%"), total: _barGeo.size.width), alignment: .leading)
+                                                                                    .frame(maxHeight: .infinity)
+                                                                                }
+                                                                                .frame(height: 10)
+                                                                            }
+                                                                            .frame(width: 56)
+                                                                            .frame(height: 4)
+                                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                                            .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            StructuredOutputViewerView._agRenderVal(((StructuredOutputViewerView.m_PAYLOAD)["confidence"]).agInvoke("toFixed", [AgVal.num(2)]))
+                                                                            .font(.system(size: 11.5, weight: .medium))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            Text("summary")
+                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            Spacer(minLength: 0)
+                                                            Text("string")
+                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 4, trailing: 0))
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_PAYLOAD)["summary"])
+                                                            .font(.system(size: 12, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                Text("issues")
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                Spacer(minLength: 0)
+                                                                Text(verbatim: ((["Issue[", (((StructuredOutputViewerView.m_PAYLOAD)["issues"])["length"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            .padding(EdgeInsets(top: 10, leading: 14, bottom: 6, trailing: 14))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ForEach(Array(((StructuredOutputViewerView.m_PAYLOAD)["issues"]).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
+                                                                    ({ () -> AnyView in
+                                                                        let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
+                                                                        let v_issue: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
+                                                                        let v_idx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
+                                                                        let v_isOpen: AgVal = AgVal.bool((s_expandedIssue).agEq((v_issue)["id"]))
+                                                                        return AnyView(({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                ({ () -> AnyView in
+                                                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                return ({ () -> AgVal in s_expandedIssue = _agResolveNext(s_expandedIssue, ((v_isOpen).isTruthy ? (AgVal.null) : ((v_issue)["id"]))); return .null })()
+                                                                                            }).call([StructuredOutputViewerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                        HStack(alignment: .center, spacing: 8) {
+                                                                                            ({ () -> AnyView in
+                                                                                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                                    AgLucideIcon(paths: StructuredOutputViewerView._agIcons["ChevronRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                                                    .rotationEffect(.degrees(90))
+                                                                                                    .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("h-3 w-3 shrink-0 text-[var(--fg-subtle)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"), (v_isOpen).agAnd(AgVal.str("rotate-90"))])).strVal, cornerRadius: 0))
+                                                                                                    ({ () -> AnyView in
+                                                                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                            StructuredOutputViewerView._agRenderVal((v_issue)["severity"])
+                                                                                                            .font(.system(size: 10, weight: .medium))
+                                                                                                            .textCase(.uppercase)
+                                                                                                            .foregroundStyle(Color(.sRGB, red: 0.3216, green: 0.3216, blue: 0.3569, opacity: 1.0000))
+                                                                                                        }
+                                                                                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                                                        .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.1000)))
+                                                                                                        .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("rounded-[4px] px-1.5 py-[1px] text-[10px] font-medium uppercase tracking-[0.02em]"), ((AgVal.bool(((v_issue)["severity"]).agEq(AgVal.str("medium")))).isTruthy ? (AgVal.str("bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300")) : (AgVal.str("bg-zinc-500/10 text-zinc-600 dark:bg-zinc-400/12 dark:text-zinc-400")))])).strVal, cornerRadius: 4))
+                                                                                                        return AnyView(_sub)
+                                                                                                    })()
+                                                                                                    ({ () -> AnyView in
+                                                                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                            StructuredOutputViewerView._agRenderVal((v_issue)["file"])
+                                                                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                                                            .lineLimit(1)
+                                                                                                            .truncationMode(.tail)
+                                                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                                            Text(verbatim: (([":", ((v_issue)["line"]).strVal] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                                                            .lineLimit(1)
+                                                                                                            .truncationMode(.tail)
+                                                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                                        }
+                                                                                                        return AnyView(_sub)
+                                                                                                    })()
+                                                                                                }
+                                                                                                return AnyView(_sub)
+                                                                                            })()
+                                                                                            Spacer(minLength: 8)
+                                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                StructuredOutputViewerView._agRenderVal((v_issue)["id"])
+                                                                                                .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                            }
+                                                                                            .fixedSize(horizontal: true, vertical: false)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                                                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                                                    }
+                                                                                    .buttonStyle(.plain)
+                                                                                    return AnyView(_sub)
+                                                                                })()
+                                                                                ({ () -> AnyView in
+                                                                                    if (v_isOpen).isTruthy {
+                                                                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                StructuredOutputViewerView._agRenderVal((v_issue)["note"])
+                                                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                            }
+                                                                                            .padding(EdgeInsets(top: 8, leading: 32, bottom: 8, trailing: 14))
+                                                                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.5500)))
+                                                                                        }
+                                                                                        .clipped()
+                                                                                        .transition(.opacity.combined(with: .move(edge: .top))))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                            }
+                                                                            .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([(AgVal.bool((v_idx).agGt(AgVal.num(0)))).agAnd(AgVal.str("surface-hairline-row"))])).strVal, cornerRadius: 0))
+                                                                            return AnyView(_sub)
+                                                                        })())
+                                                                    })()
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                Text("strict_mode:")
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    StructuredOutputViewerView._agRenderVal(AgVal.str(((StructuredOutputViewerView.m_PAYLOAD)["strict_mode"]).strVal))
+                                                                    .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                    .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 0)
+                                                        Text("7 fields · 184 tok")
+                                                        .font(.system(size: 11, weight: .regular))
                                                         .monospacedDigit()
                                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                     }
-                                                    .frame(width: 20)
-                                                    .fixedSize(horizontal: true, vertical: false)
-                                                    .opacity(0.6)
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_renderJsonLine).call([v_line]))
-                                                        .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                    .padding(EdgeInsets(top: 8, leading: 14, bottom: 8, trailing: 14))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    } else {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        ForEach(Array((v_jsonLines).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
+                                                            ({ () -> AnyView in
+                                                                let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
+                                                                let v_line: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
+                                                                let v_i: AgVal = (1 < _fa11.count ? _fa11[1] : AgVal.null)
+                                                                return AnyView(({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            StructuredOutputViewerView._agRenderVal((v_i).agAdd(AgVal.num(1)))
+                                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        .frame(width: 20)
+                                                                        .fixedSize(horizontal: true, vertical: false)
+                                                                        .opacity(0.6)
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            StructuredOutputViewerView._agRenderVal((StructuredOutputViewerView.m_renderJsonLine).call([v_line]))
+                                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })())
+                                                            })()
+                                                        }
                                                     }
-                                                })
-                                            })()
-                                        }
-                                    })
-                                }
-                                .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                                .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
-                                .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                            .offset(x: 0, y: StructuredOutputViewerView._agKeyframeOffset(AgVal.num(0)))
+                                            .opacity(StructuredOutputViewerView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                })()
                             }
-                        })()
-                    }
+                        }
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
                 }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (StructuredOutputViewerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

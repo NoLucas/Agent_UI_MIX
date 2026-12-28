@@ -234,236 +234,281 @@ public struct KillSwitchBannerView: View {
         let v_remainingSeconds: AgVal = _env["remainingSeconds"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        ({ () -> AnyView in
-                            if (s_halted).isTruthy {
-                                return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                            } else {
-                                return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["ShieldAlert"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
-                            }
-                        })()
-                        Text("Fleet Kill Switch")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    _AgStatusPillView(status: (((s_halted).isTruthy ? (AgVal.str("stopped")) : (AgVal.str("running")))).strVal, interactive: (.bool(false)).isTruthy) {
-                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                    }
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                Group {
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
                     ({ () -> AnyView in
-                        if ((s_halted).agNot).isTruthy {
-                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(Button(action: {  }) {
-                                    ZStack(alignment: .topLeading) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if ((s_holding).agAnd(AgVal.bool((s_progress).agGt(AgVal.num(0.01))))).isTruthy {
-                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000))
-                                                    .frame(width: 1.5)
-                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000)))
-                                                    .allowsHitTesting(false))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                            Spacer(minLength: 0)
-                                            AnyView(HStack(alignment: .center, spacing: 8) {
-                                                AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
-                                                ({ () -> AnyView in
-                                                    if (s_holding).isTruthy {
-                                                        return AnyView(HStack(spacing: 0) {
-                                                            Text("Keep holding to confirm halt…")
-                                                            .font(.system(size: 12.5, weight: .medium))
-                                                            .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
-                                                        })
-                                                    } else {
-                                                        return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Hold to halt " + ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal + " agents"))
-                                                        .font(.system(size: 12.5, weight: .medium))
-                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
-                                                    }
-                                                })()
-                                            })
-                                            Spacer(minLength: 0)
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                ({ () -> AnyView in
-                                                    if (s_holding).isTruthy {
-                                                        return AnyView(Text(verbatim: (([((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                        .font(.system(size: 11, weight: .medium))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000)))
-                                                    } else {
-                                                        return AnyView(Group {
-                                                            HStack(spacing: 2) {
-                                                                Text("Space")
-                                                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000))
-                                                            }
-                                                            .agentMonoCode(size: 10, weight: .medium)
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            .padding(.horizontal, 5)
-                                                            .frame(minWidth: 20, minHeight: 18)
-                                                            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                            .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                            Text("1.1s")
-                                                            .font(.system(size: 11, weight: .medium))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        })
-                                                    }
-                                                })()
-                                            })
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    ({ () -> AnyView in
+                                        if (s_halted).isTruthy {
+                                            return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
+                                        } else {
+                                            return AnyView(AgLucideIcon(paths: KillSwitchBannerView._agIcons["ShieldAlert"] ?? [], size: 14, color: Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 1.0000)))
                                         }
-                                        Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800))
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800)))
-                                        .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + (s_progress).strVal + ")")).strVal, origin: (.str("center")).strVal))
-                                        .allowsHitTesting(false)
-                                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                    }
-                                    .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 14))
-                                    .frame(height: 44)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                    .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("group relative flex h-11 w-full cursor-pointer items-center justify-between overflow-hidden rounded-[8px] px-3.5 text-left select-none outline-none transition-[transform,box-shadow,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-rose-500/40"), ((s_holding).isTruthy ? (AgVal.str("scale-[0.992] bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.34)]")) : (AgVal.str("bg-[var(--surface-subtle)] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.2)] hover:bg-rose-500/[0.04] hover:shadow-[inset_0_0_0_1px_rgba(225,29,72,0.3)]")))])).strVal, cornerRadius: 8))
+                                    })()
+                                    Text("Fleet Kill Switch")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
                                 }
-                                .buttonStyle(.plain)
-                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_1"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_1"] = _ns } })
-                                .contentShape(Rectangle())
-                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        if !_pointerDownActive.contains("__el_1") { _ = _pointerDownActive.insert("__el_1"); _ = (v_handlePointerDown).call([KillSwitchBannerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_1"])]) }
-                                    }
-                                }.onEnded { _v in
-                                    withAnimation(AgentUI.Motion.snappy) {
-                                        _ = _pointerDownActive.remove("__el_1")
-                                        _ = (v_handlePointerUp).call([KillSwitchBannerView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
-                                    }
-                                })
-                                .focusable()
-                                .onKeyPress { _press in
-                                    let _ev = KillSwitchBannerView._agMakeKeyEvent(_press)
-                                    withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([_ev]) }
-                                    return .handled
-                                })
-                                ({ () -> AnyView in
-                                    if (s_tapHint).isTruthy {
-                                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            Text("Tap ignored — press and hold 1.1s to halt active agents.")
-                                            .font(.system(size: 11, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        .clipped()
-                                        .transition(.opacity.combined(with: .move(edge: .top))))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            _AgStatusPillView(status: (((s_halted).isTruthy ? (AgVal.str("stopped")) : (AgVal.str("running")))).strVal, interactive: (.bool(false)).isTruthy) {
+                                withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
                             }
-                            .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
-                            .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                        } else {
-                            return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
-                                AnyView(HStack(alignment: .top, spacing: 10) {
-                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(HStack(alignment: .center, spacing: 8) {
-                                            Text(verbatim: ((["All ", ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal, " agents halted "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                            .font(.system(size: 12.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            Text("Safeguarded")
-                                            .font(.system(size: 10, weight: .medium))
-                                            .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
-                                            .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
-                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1200)))
-                                        })
-                                        Text(verbatim: ((["Stopped at ", (s_haltedAt).strVal, " · Checkpoints preserved "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 11, weight: .regular))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                    })
-                                })
-                                Spacer(minLength: 12)
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResume).call([KillSwitchBannerView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: KillSwitchBannerView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Resume fleet")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
-                            }
-                            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                            .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
-                            .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
                         }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
                     })()
-                }
-                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 2), alignment: .leading, spacing: 8) {
-                    ForEach(Array((KillSwitchBannerView.m_ACTIVE_AGENTS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                    Group {
                         ({ () -> AnyView in
-                            let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                            let v_agent: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                            return AnyView(AnyView(HStack(alignment: .center, spacing: 8) {
-                                ({ () -> AnyView in
-                                    if (s_halted).isTruthy {
-                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
-                                        .frame(width: 6)
-                                        .frame(height: 6)
-                                        .fixedSize(horizontal: true, vertical: false)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))))
-                                    } else {
-                                        return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
-                                    }
-                                })()
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        KillSwitchBannerView._agRenderVal((v_agent)["name"])
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .lineLimit(1)
-                                        .truncationMode(.tail)
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    VStack(alignment: .leading, spacing: 0) {
+                            if ((s_halted).agNot).isTruthy {
+                                return AnyView(({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
                                         ({ () -> AnyView in
-                                            if (s_halted).isTruthy {
-                                                return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Suspended"))
-                                                .font(.system(size: 10, weight: .regular))
-                                                .lineLimit(1)
-                                                .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                            } else {
-                                                return AnyView(KillSwitchBannerView._agRenderVal((v_agent)["task"])
-                                                .font(.system(size: 10, weight: .regular))
-                                                .lineLimit(1)
-                                                .truncationMode(.tail)
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                            let _sub = Button(action: {  }) {
+                                                ZStack(alignment: .topLeading) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if ((s_holding).agAnd(AgVal.bool((s_progress).agGt(AgVal.num(0.01))))).isTruthy {
+                                                                return AnyView(Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000))
+                                                                .frame(width: 1.5)
+                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.7000)))
+                                                                .allowsHitTesting(false))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        Spacer(minLength: 0)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                AgLucideIcon(paths: KillSwitchBannerView._agIcons["OctagonX"] ?? [], size: 14, color: Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                                ({ () -> AnyView in
+                                                                    if (s_holding).isTruthy {
+                                                                        return AnyView(HStack(spacing: 0) {
+                                                                            Text("Keep holding to confirm halt…")
+                                                                            .font(.system(size: 12.5, weight: .medium))
+                                                                            .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                                        })
+                                                                    } else {
+                                                                        return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Hold to halt " + ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal + " agents"))
+                                                                        .font(.system(size: 12.5, weight: .medium))
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000)))
+                                                                    }
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Spacer(minLength: 0)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                ({ () -> AnyView in
+                                                                    if (s_holding).isTruthy {
+                                                                        return AnyView(Text(verbatim: (([((v_remainingSeconds).agInvoke("toFixed", [AgVal.num(1)])).strVal, "s"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 11, weight: .medium))
+                                                                        .monospacedDigit()
+                                                                        .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000)))
+                                                                    } else {
+                                                                        return AnyView(Group {
+                                                                            HStack(spacing: 2) {
+                                                                                Text("Space")
+                                                                                .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(Color(.sRGB, red: 0.8824, green: 0.1137, blue: 0.2824, opacity: 0.9000))
+                                                                            }
+                                                                            .agentMonoCode(size: 10, weight: .medium)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            .padding(.horizontal, 5)
+                                                                            .frame(minWidth: 20, minHeight: 18)
+                                                                            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                            .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                            Text("1.1s")
+                                                                            .font(.system(size: 11, weight: .medium))
+                                                                            .monospacedDigit()
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        })
+                                                                    }
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    Rectangle().fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800))
+                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1800)))
+                                                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + (s_progress).strVal + ")")).strVal, origin: (.str("center")).strVal))
+                                                    .allowsHitTesting(false)
+                                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                                }
+                                                .padding(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 14))
+                                                .frame(height: 44)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                                .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("group relative flex h-11 w-full cursor-pointer items-center justify-between overflow-hidden rounded-[8px] px-3.5 text-left select-none outline-none transition-[transform,box-shadow,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-rose-500/40"), ((s_holding).isTruthy ? (AgVal.str("scale-[0.992] bg-rose-500/[0.06] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.34)]")) : (AgVal.str("bg-[var(--surface-subtle)] shadow-[inset_0_0_0_1px_rgba(225,29,72,0.2)] hover:bg-rose-500/[0.04] hover:shadow-[inset_0_0_0_1px_rgba(225,29,72,0.3)]")))])).strVal, cornerRadius: 8))
                                             }
+                                            .buttonStyle(.plain)
+                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_1"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_1"] = _ns } })
+                                            .contentShape(Rectangle())
+                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    if !_pointerDownActive.contains("__el_1") { _ = _pointerDownActive.insert("__el_1"); _ = (v_handlePointerDown).call([KillSwitchBannerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_1"])]) }
+                                                }
+                                            }.onEnded { _v in
+                                                withAnimation(AgentUI.Motion.snappy) {
+                                                    _ = _pointerDownActive.remove("__el_1")
+                                                    _ = (v_handlePointerUp).call([KillSwitchBannerView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
+                                                }
+                                            })
+                                            .focusable()
+                                            .onKeyPress { _press in
+                                                let _ev = KillSwitchBannerView._agMakeKeyEvent(_press)
+                                                withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([_ev]) }
+                                                return .handled
+                                            }
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            if (s_tapHint).isTruthy {
+                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    Text("Tap ignored — press and hold 1.1s to halt active agents.")
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                }
+                                                .clipped()
+                                                .transition(.opacity.combined(with: .move(edge: .top))))
+                                            }
+                                            return AnyView(EmptyView())
                                         })()
                                     }
-                                })
+                                    .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
+                                    .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })())
+                            } else {
+                                return AnyView(({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .top, spacing: 10) {
+                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
+                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                Text(verbatim: ((["All ", ((KillSwitchBannerView.m_ACTIVE_AGENTS)["length"]).strVal, " agents halted "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                .font(.system(size: 12.5, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                Text("Safeguarded")
+                                                                .font(.system(size: 10, weight: .medium))
+                                                                .foregroundStyle(Color(.sRGB, red: 0.7451, green: 0.0706, blue: 0.2353, opacity: 1.0000))
+                                                                .padding(EdgeInsets(top: 0.5, leading: 6, bottom: 0.5, trailing: 6))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 0.1200)))
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Text(verbatim: ((["Stopped at ", (s_haltedAt).strVal, " · Checkpoints preserved "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                        .font(.system(size: 11, weight: .regular))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            return AnyView(_sub)
+                                        })()
+                                        Spacer(minLength: 12)
+                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleResume).call([KillSwitchBannerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(spacing: 5) {
+                                                AgLucideIcon(paths: KillSwitchBannerView._agIcons["Play"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Resume fleet")
+                                            }
+                                        }
+                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
+                                    }
+                                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                    .offset(x: 0, y: KillSwitchBannerView._agKeyframeOffset(AgVal.num(0)))
+                                    .opacity(KillSwitchBannerView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })())
                             }
-                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
-                            .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("flex items-center gap-2 py-0.5 transition-opacity duration-200"), (s_halted).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
-                            .opacity(0.55)))
                         })()
                     }
+                    ({ () -> AnyView in
+                        let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 2), alignment: .leading, spacing: 8) {
+                            ForEach(Array((KillSwitchBannerView.m_ACTIVE_AGENTS).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+                                ({ () -> AnyView in
+                                    let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                    let v_agent: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 8) {
+                                            ({ () -> AnyView in
+                                                if (s_halted).isTruthy {
+                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))
+                                                    .frame(width: 6)
+                                                    .frame(height: 6)
+                                                    .fixedSize(horizontal: true, vertical: false)
+                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.6314, green: 0.6314, blue: 0.6667, opacity: 1.0000))))
+                                                } else {
+                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
+                                                }
+                                            })()
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        KillSwitchBannerView._agRenderVal((v_agent)["name"])
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .lineLimit(1)
+                                                        .truncationMode(.tail)
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                if (s_halted).isTruthy {
+                                                                    return AnyView(KillSwitchBannerView._agRenderVal(AgVal.str("Suspended"))
+                                                                    .font(.system(size: 10, weight: .regular))
+                                                                    .lineLimit(1)
+                                                                    .truncationMode(.tail)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                } else {
+                                                                    return AnyView(KillSwitchBannerView._agRenderVal((v_agent)["task"])
+                                                                    .font(.system(size: 10, weight: .regular))
+                                                                    .lineLimit(1)
+                                                                    .truncationMode(.tail)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                }
+                                                            })()
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))
+                                        .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("flex items-center gap-2 py-0.5 transition-opacity duration-200"), (s_halted).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
+                                        .opacity(0.55)
+                                        return AnyView(_sub)
+                                    })())
+                                })()
+                            }
+                        }
+                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("surface-frame flex flex-col p-5 transition-shadow duration-200"), (s_halted).agAnd(AgVal.str("card-state-failed")), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (KillSwitchBannerView._agCn([AgVal.str("surface-frame flex flex-col p-5 transition-shadow duration-200"), (s_halted).agAnd(AgVal.str("card-state-failed")), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

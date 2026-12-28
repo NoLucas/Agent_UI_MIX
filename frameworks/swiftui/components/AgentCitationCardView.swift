@@ -60,63 +60,66 @@ public struct AgentCitationCardView: View {
             let v_id: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
             let v_active: AgVal = AgVal.bool((v_activeId).agEq(v_id))
             let v_pinned: AgVal = AgVal.bool((s_pinnedId).agEq(v_id))
-            return AgVal.makeView { AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, v_id); return .null })()
-                        }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                    HStack(alignment: .center, spacing: 0) {
-                        Text("[")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                        AgentCitationCardView._agRenderVal(v_id)
-                        .font(.system(size: 10.5, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                        Text("]")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+            return AgVal.makeView { AnyView(({ () -> AnyView in
+                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, v_id); return .null })()
+                            }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                        HStack(alignment: .center, spacing: 0) {
+                            Text("[")
+                            .font(.system(size: 10.5, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                            AgentCitationCardView._agRenderVal(v_id)
+                            .font(.system(size: 10.5, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                            Text("]")
+                            .font(.system(size: 10.5, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                        .frame(height: 18)
+                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
+                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("font-mono-num mx-0.5 inline-flex h-[18px] cursor-pointer items-center justify-center rounded-[5px] px-1.5 align-[1px] text-[10.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.96]"), ((v_active).isTruthy ? (AgVal.str("bg-sky-500 text-white shadow-[0_1px_2px_rgba(14,165,233,0.28)]")) : (AgVal.str("bg-sky-500/10 text-sky-700 hover:bg-sky-500/18 dark:bg-sky-400/15 dark:text-sky-300 dark:hover:bg-sky-400/25")))])).strVal, cornerRadius: 5))
+                        .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
                     }
-                    .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-                    .frame(height: 18)
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1000)))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                    .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("font-mono-num mx-0.5 inline-flex h-[18px] cursor-pointer items-center justify-center rounded-[5px] px-1.5 align-[1px] text-[10.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 active:scale-[0.96]"), ((v_active).isTruthy ? (AgVal.str("bg-sky-500 text-white shadow-[0_1px_2px_rgba(14,165,233,0.28)]")) : (AgVal.str("bg-sky-500/10 text-sky-700 hover:bg-sky-500/18 dark:bg-sky-400/15 dark:text-sky-300 dark:hover:bg-sky-400/25")))])).strVal, cornerRadius: 5))
-                    .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
-                }
-                .buttonStyle(.plain)
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_1"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_1"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
+                    .buttonStyle(.plain)
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_1"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_1"] = _ns } })
+                    .contentShape(Rectangle())
+                    .onContinuousHover { _phase in
+                        switch _phase {
+                        case .active(let _pt):
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, v_id); return .null })()
+                                }).call([AgentCitationCardView._agMakePointerEvent(_pt, size: refSizes["__el_1"])])
+                            }
+                        case .ended:
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: refSizes["__el_1"])])
+                            }
+                        }
+                    }
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                         withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                             _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, v_id); return .null })()
-                            }).call([AgentCitationCardView._agMakePointerEvent(_pt, size: refSizes["__el_1"])])
+                            }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
                         }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                    }.onEnded { _v in
+                        withAnimation(AgentUI.Motion.snappy) {
+                            _ = _pointerDownActive.remove("__el_1")
                             _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                            }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: refSizes["__el_1"])])
+                            }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
                         }
-                    }
-                }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, v_id); return .null })()
-                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("__el_1")
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
-                    }
-                }))) }
+                    })
+                    return AnyView(_sub)
+                })()) }
         }
         let v_claimClass: AgVal = AgVal.makeFn { _args in
             let v_id: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
@@ -135,202 +138,241 @@ public struct AgentCitationCardView: View {
         let v_claimClass: AgVal = _env["claimClass"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentCitationCardView._agIcons["BookOpen"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Grounded Answer")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 4) {
-                        ForEach(Array((AgentCitationCardView.m_SOURCES).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: AgentCitationCardView._agIcons["BookOpen"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Grounded Answer")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                            }
+                            Spacer(minLength: 8)
                             ({ () -> AnyView in
-                                let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
-                                let v_src: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((v_activeId).agEq((v_src)["id"]))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, (v_src)["id"]); return .null })()
-                                        }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
+                                let _sub = HStack(alignment: .center, spacing: 4) {
+                                    ForEach(Array((AgentCitationCardView.m_SOURCES).agItems.enumerated()), id: \.offset) { _fi2, _fe3 in
                                         ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surfaceMuted)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                                            }
-                                            return AnyView(EmptyView())
+                                            let _fa4: [AgVal] = [_fe3, .num(Double(_fi2))]
+                                            let v_src: AgVal = (0 < _fa4.count ? _fa4[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((v_activeId).agEq((v_src)["id"]))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_pinnedId = _agResolveNext(s_pinnedId, (v_src)["id"]); return .null })()
+                                                        }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surfaceMuted)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        Text(verbatim: ((["[", ((v_src)["id"]).strVal, "]"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                    .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("font-mono-num relative cursor-pointer rounded-[6px] px-1.5 py-0.5 text-[10.5px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_5"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_5"] = _ns } })
+                                                .contentShape(Rectangle())
+                                                .onContinuousHover { _phase in
+                                                    switch _phase {
+                                                    case .active(let _pt):
+                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                            _ = (AgVal.makeFn { _args in
+                                                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_src)["id"]); return .null })()
+                                                            }).call([AgentCitationCardView._agMakePointerEvent(_pt, size: refSizes["__el_5"])])
+                                                        }
+                                                    case .ended:
+                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                            _ = (AgVal.makeFn { _args in
+                                                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                                            }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: refSizes["__el_5"])])
+                                                        }
+                                                    }
+                                                }
+                                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_src)["id"]); return .null })()
+                                                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])
+                                                    }
+                                                }.onEnded { _v in
+                                                    withAnimation(AgentUI.Motion.snappy) {
+                                                        _ = _pointerDownActive.remove("__el_5")
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
+                                                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])
+                                                    }
+                                                })
+                                                return AnyView(_sub)
+                                            })())
                                         })()
-                                        Text(verbatim: ((["[", ((v_src)["id"]).strVal, "]"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("font-mono-num relative cursor-pointer rounded-[6px] px-1.5 py-0.5 text-[10.5px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                }
-                                .buttonStyle(.plain)
-                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_5"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_5"] = _ns } })
-                                .contentShape(Rectangle())
-                                .onContinuousHover { _phase in
-                                    switch _phase {
-                                    case .active(let _pt):
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_src)["id"]); return .null })()
-                                            }).call([AgentCitationCardView._agMakePointerEvent(_pt, size: refSizes["__el_5"])])
-                                        }
-                                    case .ended:
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                                            }).call([AgentCitationCardView._agMakePointerEvent(.zero, size: refSizes["__el_5"])])
-                                        }
                                     }
                                 }
-                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, (v_src)["id"]); return .null })()
-                                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])
-                                    }
-                                }.onEnded { _v in
-                                    withAnimation(AgentUI.Motion.snappy) {
-                                        _ = _pointerDownActive.remove("__el_5")
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
-                                        }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])
-                                    }
-                                })))
+                                return AnyView(_sub)
                             })()
                         }
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text("Downgrading seats mid-cycle generates an exact-second prorated credit line item on the customer's upcoming statement")
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(1)])).strVal, cornerRadius: 0))
-                    AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(1)]))
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    Text("Because this adjustment totals $1,180.00—above the $500 autonomous threshold—it requires human sign-off under Amendment 4.2 before posting")
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(2)])).strVal, cornerRadius: 0))
-                    AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(2)]))
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    Text("Once approved, passing a deterministic org-and-invoice idempotency key ensures retries cannot issue duplicate credit notes")
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(3)])).strVal, cornerRadius: 0))
-                    AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(3)]))
-                    .font(.system(size: 12.5, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                })
-                AnyView(ZStack(alignment: .topLeading) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Group {
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(HStack(alignment: .center, spacing: 6) {
-                                        Text(verbatim: ((["[", ((v_activeSource)["id"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                        .font(.system(size: 10, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
-                                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-                                        .frame(height: 17)
-                                        .fixedSize(horizontal: true, vertical: false)
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentCitationCardView._agRenderVal((v_activeSource)["title"])
-                                            .font(.system(size: 12, weight: .medium))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                    })
-                                    AnyView(HStack(alignment: .center, spacing: 6) {
-                                        AgLucideIcon(paths: AgentCitationCardView._agIcons["Globe"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentCitationCardView._agRenderVal((v_activeSource)["domain"])
-                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Text("·")
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentCitationCardView._agRenderVal((v_activeSource)["section"])
-                                            .font(.system(size: 11, weight: .regular))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        AgLucideIcon(paths: AgentCitationCardView._agIcons["ExternalLink"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
-                                }
-                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 144)))
-                                Spacer(minLength: 0)
-                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    Text("“")
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    AgentCitationCardView._agRenderVal((v_activeSource)["excerptPrefix"])
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        AgentCitationCardView._agRenderVal((v_activeSource)["excerptHighlight"])
-                                        .font(.system(size: 11.5, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                    .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
-                                    .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
-                                    AgentCitationCardView._agRenderVal((v_activeSource)["excerptSuffix"])
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                    Text("”")
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                }
-                                .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
-                                .overlay(alignment: .leading) { Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.3500)).frame(width: 2) }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                            }
-                            .offset(x: 0, y: AgentCitationCardView._agKeyframeOffset(AgVal.num(0)))
-                            .opacity(AgentCitationCardView._agKeyframeScalar(AgVal.num(1)))
-                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Text("Downgrading seats mid-cycle generates an exact-second prorated credit line item on the customer's upcoming statement")
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                            .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(1)])).strVal, cornerRadius: 0))
+                            AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(1)]))
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                            Text("Because this adjustment totals $1,180.00—above the $500 autonomous threshold—it requires human sign-off under Amendment 4.2 before posting")
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                            .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(2)])).strVal, cornerRadius: 0))
+                            AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(2)]))
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                            Text("Once approved, passing a deterministic org-and-invoice idempotency key ensures retries cannot issue duplicate credit notes")
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                            .modifier(_AgDynamicTwModifier(cls: ((v_claimClass).call([AgVal.num(3)])).strVal, cornerRadius: 0))
+                            AgentCitationCardView._agRenderVal((v_renderPill).call([AgVal.num(3)]))
+                            .font(.system(size: 12.5, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
                         }
-                    }
-                    VStack(spacing: 0) { HStack(spacing: 0) { Spacer(minLength: 0); AnyView(HStack(alignment: .center, spacing: 6) {
-                                AnyView(HStack(alignment: .center, spacing: 0) {
-                                    Text(verbatim: ([((v_activeSource)["relevance"]).strVal, (AgVal.str("% match")).strVal] as [String]).joined())
-                                    .font(.system(size: 10.5, weight: .medium))
-                                    .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
-                                    .monospacedDigit()
-                                    .contentTransition(.numericText())
-                                    .animation(AgentUI.Motion.snappy, value: ((v_activeSource)["relevance"]).doubleVal)
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = ZStack(alignment: .topLeading) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Group {
+                                    ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                            Text(verbatim: ((["[", ((v_activeSource)["id"]).strVal, "] "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                            .font(.system(size: 10, weight: .medium))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(Color(.sRGB, red: 0.0118, green: 0.4118, blue: 0.6314, opacity: 1.0000))
+                                                            .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                                                            .frame(height: 17)
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentCitationCardView._agRenderVal((v_activeSource)["title"])
+                                                                .font(.system(size: 12, weight: .medium))
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                            AgLucideIcon(paths: AgentCitationCardView._agIcons["Globe"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentCitationCardView._agRenderVal((v_activeSource)["domain"])
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            Text("·")
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentCitationCardView._agRenderVal((v_activeSource)["section"])
+                                                                .font(.system(size: 11, weight: .regular))
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            AgLucideIcon(paths: AgentCitationCardView._agIcons["ExternalLink"] ?? [], size: 10, color: AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 144))
+                                                return AnyView(_sub)
+                                            })()
+                                            Spacer(minLength: 0)
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    Text("“")
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    AgentCitationCardView._agRenderVal((v_activeSource)["excerptPrefix"])
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        AgentCitationCardView._agRenderVal((v_activeSource)["excerptHighlight"])
+                                                        .font(.system(size: 11.5, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                    .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+                                                    .background(RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.1200)))
+                                                    AgentCitationCardView._agRenderVal((v_activeSource)["excerptSuffix"])
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    Text("”")
+                                                    .font(.system(size: 11.5, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                }
+                                                .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
+                                                .overlay(alignment: .leading) { Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 0.3500)).frame(width: 2) }
+                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .offset(x: 0, y: AgentCitationCardView._agKeyframeOffset(AgVal.num(0)))
+                                        .opacity(AgentCitationCardView._agKeyframeScalar(AgVal.num(1)))
+                                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                        return AnyView(_sub)
+                                    })()
                                 }
-                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900))))
-                                AgentCopyChip(text: (v_citationCopyText).strVal, label: (AgVal.str("Cite")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
-                            })
-                            .padding(.top, 12)
-                            .padding(.trailing, 12) }; Spacer(minLength: 0) }
+                            }
+                            VStack(spacing: 0) { HStack(spacing: 0) { Spacer(minLength: 0); ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                    Text(verbatim: ([((v_activeSource)["relevance"]).strVal, (AgVal.str("% match")).strVal] as [String]).joined())
+                                                    .font(.system(size: 10.5, weight: .medium))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.0157, green: 0.4706, blue: 0.3412, opacity: 1.0000))
+                                                    .monospacedDigit()
+                                                    .contentTransition(.numericText())
+                                                    .animation(AgentUI.Motion.snappy, value: ((v_activeSource)["relevance"]).doubleVal)
+                                                }
+                                                .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 0.0900)))
+                                                return AnyView(_sub)
+                                            })()
+                                            AgentCopyChip(text: (v_citationCopyText).strVal, label: (AgVal.str("Cite")).strVal, copiedLabel: (AgVal.str("Copied")).strVal)
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                    .padding(.top, 12)
+                                    .padding(.trailing, 12) }; Spacer(minLength: 0) }
+                        }
+                        .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                        .frame(minHeight: 126)
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                .frame(minHeight: 126)
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentCitationCardView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

@@ -183,88 +183,109 @@ public struct AgentSubtaskQueueView: View {
         let v_handleReplay: AgVal = _env["handleReplay"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["ListTree"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
-                        Text("Subtask Queue")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text("·")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(verbatim: ((v_totals)["done"]).strVal)
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((v_totals)["done"]).doubleVal)
-                            Text("/")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(verbatim: ((v_totals)["total"]).strVal)
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((v_totals)["total"]).doubleVal)
-                            Text("done")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        })
-                    })
-                    Spacer(minLength: 8)
-                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReplay).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(spacing: 5) {
-                            AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                            Text("Replay")
-                        }
-                    }
-                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(HStack(alignment: .center, spacing: 10) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                        .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((AgVal.bool((v_pct).agEq(AgVal.num(100)))).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500")))])).strVal, cornerRadius: 999))
-                        .scaleEffect(x: AgentSubtaskQueueView._agKeyframeScalar((v_pct).agDiv(AgVal.num(100))), y: 1.0)
-                        .animation(AgentUI.Motion.snappy, value: (v_pct).agDiv(AgVal.num(100)))
-                    }
-                    .frame(height: 3)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous)))
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(verbatim: ([(v_pct).strVal, (AgVal.str("%")).strVal] as [String]).joined())
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: (v_pct).doubleVal)
-                    }
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((v_visibleRoots).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
-                        ({ () -> AnyView in
-                            let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                            let v_root: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                            return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_root), .pair(.str("depth"), AgVal.num(0)), .pair(.str("step"), s_step), .pair(.str("isPlaying"), s_isPlaying), .pair(.str("manualDone"), s_manualDone), .pair(.str("collapsed"), s_collapsed), .pair(.str("onToggleDone"), v_handleToggleDone), .pair(.str("onToggleCollapse"), v_handleToggleCollapse)])))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["ListTree"] ?? [], size: 14, color: Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
+                                    Text("Subtask Queue")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            Text("·")
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            Text(verbatim: ((v_totals)["done"]).strVal)
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: ((v_totals)["done"]).doubleVal)
+                                            Text("/")
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            Text(verbatim: ((v_totals)["total"]).strVal)
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: ((v_totals)["total"]).doubleVal)
+                                            Text("done")
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .monospacedDigit()
+                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReplay).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                HStack(spacing: 5) {
+                                    AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Replay")
+                                }
                             }
-                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)))
-                        })()
-                    }
+                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 10) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                    .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("h-full origin-left rounded-full transition-colors duration-200"), ((AgVal.bool((v_pct).agEq(AgVal.num(100)))).isTruthy ? (AgVal.str("bg-emerald-500")) : (AgVal.str("bg-sky-500")))])).strVal, cornerRadius: 999))
+                                    .scaleEffect(x: AgentSubtaskQueueView._agKeyframeScalar((v_pct).agDiv(AgVal.num(100))), y: 1.0)
+                                    .animation(AgentUI.Motion.snappy, value: (v_pct).agDiv(AgVal.num(100)))
+                                }
+                                .frame(height: 3)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                return AnyView(_sub)
+                            })()
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                Text(verbatim: ([(v_pct).strVal, (AgVal.str("%")).strVal] as [String]).joined())
+                                .font(.system(size: 10.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                .monospacedDigit()
+                                .contentTransition(.numericText())
+                                .animation(AgentUI.Motion.snappy, value: (v_pct).doubleVal)
+                            }
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array((v_visibleRoots).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                ({ () -> AnyView in
+                                    let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
+                                    let v_root: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                        AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_root), .pair(.str("depth"), AgVal.num(0)), .pair(.str("step"), s_step), .pair(.str("isPlaying"), s_isPlaying), .pair(.str("manualDone"), s_manualDone), .pair(.str("collapsed"), s_collapsed), .pair(.str("onToggleDone"), v_handleToggleDone), .pair(.str("onToggleCollapse"), v_handleToggleCollapse)])))
+                                    }
+                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0)))
+                                })()
+                            }
+                        }
+                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                        return AnyView(_sub)
+                    })()
                 }
-                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }
@@ -330,135 +351,159 @@ public struct AgentSubtaskQueueView: View {
         let v_rollup: AgVal = (AgentSubtaskQueueView.m_getLeafRollup).call([v_node, v_step, v_manualDone])
         let v_isDone: AgVal = ((v_hasVisibleChildren).isTruthy ? (AgVal.bool(((v_rollup)["done"]).agEq((v_rollup)["total"]))) : (((v_manualDone)[(v_node)["id"]]).agCoal(AgVal.bool((v_step).agGte((v_node)["completeStep"])))))
         let v_isRunning: AgVal = ((((v_isDone).agNot).agAnd(v_isPlaying)).agAnd(AgVal.bool((v_step).agGte((v_node)["spawnStep"])))).agAnd(AgVal.bool((v_step).agLt((v_node)["completeStep"])))
-        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    ({ () -> AnyView in
-                        if (v_hasVisibleChildren).isTruthy {
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        return (v_onToggleCollapse).call([(v_node)["id"]])
-                                    }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(alignment: .center, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["ChevronRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .rotationEffect(.degrees((((v_isCollapsed).isTruthy ? (AgVal.num(0)) : (AgVal.num(90)))).doubleVal))
-                                    .animation(AgentUI.Motion.snappy, value: ((v_isCollapsed).isTruthy ? (AgVal.num(0)) : (AgVal.num(90))))
-                                }
-                                .frame(width: 16)
-                                .frame(height: 16)
-                                .fixedSize(horizontal: true, vertical: false)
-                            }
-                            .buttonStyle(.plain)))
-                        } else {
-                            return AnyView(Rectangle().fill(Color.clear)
-                            .frame(width: 16)
-                            .frame(height: 16)
-                            .fixedSize(horizontal: true, vertical: false))
-                        }
-                    })()
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return (v_onToggleDone).call([v_node])
-                            }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 0) {
-                            ({ () -> AnyView in
-                                if (v_isRunning).isTruthy {
-                                    return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue))
-                                } else {
-                                    return AnyView(AgentCheckCircle(checked: (v_isDone).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
-                                    .modifier(_AgDynamicTwModifier(cls: (((v_isDone).isTruthy ? (AgVal.str("bg-emerald-500 dark:bg-emerald-500")) : (AgVal.null))).strVal, cornerRadius: 0)))
-                                }
-                            })()
-                        }
-                        .frame(width: 16)
-                        .frame(height: 16)
-                        .fixedSize(horizontal: true, vertical: false)
-                    }
-                    .buttonStyle(.plain))
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return (v_onToggleDone).call([v_node])
-                            }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 0) {
-                            ({ () -> AnyView in
-                                if (v_isRunning).isTruthy {
-                                    return AnyView(HStack(spacing: 0) {
-                                        AgentSubtaskQueueView._agRenderVal((v_node)["title"])
-                                        .font(.system(size: 12, weight: .regular))
-                                        .lineLimit(1)
-                                        .truncationMode(.tail)
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    })
-                                } else {
-                                    return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentSubtaskQueueView._agRenderVal((v_node)["title"])
-                                        .font(.system(size: 12, weight: .regular))
-                                        .lineLimit(1)
-                                        .truncationMode(.tail)
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    })
-                                }
-                            })()
-                        }
-                        .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("truncate cursor-pointer text-left text-[12px] transition-colors"), ((AgVal.bool((v_depth).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("font-medium")) : (AgVal.str("font-normal"))), ((v_isDone).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
-                    }
-                    .buttonStyle(.plain))
-                })
-                Spacer(minLength: 8)
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        AgentSubtaskQueueView._agRenderVal((v_node)["agent"])
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    ({ () -> AnyView in
-                        if ((v_node)["tools"]).isTruthy {
-                            return AnyView(_AgToolBadgeClusterView(tools: ((v_node)["tools"]).agItems.map { $0.strVal }, iconMap: AgentSubtaskQueueView._agIcons))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                    ({ () -> AnyView in
-                        if (v_hasVisibleChildren).isTruthy {
-                            return AnyView(Text(verbatim: (([((v_rollup)["done"]).strVal, "/", ((v_rollup)["total"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                            .font(.system(size: 10, weight: .medium))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                            .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium"), ((v_isDone).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5)))
-                        }
-                        return AnyView(EmptyView())
-                    })()
-                }
-                .fixedSize(horizontal: true, vertical: false))
-            }
-            .padding(EdgeInsets(top: 10, leading: 8, bottom: 10, trailing: 8))
-            .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("group flex items-center justify-between gap-2 rounded-[8px] px-2 py-2 transition-colors duration-150 hover:bg-[var(--surface-hover)]"), (AgVal.bool((v_depth).agEq(AgVal.num(0)))).agAnd(AgVal.str("py-2.5"))])).strVal, cornerRadius: 8)))
-            ({ () -> AnyView in
-                if ((v_hasVisibleChildren).agAnd((v_isCollapsed).agNot)).isTruthy {
-                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                            ForEach(Array((v_visibleChildren).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+        return AnyView(({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
                                 ({ () -> AnyView in
-                                    let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                    let v_child: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                    return AnyView(AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_child), .pair(.str("depth"), (v_depth).agAdd(AgVal.num(1))), .pair(.str("step"), v_step), .pair(.str("isPlaying"), v_isPlaying), .pair(.str("manualDone"), v_manualDone), .pair(.str("collapsed"), v_collapsed), .pair(.str("onToggleDone"), v_onToggleDone), .pair(.str("onToggleCollapse"), v_onToggleCollapse)]))))
+                                    if (v_hasVisibleChildren).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return (v_onToggleCollapse).call([(v_node)["id"]])
+                                                    }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(alignment: .center, spacing: 0) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        AgLucideIcon(paths: AgentSubtaskQueueView._agIcons["ChevronRight"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .rotationEffect(.degrees((((v_isCollapsed).isTruthy ? (AgVal.num(0)) : (AgVal.num(90)))).doubleVal))
+                                                    .animation(AgentUI.Motion.snappy, value: ((v_isCollapsed).isTruthy ? (AgVal.num(0)) : (AgVal.num(90))))
+                                                }
+                                                .frame(width: 16)
+                                                .frame(height: 16)
+                                                .fixedSize(horizontal: true, vertical: false)
+                                            }
+                                            .buttonStyle(.plain)
+                                            return AnyView(_sub)
+                                        })())
+                                    } else {
+                                        return AnyView(Rectangle().fill(Color.clear)
+                                        .frame(width: 16)
+                                        .frame(height: 16)
+                                        .fixedSize(horizontal: true, vertical: false))
+                                    }
+                                })()
+                                ({ () -> AnyView in
+                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                return (v_onToggleDone).call([v_node])
+                                            }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(alignment: .center, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                if (v_isRunning).isTruthy {
+                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(14)).cgFloat, color: AgentUI.ColorToken.blue))
+                                                } else {
+                                                    return AnyView(AgentCheckCircle(checked: (v_isDone).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000)))
+                                                    .modifier(_AgDynamicTwModifier(cls: (((v_isDone).isTruthy ? (AgVal.str("bg-emerald-500 dark:bg-emerald-500")) : (AgVal.null))).strVal, cornerRadius: 0)))
+                                                }
+                                            })()
+                                        }
+                                        .frame(width: 16)
+                                        .frame(height: 16)
+                                        .fixedSize(horizontal: true, vertical: false)
+                                    }
+                                    .buttonStyle(.plain)
+                                    return AnyView(_sub)
+                                })()
+                                ({ () -> AnyView in
+                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                return (v_onToggleDone).call([v_node])
+                                            }).call([AgentSubtaskQueueView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(alignment: .center, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                if (v_isRunning).isTruthy {
+                                                    return AnyView(HStack(spacing: 0) {
+                                                        AgentSubtaskQueueView._agRenderVal((v_node)["title"])
+                                                        .font(.system(size: 12, weight: .regular))
+                                                        .lineLimit(1)
+                                                        .truncationMode(.tail)
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    })
+                                                } else {
+                                                    return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AgentSubtaskQueueView._agRenderVal((v_node)["title"])
+                                                        .font(.system(size: 12, weight: .regular))
+                                                        .lineLimit(1)
+                                                        .truncationMode(.tail)
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    })
+                                                }
+                                            })()
+                                        }
+                                        .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("truncate cursor-pointer text-left text-[12px] transition-colors"), ((AgVal.bool((v_depth).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("font-medium")) : (AgVal.str("font-normal"))), ((v_isDone).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
+                                    }
+                                    .buttonStyle(.plain)
+                                    return AnyView(_sub)
                                 })()
                             }
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0))
-                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                        .padding(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 0)))
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    AgentSubtaskQueueView._agRenderVal((v_node)["agent"])
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                ({ () -> AnyView in
+                                    if ((v_node)["tools"]).isTruthy {
+                                        return AnyView(_AgToolBadgeClusterView(tools: ((v_node)["tools"]).agItems.map { $0.strVal }, iconMap: AgentSubtaskQueueView._agIcons))
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                                ({ () -> AnyView in
+                                    if (v_hasVisibleChildren).isTruthy {
+                                        return AnyView(Text(verbatim: (([((v_rollup)["done"]).strVal, "/", ((v_rollup)["total"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                        .font(.system(size: 10, weight: .medium))
+                                        .monospacedDigit()
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                        .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium"), ((v_isDone).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5)))
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                            }
+                            .fixedSize(horizontal: true, vertical: false)
+                            return AnyView(_sub)
+                        })()
                     }
-                    .clipped()
-                    .transition(.opacity.combined(with: .move(edge: .top))))
-                }
-                return AnyView(EmptyView())
-            })()
-        }
-        .offset(x: 0, y: AgentSubtaskQueueView._agKeyframeOffset(AgVal.num(0)))
-        .opacity(AgentSubtaskQueueView._agKeyframeScalar(AgVal.num(1)))
-        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
+                    .padding(EdgeInsets(top: 10, leading: 8, bottom: 10, trailing: 8))
+                    .modifier(_AgDynamicTwModifier(cls: (AgentSubtaskQueueView._agCn([AgVal.str("group flex items-center justify-between gap-2 rounded-[8px] px-2 py-2 transition-colors duration-150 hover:bg-[var(--surface-hover)]"), (AgVal.bool((v_depth).agEq(AgVal.num(0)))).agAnd(AgVal.str("py-2.5"))])).strVal, cornerRadius: 8))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    if ((v_hasVisibleChildren).agAnd((v_isCollapsed).agNot)).isTruthy {
+                        return AnyView(VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(Array((v_visibleChildren).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                        ({ () -> AnyView in
+                                            let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                            let v_child: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                            return AnyView(AnyView(sub_SubtaskRow(AgVal.buildDict([.pair(.str("node"), v_child), .pair(.str("depth"), (v_depth).agAdd(AgVal.num(1))), .pair(.str("step"), v_step), .pair(.str("isPlaying"), v_isPlaying), .pair(.str("manualDone"), v_manualDone), .pair(.str("collapsed"), v_collapsed), .pair(.str("onToggleDone"), v_onToggleDone), .pair(.str("onToggleCollapse"), v_onToggleCollapse)]))))
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0))
+                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                .padding(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 0))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .clipped()
+                        .transition(.opacity.combined(with: .move(edge: .top))))
+                    }
+                    return AnyView(EmptyView())
+                })()
+            }
+            .offset(x: 0, y: AgentSubtaskQueueView._agKeyframeOffset(AgVal.num(0)))
+            .opacity(AgentSubtaskQueueView._agKeyframeScalar(AgVal.num(1)))
+            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+            return AnyView(_sub)
+        })())
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

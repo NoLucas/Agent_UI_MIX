@@ -137,188 +137,230 @@ public struct AgentSchedulerView: View {
         let v_activeCount: AgVal = _env["activeCount"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: AgentSchedulerView._agIcons["CalendarClock"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Agent Scheduler")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text("·")
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            Text(verbatim: ([(v_activeCount).strVal, (AgVal.str(" of 4 active")).strVal] as [String]).joined())
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: (v_activeCount).doubleVal)
-                        }
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(verbatim: ([(s_runsToday).strVal, (AgVal.str(" runs today")).strVal] as [String]).joined())
-                        .font(.system(size: 11, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: (s_runsToday).doubleVal)
-                    }
-                    .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array((s_jobs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_job: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_isRunning: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("running")))
-                                let v_justRan: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("ran")))
-                                let v_pillKey: AgVal = ((v_isRunning).isTruthy ? (AgVal.str("running")) : (((v_justRan).isTruthy ? (AgVal.str("ran")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("scheduled")) : (AgVal.str("paused")))))))
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 10) {
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 8) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentSchedulerView._agRenderVal((v_job)["name"])
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            _AgToolBadgeClusterView(tools: ((v_job)["tools"]).agItems.map { $0.strVal }, iconMap: AgentSchedulerView._agIcons)
-                                        }
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentSchedulerView._agRenderVal((v_job)["summary"])
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        AnyView(HStack(alignment: .center, spacing: 6) {
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentSchedulerView._agRenderVal((v_job)["cron"])
-                                                .font(.system(size: 10, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentSchedulerView._agRenderVal((v_job)["cadenceLabel"])
-                                                .font(.system(size: 10.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                        }
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: AgentSchedulerView._agIcons["CalendarClock"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Agent Scheduler")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        Text("·")
+                                        .font(.system(size: 11.5, weight: .regular))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        Text(verbatim: ([(v_activeCount).strVal, (AgVal.str(" of 4 active")).strVal] as [String]).joined())
+                                        .font(.system(size: 11.5, weight: .regular))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
+                                        .animation(AgentUI.Motion.snappy, value: (v_activeCount).doubleVal)
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("min-w-0 flex-1 transition-opacity duration-150"), ((((v_job)["enabled"]).agNot).agAnd((v_isRunning).agNot)).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
-                                    .opacity(0.55))
-                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                        AnyView(HStack(alignment: .center, spacing: 0) {
-                                            Group {
-                                                AnyView(HStack(alignment: .center, spacing: 4) {
-                                                    ({ () -> AnyView in
-                                                        if (v_isRunning).isTruthy {
-                                                            return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                    ({ () -> AnyView in
-                                                        if (v_justRan).isTruthy {
-                                                            return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                                            .frame(width: 10)
-                                                            .frame(height: 10))
-                                                        }
-                                                        return AnyView(EmptyView())
-                                                    })()
-                                                    ({ () -> AnyView in
-                                                        if (v_isRunning).isTruthy {
-                                                            return AnyView(HStack(spacing: 0) {
-                                                                Text("Running")
-                                                                .font(.system(size: 11, weight: .medium))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            })
-                                                        } else {
-                                                            return AnyView(({ () -> AnyView in
-                                                                if (v_justRan).isTruthy {
-                                                                    return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Ran just now"))
-                                                                    .font(.system(size: 11, weight: .medium))
-                                                                    .monospacedDigit()
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                                } else {
-                                                                    return AnyView(({ () -> AnyView in
-                                                                        if ((v_job)["enabled"]).isTruthy {
-                                                                            return AnyView(AgentSchedulerView._agRenderVal((v_job)["nextRunRelative"])
-                                                                            .font(.system(size: 11, weight: .medium))
-                                                                            .monospacedDigit()
-                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                                        } else {
-                                                                            return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Paused"))
-                                                                            .font(.system(size: 11, weight: .medium))
-                                                                            .monospacedDigit()
-                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                                        }
-                                                                    })())
-                                                                }
-                                                            })())
-                                                        }
-                                                    })()
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 1.0000)))
-                                                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium whitespace-nowrap"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.09] text-sky-600 dark:bg-sky-400/12 dark:text-sky-400")) : (((v_justRan).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("font-mono-num bg-[var(--surface-muted)] text-[var(--fg-muted)]")) : (AgVal.str("bg-zinc-500/[0.08] text-[var(--fg-subtle)]")))))))])).strVal, cornerRadius: 5))
-                                                .offset(x: 0, y: AgentSchedulerView._agKeyframeOffset(AgVal.num(0)))
-                                                .opacity(AgentSchedulerView._agKeyframeScalar(AgVal.num(1)))
-                                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1)))
-                                            }
-                                        }
-                                        .frame(minWidth: 96, alignment: .leading))
-                                        Spacer(minLength: 8)
-                                        AnyView(HStack(alignment: .center, spacing: 8) {
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return (v_runJobNow).call([(v_job)["id"]])
-                                                    }).call([AgentSchedulerView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(spacing: 5) {
-                                                    ({ () -> AnyView in
-                                                        if (v_isRunning).isTruthy {
-                                                            return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
-                                                        } else {
-                                                            return AnyView(AgLucideIcon(paths: AgentSchedulerView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted))
-                                                        }
-                                                    })()
-                                                    Text("Run now")
-                                                }
-                                            }
-                                            .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                            .disabled((v_isRunning).isTruthy)
-                                            _AgSpringSwitchView(checked: ((v_job)["enabled"]).isTruthy) { _next in
-                                                withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
-                                                        let v_checked: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                        return (v_toggleJob).call([(v_job)["id"], v_checked])
-                                                    }).call([.bool(_next)]) }
-                                            }
-                                        })
-                                    }
-                                    .fixedSize(horizontal: true, vertical: false))
                                 }
-                                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("flex flex-col gap-2.5 px-3.5 py-3 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.045] dark:bg-sky-400/[0.06]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    Text(verbatim: ([(s_runsToday).strVal, (AgVal.str(" runs today")).strVal] as [String]).joined())
+                                    .font(.system(size: 11, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .animation(AgentUI.Motion.snappy, value: (s_runsToday).doubleVal)
+                                }
+                                .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
+                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                return AnyView(_sub)
                             })()
                         }
-                    })
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(Array((s_jobs).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                        ({ () -> AnyView in
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_job: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_isRunning: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("running")))
+                                            let v_justRan: AgVal = AgVal.bool(((v_job)["runState"]).agEq(AgVal.str("ran")))
+                                            let v_pillKey: AgVal = ((v_isRunning).isTruthy ? (AgVal.str("running")) : (((v_justRan).isTruthy ? (AgVal.str("ran")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("scheduled")) : (AgVal.str("paused")))))))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 10) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                            HStack(alignment: .center, spacing: 8) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentSchedulerView._agRenderVal((v_job)["name"])
+                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                                _AgToolBadgeClusterView(tools: ((v_job)["tools"]).agItems.map { $0.strVal }, iconMap: AgentSchedulerView._agIcons)
+                                                            }
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentSchedulerView._agRenderVal((v_job)["summary"])
+                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                .lineLimit(1)
+                                                                .truncationMode(.tail)
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            AgentSchedulerView._agRenderVal((v_job)["cron"])
+                                                                            .font(.system(size: 10, weight: .regular, design: .monospaced))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        AgentSchedulerView._agRenderVal((v_job)["cadenceLabel"])
+                                                                        .font(.system(size: 10.5, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    }
+                                                                }
+                                                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                        .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("min-w-0 flex-1 transition-opacity duration-150"), ((((v_job)["enabled"]).agNot).agAnd((v_isRunning).agNot)).agAnd(AgVal.str("opacity-55"))])).strVal, cornerRadius: 0))
+                                                        .opacity(0.55)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    ({ () -> AnyView in
+                                                        let _sub = HStack(alignment: .center, spacing: 8) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                    Group {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                                ({ () -> AnyView in
+                                                                                    if (v_isRunning).isTruthy {
+                                                                                        return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                                ({ () -> AnyView in
+                                                                                    if (v_justRan).isTruthy {
+                                                                                        return AnyView(AgentCheckCircle(checked: (.bool(true)).isTruthy, size: (.num(16)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                                                        .frame(width: 10)
+                                                                                        .frame(height: 10))
+                                                                                    }
+                                                                                    return AnyView(EmptyView())
+                                                                                })()
+                                                                                ({ () -> AnyView in
+                                                                                    if (v_isRunning).isTruthy {
+                                                                                        return AnyView(HStack(spacing: 0) {
+                                                                                            Text("Running")
+                                                                                            .font(.system(size: 11, weight: .medium))
+                                                                                            .monospacedDigit()
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                        })
+                                                                                    } else {
+                                                                                        return AnyView(({ () -> AnyView in
+                                                                                            if (v_justRan).isTruthy {
+                                                                                                return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Ran just now"))
+                                                                                                .font(.system(size: 11, weight: .medium))
+                                                                                                .monospacedDigit()
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                            } else {
+                                                                                                return AnyView(({ () -> AnyView in
+                                                                                                    if ((v_job)["enabled"]).isTruthy {
+                                                                                                        return AnyView(AgentSchedulerView._agRenderVal((v_job)["nextRunRelative"])
+                                                                                                        .font(.system(size: 11, weight: .medium))
+                                                                                                        .monospacedDigit()
+                                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                                    } else {
+                                                                                                        return AnyView(AgentSchedulerView._agRenderVal(AgVal.str("Paused"))
+                                                                                                        .font(.system(size: 11, weight: .medium))
+                                                                                                        .monospacedDigit()
+                                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                                    }
+                                                                                                })())
+                                                                                            }
+                                                                                        })())
+                                                                                    }
+                                                                                })()
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 1.0000)))
+                                                                            .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("inline-flex items-center gap-1 rounded-[5px] px-2 py-[2px] text-[11px] font-medium whitespace-nowrap"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.09] text-sky-600 dark:bg-sky-400/12 dark:text-sky-400")) : (((v_justRan).isTruthy ? (AgVal.str("bg-emerald-500/[0.09] text-emerald-700 dark:bg-emerald-400/12 dark:text-emerald-400")) : ((((v_job)["enabled"]).isTruthy ? (AgVal.str("font-mono-num bg-[var(--surface-muted)] text-[var(--fg-muted)]")) : (AgVal.str("bg-zinc-500/[0.08] text-[var(--fg-subtle)]")))))))])).strVal, cornerRadius: 5))
+                                                                            .offset(x: 0, y: AgentSchedulerView._agKeyframeOffset(AgVal.num(0)))
+                                                                            .opacity(AgentSchedulerView._agKeyframeScalar(AgVal.num(1)))
+                                                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                }
+                                                                .frame(minWidth: 96, alignment: .leading)
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            Spacer(minLength: 8)
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                return (v_runJobNow).call([(v_job)["id"]])
+                                                                            }).call([AgentSchedulerView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        HStack(spacing: 5) {
+                                                                            ({ () -> AnyView in
+                                                                                if (v_isRunning).isTruthy {
+                                                                                    return AnyView(AgentRaySpinner(size: (AgVal.num(11)).cgFloat, color: AgentUI.ColorToken.blue))
+                                                                                } else {
+                                                                                    return AnyView(AgLucideIcon(paths: AgentSchedulerView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted))
+                                                                                }
+                                                                            })()
+                                                                            Text("Run now")
+                                                                        }
+                                                                    }
+                                                                    .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                                    .disabled((v_isRunning).isTruthy)
+                                                                    _AgSpringSwitchView(checked: ((v_job)["enabled"]).isTruthy) { _next in
+                                                                        withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
+                                                                                let v_checked: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                return (v_toggleJob).call([(v_job)["id"], v_checked])
+                                                                            }).call([.bool(_next)]) }
+                                                                    }
+                                                                }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .fixedSize(horizontal: true, vertical: false)
+                                                        return AnyView(_sub)
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000)))
+                                                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("flex flex-col gap-2.5 px-3.5 py-3 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between"), ((v_isRunning).isTruthy ? (AgVal.str("bg-sky-500/[0.045] dark:bg-sky-400/[0.06]")) : (AgVal.str("hover:bg-[var(--surface-hover)]")))])).strVal, cornerRadius: 0))
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        return AnyView(_sub)
+                    })()
                 }
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentSchedulerView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

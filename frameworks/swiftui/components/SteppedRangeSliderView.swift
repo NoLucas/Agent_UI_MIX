@@ -188,252 +188,300 @@ public struct SteppedRangeSliderView: View {
         let v_handleKeyDown: AgVal = _env["handleKeyDown"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: SteppedRangeSliderView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Model Temperature")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        _AgBlurSwapLabelView(text: ((v_active)["effort"]).strVal)
-                        .font(.system(size: 11, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        Text("·")
-                        .font(.system(size: 11, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            SteppedRangeSliderView._agRenderVal((v_active)["label"])
-                            .font(.system(size: 11, weight: .medium))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(ZStack(alignment: .topLeading) {
-                        GeometryReader { _pGeo in
-                            AnyView(HStack(alignment: .center, spacing: 0) {
-                                AnyView(VStack(alignment: .center, spacing: 0) {
-                                    AnyView(HStack(alignment: .center, spacing: 4) {
-                                        Text("t=")
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: SteppedRangeSliderView._agIcons["SlidersHorizontal"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Model Temperature")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                            }
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    _AgBlurSwapLabelView(text: ((v_active)["effort"]).strVal)
+                                    .font(.system(size: 11, weight: .medium))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                    Text("·")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        SteppedRangeSliderView._agRenderVal((v_active)["label"])
                                         .font(.system(size: 11, weight: .medium))
                                         .monospacedDigit()
-                                        .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
-                                        .opacity(0.65)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            SteppedRangeSliderView._agRenderVal((v_active)["label"])
-                                            .font(.system(size: 11, weight: .medium))
-                                            .monospacedDigit()
-                                            .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = ZStack(alignment: .topLeading) {
+                                    GeometryReader { _pGeo in
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                Text("t=")
+                                                                .font(.system(size: 11, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                                                .opacity(0.65)
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    SteppedRangeSliderView._agRenderVal((v_active)["label"])
+                                                                    .font(.system(size: 11, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                                                }
+                                                            }
+                                                            .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
+                                                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+                                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
+                                                        .frame(width: 6)
+                                                        .frame(height: 6)
+                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+                                                    }
+                                                    .scaleEffect(SteppedRangeSliderView._agKeyframeScalar(((s_dragging).isTruthy ? (AgVal.num(1.04)) : (AgVal.num(1)))))
+                                                    .offset(x: 0, y: SteppedRangeSliderView._agKeyframeOffset(((s_dragging).isTruthy ? ((AgVal.num(3)).agNeg) : (((s_hovered).isTruthy ? ((AgVal.num(1.5)).agNeg) : (AgVal.num(0)))))))
+                                                    .animation(AgentUI.Motion.snappy, value: ((s_dragging).isTruthy ? ((AgVal.num(3)).agNeg) : (((s_hovered).isTruthy ? ((AgVal.num(1.5)).agNeg) : (AgVal.num(0))))))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .frame(width: 0)
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            return AnyView(_sub)
+                                        })()
+                                        .position(
+                                        x: SteppedRangeSliderView._agResolveCoord(AgVal.str((v_clampedSmooth).strVal + "%"), span: _pGeo.size.width),
+                                        y: SteppedRangeSliderView._agResolveCoord(.str("0px"), span: _pGeo.size.height)
+                                        )
+                                    }
+                                }
+                                .frame(height: 0)
+                                .allowsHitTesting(false)
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = ZStack(alignment: .topLeading) {
+                                    HStack(alignment: .center, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = ZStack(alignment: .topLeading) {
+                                                VStack(alignment: .leading, spacing: 0) {
+                                                    ForEach(Array((SteppedRangeSliderView.m_DETENTS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                        ({ () -> AnyView in
+                                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                            let v_detent: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                            let v_pos: AgVal = ((v_detent)["value"]).agMul(AgVal.num(100))
+                                                            let v_passed: AgVal = AgVal.bool((v_pos).agLte((v_clampedSmooth).agAdd(AgVal.num(0.5))))
+                                                            return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.4000))
+                                                            .frame(width: 2)
+                                                            .frame(height: 8)
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.4000)))
+                                                            .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("pointer-events-none absolute top-1/2 h-2 w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150"), ((v_passed).isTruthy ? (AgVal.str("bg-white/65 dark:bg-zinc-950/60")) : (AgVal.str("bg-[var(--fg-subtle)]/40")))])).strVal, cornerRadius: 999))
+                                                            .allowsHitTesting(false))
+                                                        })()
+                                                    }
+                                                }
+                                                Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
+                                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+                                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + ((v_clampedSmooth).agDiv(AgVal.num(100))).strVal + ")")).strVal, origin: (AgVal.str("left center")).strVal))
+                                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                            }
+                                            .frame(height: 6)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                            .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + (((v_overscrollPx).agMul(AgVal.num(0.35))).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            return AnyView(_sub)
+                                        })()
+                                    }
+                                    GeometryReader { _pGeo in
+                                        ({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                        Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
+                                                        .frame(width: 6)
+                                                        .frame(height: 6)
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+                                                    }
+                                                    .frame(maxWidth: .infinity, alignment: .center)
+                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
+                                                    .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("flex h-full w-full items-center justify-center rounded-full bg-[var(--surface-elevated)] transition-shadow duration-150"), ((s_dragging).isTruthy ? (AgVal.str("shadow-[0_0_0_1.5px_rgba(24,24,27,0.42),0_4px_12px_rgba(0,0,0,0.16)] dark:shadow-[0_0_0_1.5px_rgba(244,244,245,0.6),0_4px_12px_rgba(0,0,0,0.45)]")) : (AgVal.str("shadow-[0_0_0_1px_rgba(24,24,27,0.22),0_2px_6px_rgba(0,0,0,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_2px_6px_rgba(0,0,0,0.4)]")))])).strVal, cornerRadius: 999))
+                                                    .scaleEffect(SteppedRangeSliderView._agKeyframeScalar(((s_dragging).isTruthy ? (AgVal.num(1.12)) : (AgVal.num(1)))))
+                                                    .animation(AgentUI.Motion.snappy, value: ((s_dragging).isTruthy ? (AgVal.num(1.12)) : (AgVal.num(1))))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .frame(width: 18)
+                                            .frame(height: 18)
+                                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
+                                            .allowsHitTesting(false)
+                                            return AnyView(_sub)
+                                        })()
+                                        .position(
+                                        x: SteppedRangeSliderView._agResolveCoord(AgVal.str((v_clampedSmooth).strVal + "%"), span: _pGeo.size.width),
+                                        y: SteppedRangeSliderView._agResolveCoord(.str("50%"), span: _pGeo.size.height)
+                                        )
+                                    }
+                                }
+                                .frame(height: 28)
+                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["trackRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["trackRef"] = _ns } })
+                                .contentShape(Rectangle())
+                                .onContinuousHover { _phase in
+                                    switch _phase {
+                                    case .active(let _pt):
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = (v_handleTrackPointerMove).call([SteppedRangeSliderView._agMakePointerEvent(_pt, size: refSizes["trackRef"])])
+                                        }
+                                    case .ended:
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = AgVal.null
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
-                                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
-                                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                    Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
-                                    .frame(width: 6)
-                                    .frame(height: 6)
-                                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
                                 }
-                                .scaleEffect(SteppedRangeSliderView._agKeyframeScalar(((s_dragging).isTruthy ? (AgVal.num(1.04)) : (AgVal.num(1)))))
-                                .offset(x: 0, y: SteppedRangeSliderView._agKeyframeOffset(((s_dragging).isTruthy ? ((AgVal.num(3)).agNeg) : (((s_hovered).isTruthy ? ((AgVal.num(1.5)).agNeg) : (AgVal.num(0)))))))
-                                .animation(AgentUI.Motion.snappy, value: ((s_dragging).isTruthy ? ((AgVal.num(3)).agNeg) : (((s_hovered).isTruthy ? ((AgVal.num(1.5)).agNeg) : (AgVal.num(0)))))))
-                            }
-                            .frame(width: 0)
-                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal)))
-                            .position(
-                            x: SteppedRangeSliderView._agResolveCoord(AgVal.str((v_clampedSmooth).strVal + "%"), span: _pGeo.size.width),
-                            y: SteppedRangeSliderView._agResolveCoord(.str("0px"), span: _pGeo.size.height)
-                            )
-                        }
-                    }
-                    .frame(height: 0)
-                    .allowsHitTesting(false))
-                    AnyView(ZStack(alignment: .topLeading) {
-                        HStack(alignment: .center, spacing: 0) {
-                            AnyView(ZStack(alignment: .topLeading) {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    ForEach(Array((SteppedRangeSliderView.m_DETENTS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                        if !_pointerDownActive.contains("trackRef") { _ = _pointerDownActive.insert("trackRef"); _ = (v_handleTrackPointerDown).call([SteppedRangeSliderView._agMakePointerEvent(_v.startLocation, size: refSizes["trackRef"])]) }
+                                        _ = (v_handleTrackPointerMove).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
+                                    }
+                                }.onEnded { _v in
+                                    withAnimation(AgentUI.Motion.snappy) {
+                                        _ = _pointerDownActive.remove("trackRef")
+                                        _ = (v_handleTrackPointerUp).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
+                                    }
+                                })
+                                .focusable()
+                                .onKeyPress { _press in
+                                    let _ev = SteppedRangeSliderView._agMakeKeyEvent(_press)
+                                    withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([_ev]) }
+                                    return .handled
+                                }
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(Array((SteppedRangeSliderView.m_DETENTS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
                                         ({ () -> AnyView in
-                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                            let v_detent: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                            let v_detent: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                            let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                            let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIndex))
                                             let v_pos: AgVal = ((v_detent)["value"]).agMul(AgVal.num(100))
-                                            let v_passed: AgVal = AgVal.bool((v_pos).agLte((v_clampedSmooth).agAdd(AgVal.num(0.5))))
-                                            return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.4000))
-                                            .frame(width: 2)
-                                            .frame(height: 8)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0588, green: 0.0902, blue: 0.1647, opacity: 0.4000)))
-                                            .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("pointer-events-none absolute top-1/2 h-2 w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150"), ((v_passed).isTruthy ? (AgVal.str("bg-white/65 dark:bg-zinc-950/60")) : (AgVal.str("bg-[var(--fg-subtle)]/40")))])).strVal, cornerRadius: 999))
-                                            .allowsHitTesting(false))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_selectedIndex = _agResolveNext(s_selectedIndex, v_idx); return .null })()
+                                                        }).call([SteppedRangeSliderView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        SteppedRangeSliderView._agRenderVal((v_detent)["label"])
+                                                        .font(.system(size: 10.5, weight: .semibold))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                                    .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("font-mono-num absolute top-0 -translate-x-1/2 cursor-pointer rounded-[5px] px-1.5 py-0.5 text-[10.5px] transition-[color,background-color,transform] duration-150 active:scale-[0.975] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isSelected).isTruthy ? (AgVal.str("font-semibold text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
                                         })()
                                     }
                                 }
-                                Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
-                                .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(" + ((v_clampedSmooth).agDiv(AgVal.num(100))).strVal + ")")).strVal, origin: (AgVal.str("left center")).strVal))
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            }
-                            .frame(height: 6)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                            .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
-                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + (((v_overscrollPx).agMul(AgVal.num(0.35))).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal)))
-                        }
-                        GeometryReader { _pGeo in
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(HStack(alignment: .center, spacing: 0) {
-                                    Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000))
-                                    .frame(width: 6)
-                                    .frame(height: 6)
-                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
-                                }
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
-                                .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("flex h-full w-full items-center justify-center rounded-full bg-[var(--surface-elevated)] transition-shadow duration-150"), ((s_dragging).isTruthy ? (AgVal.str("shadow-[0_0_0_1.5px_rgba(24,24,27,0.42),0_4px_12px_rgba(0,0,0,0.16)] dark:shadow-[0_0_0_1.5px_rgba(244,244,245,0.6),0_4px_12px_rgba(0,0,0,0.45)]")) : (AgVal.str("shadow-[0_0_0_1px_rgba(24,24,27,0.22),0_2px_6px_rgba(0,0,0,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_2px_6px_rgba(0,0,0,0.4)]")))])).strVal, cornerRadius: 999))
-                                .scaleEffect(SteppedRangeSliderView._agKeyframeScalar(((s_dragging).isTruthy ? (AgVal.num(1.12)) : (AgVal.num(1)))))
-                                .animation(AgentUI.Motion.snappy, value: ((s_dragging).isTruthy ? (AgVal.num(1.12)) : (AgVal.num(1)))))
-                            }
-                            .frame(width: 18)
-                            .frame(height: 18)
-                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("translateX(" + ((v_overscrollPx).agInvoke("toFixed", [AgVal.num(2)])).strVal + "px)")).strVal, origin: (.str("center")).strVal))
-                            .allowsHitTesting(false))
-                            .position(
-                            x: SteppedRangeSliderView._agResolveCoord(AgVal.str((v_clampedSmooth).strVal + "%"), span: _pGeo.size.width),
-                            y: SteppedRangeSliderView._agResolveCoord(.str("50%"), span: _pGeo.size.height)
-                            )
-                        }
-                    }
-                    .frame(height: 28)
-                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["trackRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["trackRef"] = _ns } })
-                    .contentShape(Rectangle())
-                    .onContinuousHover { _phase in
-                        switch _phase {
-                        case .active(let _pt):
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (v_handleTrackPointerMove).call([SteppedRangeSliderView._agMakePointerEvent(_pt, size: refSizes["trackRef"])])
-                            }
-                        case .ended:
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = AgVal.null
-                            }
-                        }
-                    }
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            if !_pointerDownActive.contains("trackRef") { _ = _pointerDownActive.insert("trackRef"); _ = (v_handleTrackPointerDown).call([SteppedRangeSliderView._agMakePointerEvent(_v.startLocation, size: refSizes["trackRef"])]) }
-                            _ = (v_handleTrackPointerMove).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
-                        }
-                    }.onEnded { _v in
-                        withAnimation(AgentUI.Motion.snappy) {
-                            _ = _pointerDownActive.remove("trackRef")
-                            _ = (v_handleTrackPointerUp).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
-                        }
-                    })
-                    .focusable()
-                    .onKeyPress { _press in
-                        let _ev = SteppedRangeSliderView._agMakeKeyEvent(_press)
-                        withAnimation(AgentUI.Motion.snappy) { _ = (v_handleKeyDown).call([_ev]) }
-                        return .handled
-                    })
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array((SteppedRangeSliderView.m_DETENTS).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                            ({ () -> AnyView in
-                                let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                let v_detent: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                let v_idx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                                let v_isSelected: AgVal = AgVal.bool((v_idx).agEq(s_selectedIndex))
-                                let v_pos: AgVal = ((v_detent)["value"]).agMul(AgVal.num(100))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_selectedIndex = _agResolveNext(s_selectedIndex, v_idx); return .null })()
-                                        }).call([SteppedRangeSliderView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        SteppedRangeSliderView._agRenderVal((v_detent)["label"])
-                                        .font(.system(size: 10.5, weight: .semibold))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                                    .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("font-mono-num absolute top-0 -translate-x-1/2 cursor-pointer rounded-[5px] px-1.5 py-0.5 text-[10.5px] transition-[color,background-color,transform] duration-150 active:scale-[0.975] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isSelected).isTruthy ? (AgVal.str("font-semibold text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
-                                }
-                                .buttonStyle(.plain)))
+                                .frame(height: 20)
+                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                return AnyView(_sub)
                             })()
                         }
-                    }
-                    .frame(height: 20)
-                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                        .padding(EdgeInsets(top: 36, leading: 10, bottom: 8, trailing: 10))
+                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
+                        .contentShape(Rectangle())
+                        .onContinuousHover { _phase in
+                            switch _phase {
+                            case .active(let _pt):
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = (AgVal.makeFn { _args in
+                                        return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })()
+                                    }).call([SteppedRangeSliderView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
+                                }
+                            case .ended:
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = (AgVal.makeFn { _args in
+                                        return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
+                                    }).call([SteppedRangeSliderView._agMakePointerEvent(.zero, size: refSizes["__el_7"])])
+                                }
+                            }
+                        }
+                        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })()
+                                }).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
+                            }
+                        }.onEnded { _v in
+                            withAnimation(AgentUI.Motion.snappy) {
+                                _ = _pointerDownActive.remove("__el_7")
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
+                                }).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
+                            }
+                        })
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        _AgBlurSwapLabelView(text: ((v_active)["title"]).strVal)
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                    }
+                                    Spacer(minLength: 8)
+                                    Text(verbatim: ((["top_p ", ((v_active)["topP"]).strVal, " · reasoning ", (((v_active)["effort"]).agInvoke("toLowerCase", [])).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Group {
+                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                    SteppedRangeSliderView._agRenderVal((v_active)["description"])
+                                    .font(.system(size: 11.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                }
+                                .offset(x: 0, y: SteppedRangeSliderView._agKeyframeOffset(AgVal.num(0)))
+                                .opacity(SteppedRangeSliderView._agKeyframeScalar(AgVal.num(1)))
+                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                            }
+                        }
+                        .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                        .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                 }
-                .padding(EdgeInsets(top: 36, leading: 10, bottom: 8, trailing: 10))
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_7"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_7"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })()
-                            }).call([SteppedRangeSliderView._agMakePointerEvent(_pt, size: refSizes["__el_7"])])
-                        }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
-                            }).call([SteppedRangeSliderView._agMakePointerEvent(.zero, size: refSizes["__el_7"])])
-                        }
-                    }
-                }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })()
-                        }).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("__el_7")
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
-                        }).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
-                    }
-                }))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            _AgBlurSwapLabelView(text: ((v_active)["title"]).strVal)
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        }
-                        Spacer(minLength: 8)
-                        Text(verbatim: ((["top_p ", ((v_active)["topP"]).strVal, " · reasoning ", (((v_active)["effort"]).agInvoke("toLowerCase", [])).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                        .font(.system(size: 10.5, weight: .regular))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    Group {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            SteppedRangeSliderView._agRenderVal((v_active)["description"])
-                            .font(.system(size: 11.5, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                        }
-                        .offset(x: 0, y: SteppedRangeSliderView._agKeyframeOffset(AgVal.num(0)))
-                        .opacity(SteppedRangeSliderView._agKeyframeScalar(AgVal.num(1)))
-                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-                    }
-                }
-                .surfaceInset(cornerRadius: 10, padding: EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (SteppedRangeSliderView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

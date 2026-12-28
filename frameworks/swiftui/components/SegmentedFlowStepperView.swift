@@ -115,593 +115,698 @@ public struct SegmentedFlowStepperView: View {
         let v_activeStep: AgVal = _env["activeStep"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Rocket"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Deploy Flow")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        Text("·")
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        _AgBlurSwapLabelView(text: ((v_activeStep)["phaseTitle"]).strVal)
-                        .font(.system(size: 11.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    }
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        Text(verbatim: ((["Step ", ((s_step).agAdd(AgVal.num(1))).strVal, " / ", ((SegmentedFlowStepperView.m_STEPS)["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                        .font(.system(size: 11, weight: .regular))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_step).agGt(AgVal.num(0)))).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Reset")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Rocket"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                Text("Deploy Flow")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                Text("·")
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                _AgBlurSwapLabelView(text: ((v_activeStep)["phaseTitle"]).strVal)
+                                .font(.system(size: 11.5, weight: .regular))
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
                             }
-                            return AnyView(EmptyView())
-                        })()
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), alignment: .leading, spacing: 4) {
-                    ForEach(Array((SegmentedFlowStepperView.m_STEPS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                        ({ () -> AnyView in
-                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                            let v_s: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                            let v_isActive: AgVal = AgVal.bool((s_step).agEq((v_s)["index"]))
-                            let v_isCompleted: AgVal = AgVal.bool((s_step).agGt((v_s)["index"]))
-                            let v_isReachable: AgVal = (AgVal.bool(((v_s)["index"]).agLte(s_step))).agOr((AgVal.bool((s_step).agEq(AgVal.num(2)))).agAnd(AgVal.bool(((v_s)["index"]).agEq(AgVal.num(3)))))
-                            return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                        if (AgVal.bool(((v_s)["index"]).agLte(s_step))).isTruthy {
-                                            _ = (v_goTo).call([(v_s)["index"]])
-                                        }
-                                        return AgVal.null
-                                    }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                HStack(alignment: .center, spacing: 6) {
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    Text(verbatim: ((["Step ", ((s_step).agAdd(AgVal.num(1))).strVal, " / ", ((SegmentedFlowStepperView.m_STEPS)["length"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 11, weight: .regular))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     ({ () -> AnyView in
-                                        if (v_isActive).isTruthy {
-                                            return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                        if (AgVal.bool((s_step).agGt(AgVal.num(0)))).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Reset")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
                                         }
                                         return AnyView(EmptyView())
                                     })()
-                                    ({ () -> AnyView in
-                                        if (v_isCompleted).isTruthy {
-                                            return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
-                                        } else {
-                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                                SegmentedFlowStepperView._agRenderVal(((v_s)["index"]).agAdd(AgVal.num(1)))
-                                                .font(.system(size: 9.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                            .frame(width: 15)
-                                            .frame(height: 15)
-                                            .fixedSize(horizontal: true, vertical: false)
-                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-full text-[9.5px] transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 999))))
-                                        }
-                                    })()
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        SegmentedFlowStepperView._agRenderVal((v_s)["label"])
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .lineLimit(1)
-                                        .truncationMode(.tail)
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
                                 }
-                                .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
-                                .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("relative z-10 flex items-center justify-center gap-1.5 rounded-[7px] px-2 py-1.5 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool(((v_s)["index"]).agLte(s_step))).isTruthy ? (AgVal.str("cursor-pointer")) : (AgVal.str("cursor-default"))), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (((v_isCompleted).isTruthy ? (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))))])).strVal, cornerRadius: 7))
-                            }
-                            .buttonStyle(.plain)
-                            .disabled((((v_isReachable).agNot).agAnd(AgVal.bool(((v_s)["index"]).agGt((s_step).agAdd(AgVal.num(1)))))).isTruthy)))
-                        })()
-                    }
-                }
-                .padding(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Group {
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_step).agEq(AgVal.num(0)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 6) {
-                                            AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Server"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                            Text("Deployment Environment")
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                                        AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), alignment: .leading, spacing: 6) {
-                                            ForEach(Array((AgVal.arr([AgVal.str("Staging"), AgVal.str("Canary 10%"), AgVal.str("Production")])).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), alignment: .leading, spacing: 4) {
+                            ForEach(Array((SegmentedFlowStepperView.m_STEPS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                ({ () -> AnyView in
+                                    let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                    let v_s: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                    let v_isActive: AgVal = AgVal.bool((s_step).agEq((v_s)["index"]))
+                                    let v_isCompleted: AgVal = AgVal.bool((s_step).agGt((v_s)["index"]))
+                                    let v_isReachable: AgVal = (AgVal.bool(((v_s)["index"]).agLte(s_step))).agOr((AgVal.bool((s_step).agEq(AgVal.num(2)))).agAnd(AgVal.bool(((v_s)["index"]).agEq(AgVal.num(3)))))
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    if (AgVal.bool(((v_s)["index"]).agLte(s_step))).isTruthy {
+                                                        _ = (v_goTo).call([(v_s)["index"]])
+                                                    }
+                                                    return AgVal.null
+                                                }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 6) {
                                                 ({ () -> AnyView in
-                                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                                                    let v_env: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                                        let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("env"), v_env)])
-                                                                    }); return .null })()
-                                                            }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                        HStack(alignment: .center, spacing: 0) {
-                                                            SegmentedFlowStepperView._agRenderVal(v_env)
+                                                    if (v_isActive).isTruthy {
+                                                        return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                    }
+                                                    return AnyView(EmptyView())
+                                                })()
+                                                ({ () -> AnyView in
+                                                    if (v_isCompleted).isTruthy {
+                                                        return AnyView(AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue))
+                                                    } else {
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                SegmentedFlowStepperView._agRenderVal(((v_s)["index"]).agAdd(AgVal.num(1)))
+                                                                .font(.system(size: 9.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                            .frame(width: 15)
+                                                            .frame(height: 15)
+                                                            .fixedSize(horizontal: true, vertical: false)
+                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-full text-[9.5px] transition-colors duration-150"), ((v_isActive).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface-muted)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 999))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    }
+                                                })()
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    SegmentedFlowStepperView._agRenderVal((v_s)["label"])
+                                                    .font(.system(size: 11.5, weight: .medium))
+                                                    .lineLimit(1)
+                                                    .truncationMode(.tail)
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                }
+                                            }
+                                            .padding(EdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8))
+                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("relative z-10 flex items-center justify-center gap-1.5 rounded-[7px] px-2 py-1.5 text-[11.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool(((v_s)["index"]).agLte(s_step))).isTruthy ? (AgVal.str("cursor-pointer")) : (AgVal.str("cursor-default"))), ((v_isActive).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (((v_isCompleted).isTruthy ? (AgVal.str("text-[var(--fg-muted)] hover:text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))))])).strVal, cornerRadius: 7))
+                                        }
+                                        .buttonStyle(.plain)
+                                        .disabled((((v_isReachable).agNot).agAnd(AgVal.bool(((v_s)["index"]).agGt((s_step).agAdd(AgVal.num(1)))))).isTruthy)
+                                        return AnyView(_sub)
+                                    })())
+                                })()
+                            }
+                        }
+                        .padding(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Group {
+                                ({ () -> AnyView in
+                                    if (AgVal.bool((s_step).agEq(AgVal.num(0)))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                        HStack(alignment: .center, spacing: 6) {
+                                                            AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Server"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                            Text("Deployment Environment")
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        }
+                                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                                        ({ () -> AnyView in
+                                                            let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), alignment: .leading, spacing: 6) {
+                                                                ForEach(Array((AgVal.arr([AgVal.str("Staging"), AgVal.str("Canary 10%"), AgVal.str("Production")])).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                                                    ({ () -> AnyView in
+                                                                        let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                                                        let v_env: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                                                        return AnyView(({ () -> AnyView in
+                                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                        return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                                                let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                return AgVal.buildDict([.spread(v_c), .pair(.str("env"), v_env)])
+                                                                                            }); return .null })()
+                                                                                    }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                HStack(alignment: .center, spacing: 0) {
+                                                                                    SegmentedFlowStepperView._agRenderVal(v_env)
+                                                                                    .font(.system(size: 12, weight: .medium))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
+                                                                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("cursor-pointer rounded-[8px] px-2.5 py-2 text-[12px] font-medium transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool(((s_config)["env"]).agEq(v_env))).isTruthy ? (AgVal.str("bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
+                                                                            }
+                                                                            .buttonStyle(.plain)
+                                                                            return AnyView(_sub)
+                                                                        })())
+                                                                    })()
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .leading, spacing: 12) {
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                HStack(alignment: .center, spacing: 6) {
+                                                                    AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Globe"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                    Text("Region")
+                                                                    .font(.system(size: 11, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                }
+                                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                        ForEach(Array((AgVal.arr([AgVal.str("us-east-1"), AgVal.str("eu-west-1"), AgVal.str("ap-northeast-1")])).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
+                                                                            ({ () -> AnyView in
+                                                                                let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
+                                                                                let v_region: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
+                                                                                return AnyView(({ () -> AnyView in
+                                                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                                                        let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("region"), v_region)])
+                                                                                                    }); return .null })()
+                                                                                            }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                                            SegmentedFlowStepperView._agRenderVal(v_region)
+                                                                                            .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                                                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                        .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-code cursor-pointer rounded-[6px] px-2 py-1 text-[11px] transition-[background-color,color] duration-150"), ((AgVal.bool(((s_config)["region"]).agEq(v_region))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
+                                                                                    }
+                                                                                    .buttonStyle(.plain)
+                                                                                    return AnyView(_sub)
+                                                                                })())
+                                                                            })()
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                HStack(alignment: .center, spacing: 6) {
+                                                                    AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Cpu"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                    Text("Agent Model")
+                                                                    .font(.system(size: 11, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                }
+                                                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                        ForEach(Array((AgVal.arr([AgVal.str("Claude Sonnet 4.5"), AgVal.str("GPT-4.1"), AgVal.str("o3-mini")])).agItems.enumerated()), id: \.offset) { _fi10, _fe11 in
+                                                                            ({ () -> AnyView in
+                                                                                let _fa12: [AgVal] = [_fe11, .num(Double(_fi10))]
+                                                                                let v_model: AgVal = (0 < _fa12.count ? _fa12[0] : AgVal.null)
+                                                                                return AnyView(({ () -> AnyView in
+                                                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                                                        let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("model"), v_model)])
+                                                                                                    }); return .null })()
+                                                                                            }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                                            SegmentedFlowStepperView._agRenderVal(v_model)
+                                                                                            .font(.system(size: 11, weight: .medium))
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                        }
+                                                                                        .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
+                                                                                        .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                        .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("cursor-pointer rounded-[6px] px-2 py-1 text-[11px] font-medium transition-[background-color,color] duration-150"), ((AgVal.bool(((s_config)["model"]).agEq(v_model))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
+                                                                                    }
+                                                                                    .buttonStyle(.plain)
+                                                                                    return AnyView(_sub)
+                                                                                })())
+                                                                            })()
+                                                                        }
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                                ({ () -> AnyView in
+                                    if (AgVal.bool((s_step).agEq(AgVal.num(1)))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Require human approval for writes")
                                                             .font(.system(size: 12, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            Text("Pause before PR merges or schema changes")
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
-                                                        .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
-                                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                        .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("cursor-pointer rounded-[8px] px-2.5 py-2 text-[12px] font-medium transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((AgVal.bool(((s_config)["env"]).agEq(v_env))).isTruthy ? (AgVal.str("bg-[var(--surface)] text-[var(--fg)] shadow-[var(--shadow-hairline)]")) : (AgVal.str("text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 8))
+                                                        Spacer(minLength: 12)
+                                                        _AgSpringSwitchView(checked: ((s_config)["requireApproval"]).isTruthy) { _next in
+                                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
+                                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("requireApproval"), v_v)])
+                                                                        }); return .null })()
+                                                                }).call([.bool(_next)]) }
+                                                        }
                                                     }
-                                                    .buttonStyle(.plain)))
+                                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0))
+                                                    return AnyView(_sub)
                                                 })()
-                                            }
-                                        })
-                                    })
-                                    AnyView(VStack(alignment: .leading, spacing: 12) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Globe"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                Text("Region")
-                                                .font(.system(size: 11, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                ForEach(Array((AgVal.arr([AgVal.str("us-east-1"), AgVal.str("eu-west-1"), AgVal.str("ap-northeast-1")])).agItems.enumerated()), id: \.offset) { _fi7, _fe8 in
-                                                    ({ () -> AnyView in
-                                                        let _fa9: [AgVal] = [_fe8, .num(Double(_fi7))]
-                                                        let v_region: AgVal = (0 < _fa9.count ? _fa9[0] : AgVal.null)
-                                                        return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("region"), v_region)])
-                                                                        }); return .null })()
-                                                                }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            HStack(alignment: .center, spacing: 0) {
-                                                                SegmentedFlowStepperView._agRenderVal(v_region)
-                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-code cursor-pointer rounded-[6px] px-2 py-1 text-[11px] transition-[background-color,color] duration-150"), ((AgVal.bool(((s_config)["region"]).agEq(v_region))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
-                                                        }
-                                                        .buttonStyle(.plain)))
-                                                    })()
-                                                }
-                                            })
-                                        })
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Cpu"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                Text("Agent Model")
-                                                .font(.system(size: 11, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                ForEach(Array((AgVal.arr([AgVal.str("Claude Sonnet 4.5"), AgVal.str("GPT-4.1"), AgVal.str("o3-mini")])).agItems.enumerated()), id: \.offset) { _fi10, _fe11 in
-                                                    ({ () -> AnyView in
-                                                        let _fa12: [AgVal] = [_fe11, .num(Double(_fi10))]
-                                                        let v_model: AgVal = (0 < _fa12.count ? _fa12[0] : AgVal.null)
-                                                        return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("model"), v_model)])
-                                                                        }); return .null })()
-                                                                }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            HStack(alignment: .center, spacing: 0) {
-                                                                SegmentedFlowStepperView._agRenderVal(v_model)
-                                                                .font(.system(size: 11, weight: .medium))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            .padding(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
-                                                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("cursor-pointer rounded-[6px] px-2 py-1 text-[11px] font-medium transition-[background-color,color] duration-150"), ((AgVal.bool(((s_config)["model"]).agEq(v_model))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 6))
-                                                        }
-                                                        .buttonStyle(.plain)))
-                                                    })()
-                                                }
-                                            })
-                                        })
-                                    }
-                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
-                                }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_step).agEq(AgVal.num(1)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    AnyView(HStack(alignment: .center, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Require human approval for writes")
-                                            .font(.system(size: 12, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            Text("Pause before PR merges or schema changes")
-                                            .font(.system(size: 11, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Spacer(minLength: 12)
-                                        _AgSpringSwitchView(checked: ((s_config)["requireApproval"]).isTruthy) { _next in
-                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
-                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("requireApproval"), v_v)])
-                                                        }); return .null })()
-                                                }).call([.bool(_next)]) }
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 10, trailing: 0)))
-                                    AnyView(HStack(alignment: .center, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Sandbox outbound egress")
-                                            .font(.system(size: 12, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            Text("Allowlisted API hosts & read-only replicas")
-                                            .font(.system(size: 11, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Spacer(minLength: 12)
-                                        _AgSpringSwitchView(checked: ((s_config)["sandboxNetwork"]).isTruthy) { _next in
-                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
-                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("sandboxNetwork"), v_v)])
-                                                        }); return .null })()
-                                                }).call([.bool(_next)]) }
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0)))
-                                    AnyView(HStack(alignment: .center, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Auto-rollback on error spike")
-                                            .font(.system(size: 12, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            Text("Revert deployment if failure rate exceeds 1%")
-                                            .font(.system(size: 11, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        Spacer(minLength: 12)
-                                        _AgSpringSwitchView(checked: ((s_config)["autoRollback"]).isTruthy) { _next in
-                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
-                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("autoRollback"), v_v)])
-                                                        }); return .null })()
-                                                }).call([.bool(_next)]) }
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0)))
-                                    AnyView(HStack(alignment: .center, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 8) {
-                                            Text("Hourly spend cap")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
-                                        }
-                                        Spacer(minLength: 0)
-                                        AnyView(HStack(alignment: .center, spacing: 4) {
-                                            ForEach(Array((AgVal.arr([AgVal.num(5), AgVal.num(15), AgVal.num(50)])).agItems.enumerated()), id: \.offset) { _fi13, _fe14 in
                                                 ({ () -> AnyView in
-                                                    let _fa15: [AgVal] = [_fe14, .num(Double(_fi13))]
-                                                    let v_cap: AgVal = (0 < _fa15.count ? _fa15[0] : AgVal.null)
-                                                    return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
-                                                                        let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                        return AgVal.buildDict([.spread(v_c), .pair(.str("spendCap"), v_cap)])
-                                                                    }); return .null })()
-                                                            }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                        HStack(alignment: .center, spacing: 0) {
-                                                            Text("$")
-                                                            .font(.system(size: 11, weight: .medium))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            SegmentedFlowStepperView._agRenderVal(v_cap)
-                                                            .font(.system(size: 11, weight: .medium))
-                                                            .monospacedDigit()
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Sandbox outbound egress")
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            Text("Allowlisted API hosts & read-only replicas")
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
-                                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                                        .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num cursor-pointer rounded-[5px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((AgVal.bool(((s_config)["spendCap"]).agEq(v_cap))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 5))
+                                                        Spacer(minLength: 12)
+                                                        _AgSpringSwitchView(checked: ((s_config)["sandboxNetwork"]).isTruthy) { _next in
+                                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
+                                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("sandboxNetwork"), v_v)])
+                                                                        }); return .null })()
+                                                                }).call([.bool(_next)]) }
+                                                        }
                                                     }
-                                                    .buttonStyle(.plain)))
+                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 12) {
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Auto-rollback on error spike")
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            Text("Revert deployment if failure rate exceeds 1%")
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        Spacer(minLength: 12)
+                                                        _AgSpringSwitchView(checked: ((s_config)["autoRollback"]).isTruthy) { _next in
+                                                            withAnimation(AgentUI.Motion.crisp) { _ = (AgVal.makeFn { _args in
+                                                                    let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                    return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                            let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                            return AgVal.buildDict([.spread(v_c), .pair(.str("autoRollback"), v_v)])
+                                                                        }); return .null })()
+                                                                }).call([.bool(_next)]) }
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                        HStack(alignment: .center, spacing: 8) {
+                                                            Text("Hourly spend cap")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            .font(.system(size: 11.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .monospacedDigit()
+                                                            .contentTransition(.numericText())
+                                                            .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
+                                                        }
+                                                        Spacer(minLength: 0)
+                                                        ({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                ForEach(Array((AgVal.arr([AgVal.num(5), AgVal.num(15), AgVal.num(50)])).agItems.enumerated()), id: \.offset) { _fi13, _fe14 in
+                                                                    ({ () -> AnyView in
+                                                                        let _fa15: [AgVal] = [_fe14, .num(Double(_fi13))]
+                                                                        let v_cap: AgVal = (0 < _fa15.count ? _fa15[0] : AgVal.null)
+                                                                        return AnyView(({ () -> AnyView in
+                                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                        return ({ () -> AgVal in s_config = _agResolveNext(s_config, AgVal.makeFn { _args in
+                                                                                                let v_c: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                return AgVal.buildDict([.spread(v_c), .pair(.str("spendCap"), v_cap)])
+                                                                                            }); return .null })()
+                                                                                    }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                HStack(alignment: .center, spacing: 0) {
+                                                                                    Text("$")
+                                                                                    .font(.system(size: 11, weight: .medium))
+                                                                                    .monospacedDigit()
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    SegmentedFlowStepperView._agRenderVal(v_cap)
+                                                                                    .font(.system(size: 11, weight: .medium))
+                                                                                    .monospacedDigit()
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                                .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                                                .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("font-mono-num cursor-pointer rounded-[5px] px-2 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((AgVal.bool(((s_config)["spendCap"]).agEq(v_cap))).isTruthy ? (AgVal.str("bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950")) : (AgVal.str("bg-[var(--surface)] text-[var(--fg-muted)] shadow-[var(--shadow-hairline)] hover:text-[var(--fg)]")))])).strVal, cornerRadius: 5))
+                                                                            }
+                                                                            .buttonStyle(.plain)
+                                                                            return AnyView(_sub)
+                                                                        })())
+                                                                    })()
+                                                                }
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
                                                 })()
                                             }
-                                        })
+                                            .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                            return AnyView(_sub)
+                                        })())
                                     }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))))
+                                    return AnyView(EmptyView())
+                                })()
+                                ({ () -> AnyView in
+                                    if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 0) {
+                                                        Text("Deployment Manifest")
+                                                        .font(.system(size: 12, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        Spacer(minLength: 0)
+                                                        Text("rev · 4a9c2e")
+                                                        .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 2), alignment: .leading, spacing: 10) {
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Environment")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            VStack(alignment: .leading, spacing: 0) {
+                                                                SegmentedFlowStepperView._agRenderVal((s_config)["env"])
+                                                                .font(.system(size: 11.5, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                        }
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Region")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            VStack(alignment: .leading, spacing: 0) {
+                                                                SegmentedFlowStepperView._agRenderVal((s_config)["region"])
+                                                                .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                        }
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Model")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            VStack(alignment: .leading, spacing: 0) {
+                                                                SegmentedFlowStepperView._agRenderVal((s_config)["model"])
+                                                                .font(.system(size: 11.5, weight: .medium))
+                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            }
+                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                        }
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                Text("Budget Cap")
+                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                                        .font(.system(size: 11.5, weight: .medium))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        .monospacedDigit()
+                                                                        .contentTransition(.numericText())
+                                                                        .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
+                                                                        Text("/ hr")
+                                                                        .font(.system(size: 11.5, weight: .medium))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
+                                                        ({ () -> AnyView in
+                                                            if (AgVal.bool(((v_enabledGuardrails)["length"]).agGt(AgVal.num(0)))).isTruthy {
+                                                                return AnyView(ForEach(Array((v_enabledGuardrails).agItems.enumerated()), id: \.offset) { _fi16, _fe17 in
+                                                                    ({ () -> AnyView in
+                                                                        let _fa18: [AgVal] = [_fe17, .num(Double(_fi16))]
+                                                                        let v_g: AgVal = (0 < _fa18.count ? _fa18[0] : AgVal.null)
+                                                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            SegmentedFlowStepperView._agRenderVal(v_g)
+                                                                            .font(.system(size: 11, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                                    })()
+                                                                })
+                                                            } else {
+                                                                return AnyView(Text("No guardrails enabled")
+                                                                .font(.system(size: 11, weight: .regular))
+                                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
+                                                            }
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                                ({ () -> AnyView in
+                                    if (AgVal.bool((s_step).agEq(AgVal.num(3)))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .center, spacing: 0) {
+                                                AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(30)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                Text(verbatim: ((["Agent live in ", ((s_config)["env"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                .font(.system(size: 12.5, weight: .medium))
+                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AnyView(Group {
+                                                            Text("Serving")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                SegmentedFlowStepperView._agRenderVal((s_config)["model"])
+                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            Text("in")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                SegmentedFlowStepperView._agRenderVal((s_config)["region"])
+                                                                .font(.system(size: 11.5, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            Text("with")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            SegmentedFlowStepperView._agRenderVal((v_enabledGuardrails)["length"])
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        })
+                                                        AnyView(Group {
+                                                            Text("active guardrails.")
+                                                            .font(.system(size: 11.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        })
+                                                    }
+                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 16) {
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Workers")
+                                                            .font(.system(size: 10.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            Text(verbatim: (AgVal.num(4)).strVal)
+                                                            .font(.system(size: 11.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .monospacedDigit()
+                                                            .contentTransition(.numericText())
+                                                            .animation(AgentUI.Motion.snappy, value: (AgVal.num(4)).doubleVal)
+                                                        }
+                                                        Rectangle().fill(AgentUI.ColorToken.hairline)
+                                                        .frame(width: 1)
+                                                        .frame(height: 20)
+                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairline))
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Latency")
+                                                            .font(.system(size: 10.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            Text(verbatim: ([(AgVal.num(38)).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
+                                                            .font(.system(size: 11.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .monospacedDigit()
+                                                            .contentTransition(.numericText())
+                                                            .animation(AgentUI.Motion.snappy, value: (AgVal.num(38)).doubleVal)
+                                                        }
+                                                        Rectangle().fill(AgentUI.ColorToken.hairline)
+                                                        .frame(width: 1)
+                                                        .frame(height: 20)
+                                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairline))
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Spend Cap")
+                                                            .font(.system(size: 10.5, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
+                                                            .font(.system(size: 11.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            .monospacedDigit()
+                                                            .contentTransition(.numericText())
+                                                            .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                    .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .frame(minHeight: 180)
+                                            .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
                             }
-                            return AnyView(EmptyView())
-                        })()
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        Text("Deployment Manifest")
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        Spacer(minLength: 0)
-                                        Text("rev · 4a9c2e")
+                        }
+                        .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
+                        .frame(minHeight: 212)
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 0) {
+                            ({ () -> AnyView in
+                                if (AgVal.bool((s_step).agLt(AgVal.num(3)))).isTruthy {
+                                    return AnyView(Group {
+                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_goTo).call([(s_step).agSub(AgVal.num(1))])
+                                                }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(spacing: 5) {
+                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ArrowLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                                Text("Back")
+                                            }
+                                        }
+                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                        .disabled((AgVal.bool((s_step).agEq(AgVal.num(0)))).isTruthy)
+                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                    return (v_goTo).call([(s_step).agAdd(AgVal.num(1))])
+                                                }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            ({ () -> AnyView in
+                                                if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
+                                                    return AnyView(Group {
+                                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                                        Text("Deploy Agent")
+                                                    })
+                                                } else {
+                                                    return AnyView(Group {
+                                                        Text("Next")
+                                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ArrowRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                                    })
+                                                }
+                                            })()
+                                        }
+                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
+                                    })
+                                } else {
+                                    return AnyView(Group {
+                                        Text("dep_9f4a2c · healthy")
                                         .font(.system(size: 11, weight: .regular, design: .monospaced))
                                         .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
-                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                    AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: 2), alignment: .leading, spacing: 10) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Environment")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                SegmentedFlowStepperView._agRenderVal((s_config)["env"])
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(spacing: 5) {
+                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                Text("New Deployment")
                                             }
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
                                         }
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Region")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                SegmentedFlowStepperView._agRenderVal((s_config)["region"])
-                                                .font(.system(size: 11.5, weight: .medium, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Model")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                SegmentedFlowStepperView._agRenderVal((s_config)["model"])
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            Text("Budget Cap")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                                .monospacedDigit()
-                                                .contentTransition(.numericText())
-                                                .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
-                                                Text("/ hr")
-                                                .font(.system(size: 11.5, weight: .medium))
-                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                            }
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        })
+                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
                                     })
-                                    AnyView(HStack(alignment: .center, spacing: 6) {
-                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0196, green: 0.5882, blue: 0.4118, opacity: 1.0000))
-                                        ({ () -> AnyView in
-                                            if (AgVal.bool(((v_enabledGuardrails)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                                return AnyView(ForEach(Array((v_enabledGuardrails).agItems.enumerated()), id: \.offset) { _fi16, _fe17 in
-                                                    ({ () -> AnyView in
-                                                        let _fa18: [AgVal] = [_fe17, .num(Double(_fi16))]
-                                                        let v_g: AgVal = (0 < _fa18.count ? _fa18[0] : AgVal.null)
-                                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            SegmentedFlowStepperView._agRenderVal(v_g)
-                                                            .font(.system(size: 11, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                        }
-                                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                                    })()
-                                                })
-                                            } else {
-                                                return AnyView(Text("No guardrails enabled")
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
-                                            }
-                                        })()
-                                    }
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
                                 }
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                        ({ () -> AnyView in
-                            if (AgVal.bool((s_step).agEq(AgVal.num(3)))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
-                                    AgentCheckCircle(checked: (AgVal.bool(true)).isTruthy, size: (AgVal.num(30)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                    Text(verbatim: ((["Agent live in ", ((s_config)["env"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                    .font(.system(size: 12.5, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fg)
-                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                    AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AnyView(Group {
-                                            Text("Serving")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                SegmentedFlowStepperView._agRenderVal((s_config)["model"])
-                                                .font(.system(size: 11.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            Text("in")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                SegmentedFlowStepperView._agRenderVal((s_config)["region"])
-                                                .font(.system(size: 11.5, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            Text("with")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            SegmentedFlowStepperView._agRenderVal((v_enabledGuardrails)["length"])
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        })
-                                        AnyView(Group {
-                                            Text("active guardrails.")
-                                            .font(.system(size: 11.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        })
-                                    }
-                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                                    AnyView(HStack(alignment: .center, spacing: 16) {
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Workers")
-                                            .font(.system(size: 10.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Text(verbatim: (AgVal.num(4)).strVal)
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: (AgVal.num(4)).doubleVal)
-                                        }
-                                        Rectangle().fill(AgentUI.ColorToken.hairline)
-                                        .frame(width: 1)
-                                        .frame(height: 20)
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairline))
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Latency")
-                                            .font(.system(size: 10.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Text(verbatim: ([(AgVal.num(38)).strVal, (AgVal.str("ms")).strVal] as [String]).joined())
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: (AgVal.num(38)).doubleVal)
-                                        }
-                                        Rectangle().fill(AgentUI.ColorToken.hairline)
-                                        .frame(width: 1)
-                                        .frame(height: 20)
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.hairline))
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Spend Cap")
-                                            .font(.system(size: 10.5, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            Text(SegmentedFlowStepperView._agFormatCurrency((s_config)["spendCap"], decimals: .num(2)))
-                                            .font(.system(size: 11.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            .monospacedDigit()
-                                            .contentTransition(.numericText())
-                                            .animation(AgentUI.Motion.snappy, value: ((s_config)["spendCap"]).doubleVal)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-                                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                    .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0)))
-                                }
-                                .frame(minHeight: 180)
-                                .modifier(_AgDynamicMotionModifier(anim: SegmentedFlowStepperView._agResolveMotionAnim(AgVal.str("center"), variants: SegmentedFlowStepperView.m_SLIDE_VARIANTS, custom: s_direction)))))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    }
-                }
-                .padding(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
-                .frame(minHeight: 212)
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)))
-                AnyView(HStack(alignment: .center, spacing: 0) {
-                    ({ () -> AnyView in
-                        if (AgVal.bool((s_step).agLt(AgVal.num(3)))).isTruthy {
-                            return AnyView(Group {
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return (v_goTo).call([(s_step).agSub(AgVal.num(1))])
-                                        }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ArrowLeft"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Back")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                .disabled((AgVal.bool((s_step).agEq(AgVal.num(0)))).isTruthy)
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return (v_goTo).call([(s_step).agAdd(AgVal.num(1))])
-                                        }).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    ({ () -> AnyView in
-                                        if (AgVal.bool((s_step).agEq(AgVal.num(2)))).isTruthy {
-                                            return AnyView(Group {
-                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["Check"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                                                Text("Deploy Agent")
-                                            })
-                                        } else {
-                                            return AnyView(Group {
-                                                Text("Next")
-                                                AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["ArrowRight"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                                            })
-                                        }
-                                    })()
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
-                            })
-                        } else {
-                            return AnyView(Group {
-                                Text("dep_9f4a2c · healthy")
-                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleReset).call([SegmentedFlowStepperView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: SegmentedFlowStepperView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("New Deployment")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                            })
+                            })()
                         }
+                        .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
                     })()
                 }
-                .padding(EdgeInsets(top: 14, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([SegmentedFlowStepperView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                }
-            }))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (SegmentedFlowStepperView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([SegmentedFlowStepperView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
+                    }
+                }.onEnded { _v in
+                    withAnimation(AgentUI.Motion.snappy) {
+                        _ = _pointerDownActive.remove("wrapRef")
+                    }
+                })
+                return AnyView(_sub)
+            })()
         }
         )
     }

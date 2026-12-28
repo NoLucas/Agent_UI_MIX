@@ -184,195 +184,231 @@ public struct UndoableActionToastBarView: View {
         let v_archivedTotal: AgVal = _env["archivedTotal"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Recent Agent Runs")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        HStack(alignment: .center, spacing: 0) {
-                            Text(verbatim: ((s_runs)["length"]).strVal)
-                            .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((s_runs)["length"]).doubleVal)
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Recent Agent Runs")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    HStack(alignment: .center, spacing: 0) {
+                                        Text(verbatim: ((s_runs)["length"]).strVal)
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
+                                        .animation(AgentUI.Motion.snappy, value: ((s_runs)["length"]).doubleVal)
+                                    }
+                                    .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            Group {
+                                ({ () -> AnyView in
+                                    if ((AgVal.bool((v_archivedTotal).agGt(AgVal.num(0)))).agOr(AgVal.bool((s_committedCount).agGt(AgVal.num(0))))).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(spacing: 5) {
+                                                        AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                        Text("Restore all")
+                                                    }
+                                                }
+                                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                            }
+                                            .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+                                            .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                            }
                         }
-                        .padding(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surfaceMuted))
-                    })
-                    Spacer(minLength: 8)
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Group {
+                                        ({ () -> AnyView in
+                                            if (AgVal.bool(((s_runs)["length"]).agGt(AgVal.num(0)))).isTruthy {
+                                                return AnyView(ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                                    ({ () -> AnyView in
+                                                        let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
+                                                        let v_run: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        HStack(alignment: .center, spacing: 8) {
+                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                UndoableActionToastBarView._agRenderVal((v_run)["title"])
+                                                                                .font(.system(size: 12, weight: .medium))
+                                                                                .lineLimit(1)
+                                                                                .truncationMode(.tail)
+                                                                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                            }
+                                                                            _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: UndoableActionToastBarView._agIcons)
+                                                                        }
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                AnyView(Group {
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        UndoableActionToastBarView._agRenderVal((v_run)["agent"])
+                                                                                        .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    }
+                                                                                    Text("·")
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        UndoableActionToastBarView._agRenderVal(UndoableActionToastBarView._agFormatDuration((v_run)["durationSec"]))
+                                                                                        .font(.system(size: 11, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    }
+                                                                                    Text("·")
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        UndoableActionToastBarView._agRenderVal(UndoableActionToastBarView._agDefaultFormatCost((v_run)["cost"]))
+                                                                                        .font(.system(size: 11, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    }
+                                                                                    Text("·")
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                })
+                                                                                AnyView(Group {
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        UndoableActionToastBarView._agRenderVal((v_run)["finishedAgo"])
+                                                                                        .font(.system(size: 11, weight: .regular))
+                                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                    }
+                                                                                })
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                Spacer(minLength: 10)
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                        _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
+                                                                            withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
+                                                                        }
+                                                                        Group {
+                                                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                        return (v_handleArchive).call([(v_run)["id"]])
+                                                                                    }).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                                            .frame(width: 28)
+                                                                            .frame(height: 28)
+                                                                            .opacity(0.75)
+                                                                        }
+                                                                        .help((AgVal.str("Archive run")).strVal)
+                                                                    }
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                                            .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
+                                                            .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+                                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
+                                                })
+                                            } else {
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 8) {
+                                                        HStack(alignment: .center, spacing: 0) {
+                                                            AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                        .frame(width: 32)
+                                                        .frame(height: 32)
+                                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                        VStack(alignment: .leading, spacing: 0) {
+                                                            Text("Inbox cleared")
+                                                            .font(.system(size: 12, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                            Text("All recent runs have been archived.")
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                        }
+                                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(spacing: 5) {
+                                                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                Text("Restore runs")
+                                                            }
+                                                        }
+                                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                    }
+                                                    .padding(EdgeInsets(top: 40, leading: 0, bottom: 40, trailing: 0))
+                                                    .frame(maxWidth: .infinity, alignment: .center)
+                                                    .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
+                                                    .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+                                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    return AnyView(_sub)
+                                                })())
+                                            }
+                                        })()
+                                    }
+                                }
+                                .frame(minHeight: 216)
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                        return AnyView(_sub)
+                    })()
                     Group {
                         ({ () -> AnyView in
-                            if ((AgVal.bool((v_archivedTotal).agGt(AgVal.num(0)))).agOr(AgVal.bool((s_committedCount).agGt(AgVal.num(0))))).isTruthy {
-                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                        HStack(spacing: 5) {
-                                            AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                            Text("Restore all")
-                                        }
-                                    }
-                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                }
-                                .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
+                            if (s_pending).isTruthy {
+                                return AnyView(AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(.str("agent"), ((s_pending)["item"])["agent"]), .pair(.str("onUndo"), v_handleUndo), .pair(.str("onCommit"), AgVal.makeFn { _args in
+                                    return (v_commitPending).call([(s_pending)["toastKey"]])
+                                })]))))
                             }
                             return AnyView(EmptyView())
                         })()
                     }
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Group {
-                            ({ () -> AnyView in
-                                if (AgVal.bool(((s_runs)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                                    return AnyView(ForEach(Array((s_runs).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
-                                        ({ () -> AnyView in
-                                            let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                                            let v_run: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                                            return AnyView(AnyView(HStack(alignment: .center, spacing: 10) {
-                                                AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    HStack(alignment: .center, spacing: 8) {
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            UndoableActionToastBarView._agRenderVal((v_run)["title"])
-                                                            .font(.system(size: 12, weight: .medium))
-                                                            .lineLimit(1)
-                                                            .truncationMode(.tail)
-                                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                                        }
-                                                        _AgToolBadgeClusterView(tools: ((v_run)["tools"]).agItems.map { $0.strVal }, iconMap: UndoableActionToastBarView._agIcons)
-                                                    }
-                                                    AnyView(HStack(alignment: .center, spacing: 8) {
-                                                        AnyView(Group {
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                UndoableActionToastBarView._agRenderVal((v_run)["agent"])
-                                                                .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                            }
-                                                            Text("·")
-                                                            .font(.system(size: 11, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                UndoableActionToastBarView._agRenderVal(UndoableActionToastBarView._agFormatDuration((v_run)["durationSec"]))
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
-                                                            Text("·")
-                                                            .font(.system(size: 11, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                UndoableActionToastBarView._agRenderVal(UndoableActionToastBarView._agDefaultFormatCost((v_run)["cost"]))
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
-                                                            Text("·")
-                                                            .font(.system(size: 11, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        })
-                                                        AnyView(Group {
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                UndoableActionToastBarView._agRenderVal((v_run)["finishedAgo"])
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
-                                                        })
-                                                    }
-                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                                                }
-                                                .frame(maxWidth: .infinity, alignment: .leading))
-                                                Spacer(minLength: 10)
-                                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                                    _AgStatusPillView(status: ((v_run)["status"]).strVal, interactive: (.bool(false)).isTruthy) {
-                                                        withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.noopFn).call([.dict([:])]) }
-                                                    }
-                                                    Group {
-                                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    return (v_handleArchive).call([(v_run)["id"]])
-                                                                }).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                                        .frame(width: 28)
-                                                        .frame(height: 28)
-                                                        .opacity(0.75)
-                                                    }
-                                                    .help((AgVal.str("Archive run")).strVal)
-                                                }
-                                                .fixedSize(horizontal: true, vertical: false))
-                                            }
-                                            .padding(EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
-                                            .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
-                                            .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                        })()
-                                    })
-                                } else {
-                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 8) {
-                                        HStack(alignment: .center, spacing: 0) {
-                                            AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Archive"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .frame(width: 32)
-                                        .frame(height: 32)
-                                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                        VStack(alignment: .leading, spacing: 0) {
-                                            Text("Inbox cleared")
-                                            .font(.system(size: 12, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                            Text("All recent runs have been archived.")
-                                            .font(.system(size: 11, weight: .regular))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                        }
-                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_handleRestoreAll).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                            HStack(spacing: 5) {
-                                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                Text("Restore runs")
-                                            }
-                                        }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                    }
-                                    .padding(EdgeInsets(top: 40, leading: 0, bottom: 40, trailing: 0))
-                                    .frame(maxWidth: .infinity, alignment: .center)
-                                    .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
-                                    .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                }
-                            })()
-                        }
-                    }
-                    .frame(minHeight: 216))
-                }
-                .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-                Group {
                     ({ () -> AnyView in
-                        if (s_pending).isTruthy {
-                            return AnyView(AnyView(sub_UndoToastBanner(AgVal.buildDict([.pair(.str("agent"), ((s_pending)["item"])["agent"]), .pair(.str("onUndo"), v_handleUndo), .pair(.str("onCommit"), AgVal.makeFn { _args in
-                                return (v_commitPending).call([(s_pending)["toastKey"]])
-                            })]))))
+                        let _sub = HStack(alignment: .center, spacing: 0) {
+                            Text("Archive any row to trigger the 5s contextual undo bar")
+                            .font(.system(size: 11, weight: .regular))
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            Spacer(minLength: 0)
+                            Text(verbatim: (([(s_committedCount).strVal, " archived"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                            .font(.system(size: 11, weight: .regular))
+                            .monospacedDigit()
+                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                         }
-                        return AnyView(EmptyView())
+                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                        return AnyView(_sub)
                     })()
                 }
-                HStack(alignment: .center, spacing: 0) {
-                    Text("Archive any row to trigger the 5s contextual undo bar")
-                    .font(.system(size: 11, weight: .regular))
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    Spacer(minLength: 0)
-                    Text(verbatim: (([(s_committedCount).strVal, " archived"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                    .font(.system(size: 11, weight: .regular))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                }
-                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (UndoableActionToastBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (UndoableActionToastBarView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }
@@ -422,110 +458,131 @@ public struct UndoableActionToastBarView: View {
         _ = AgVal.null
         _ = AgVal.null
         _ = AgVal.null
-        return AnyView(AnyView(ZStack(alignment: .topLeading) {
-            VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 10) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text("Archived")
-                            .font(.system(size: 11.5, weight: .medium))
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                            .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                UndoableActionToastBarView._agRenderVal(v_agent)
-                                .font(.system(size: 11.5, weight: .medium, design: .monospaced))
-                                .lineLimit(1)
-                                .truncationMode(.tail)
-                                .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
-                            }
-                            .opacity(0.8)
+        return AnyView(({ () -> AnyView in
+            let _sub = ZStack(alignment: .topLeading) {
+                VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 10) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            Text("Archived")
+                                            .font(.system(size: 11.5, weight: .medium))
+                                            .lineLimit(1)
+                                            .truncationMode(.tail)
+                                            .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                UndoableActionToastBarView._agRenderVal(v_agent)
+                                                .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                                                .lineLimit(1)
+                                                .truncationMode(.tail)
+                                                .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                            }
+                                            .opacity(0.8)
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                        _AgBlurSwapLabelView(text: (((v_paused).isTruthy ? (AgVal.str("paused")) : (AgVal.str((v_secondsLeft).strVal + "s")))).strVal)
+                                        .font(.system(size: 10.5, weight: .regular))
+                                        .monospacedDigit()
+                                        .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                    }
+                                    .fixedSize(horizontal: true, vertical: false)
+                                    .opacity(0.65)
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 10)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 4) {
+                                    ({ () -> AnyView in
+                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onUndo).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                            HStack(alignment: .center, spacing: 4) {
+                                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Undo2"] ?? [], size: 12, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                                                Text("Undo")
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                                            }
+                                            .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+                                            .frame(height: 24)
+                                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1400)))
+                                        }
+                                        .buttonStyle(.plain)
+                                        return AnyView(_sub)
+                                    })()
+                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onCommit).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(alignment: .center, spacing: 0) {
+                                            AgLucideIcon(paths: UndoableActionToastBarView._agIcons["X"] ?? [], size: 12, color: Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
+                                        }
+                                        .frame(width: 24)
+                                        .frame(height: 24)
+                                        .opacity(0.65)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                .fixedSize(horizontal: true, vertical: false)
+                                return AnyView(_sub)
+                            })()
                         }
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            _AgBlurSwapLabelView(text: (((v_paused).isTruthy ? (AgVal.str("paused")) : (AgVal.str((v_secondsLeft).strVal + "s")))).strVal)
-                            .font(.system(size: 10.5, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
-                        }
-                        .fixedSize(horizontal: true, vertical: false)
-                        .opacity(0.65)
-                    })
-                    Spacer(minLength: 10)
-                    AnyView(HStack(alignment: .center, spacing: 4) {
-                        AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onUndo).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(alignment: .center, spacing: 4) {
-                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["Undo2"] ?? [], size: 12, color: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
-                                Text("Undo")
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
-                            }
-                            .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                            .frame(height: 24)
-                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1400)))
-                        }
-                        .buttonStyle(.plain))
-                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_onCommit).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(alignment: .center, spacing: 0) {
-                                AgLucideIcon(paths: UndoableActionToastBarView._agIcons["X"] ?? [], size: 12, color: Color(.sRGB, red: 0.9804, green: 0.9804, blue: 0.9804, opacity: 1.0000))
-                            }
-                            .frame(width: 24)
-                            .frame(height: 24)
-                            .opacity(0.65)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    .fixedSize(horizontal: true, vertical: false))
-                })
-            }
-            VStack(spacing: 0) { Spacer(minLength: 0); AnyView(VStack(alignment: .leading, spacing: 0) {
-                    Rectangle().fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000)))
-                    .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(1)")).strVal, origin: (AgVal.str("left center")).strVal))
+                        return AnyView(_sub)
+                    })()
                 }
-                .frame(height: 2)
-                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1200)))) }
-        }
-        .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
-        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-        .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
-        .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
-        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_9"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_9"] = _ns } })
-        .contentShape(Rectangle())
-        .onContinuousHover { _phase in
-            switch _phase {
-            case .active(let _pt):
+                VStack(spacing: 0) { Spacer(minLength: 0); ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            Rectangle().fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 1.0000)))
+                            .modifier(_AgCssTransformModifier(spec: (AgVal.str("scaleX(1)")).strVal, origin: (AgVal.str("left center")).strVal))
+                        }
+                        .frame(height: 2)
+                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.1200)))
+                        return AnyView(_sub)
+                    })() }
+            }
+            .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+            .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .scaleEffect(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+            .offset(x: 0, y: UndoableActionToastBarView._agKeyframeOffset(AgVal.num(0)))
+            .opacity(UndoableActionToastBarView._agKeyframeScalar(AgVal.num(1)))
+            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_9"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_9"] = _ns } })
+            .contentShape(Rectangle())
+            .onContinuousHover { _phase in
+                switch _phase {
+                case .active(let _pt):
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        _ = (AgVal.makeFn { _args in
+                            return (v_setPaused).call([AgVal.bool(true)])
+                        }).call([UndoableActionToastBarView._agMakePointerEvent(_pt, size: refSizes["__el_9"])])
+                    }
+                case .ended:
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        _ = (AgVal.makeFn { _args in
+                            return (v_setPaused).call([AgVal.bool(false)])
+                        }).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: refSizes["__el_9"])])
+                    }
+                }
+            }
+            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                 withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                     _ = (AgVal.makeFn { _args in
                         return (v_setPaused).call([AgVal.bool(true)])
-                    }).call([UndoableActionToastBarView._agMakePointerEvent(_pt, size: refSizes["__el_9"])])
+                    }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])
                 }
-            case .ended:
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+            }.onEnded { _v in
+                withAnimation(AgentUI.Motion.snappy) {
+                    _ = _pointerDownActive.remove("__el_9")
                     _ = (AgVal.makeFn { _args in
                         return (v_setPaused).call([AgVal.bool(false)])
-                    }).call([UndoableActionToastBarView._agMakePointerEvent(.zero, size: refSizes["__el_9"])])
+                    }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])
                 }
-            }
-        }
-        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                _ = (AgVal.makeFn { _args in
-                    return (v_setPaused).call([AgVal.bool(true)])
-                }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])
-            }
-        }.onEnded { _v in
-            withAnimation(AgentUI.Motion.snappy) {
-                _ = _pointerDownActive.remove("__el_9")
-                _ = (AgVal.makeFn { _args in
-                    return (v_setPaused).call([AgVal.bool(false)])
-                }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])
-            }
-        })))
+            })
+            return AnyView(_sub)
+        })())
     }
 
     private static func _agUnwrapInit(_ v: AgVal) -> AgVal {

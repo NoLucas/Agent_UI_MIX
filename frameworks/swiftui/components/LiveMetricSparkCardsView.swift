@@ -168,366 +168,426 @@ public struct LiveMetricSparkCardsView: View {
         let v_clearHover: AgVal = _env["clearHover"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: LiveMetricSparkCardsView._agIcons["Activity"] ?? [], size: 14, color: LiveMetricSparkCardsView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
-                        Text("Synchronized Telemetry")
-                        .font(.system(size: 13.5, weight: .medium))
-                        .monospacedDigit()
-                        .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                if (v_isScrubbing).isTruthy {
-                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("Scrubbing · " + (v_activeTimestamp).strVal))
-                                    .font(.system(size: 10.5, weight: .regular))
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: LiveMetricSparkCardsView._agIcons["Activity"] ?? [], size: 14, color: LiveMetricSparkCardsView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
+                                    Text("Synchronized Telemetry")
+                                    .font(.system(size: 13.5, weight: .medium))
                                     .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                } else {
-                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("Live · " + (v_activeTimestamp).strVal))
-                                    .font(.system(size: 10.5, weight: .regular))
-                                    .monospacedDigit()
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                }
-                            })()
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 2) {
-                        ForEach(Array((AgVal.arr([AgVal.str("1h"), AgVal.str("6h"), AgVal.str("24h")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                            ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_r: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((s_range).agEq(v_r))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
-                                            _ = (v_clearHover).call([])
-                                            return AgVal.null
-                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            LiveMetricSparkCardsView._agRenderVal(v_r)
-                                            .font(.system(size: 12.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                    .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                }
-                                .buttonStyle(.plain)))
-                            })()
-                        }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((v_computedMetrics).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
-                        ({ () -> AnyView in
-                            let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
-                            let _db7: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
-                            let v_metric: AgVal = _db7["metric"]
-                            let v_data: AgVal = _db7["data"]
-                            let v_pts: AgVal = _db7["pts"]
-                            let v_linePath: AgVal = _db7["linePath"]
-                            let v_areaPath: AgVal = _db7["areaPath"]
-                            let v_min: AgVal = _db7["min"]
-                            let v_max: AgVal = _db7["max"]
-                            let v_avg: AgVal = _db7["avg"]
-                            let v_cellIdx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
-                            let v_value: AgVal = (v_data)[v_activeIdx]
-                            let v_deltaPct: AgVal = AgVal.mathCall("round", [(((v_value).agSub(v_avg)).agDiv(v_avg)).agMul(AgVal.num(100))])
-                            let v_glidePt: AgVal = (LiveMetricSparkCardsView.m_samplePointAt).call([v_pts, v_smoothIdx])
-                            let v_leftPct: AgVal = (((v_glidePt)["x"]).agDiv(LiveMetricSparkCardsView.m_SVG_W)).agMul(AgVal.num(100))
-                            let v_topPct: AgVal = (((v_glidePt)["y"]).agDiv(LiveMetricSparkCardsView.m_SVG_H)).agMul(AgVal.num(100))
-                            let v_tooltipSide: AgVal = ((AgVal.bool((v_leftPct).agGt(AgVal.num(54)))).isTruthy ? (AgVal.str("left")) : (AgVal.str("right")))
-                            let v_showPopover: AgVal = (v_isScrubbing).agAnd(AgVal.bool((s_activeCardId).agEq((v_metric)["id"])))
-                            let v_deltaPositiveIsGood: AgVal = (AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("latency")))).agAnd(AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("spend"))))
-                            let v_deltaTone: AgVal = ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-[var(--chart-tile)] text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("bg-emerald-500/12 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-amber-500/14 text-amber-700 dark:text-amber-300")))))
-                            let v_gradId: AgVal = AgVal.str("spark-fill-" + ((v_metric)["id"]).strVal + "-" + (AgVal.str("uid_uid")).strVal)
-                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                AnyView(HStack(alignment: .top, spacing: 8) {
-                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        HStack(alignment: .center, spacing: 6) {
-                                            Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
-                                            .frame(width: 6)
-                                            .frame(height: 6)
-                                            .background(LiveMetricSparkCardsView._agBackgroundView((v_metric)["stroke"], cornerRadius: 999))
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                LiveMetricSparkCardsView._agRenderVal((v_metric)["label"])
-                                                .font(.system(size: 11.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                            }
-                                        }
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
-                                                    return AnyView(Text(LiveMetricSparkCardsView._agFormatCurrency(v_value, decimals: .num(2)))
-                                                    .font(.system(size: 20, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
-                                                } else {
-                                                    return AnyView(Text(verbatim: ([(v_value).strVal, ((v_metric)["suffix"]).strVal] as [String]).joined())
-                                                    .font(.system(size: 20, weight: .medium))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
-                                                    .monospacedDigit()
-                                                    .contentTransition(.numericText())
-                                                    .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
-                                                }
-                                            })()
-                                        }
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
-                                    })
-                                    Spacer(minLength: 8)
-                                    AnyView(VStack(alignment: .trailing, spacing: 0) {
-                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            ({ () -> AnyView in
-                                                if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
-                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
-                                                    .font(.system(size: 10.5, weight: .medium)))
-                                                } else {
-                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str((v_deltaPct).strVal + "%"))
-                                                    .font(.system(size: 10.5, weight: .medium)))
-                                                }
-                                            })()
-                                        }
-                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), v_deltaTone])).strVal, cornerRadius: 5)))
-                                        VStack(alignment: .leading, spacing: 0) {
+                                    .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
                                             ({ () -> AnyView in
                                                 if (v_isScrubbing).isTruthy {
-                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(v_activeTimestamp)
-                                                    .font(.system(size: 10, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("Scrubbing · " + (v_activeTimestamp).strVal))
+                                                    .font(.system(size: 10.5, weight: .regular))
+                                                    .monospacedDigit()
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                 } else {
-                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("vs avg"))
-                                                    .font(.system(size: 10, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("Live · " + (v_activeTimestamp).strVal))
+                                                    .font(.system(size: 10.5, weight: .regular))
+                                                    .monospacedDigit()
+                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted))
                                                 }
                                             })()
                                         }
-                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                    })
-                                })
-                                Spacer(minLength: 0)
-                                AnyView(ZStack(alignment: .topLeading) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        Canvas { _ctx, _sz in
-                                            let _vb = LiveMetricSparkCardsView._agParseViewBox((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
-                                            let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                                            let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                                            var _grads: [String: AgSvgFill] = [:]
-                                            _grads[(v_gradId).strVal] = AgSvgFill(colors: [LiveMetricSparkCardsView._agResolveSvgColor((v_metric)["stroke"], opacity: AgVal.str("0.16")), LiveMetricSparkCardsView._agResolveSvgColor((v_metric)["stroke"], opacity: AgVal.str("0"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
-                                            for (_si8, _se9) in (LiveMetricSparkCardsView.m_GRID_FRACTIONS).agItems.enumerated() {
-                                                let _sa10: [AgVal] = [_se9, .num(Double(_si8))]
-                                                let v_fraction: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
-                                                let v_y: AgVal = (LiveMetricSparkCardsView.m_PAD_TOP).agAdd((LiveMetricSparkCardsView.m_INNER_H).agMul(v_fraction))
-                                                let v_isZero: AgVal = AgVal.bool((v_fraction).agEq(AgVal.num(1)))
-                                                LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: LiveMetricSparkCardsView._agLinePath(LiveMetricSparkCardsView.m_PAD_X, v_y, (LiveMetricSparkCardsView.m_SVG_W).agSub(LiveMetricSparkCardsView.m_PAD_X), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((v_isZero).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                            }
-                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_gradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_metric)["stroke"], strokeOp: .num(1), strokeW: AgVal.str("1.75"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                        }
-                                        .aspectRatio(LiveMetricSparkCardsView._agSvgAspect((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
-                                        .frame(maxWidth: .infinity)
+                                        .padding(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                        return AnyView(_sub)
+                                    })()
+                                }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 2) {
+                                    ForEach(Array((AgVal.arr([AgVal.str("1h"), AgVal.str("6h"), AgVal.str("24h")])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
                                         ({ () -> AnyView in
-                                            if (v_isScrubbing).isTruthy {
-                                                return AnyView(Rectangle().fill(Color.clear)
-                                                .frame(width: 1)
-                                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.4500), lineWidth: 1))
-                                                .allowsHitTesting(false))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        ({ () -> AnyView in
-                                            if (v_showPopover).isTruthy {
-                                                return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                    VStack(alignment: .leading, spacing: 0) {
-                                                        LiveMetricSparkCardsView._agRenderVal(v_activeTimestamp)
-                                                        .font(.system(size: 10, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    AnyView(HStack(alignment: .center, spacing: 10) {
-                                                        HStack(alignment: .center, spacing: 6) {
-                                                            Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
-                                                            .frame(width: 6)
-                                                            .frame(height: 6)
-                                                            .background(LiveMetricSparkCardsView._agBackgroundView((v_metric)["stroke"], cornerRadius: 999))
-                                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_value]))
-                                                            .font(.system(size: 11, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_r: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((s_range).agEq(v_r))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            _ = ({ () -> AgVal in s_range = _agResolveNext(s_range, v_r); return .null })()
+                                                            _ = (v_clearHover).call([])
+                                                            return AgVal.null
+                                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            LiveMetricSparkCardsView._agRenderVal(v_r)
+                                                            .font(.system(size: 12.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                         }
-                                                        Spacer(minLength: 10)
-                                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                    .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg-strong)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                return AnyView(_sub)
+                            })()
+                        }
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array((v_computedMetrics).agItems.enumerated()), id: \.offset) { _fi4, _fe5 in
+                                ({ () -> AnyView in
+                                    let _fa6: [AgVal] = [_fe5, .num(Double(_fi4))]
+                                    let _db7: AgVal = (0 < _fa6.count ? _fa6[0] : AgVal.null)
+                                    let v_metric: AgVal = _db7["metric"]
+                                    let v_data: AgVal = _db7["data"]
+                                    let v_pts: AgVal = _db7["pts"]
+                                    let v_linePath: AgVal = _db7["linePath"]
+                                    let v_areaPath: AgVal = _db7["areaPath"]
+                                    let v_min: AgVal = _db7["min"]
+                                    let v_max: AgVal = _db7["max"]
+                                    let v_avg: AgVal = _db7["avg"]
+                                    let v_cellIdx: AgVal = (1 < _fa6.count ? _fa6[1] : AgVal.null)
+                                    let v_value: AgVal = (v_data)[v_activeIdx]
+                                    let v_deltaPct: AgVal = AgVal.mathCall("round", [(((v_value).agSub(v_avg)).agDiv(v_avg)).agMul(AgVal.num(100))])
+                                    let v_glidePt: AgVal = (LiveMetricSparkCardsView.m_samplePointAt).call([v_pts, v_smoothIdx])
+                                    let v_leftPct: AgVal = (((v_glidePt)["x"]).agDiv(LiveMetricSparkCardsView.m_SVG_W)).agMul(AgVal.num(100))
+                                    let v_topPct: AgVal = (((v_glidePt)["y"]).agDiv(LiveMetricSparkCardsView.m_SVG_H)).agMul(AgVal.num(100))
+                                    let v_tooltipSide: AgVal = ((AgVal.bool((v_leftPct).agGt(AgVal.num(54)))).isTruthy ? (AgVal.str("left")) : (AgVal.str("right")))
+                                    let v_showPopover: AgVal = (v_isScrubbing).agAnd(AgVal.bool((s_activeCardId).agEq((v_metric)["id"])))
+                                    let v_deltaPositiveIsGood: AgVal = (AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("latency")))).agAnd(AgVal.bool(!((v_metric)["id"]).agEq(AgVal.str("spend"))))
+                                    let v_deltaTone: AgVal = ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("bg-[var(--chart-tile)] text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("bg-emerald-500/12 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-amber-500/14 text-amber-700 dark:text-amber-300")))))
+                                    let v_gradId: AgVal = AgVal.str("spark-fill-" + ((v_metric)["id"]).strVal + "-" + (AgVal.str("uid_uid")).strVal)
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .top, spacing: 8) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
                                                             ({ () -> AnyView in
-                                                                if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
-                                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
-                                                                    .font(.system(size: 10, weight: .medium))
-                                                                    .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
-                                                                } else {
-                                                                    return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str((v_deltaPct).strVal + "%"))
-                                                                    .font(.system(size: 10, weight: .medium))
-                                                                    .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
+                                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                    Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
+                                                                    .frame(width: 6)
+                                                                    .frame(height: 6)
+                                                                    .background(LiveMetricSparkCardsView._agBackgroundView((v_metric)["stroke"], cornerRadius: 999))
+                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                        LiveMetricSparkCardsView._agRenderVal((v_metric)["label"])
+                                                                        .font(.system(size: 11.5, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    }
                                                                 }
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool(((v_metric)["kind"]).agEq(AgVal.str("cost")))).isTruthy {
+                                                                            return AnyView(Text(LiveMetricSparkCardsView._agFormatCurrency(v_value, decimals: .num(2)))
+                                                                            .font(.system(size: 20, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                                            .monospacedDigit()
+                                                                            .contentTransition(.numericText())
+                                                                            .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
+                                                                        } else {
+                                                                            return AnyView(Text(verbatim: ([(v_value).strVal, ((v_metric)["suffix"]).strVal] as [String]).joined())
+                                                                            .font(.system(size: 20, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgStrong)
+                                                                            .monospacedDigit()
+                                                                            .contentTransition(.numericText())
+                                                                            .animation(AgentUI.Motion.snappy, value: (v_value).doubleVal))
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                return AnyView(_sub)
                                                             })()
                                                         }
-                                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("text-[10px] font-medium"), ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-amber-600 dark:text-amber-300")))))])).strVal, cornerRadius: 0)))
-                                                    }
-                                                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                                                        return AnyView(_sub)
+                                                    })()
+                                                    Spacer(minLength: 8)
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .trailing, spacing: 0) {
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    ({ () -> AnyView in
+                                                                        if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
+                                                                            return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
+                                                                            .font(.system(size: 10.5, weight: .medium)))
+                                                                        } else {
+                                                                            return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str((v_deltaPct).strVal + "%"))
+                                                                            .font(.system(size: 10.5, weight: .medium)))
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), v_deltaTone])).strVal, cornerRadius: 5))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (v_isScrubbing).isTruthy {
+                                                                            return AnyView(LiveMetricSparkCardsView._agRenderVal(v_activeTimestamp)
+                                                                            .font(.system(size: 10, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                        } else {
+                                                                            return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("vs avg"))
+                                                                            .font(.system(size: 10, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                        }
+                                                                    })()
+                                                                }
+                                                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        return AnyView(_sub)
+                                                    })()
                                                 }
-                                                .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
-                                                .frame(minWidth: 132, alignment: .leading)
-                                                .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
-                                                .allowsHitTesting(false)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                    }
-                                    GeometryReader { _pGeo in
-                                        Rectangle().fill(AgentUI.ColorToken.surface)
-                                        .frame(width: 9)
-                                        .frame(height: 9)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                        .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: AgentUI.ColorToken.hairline), lineWidth: 1))
-                                        .opacity(LiveMetricSparkCardsView._agKeyframeScalar(((v_isScrubbing).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.9)))))
-                                        .allowsHitTesting(false)
-                                        .position(
-                                        x: LiveMetricSparkCardsView._agResolveCoord(AgVal.str((v_leftPct).strVal + "%"), span: _pGeo.size.width),
-                                        y: LiveMetricSparkCardsView._agResolveCoord(AgVal.str((v_topPct).strVal + "%"), span: _pGeo.size.height)
-                                        )
-                                    }
-                                }
-                                .frame(height: 62)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_11"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_11"] = _ns } })
-                                .contentShape(Rectangle())
-                                .onContinuousHover { _phase in
-                                    switch _phase {
-                                    case .active(let _pt):
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                return (v_handlePointerMove).call([(v_metric)["id"], v_e])
-                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(_pt, size: refSizes["__el_11"])])
+                                                return AnyView(_sub)
+                                            })()
+                                            Spacer(minLength: 0)
+                                            ({ () -> AnyView in
+                                                let _sub = ZStack(alignment: .topLeading) {
+                                                    VStack(alignment: .leading, spacing: 0) {
+                                                        Canvas { _ctx, _sz in
+                                                            let _vb = LiveMetricSparkCardsView._agParseViewBox((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                                            let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                                                            let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                                                            var _grads: [String: AgSvgFill] = [:]
+                                                            _grads[(v_gradId).strVal] = AgSvgFill(colors: [LiveMetricSparkCardsView._agResolveSvgColor((v_metric)["stroke"], opacity: AgVal.str("0.16")), LiveMetricSparkCardsView._agResolveSvgColor((v_metric)["stroke"], opacity: AgVal.str("0"))], isRadial: false, x1: (AgVal.str("0")).cgFloat, y1: (AgVal.str("0")).cgFloat, x2: (AgVal.str("0")).cgFloat, y2: (AgVal.str("1")).cgFloat)
+                                                            for (_si8, _se9) in (LiveMetricSparkCardsView.m_GRID_FRACTIONS).agItems.enumerated() {
+                                                                let _sa10: [AgVal] = [_se9, .num(Double(_si8))]
+                                                                let v_fraction: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
+                                                                let v_y: AgVal = (LiveMetricSparkCardsView.m_PAD_TOP).agAdd((LiveMetricSparkCardsView.m_INNER_H).agMul(v_fraction))
+                                                                let v_isZero: AgVal = AgVal.bool((v_fraction).agEq(AgVal.num(1)))
+                                                                LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: LiveMetricSparkCardsView._agLinePath(LiveMetricSparkCardsView.m_PAD_X, v_y, (LiveMetricSparkCardsView.m_SVG_W).agSub(LiveMetricSparkCardsView.m_PAD_X), v_y, _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: ((v_isZero).isTruthy ? (AgVal.str("var(--chart-axis-zero)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: AgVal.str("1"), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                                            }
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_areaPath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("url(#" + (v_gradId).strVal + ")"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: AgVal.str("var(--surface)"), strokeOp: .num(1), strokeW: AgVal.str("4"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                                            LiveMetricSparkCardsView._agDrawSvgShape(&_ctx, path: _agParseSvgPath((v_linePath).strVal, minX: _vb.minX, minY: _vb.minY, sx: _sx, sy: _sy), size: _sz, fill: AgVal.str("none"), fillOp: .num(1), stroke: (v_metric)["stroke"], strokeOp: .num(1), strokeW: AgVal.str("1.75"), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                                        }
+                                                        .aspectRatio(LiveMetricSparkCardsView._agSvgAspect((AgVal.str("0 0 " + (LiveMetricSparkCardsView.m_SVG_W).strVal + " " + (LiveMetricSparkCardsView.m_SVG_H).strVal)).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                                                        .frame(maxWidth: .infinity)
+                                                        ({ () -> AnyView in
+                                                            if (v_isScrubbing).isTruthy {
+                                                                return AnyView(Rectangle().fill(Color.clear)
+                                                                .frame(width: 1)
+                                                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(Color(.sRGB, red: 0.4431, green: 0.4431, blue: 0.4784, opacity: 0.4500), lineWidth: 1))
+                                                                .allowsHitTesting(false))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            if (v_showPopover).isTruthy {
+                                                                return AnyView(({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            LiveMetricSparkCardsView._agRenderVal(v_activeTimestamp)
+                                                                            .font(.system(size: 10, weight: .regular))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                        }
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                                                HStack(alignment: .center, spacing: 6) {
+                                                                                    Rectangle().fill(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: Color.clear))
+                                                                                    .frame(width: 6)
+                                                                                    .frame(height: 6)
+                                                                                    .background(LiveMetricSparkCardsView._agBackgroundView((v_metric)["stroke"], cornerRadius: 999))
+                                                                                    LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_value]))
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                }
+                                                                                Spacer(minLength: 10)
+                                                                                ({ () -> AnyView in
+                                                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        ({ () -> AnyView in
+                                                                                            if (AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).isTruthy {
+                                                                                                return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str("+" + (v_deltaPct).strVal + "%"))
+                                                                                                .font(.system(size: 10, weight: .medium))
+                                                                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
+                                                                                            } else {
+                                                                                                return AnyView(LiveMetricSparkCardsView._agRenderVal(AgVal.str((v_deltaPct).strVal + "%"))
+                                                                                                .font(.system(size: 10, weight: .medium))
+                                                                                                .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
+                                                                                            }
+                                                                                        })()
+                                                                                    }
+                                                                                    .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("text-[10px] font-medium"), ((AgVal.bool((v_deltaPct).agEq(AgVal.num(0)))).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (((AgVal.bool((AgVal.bool((v_deltaPct).agGt(AgVal.num(0)))).agEq(v_deltaPositiveIsGood))).isTruthy ? (AgVal.str("text-emerald-600 dark:text-emerald-400")) : (AgVal.str("text-amber-600 dark:text-amber-300")))))])).strVal, cornerRadius: 0))
+                                                                                    return AnyView(_sub)
+                                                                                })()
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
+                                                                    .frame(minWidth: 132, alignment: .leading)
+                                                                    .modifier(_AgCssTransformModifier(spec: (((AgVal.bool((v_tooltipSide).agEq(AgVal.str("left")))).isTruthy ? (AgVal.str("translateX(-100%)")) : (AgVal.str("translateX(0)")))).strVal, origin: (.str("center")).strVal))
+                                                                    .allowsHitTesting(false)
+                                                                    return AnyView(_sub)
+                                                                })())
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                    }
+                                                    GeometryReader { _pGeo in
+                                                        Rectangle().fill(AgentUI.ColorToken.surface)
+                                                        .frame(width: 9)
+                                                        .frame(height: 9)
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                        .overlay(RoundedRectangle(cornerRadius: 999, style: .continuous).strokeBorder(LiveMetricSparkCardsView._agColorFromVal((v_metric)["stroke"], fallback: AgentUI.ColorToken.hairline), lineWidth: 1))
+                                                        .opacity(LiveMetricSparkCardsView._agKeyframeScalar(((v_isScrubbing).isTruthy ? (AgVal.num(1)) : (AgVal.num(0.9)))))
+                                                        .allowsHitTesting(false)
+                                                        .position(
+                                                        x: LiveMetricSparkCardsView._agResolveCoord(AgVal.str((v_leftPct).strVal + "%"), span: _pGeo.size.width),
+                                                        y: LiveMetricSparkCardsView._agResolveCoord(AgVal.str((v_topPct).strVal + "%"), span: _pGeo.size.height)
+                                                        )
+                                                    }
+                                                }
+                                                .frame(height: 62)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_11"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_11"] = _ns } })
+                                                .contentShape(Rectangle())
+                                                .onContinuousHover { _phase in
+                                                    switch _phase {
+                                                    case .active(let _pt):
+                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                            _ = (AgVal.makeFn { _args in
+                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                return (v_handlePointerMove).call([(v_metric)["id"], v_e])
+                                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(_pt, size: refSizes["__el_11"])])
+                                                        }
+                                                    case .ended:
+                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                            _ = (AgVal.makeFn { _args in
+                                                                return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
+                                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: refSizes["__el_11"])])
+                                                        }
+                                                    }
+                                                }
+                                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        if !_pointerDownActive.contains("__el_11") { _ = _pointerDownActive.insert("__el_11"); _ = (AgVal.makeFn { _args in
+                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                return (v_handlePointerMove).call([(v_metric)["id"], v_e])
+                                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_11"])]) }
+                                                        _ = (AgVal.makeFn { _args in
+                                                            let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                            return (v_handlePointerMove).call([(v_metric)["id"], v_e])
+                                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
+                                                    }
+                                                }.onEnded { _v in
+                                                    withAnimation(AgentUI.Motion.snappy) {
+                                                        _ = _pointerDownActive.remove("__el_11")
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
+                                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
+                                                    }
+                                                })
+                                                return AnyView(_sub)
+                                            })()
+                                            Spacer(minLength: 0)
+                                            ({ () -> AnyView in
+                                                let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), alignment: .leading, spacing: 4) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        Text("Low")
+                                                        .font(.system(size: 10.5, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        Spacer(minLength: 0)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_min]))
+                                                            .font(.system(size: 10.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        }
+                                                    }
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        Text("Avg")
+                                                        .font(.system(size: 10.5, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        Spacer(minLength: 0)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_avg]))
+                                                            .font(.system(size: 10.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        }
+                                                    }
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        Text("Peak")
+                                                        .font(.system(size: 10.5, weight: .regular))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        Spacer(minLength: 0)
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_max]))
+                                                            .font(.system(size: 10.5, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        }
+                                                    }
+                                                }
+                                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                return AnyView(_sub)
+                                            })()
                                         }
-                                    case .ended:
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
-                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: refSizes["__el_11"])])
-                                        }
-                                    }
-                                }
-                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        if !_pointerDownActive.contains("__el_11") { _ = _pointerDownActive.insert("__el_11"); _ = (AgVal.makeFn { _args in
-                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                return (v_handlePointerMove).call([(v_metric)["id"], v_e])
-                                            }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_11"])]) }
-                                        _ = (AgVal.makeFn { _args in
-                                            let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                            return (v_handlePointerMove).call([(v_metric)["id"], v_e])
-                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
-                                    }
-                                }.onEnded { _v in
-                                    withAnimation(AgentUI.Motion.snappy) {
-                                        _ = _pointerDownActive.remove("__el_11")
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
-                                        }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
-                                    }
-                                }))
-                                Spacer(minLength: 0)
-                                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), alignment: .leading, spacing: 4) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        Text("Low")
-                                        .font(.system(size: 10.5, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Spacer(minLength: 0)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_min]))
-                                            .font(.system(size: 10.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                    }
-                                    HStack(alignment: .center, spacing: 0) {
-                                        Text("Avg")
-                                        .font(.system(size: 10.5, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Spacer(minLength: 0)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_avg]))
-                                            .font(.system(size: 10.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        }
-                                    }
-                                    HStack(alignment: .center, spacing: 0) {
-                                        Text("Peak")
-                                        .font(.system(size: 10.5, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        Spacer(minLength: 0)
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            LiveMetricSparkCardsView._agRenderVal((v_metric).agInvoke("formatCompact", [v_max]))
-                                            .font(.system(size: 10.5, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                    }
-                                }
-                                .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
+                                        .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
+                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                        .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                                        .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative flex flex-col justify-between bg-[var(--surface)] p-3.5 transition-colors duration-150 hover:bg-[var(--surface-subtle)]"), (AgVal.bool((v_cellIdx).agGt(AgVal.num(0)))).agAnd(AgVal.str("border-t border-[var(--hairline)]")), (AgVal.bool((v_cellIdx).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-t-0")), (AgVal.bool(((v_cellIdx).agMod(AgVal.num(2))).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-l sm:border-[var(--hairline)]"))])).strVal, cornerRadius: 0))
+                                        return AnyView(_sub)
+                                    })())
+                                })()
                             }
-                            .padding(EdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14))
-                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(AgentUI.ColorToken.surface))
-                            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-                            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("relative flex flex-col justify-between bg-[var(--surface)] p-3.5 transition-colors duration-150 hover:bg-[var(--surface-subtle)]"), (AgVal.bool((v_cellIdx).agGt(AgVal.num(0)))).agAnd(AgVal.str("border-t border-[var(--hairline)]")), (AgVal.bool((v_cellIdx).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-t-0")), (AgVal.bool(((v_cellIdx).agMod(AgVal.num(2))).agEq(AgVal.num(1)))).agAnd(AgVal.str("sm:border-l sm:border-[var(--hairline)]"))])).strVal, cornerRadius: 0))))
-                        })()
-                    }
-                }
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_12"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_12"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = AgVal.null
                         }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: refSizes["__el_12"])])
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_12"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_12"] = _ns } })
+                        .contentShape(Rectangle())
+                        .onContinuousHover { _phase in
+                            switch _phase {
+                            case .active(let _pt):
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = AgVal.null
+                                }
+                            case .ended:
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(.zero, size: refSizes["__el_12"])])
+                                }
+                            }
                         }
-                    }
+                        .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = AgVal.null
+                            }
+                        }.onEnded { _v in
+                            withAnimation(AgentUI.Motion.snappy) {
+                                _ = _pointerDownActive.remove("__el_12")
+                                _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
+                            }
+                        })
+                        return AnyView(_sub)
+                    })()
                 }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("__el_12")
-                        _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
-                    }
-                }))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (LiveMetricSparkCardsView._agCn([AgVal.str("surface-frame font-mono-num flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

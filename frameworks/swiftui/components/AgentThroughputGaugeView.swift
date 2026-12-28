@@ -170,341 +170,395 @@ public struct AgentThroughputGaugeView: View {
         let v_liveAccentColor: AgVal = _env["liveAccentColor"] ?? .null
         let v_pillDotColor: AgVal = _env["pillDotColor"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Gauge"] ?? [], size: 14, color: AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
-                    Text("Throughput Gauge")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_live = _agResolveNext(s_live, AgVal.makeFn { _args in
-                                        let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                        return (v_v).agNot
-                                    }); return .null })()
-                            }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                        HStack(alignment: .center, spacing: 6) {
-                            ({ () -> AnyView in
-                                if (s_live).isTruthy {
-                                    return AnyView(Group {
-                                        AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
-                                        Text("Live")
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Pause"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                    })
-                                } else {
-                                    return AnyView(Group {
-                                        Rectangle().fill(AgentUI.ColorToken.fgSubtle)
-                                        .frame(width: 6)
-                                        .frame(height: 6)
-                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.fgSubtle))
-                                        Text("Paused")
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                        AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
-                                    })
-                                }
-                            })()
-                        }
-                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    }
-                    .buttonStyle(.plain))
-                })
-                Spacer(minLength: 8)
-                Group {
-                    AnyView(HStack(alignment: .center, spacing: 2) {
-                        ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("steady"), "label": AgVal.str("Steady")]), AgVal.dict(["id": AgVal.str("burst"), "label": AgVal.str("Burst")])])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                            ({ () -> AnyView in
-                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                let v_opt: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((s_mode).agEq((v_opt)["id"]))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_mode = _agResolveNext(s_mode, (v_opt)["id"]); return .null })()
-                                            _ = ({ () -> AgVal in s_sampleIdx = _agResolveNext(s_sampleIdx, AgVal.num(0)); return .null })()
-                                            return AgVal.null
-                                        }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentThroughputGaugeView._agRenderVal((v_opt)["label"])
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                }
-                                .buttonStyle(.plain)))
-                            })()
-                        }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                }
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-            AnyView(VStack(alignment: .center, spacing: 0) {
-                AnyView(ZStack(alignment: .topLeading) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Canvas { _ctx, _sz in
-                            let _vb = AgentThroughputGaugeView._agParseViewBox((AgVal.str("0 0 260 146")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
-                            let _sx = _sz.width / Swift.max(1.0, _vb.w)
-                            let _sy = _sz.height / Swift.max(1.0, _vb.h)
-                            var _grads: [String: AgSvgFill] = [:]
-                            do {
-                                var _gCtx4 = _ctx
-                                for (_si5, _se6) in (v_ticks).agItems.enumerated() {
-                                    let _sa7: [AgVal] = [_se6, .num(Double(_si5))]
-                                    let v_t: AgVal = (0 < _sa7.count ? _sa7[0] : AgVal.null)
-                                    let v_idx: AgVal = (1 < _sa7.count ? _sa7[1] : AgVal.null)
-                                    AgentThroughputGaugeView._agDrawSvgShape(&_gCtx4, path: AgentThroughputGaugeView._agLinePath((v_t)["x1"], (v_t)["y1"], (v_t)["x2"], (v_t)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: (((v_t)["isMajor"]).isTruthy ? (AgVal.str("var(--chart-baseline)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: (((v_t)["isMajor"]).isTruthy ? (AgVal.num(1.2)) : (AgVal.num(0.9))), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                }
-                            }
-                            for (_si8, _se9) in (AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated() {
-                                let _sa10: [AgVal] = [_se9, .num(Double(_si8))]
-                                let v_zone: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
-                                let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
-                                let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
-                                self.svgSub_GaugeZoneArc(AgVal.buildDict([.pair(.str("zone"), v_zone), .pair(.str("smoothRatio"), v_smoothRatio), .pair(.str("isActive"), v_isActive), .pair(.str("isDimmed"), v_isDimmed), .pair(.str("isPeakLoad"), v_isPeakLoad), .pair(.str("onHover"), AgVal.makeFn { _args in withAnimation(AgentUI.Motion.snappy) { s_hoveredZone = _agResolveNext(s_hoveredZone, _args.first ?? .null) }; return .null })]), &_ctx, _vb, _sx, _sy, _grads)
-                            }
-                            AgentThroughputGaugeView._agDrawSvgShape(&_ctx, path: AgentThroughputGaugeView._agLinePath((v_ceilingNotch)["x1"], (v_ceilingNotch)["y1"], (v_ceilingNotch)["x2"], (v_ceilingNotch)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--chart-amber)"), strokeOp: ((v_isHighLoad).isTruthy ? (AgVal.num(0.85)) : (AgVal.num(0.45))), strokeW: AgVal.num(1.15), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                            do {
-                                var _gCtx11 = _ctx
-                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agLinePath((v_needleTail)["x"], (v_needleTail)["y"], (v_needleTip)["x"], (v_needleTip)["y"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: v_liveAccentColor, strokeOp: AgVal.num(0.75), strokeW: AgVal.num(1.6), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
-                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(8), AgVal.num(8), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(4.5), AgVal.num(4.5), _vb, _sx, _sy), size: _sz, fill: v_liveAccentColor, fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(1.6), AgVal.num(1.6), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
-                            }
-                            AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "0", x: (AgentThroughputGaugeView.m_CX).agSub(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                            AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "5k", x: (AgentThroughputGaugeView.m_CX).agAdd(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
-                        }
-                        .aspectRatio(AgentThroughputGaugeView._agSvgAspect((AgVal.str("0 0 260 146")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
-                        .frame(maxWidth: .infinity)
-                    }
-                    VStack(spacing: 0) { Spacer(minLength: 0); AnyView(VStack(alignment: .center, spacing: 0) {
-                            Text(verbatim: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).strVal)
-                            .font(.system(size: 28, weight: .semibold))
-                            .foregroundStyle(AgentUI.ColorToken.fg)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).doubleVal)
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Gauge"] ?? [], size: 14, color: AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: AgentUI.ColorToken.fg))
+                                Text("Throughput Gauge")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
                                 ({ () -> AnyView in
-                                    if (v_activeZoneDef).isTruthy {
-                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str(((v_activeZoneDef)["label"]).strVal + " ceiling"))
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                    } else {
-                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str("tok / sec"))
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                return ({ () -> AgVal in s_live = _agResolveNext(s_live, AgVal.makeFn { _args in
+                                                        let v_v: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                        return (v_v).agNot
+                                                    }); return .null })()
+                                            }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                        HStack(alignment: .center, spacing: 6) {
+                                            ({ () -> AnyView in
+                                                if (s_live).isTruthy {
+                                                    return AnyView(Group {
+                                                        AgentRaySpinner(size: (AgVal.num(10)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                        Text("Live")
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Pause"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                    })
+                                                } else {
+                                                    return AnyView(Group {
+                                                        Rectangle().fill(AgentUI.ColorToken.fgSubtle)
+                                                        .frame(width: 6)
+                                                        .frame(height: 6)
+                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(AgentUI.ColorToken.fgSubtle))
+                                                        Text("Paused")
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        AgLucideIcon(paths: AgentThroughputGaugeView._agIcons["Play"] ?? [], size: 10, color: AgentUI.ColorToken.fgMuted)
+                                                    })
+                                                }
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
                                     }
+                                    .buttonStyle(.plain)
+                                    return AnyView(_sub)
                                 })()
+                            }
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        Group {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 2) {
+                                    ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("steady"), "label": AgVal.str("Steady")]), AgVal.dict(["id": AgVal.str("burst"), "label": AgVal.str("Burst")])])).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                        ({ () -> AnyView in
+                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                            let v_opt: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((s_mode).agEq((v_opt)["id"]))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            _ = ({ () -> AgVal in s_mode = _agResolveNext(s_mode, (v_opt)["id"]); return .null })()
+                                                            _ = ({ () -> AgVal in s_sampleIdx = _agResolveNext(s_sampleIdx, AgVal.num(0)); return .null })()
+                                                            return AgVal.null
+                                                        }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            AgentThroughputGaugeView._agRenderVal((v_opt)["label"])
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                return AnyView(_sub)
+                            })()
+                        }
+                    }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .center, spacing: 0) {
+                        ({ () -> AnyView in
+                            let _sub = ZStack(alignment: .topLeading) {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Canvas { _ctx, _sz in
+                                        let _vb = AgentThroughputGaugeView._agParseViewBox((AgVal.str("0 0 260 146")).strVal, fallbackW: (.num(0)).cgFloat, fallbackH: (.num(0)).cgFloat)
+                                        let _sx = _sz.width / Swift.max(1.0, _vb.w)
+                                        let _sy = _sz.height / Swift.max(1.0, _vb.h)
+                                        var _grads: [String: AgSvgFill] = [:]
+                                        do {
+                                            var _gCtx4 = _ctx
+                                            for (_si5, _se6) in (v_ticks).agItems.enumerated() {
+                                                let _sa7: [AgVal] = [_se6, .num(Double(_si5))]
+                                                let v_t: AgVal = (0 < _sa7.count ? _sa7[0] : AgVal.null)
+                                                let v_idx: AgVal = (1 < _sa7.count ? _sa7[1] : AgVal.null)
+                                                AgentThroughputGaugeView._agDrawSvgShape(&_gCtx4, path: AgentThroughputGaugeView._agLinePath((v_t)["x1"], (v_t)["y1"], (v_t)["x2"], (v_t)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: (((v_t)["isMajor"]).isTruthy ? (AgVal.str("var(--chart-baseline)")) : (AgVal.str("var(--chart-grid)"))), strokeOp: .num(1), strokeW: (((v_t)["isMajor"]).isTruthy ? (AgVal.num(1.2)) : (AgVal.num(0.9))), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                            }
+                                        }
+                                        for (_si8, _se9) in (AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated() {
+                                            let _sa10: [AgVal] = [_se9, .num(Double(_si8))]
+                                            let v_zone: AgVal = (0 < _sa10.count ? _sa10[0] : AgVal.null)
+                                            let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
+                                            let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
+                                            self.svgSub_GaugeZoneArc(AgVal.buildDict([.pair(.str("zone"), v_zone), .pair(.str("smoothRatio"), v_smoothRatio), .pair(.str("isActive"), v_isActive), .pair(.str("isDimmed"), v_isDimmed), .pair(.str("isPeakLoad"), v_isPeakLoad), .pair(.str("onHover"), AgVal.makeFn { _args in withAnimation(AgentUI.Motion.snappy) { s_hoveredZone = _agResolveNext(s_hoveredZone, _args.first ?? .null) }; return .null })]), &_ctx, _vb, _sx, _sy, _grads)
+                                        }
+                                        AgentThroughputGaugeView._agDrawSvgShape(&_ctx, path: AgentThroughputGaugeView._agLinePath((v_ceilingNotch)["x1"], (v_ceilingNotch)["y1"], (v_ceilingNotch)["x2"], (v_ceilingNotch)["y2"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: AgVal.str("var(--chart-amber)"), strokeOp: ((v_isHighLoad).isTruthy ? (AgVal.num(0.85)) : (AgVal.num(0.45))), strokeW: AgVal.num(1.15), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                        do {
+                                            var _gCtx11 = _ctx
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agLinePath((v_needleTail)["x"], (v_needleTail)["y"], (v_needleTip)["x"], (v_needleTip)["y"], _vb, _sx, _sy), size: _sz, fill: .str("none"), fillOp: .num(0), stroke: v_liveAccentColor, strokeOp: AgVal.num(0.75), strokeW: AgVal.num(1.6), dash: .str(""), dashOff: .num(0), cap: AgVal.str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(8), AgVal.num(8), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(4.5), AgVal.num(4.5), _vb, _sx, _sy), size: _sz, fill: v_liveAccentColor, fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                            AgentThroughputGaugeView._agDrawSvgShape(&_gCtx11, path: AgentThroughputGaugeView._agEllipsePath((v_tipPos)["x"], (v_tipPos)["y"], AgVal.num(1.6), AgVal.num(1.6), _vb, _sx, _sy), size: _sz, fill: AgVal.str("var(--surface)"), fillOp: .num(1), stroke: .str("none"), strokeOp: .num(1), strokeW: .num(1.5), dash: .str(""), dashOff: .num(0), cap: .str("round"), opacity: .num(1), grads: _grads)
+                                        }
+                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "0", x: (AgentThroughputGaugeView.m_CX).agSub(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                        AgentThroughputGaugeView._agDrawSvgText(&_ctx, text: "5k", x: (AgentThroughputGaugeView.m_CX).agAdd(AgentThroughputGaugeView.m_R), y: (AgentThroughputGaugeView.m_CY).agAdd(AgVal.num(16)), fontSize: .num(10.5), anchor: AgVal.str("middle"), fill: .str("var(--fg-subtle)"), opacity: .num(1), vb: _vb, sx: _sx, sy: _sy)
+                                    }
+                                    .aspectRatio(AgentThroughputGaugeView._agSvgAspect((AgVal.str("0 0 260 146")).strVal, w: (.num(0)).cgFloat, h: (.num(0)).cgFloat), contentMode: .fit)
+                                    .frame(maxWidth: .infinity)
+                                }
+                                VStack(spacing: 0) { Spacer(minLength: 0); ({ () -> AnyView in
+                                        let _sub = VStack(alignment: .center, spacing: 0) {
+                                            Text(verbatim: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).strVal)
+                                            .font(.system(size: 28, weight: .semibold))
+                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: (((v_activeZoneDef).isTruthy ? ((v_activeZoneDef)["capTokPerSec"]) : ((v_sample)["tokPerSec"]))).doubleVal)
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    ({ () -> AnyView in
+                                                        if (v_activeZoneDef).isTruthy {
+                                                            return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str(((v_activeZoneDef)["label"]).strVal + " ceiling"))
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                        } else {
+                                                            return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str("tok / sec"))
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                        }
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                return AnyView(_sub)
+                                            })()
+                                            ({ () -> AnyView in
+                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                    Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_pillDotColor, fallback: Color.clear))
+                                                    .frame(width: 6)
+                                                    .frame(height: 6)
+                                                    .background(AgentThroughputGaugeView._agBackgroundView(v_pillDotColor, cornerRadius: 999))
+                                                    ({ () -> AnyView in
+                                                        if (v_activeZoneDef).isTruthy {
+                                                            return AnyView(AgentThroughputGaugeView._agRenderVal((v_activeZoneDef)["bandRangePct"])
+                                                            .font(.system(size: 10, weight: .medium))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted))
+                                                        } else {
+                                                            return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str((v_utilizationPct).strVal + "% capacity"))
+                                                            .font(.system(size: 10, weight: .medium))
+                                                            .monospacedDigit()
+                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted))
+                                                        }
+                                                    })()
+                                                }
+                                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .allowsHitTesting(false)
+                                        return AnyView(_sub)
+                                    })()
+                                    .padding(.bottom, 16) }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            return AnyView(_sub)
+                        })()
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                ForEach(Array((AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
+                                    ({ () -> AnyView in
+                                        let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
+                                        let v_zone: AgVal = (0 < _fa14.count ? _fa14[0] : AgVal.null)
+                                        let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
+                                        let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
+                                        let v_swatch: AgVal = ((((AgVal.bool(((v_zone)["id"]).agEq(AgVal.str("burst")))).agAnd(v_isPeakLoad)).agAnd((v_zone)["peakColor"])).isTruthy ? ((v_zone)["peakColor"]) : ((v_zone)["color"]))
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = Button(action: {  }) {
+                                                HStack(alignment: .center, spacing: 6) {
+                                                    Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_swatch, fallback: Color.clear))
+                                                    .frame(width: 6)
+                                                    .frame(height: 6)
+                                                    .background(AgentThroughputGaugeView._agBackgroundView(v_swatch, cornerRadius: 999))
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AgentThroughputGaugeView._agRenderVal((v_zone)["label"])
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        AgentThroughputGaugeView._agRenderVal((v_zone)["rangeLabel"])
+                                                        .font(.system(size: 9.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .opacity(0.75)
+                                                }
+                                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
+                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
+                                                .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
+                                                .opacity(AgentThroughputGaugeView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.35)) : (AgVal.num(1)))))
+                                                .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.35)) : (AgVal.num(1))))
+                                            }
+                                            .buttonStyle(.plain)
+                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_15"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_15"] = _ns } })
+                                            .contentShape(Rectangle())
+                                            .onContinuousHover { _phase in
+                                                switch _phase {
+                                                case .active(let _pt):
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, (v_zone)["id"]); return .null })()
+                                                        }).call([AgentThroughputGaugeView._agMakePointerEvent(_pt, size: refSizes["__el_15"])])
+                                                    }
+                                                case .ended:
+                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                        _ = AgVal.null
+                                                    }
+                                                }
+                                            }
+                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                    _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, (v_zone)["id"]); return .null })()
+                                                    }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_15"])])
+                                                }
+                                            }.onEnded { _v in
+                                                withAnimation(AgentUI.Motion.snappy) {
+                                                    _ = _pointerDownActive.remove("__el_15")
+                                                }
+                                            })
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
+                                }
                             }
                             .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_pillDotColor, fallback: Color.clear))
-                                .frame(width: 6)
-                                .frame(height: 6)
-                                .background(AgentThroughputGaugeView._agBackgroundView(v_pillDotColor, cornerRadius: 999))
-                                ({ () -> AnyView in
-                                    if (v_activeZoneDef).isTruthy {
-                                        return AnyView(AgentThroughputGaugeView._agRenderVal((v_activeZoneDef)["bandRangePct"])
-                                        .font(.system(size: 10, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                    } else {
-                                        return AnyView(AgentThroughputGaugeView._agRenderVal(AgVal.str((v_utilizationPct).strVal + "% capacity"))
-                                        .font(.system(size: 10, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgMuted))
-                                    }
-                                })()
-                            }
-                            .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0)))
-                        }
-                        .allowsHitTesting(false))
-                        .padding(.bottom, 16) }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading))
-                AnyView(HStack(alignment: .center, spacing: 6) {
-                    ForEach(Array((AgentThroughputGaugeView.m_GAUGE_ZONES).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
-                        ({ () -> AnyView in
-                            let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
-                            let v_zone: AgVal = (0 < _fa14.count ? _fa14[0] : AgVal.null)
-                            let v_isActive: AgVal = AgVal.bool((s_hoveredZone).agEq((v_zone)["id"]))
-                            let v_isDimmed: AgVal = (AgVal.bool(!(s_hoveredZone).agEq(AgVal.null))).agAnd((v_isActive).agNot)
-                            let v_swatch: AgVal = ((((AgVal.bool(((v_zone)["id"]).agEq(AgVal.str("burst")))).agAnd(v_isPeakLoad)).agAnd((v_zone)["peakColor"])).isTruthy ? ((v_zone)["peakColor"]) : ((v_zone)["color"]))
-                            return AnyView(AnyView(Button(action: {  }) {
-                                HStack(alignment: .center, spacing: 6) {
-                                    Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(v_swatch, fallback: Color.clear))
-                                    .frame(width: 6)
-                                    .frame(height: 6)
-                                    .background(AgentThroughputGaugeView._agBackgroundView(v_swatch, cornerRadius: 999))
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentThroughputGaugeView._agRenderVal((v_zone)["label"])
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        AgentThroughputGaugeView._agRenderVal((v_zone)["rangeLabel"])
-                                        .font(.system(size: 9.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                    }
-                                    .opacity(0.75)
-                                }
-                                .padding(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceHover))
-                                .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-0.5 text-[10.5px] font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), ((v_isActive).isTruthy ? (AgVal.str("bg-[var(--surface-hover)] text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 5))
-                                .opacity(AgentThroughputGaugeView._agKeyframeScalar(((v_isDimmed).isTruthy ? (AgVal.num(0.35)) : (AgVal.num(1)))))
-                                .animation(AgentUI.Motion.snappy, value: ((v_isDimmed).isTruthy ? (AgVal.num(0.35)) : (AgVal.num(1))))
-                            }
-                            .buttonStyle(.plain)
-                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_15"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_15"] = _ns } })
-                            .contentShape(Rectangle())
-                            .onContinuousHover { _phase in
-                                switch _phase {
-                                case .active(let _pt):
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, (v_zone)["id"]); return .null })()
-                                        }).call([AgentThroughputGaugeView._agMakePointerEvent(_pt, size: refSizes["__el_15"])])
-                                    }
-                                case .ended:
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = AgVal.null
-                                    }
-                                }
-                            }
-                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                    _ = (AgVal.makeFn { _args in
-                                        return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, (v_zone)["id"]); return .null })()
-                                    }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_15"])])
-                                }
-                            }.onEnded { _v in
-                                withAnimation(AgentUI.Motion.snappy) {
-                                    _ = _pointerDownActive.remove("__el_15")
-                                }
-                            })))
+                            return AnyView(_sub)
                         })()
                     }
-                }
-                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0)))
+                    .padding(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
+                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_16"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_16"] = _ns } })
+                    .contentShape(Rectangle())
+                    .onContinuousHover { _phase in
+                        switch _phase {
+                        case .active(let _pt):
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = AgVal.null
+                            }
+                        case .ended:
+                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                _ = (AgVal.makeFn { _args in
+                                    return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
+                                }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: refSizes["__el_16"])])
+                            }
+                        }
+                    }
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                            _ = AgVal.null
+                        }
+                    }.onEnded { _v in
+                        withAnimation(AgentUI.Motion.snappy) {
+                            _ = _pointerDownActive.remove("__el_16")
+                            _ = (AgVal.makeFn { _args in
+                                return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
+                            }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
+                        }
+                    })
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                HStack(alignment: .center, spacing: 6) {
+                                    Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
+                                    .frame(width: 6)
+                                    .frame(height: 6)
+                                    .background(AgentThroughputGaugeView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 999))
+                                    Text("Streams")
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text(verbatim: ([((v_sample)["streams"]).strVal, (AgVal.str(" active")).strVal] as [String]).joined())
+                                    .font(.system(size: 13.5, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .animation(AgentUI.Motion.snappy, value: ((v_sample)["streams"]).doubleVal)
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                            }
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
+                            return AnyView(_sub)
+                        })()
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                HStack(alignment: .center, spacing: 6) {
+                                    Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-violet)"), fallback: Color.clear))
+                                    .frame(width: 6)
+                                    .frame(height: 6)
+                                    .background(AgentThroughputGaugeView._agBackgroundView(AgVal.str("var(--chart-violet)"), cornerRadius: 999))
+                                    Text("Median TTFT")
+                                    .font(.system(size: 10.5, weight: .regular))
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                }
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text(verbatim: ([((v_sample)["ttftMs"]).strVal, (AgVal.str(" ms")).strVal] as [String]).joined())
+                                    .font(.system(size: 13.5, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .animation(AgentUI.Motion.snappy, value: ((v_sample)["ttftMs"]).doubleVal)
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                            }
+                            .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12))
+                            return AnyView(_sub)
+                        })()
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                        Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(((v_isHighLoad).isTruthy ? (AgVal.str("var(--chart-amber)")) : (AgVal.str("var(--chart-green)"))), fallback: Color.clear))
+                                        .frame(width: 6)
+                                        .frame(height: 6)
+                                        .background(AgentThroughputGaugeView._agBackgroundView(((v_isHighLoad).isTruthy ? (AgVal.str("var(--chart-amber)")) : (AgVal.str("var(--chart-green)"))), cornerRadius: 999))
+                                        Text("Queue")
+                                        .font(.system(size: 10.5, weight: .regular))
+                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    }
+                                    return AnyView(_sub)
+                                })()
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text(verbatim: ([((v_sample)["queueDepth"]).strVal, (AgVal.str(" req")).strVal] as [String]).joined())
+                                    .font(.system(size: 13.5, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .animation(AgentUI.Motion.snappy, value: ((v_sample)["queueDepth"]).doubleVal)
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                            }
+                            .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0))
+                            return AnyView(_sub)
+                        })()
+                    }
+                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
+                })()
             }
-            .padding(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_16"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_16"] = _ns } })
-            .contentShape(Rectangle())
-            .onContinuousHover { _phase in
-                switch _phase {
-                case .active(let _pt):
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
-                    }
-                case .ended:
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
-                        }).call([AgentThroughputGaugeView._agMakePointerEvent(.zero, size: refSizes["__el_16"])])
-                    }
-                }
-            }
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    _ = AgVal.null
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("__el_16")
-                    _ = (AgVal.makeFn { _args in
-                        return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
-                    }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
-                }
-            }))
-            AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 3), alignment: .leading, spacing: 0) {
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 6) {
-                        Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-blue)"), fallback: Color.clear))
-                        .frame(width: 6)
-                        .frame(height: 6)
-                        .background(AgentThroughputGaugeView._agBackgroundView(AgVal.str("var(--chart-blue)"), cornerRadius: 999))
-                        Text("Streams")
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: ([((v_sample)["streams"]).strVal, (AgVal.str(" active")).strVal] as [String]).joined())
-                        .font(.system(size: 13.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((v_sample)["streams"]).doubleVal)
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 6) {
-                        Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(AgVal.str("var(--chart-violet)"), fallback: Color.clear))
-                        .frame(width: 6)
-                        .frame(height: 6)
-                        .background(AgentThroughputGaugeView._agBackgroundView(AgVal.str("var(--chart-violet)"), cornerRadius: 999))
-                        Text("Median TTFT")
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: ([((v_sample)["ttftMs"]).strVal, (AgVal.str(" ms")).strVal] as [String]).joined())
-                        .font(.system(size: 13.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((v_sample)["ttftMs"]).doubleVal)
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                }
-                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .center, spacing: 6) {
-                        Rectangle().fill(AgentThroughputGaugeView._agColorFromVal(((v_isHighLoad).isTruthy ? (AgVal.str("var(--chart-amber)")) : (AgVal.str("var(--chart-green)"))), fallback: Color.clear))
-                        .frame(width: 6)
-                        .frame(height: 6)
-                        .background(AgentThroughputGaugeView._agBackgroundView(((v_isHighLoad).isTruthy ? (AgVal.str("var(--chart-amber)")) : (AgVal.str("var(--chart-green)"))), cornerRadius: 999))
-                        Text("Queue")
-                        .font(.system(size: 10.5, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: ([((v_sample)["queueDepth"]).strVal, (AgVal.str(" req")).strVal] as [String]).joined())
-                        .font(.system(size: 13.5, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .animation(AgentUI.Motion.snappy, value: ((v_sample)["queueDepth"]).doubleVal)
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                }
-                .padding(EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 0)))
-            }
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
-            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
-            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-        .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } }))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (AgentThroughputGaugeView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["rootRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["rootRef"] = _ns } })
+            return AnyView(_sub)
+        })()
         )
     }
 

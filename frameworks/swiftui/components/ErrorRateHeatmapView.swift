@@ -150,355 +150,415 @@ public struct ErrorRateHeatmapView: View {
         let v_activeKey: AgVal = _env["activeKey"] ?? .null
         let v_activeCell: AgVal = _env["activeCell"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: ErrorRateHeatmapView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
-                    Text("Reliability Heatmap")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(verbatim: (([(v_overallSuccess).strVal, "% ok "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                    .font(.system(size: 10.5, weight: .medium))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                    .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                })
-                Spacer(minLength: 8)
-                Group {
-                    AnyView(HStack(alignment: .center, spacing: 2) {
-                        ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("current"), "label": AgVal.str("Last 7d")]), AgVal.dict(["id": AgVal.str("previous"), "label": AgVal.str("Prior 7d")])])).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
-                            ({ () -> AnyView in
-                                let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
-                                let v_opt: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((s_windowKey).agEq((v_opt)["id"]))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            _ = ({ () -> AgVal in s_windowKey = _agResolveNext(s_windowKey, (v_opt)["id"]); return .null })()
-                                            _ = ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.null); return .null })()
-                                            return AgVal.null
-                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            ErrorRateHeatmapView._agRenderVal((v_opt)["label"])
-                                            .font(.system(size: 11, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
-                                }
-                                .buttonStyle(.plain)))
-                            })()
-                        }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle)))
-                }
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 0) {
-                    Rectangle().fill(Color.clear)
-                    .frame(width: 32)
-                    .fixedSize(horizontal: true, vertical: false)
-                    AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
-                        ForEach(Array((ErrorRateHeatmapView.m_SLOTS).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
-                            ({ () -> AnyView in
-                                let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
-                                let v__: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
-                                let v_slotIdx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
-                                return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    ({ () -> AnyView in
-                                        if (AgVal.bool(((v_slotIdx).agMod(AgVal.num(2))).agEq(AgVal.num(0)))).isTruthy {
-                                            return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(((AgVal.str(((v_slotIdx).agMul(AgVal.num(2))).strVal)).agInvoke("padStart", [AgVal.num(2), AgVal.str("0")])).strVal + "h"))
-                                            .font(.system(size: 9.5, weight: .medium))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fg))
-                                        } else {
-                                            return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(""))
-                                            .font(.system(size: 9.5, weight: .medium))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fg))
-                                        }
-                                    })()
-                                }
-                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("text-center transition-colors duration-150"), (AgVal.bool(((v_activeCell)["slotIndex"]).agEq(v_slotIdx))).agAnd(AgVal.str("font-medium text-[var(--fg)]"))])).strVal, cornerRadius: 0))))
-                            })()
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array((v_rows).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
+                ({ () -> AnyView in
+                    let _sub = HStack(alignment: .center, spacing: 8) {
                         ({ () -> AnyView in
-                            let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
-                            let v_row: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
-                            let v_dayIdx: AgVal = (1 < _fa11.count ? _fa11[1] : AgVal.null)
-                            let v_isRowActive: AgVal = AgVal.bool(((v_activeCell)["dayIndex"]).agEq(v_dayIdx))
-                            return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    ErrorRateHeatmapView._agRenderVal((ErrorRateHeatmapView.m_DAYS)[v_dayIdx])
-                                    .font(.system(size: 10.5, weight: .medium))
-                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: ErrorRateHeatmapView._agIcons["ShieldCheck"] ?? [], size: 14, color: Color(.sRGB, red: 0.0627, green: 0.7255, blue: 0.5059, opacity: 1.0000))
+                                Text("Reliability Heatmap")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                Text(verbatim: (([(v_overallSuccess).strVal, "% ok "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                .font(.system(size: 10.5, weight: .medium))
+                                .monospacedDigit()
+                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                .padding(EdgeInsets(top: 1.5, leading: 6, bottom: 1.5, trailing: 6))
+                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                            }
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        Group {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 2) {
+                                    ForEach(Array((AgVal.arr([AgVal.dict(["id": AgVal.str("current"), "label": AgVal.str("Last 7d")]), AgVal.dict(["id": AgVal.str("previous"), "label": AgVal.str("Prior 7d")])])).agItems.enumerated()), id: \.offset) { _fi3, _fe4 in
+                                        ({ () -> AnyView in
+                                            let _fa5: [AgVal] = [_fe4, .num(Double(_fi3))]
+                                            let v_opt: AgVal = (0 < _fa5.count ? _fa5[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((s_windowKey).agEq((v_opt)["id"]))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            _ = ({ () -> AgVal in s_windowKey = _agResolveNext(s_windowKey, (v_opt)["id"]); return .null })()
+                                                            _ = ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.null); return .null })()
+                                                            return AgVal.null
+                                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                            ErrorRateHeatmapView._agRenderVal((v_opt)["label"])
+                                                            .font(.system(size: 11, weight: .medium))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                        }
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("relative cursor-pointer rounded-[6px] px-2.5 py-0.5 text-[11px] font-medium transition-colors duration-150"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
                                 }
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                return AnyView(_sub)
+                            })()
+                        }
+                    }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                Rectangle().fill(Color.clear)
                                 .frame(width: 32)
                                 .fixedSize(horizontal: true, vertical: false)
-                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("w-8 shrink-0 text-[10.5px] transition-colors duration-150"), ((v_isRowActive).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
-                                AnyView(LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
-                                    ForEach(Array((v_row).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
-                                        ({ () -> AnyView in
-                                            let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
-                                            let v_cell: AgVal = (0 < _fa14.count ? _fa14[0] : AgVal.null)
-                                            let v_key: AgVal = AgVal.str(((v_cell)["dayIndex"]).strVal + "-" + ((v_cell)["slotIndex"]).strVal)
-                                            let v_isSelected: AgVal = AgVal.bool((v_activeKey).agEq(v_key))
-                                            let v_isPinned: AgVal = AgVal.bool((s_pinnedKey).agEq(v_key))
-                                            let v_dimmedByLegend: AgVal = (AgVal.bool(!(s_hoveredLegendTier).agEq(AgVal.null))).agAnd(AgVal.bool(!(s_hoveredLegendTier).agEq((v_cell)["tier"])))
-                                            return AnyView(Rectangle().fill(Color.clear)
-                                            .frame(height: 19)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                            .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("h-[19px] w-full cursor-pointer rounded-[3px] outline-none transition-colors duration-200"), (ErrorRateHeatmapView.m_TIER_CELL_CLASS)[(v_cell)["tier"]], (v_isSelected).agAnd(AgVal.str("relative z-10 ring-1 ring-[var(--fg)]/45 ring-offset-1 ring-offset-[var(--surface)]")), (v_isPinned).agAnd(AgVal.str("ring-[1.5px] ring-sky-500/70 ring-offset-1 ring-offset-[var(--surface)]"))])).strVal, cornerRadius: 3))
-                                            .scaleEffect(ErrorRateHeatmapView._agKeyframeScalar(((v_isSelected).isTruthy ? (AgVal.num(1.08)) : (AgVal.num(1)))))
-                                            .opacity(ErrorRateHeatmapView._agKeyframeScalar(((v_dimmedByLegend).isTruthy ? (AgVal.num(0.2)) : (AgVal.num(1)))))
-                                            .animation(AgentUI.Motion.snappy, value: ((v_dimmedByLegend).isTruthy ? (AgVal.num(0.2)) : (AgVal.num(1))))
-                                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_15"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_15"] = _ns } })
-                                            .contentShape(Rectangle())
-                                            .onContinuousHover { _phase in
-                                                switch _phase {
-                                                case .active(let _pt):
-                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                        _ = (AgVal.makeFn { _args in
-                                                            return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, v_key); return .null })()
-                                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(_pt, size: refSizes["__el_15"])])
+                                ({ () -> AnyView in
+                                    let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
+                                        ForEach(Array((ErrorRateHeatmapView.m_SLOTS).agItems.enumerated()), id: \.offset) { _fi6, _fe7 in
+                                            ({ () -> AnyView in
+                                                let _fa8: [AgVal] = [_fe7, .num(Double(_fi6))]
+                                                let v__: AgVal = (0 < _fa8.count ? _fa8[0] : AgVal.null)
+                                                let v_slotIdx: AgVal = (1 < _fa8.count ? _fa8[1] : AgVal.null)
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        ({ () -> AnyView in
+                                                            if (AgVal.bool(((v_slotIdx).agMod(AgVal.num(2))).agEq(AgVal.num(0)))).isTruthy {
+                                                                return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(((AgVal.str(((v_slotIdx).agMul(AgVal.num(2))).strVal)).agInvoke("padStart", [AgVal.num(2), AgVal.str("0")])).strVal + "h"))
+                                                                .font(.system(size: 9.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fg))
+                                                            } else {
+                                                                return AnyView(ErrorRateHeatmapView._agRenderVal(AgVal.str(""))
+                                                                .font(.system(size: 9.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fg))
+                                                            }
+                                                        })()
                                                     }
-                                                case .ended:
-                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                        _ = AgVal.null
-                                                    }
-                                                }
-                                            }
-                                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                                    _ = (AgVal.makeFn { _args in
-                                                        return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, v_key); return .null })()
-                                                    }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_15"])])
-                                                }
-                                            }.onEnded { _v in
-                                                withAnimation(AgentUI.Motion.snappy) {
-                                                    _ = _pointerDownActive.remove("__el_15")
-                                                }
-                                            }))
-                                        })()
+                                                    .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("text-center transition-colors duration-150"), (AgVal.bool(((v_activeCell)["slotIndex"]).agEq(v_slotIdx))).agAnd(AgVal.str("font-medium text-[var(--fg)]"))])).strVal, cornerRadius: 0))
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
+                                        }
                                     }
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading))
-                            }))
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    return AnyView(_sub)
+                                })()
+                            }
+                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 6, trailing: 0))
+                            return AnyView(_sub)
                         })()
-                    }
-                }
-                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_16"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_16"] = _ns } })
-                .contentShape(Rectangle())
-                .onContinuousHover { _phase in
-                    switch _phase {
-                    case .active(let _pt):
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = AgVal.null
-                        }
-                    case .ended:
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
-                            }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: refSizes["__el_16"])])
-                        }
-                    }
-                }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        _ = AgVal.null
-                    }
-                }.onEnded { _v in
-                    withAnimation(AgentUI.Motion.snappy) {
-                        _ = _pointerDownActive.remove("__el_16")
-                        _ = (AgVal.makeFn { _args in
-                            return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
-                        }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
-                    }
-                }))
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    Text("2h UTC")
-                    .font(.system(size: 10, weight: .regular))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        ForEach(Array((ErrorRateHeatmapView.m_LEGEND_ITEMS).agItems.enumerated()), id: \.offset) { _fi17, _fe18 in
-                            ({ () -> AnyView in
-                                let _fa19: [AgVal] = [_fe18, .num(Double(_fi17))]
-                                let v_item: AgVal = (0 < _fa19.count ? _fa19[0] : AgVal.null)
-                                return AnyView(AnyView(Button(action: {  }) {
-                                    HStack(alignment: .center, spacing: 4) {
-                                        Rectangle().fill(Color.clear)
-                                        .frame(width: 10)
-                                        .frame(height: 10)
-                                        .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("h-2.5 w-2.5 rounded-[3px]"), (ErrorRateHeatmapView.m_TIER_CELL_CLASS)[(v_item)["tier"]]])).strVal, cornerRadius: 3))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            ErrorRateHeatmapView._agRenderVal((v_item)["label"])
-                                            .font(.system(size: 10, weight: .regular))
-                                            .monospacedDigit()
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                        ({ () -> AnyView in
+                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                ForEach(Array((v_rows).agItems.enumerated()), id: \.offset) { _fi9, _fe10 in
+                                    ({ () -> AnyView in
+                                        let _fa11: [AgVal] = [_fe10, .num(Double(_fi9))]
+                                        let v_row: AgVal = (0 < _fa11.count ? _fa11[0] : AgVal.null)
+                                        let v_dayIdx: AgVal = (1 < _fa11.count ? _fa11[1] : AgVal.null)
+                                        let v_isRowActive: AgVal = AgVal.bool(((v_activeCell)["dayIndex"]).agEq(v_dayIdx))
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                        ErrorRateHeatmapView._agRenderVal((ErrorRateHeatmapView.m_DAYS)[v_dayIdx])
+                                                        .font(.system(size: 10.5, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                    }
+                                                    .frame(width: 32)
+                                                    .fixedSize(horizontal: true, vertical: false)
+                                                    .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("w-8 shrink-0 text-[10.5px] transition-colors duration-150"), ((v_isRowActive).isTruthy ? (AgVal.str("font-medium text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 0))
+                                                    return AnyView(_sub)
+                                                })()
+                                                ({ () -> AnyView in
+                                                    let _sub = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 12), alignment: .leading, spacing: 4) {
+                                                        ForEach(Array((v_row).agItems.enumerated()), id: \.offset) { _fi12, _fe13 in
+                                                            ({ () -> AnyView in
+                                                                let _fa14: [AgVal] = [_fe13, .num(Double(_fi12))]
+                                                                let v_cell: AgVal = (0 < _fa14.count ? _fa14[0] : AgVal.null)
+                                                                let v_key: AgVal = AgVal.str(((v_cell)["dayIndex"]).strVal + "-" + ((v_cell)["slotIndex"]).strVal)
+                                                                let v_isSelected: AgVal = AgVal.bool((v_activeKey).agEq(v_key))
+                                                                let v_isPinned: AgVal = AgVal.bool((s_pinnedKey).agEq(v_key))
+                                                                let v_dimmedByLegend: AgVal = (AgVal.bool(!(s_hoveredLegendTier).agEq(AgVal.null))).agAnd(AgVal.bool(!(s_hoveredLegendTier).agEq((v_cell)["tier"])))
+                                                                return AnyView(Rectangle().fill(Color.clear)
+                                                                .frame(height: 19)
+                                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("h-[19px] w-full cursor-pointer rounded-[3px] outline-none transition-colors duration-200"), (ErrorRateHeatmapView.m_TIER_CELL_CLASS)[(v_cell)["tier"]], (v_isSelected).agAnd(AgVal.str("relative z-10 ring-1 ring-[var(--fg)]/45 ring-offset-1 ring-offset-[var(--surface)]")), (v_isPinned).agAnd(AgVal.str("ring-[1.5px] ring-sky-500/70 ring-offset-1 ring-offset-[var(--surface)]"))])).strVal, cornerRadius: 3))
+                                                                .scaleEffect(ErrorRateHeatmapView._agKeyframeScalar(((v_isSelected).isTruthy ? (AgVal.num(1.08)) : (AgVal.num(1)))))
+                                                                .opacity(ErrorRateHeatmapView._agKeyframeScalar(((v_dimmedByLegend).isTruthy ? (AgVal.num(0.2)) : (AgVal.num(1)))))
+                                                                .animation(AgentUI.Motion.snappy, value: ((v_dimmedByLegend).isTruthy ? (AgVal.num(0.2)) : (AgVal.num(1))))
+                                                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_15"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_15"] = _ns } })
+                                                                .contentShape(Rectangle())
+                                                                .onContinuousHover { _phase in
+                                                                    switch _phase {
+                                                                    case .active(let _pt):
+                                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                            _ = (AgVal.makeFn { _args in
+                                                                                return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, v_key); return .null })()
+                                                                            }).call([ErrorRateHeatmapView._agMakePointerEvent(_pt, size: refSizes["__el_15"])])
+                                                                        }
+                                                                    case .ended:
+                                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                            _ = AgVal.null
+                                                                        }
+                                                                    }
+                                                                }
+                                                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                        _ = (AgVal.makeFn { _args in
+                                                                            return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, v_key); return .null })()
+                                                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_15"])])
+                                                                    }
+                                                                }.onEnded { _v in
+                                                                    withAnimation(AgentUI.Motion.snappy) {
+                                                                        _ = _pointerDownActive.remove("__el_15")
+                                                                    }
+                                                                }))
+                                                            })()
+                                                        }
+                                                    }
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            return AnyView(_sub)
+                                        })())
+                                    })()
+                                }
+                            }
+                            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_16"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_16"] = _ns } })
+                            .contentShape(Rectangle())
+                            .onContinuousHover { _phase in
+                                switch _phase {
+                                case .active(let _pt):
+                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                        _ = AgVal.null
+                                    }
+                                case .ended:
+                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                        _ = (AgVal.makeFn { _args in
+                                            return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
+                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: refSizes["__el_16"])])
+                                    }
+                                }
+                            }
+                            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                    _ = AgVal.null
+                                }
+                            }.onEnded { _v in
+                                withAnimation(AgentUI.Motion.snappy) {
+                                    _ = _pointerDownActive.remove("__el_16")
+                                    _ = (AgVal.makeFn { _args in
+                                        return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
+                                    }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
+                                }
+                            })
+                            return AnyView(_sub)
+                        })()
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                Text("2h UTC")
+                                .font(.system(size: 10, weight: .regular))
+                                .monospacedDigit()
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                Spacer(minLength: 8)
+                                ({ () -> AnyView in
+                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                        ForEach(Array((ErrorRateHeatmapView.m_LEGEND_ITEMS).agItems.enumerated()), id: \.offset) { _fi17, _fe18 in
+                                            ({ () -> AnyView in
+                                                let _fa19: [AgVal] = [_fe18, .num(Double(_fi17))]
+                                                let v_item: AgVal = (0 < _fa19.count ? _fa19[0] : AgVal.null)
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = Button(action: {  }) {
+                                                        HStack(alignment: .center, spacing: 4) {
+                                                            Rectangle().fill(Color.clear)
+                                                            .frame(width: 10)
+                                                            .frame(height: 10)
+                                                            .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("h-2.5 w-2.5 rounded-[3px]"), (ErrorRateHeatmapView.m_TIER_CELL_CLASS)[(v_item)["tier"]]])).strVal, cornerRadius: 3))
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                ErrorRateHeatmapView._agRenderVal((v_item)["label"])
+                                                                .font(.system(size: 10, weight: .regular))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                            }
+                                                        }
+                                                        .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
+                                                        .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-1 py-0.5 transition-opacity duration-150"), ((s_hoveredLegendTier).agAnd(AgVal.bool(!(s_hoveredLegendTier).agEq((v_item)["tier"])))).agAnd(AgVal.str("opacity-40"))])).strVal, cornerRadius: 5))
+                                                        .opacity(0.4)
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_20"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_20"] = _ns } })
+                                                    .contentShape(Rectangle())
+                                                    .onContinuousHover { _phase in
+                                                        switch _phase {
+                                                        case .active(let _pt):
+                                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                _ = (AgVal.makeFn { _args in
+                                                                    return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, (v_item)["tier"]); return .null })()
+                                                                }).call([ErrorRateHeatmapView._agMakePointerEvent(_pt, size: refSizes["__el_20"])])
+                                                            }
+                                                        case .ended:
+                                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                                _ = AgVal.null
+                                                            }
+                                                        }
+                                                    }
+                                                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                            _ = (AgVal.makeFn { _args in
+                                                                return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, (v_item)["tier"]); return .null })()
+                                                            }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_20"])])
+                                                        }
+                                                    }.onEnded { _v in
+                                                        withAnimation(AgentUI.Motion.snappy) {
+                                                            _ = _pointerDownActive.remove("__el_20")
+                                                        }
+                                                    })
+                                                    return AnyView(_sub)
+                                                })())
+                                            })()
                                         }
                                     }
-                                    .padding(EdgeInsets(top: 2, leading: 4, bottom: 2, trailing: 4))
-                                    .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("inline-flex cursor-pointer items-center gap-1 rounded-[5px] px-1 py-0.5 transition-opacity duration-150"), ((s_hoveredLegendTier).agAnd(AgVal.bool(!(s_hoveredLegendTier).agEq((v_item)["tier"])))).agAnd(AgVal.str("opacity-40"))])).strVal, cornerRadius: 5))
-                                    .opacity(0.4)
-                                }
-                                .buttonStyle(.plain)
-                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_20"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_20"] = _ns } })
-                                .contentShape(Rectangle())
-                                .onContinuousHover { _phase in
-                                    switch _phase {
-                                    case .active(let _pt):
-                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                            _ = (AgVal.makeFn { _args in
-                                                return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, (v_item)["tier"]); return .null })()
-                                            }).call([ErrorRateHeatmapView._agMakePointerEvent(_pt, size: refSizes["__el_20"])])
+                                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_21"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_21"] = _ns } })
+                                    .contentShape(Rectangle())
+                                    .onContinuousHover { _phase in
+                                        switch _phase {
+                                        case .active(let _pt):
+                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                _ = AgVal.null
+                                            }
+                                        case .ended:
+                                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                                _ = (AgVal.makeFn { _args in
+                                                    return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
+                                                }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: refSizes["__el_21"])])
+                                            }
                                         }
-                                    case .ended:
+                                    }
+                                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                                         withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
                                             _ = AgVal.null
                                         }
-                                    }
-                                }
-                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, (v_item)["tier"]); return .null })()
-                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_20"])])
-                                    }
-                                }.onEnded { _v in
-                                    withAnimation(AgentUI.Motion.snappy) {
-                                        _ = _pointerDownActive.remove("__el_20")
-                                    }
-                                })))
-                            })()
-                        }
-                    }
-                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_21"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_21"] = _ns } })
-                    .contentShape(Rectangle())
-                    .onContinuousHover { _phase in
-                        switch _phase {
-                        case .active(let _pt):
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = AgVal.null
+                                    }.onEnded { _v in
+                                        withAnimation(AgentUI.Motion.snappy) {
+                                            _ = _pointerDownActive.remove("__el_21")
+                                            _ = (AgVal.makeFn { _args in
+                                                return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
+                                            }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_21"])])
+                                        }
+                                    })
+                                    return AnyView(_sub)
+                                })()
                             }
-                        case .ended:
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (AgVal.makeFn { _args in
-                                    return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
-                                }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: refSizes["__el_21"])])
-                            }
-                        }
+                            .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                            return AnyView(_sub)
+                        })()
                     }
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = AgVal.null
-                        }
-                    }.onEnded { _v in
-                        withAnimation(AgentUI.Motion.snappy) {
-                            _ = _pointerDownActive.remove("__el_21")
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
-                            }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_21"])])
-                        }
-                    }))
-                }
-                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-            }
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
-            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-            AnyView(HStack(alignment: .center, spacing: 8) {
+                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
+                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                    return AnyView(_sub)
+                })()
                 ({ () -> AnyView in
-                    if (v_activeCell).isTruthy {
-                        return AnyView(Group {
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                Text(verbatim: (([((v_activeCell)["dayLabel"]).strVal, " · ", ((v_activeCell)["windowLabel"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                .font(.system(size: 11.5, weight: .medium))
-                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                Text(verbatim: (([(((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                .font(.system(size: 10.5, weight: .medium))
-                                .monospacedDigit()
-                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), (ErrorRateHeatmapView.m_TIER_BADGE_CLASS)[(v_activeCell)["tier"]]])).strVal, cornerRadius: 5))
-                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                    ErrorRateHeatmapView._agRenderVal((v_activeCell)["note"])
-                                    .font(.system(size: 11.5, weight: .regular))
-                                    .lineLimit(1)
-                                    .truncationMode(.tail)
-                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                }
-                            })
-                            Text(verbatim: (([((v_activeCell)["retries"]).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .fixedSize(horizontal: true, vertical: false)
-                        })
-                    } else {
-                        return AnyView(Group {
-                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                Text("Lowest:")
-                                .font(.system(size: 11.5, weight: .regular))
-                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.str(((v_worstCell)["dayIndex"]).strVal + "-" + ((v_worstCell)["slotIndex"]).strVal)); return .null })()
-                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ErrorRateHeatmapView._agRenderVal((v_worstCell)["dayLabel"])
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        ErrorRateHeatmapView._agRenderVal((v_worstCell)["windowLabel"])
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        Text("(")
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        ErrorRateHeatmapView._agRenderVal(((v_worstCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)]))
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        Text("%)")
-                                        .font(.system(size: 11.5, weight: .medium))
-                                        .monospacedDigit()
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                    }
-                                }
-                                .buttonStyle(.plain))
-                            })
-                            Text(verbatim: (([((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                            .font(.system(size: 11, weight: .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        })
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        ({ () -> AnyView in
+                            if (v_activeCell).isTruthy {
+                                return AnyView(Group {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            Text(verbatim: (([((v_activeCell)["dayLabel"]).strVal, " · ", ((v_activeCell)["windowLabel"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 11.5, weight: .medium))
+                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                            Text(verbatim: (([(((v_activeCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)])).strVal, "% "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .monospacedDigit()
+                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                            .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("font-mono-num rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), (ErrorRateHeatmapView.m_TIER_BADGE_CLASS)[(v_activeCell)["tier"]]])).strVal, cornerRadius: 5))
+                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                ErrorRateHeatmapView._agRenderVal((v_activeCell)["note"])
+                                                .font(.system(size: 11.5, weight: .regular))
+                                                .lineLimit(1)
+                                                .truncationMode(.tail)
+                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            }
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                    Text(verbatim: (([((v_activeCell)["retries"]).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 11, weight: .regular))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                    .fixedSize(horizontal: true, vertical: false)
+                                })
+                            } else {
+                                return AnyView(Group {
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                            Text("Lowest:")
+                                            .font(.system(size: 11.5, weight: .regular))
+                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            ({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            return ({ () -> AgVal in s_pinnedKey = _agResolveNext(s_pinnedKey, AgVal.str(((v_worstCell)["dayIndex"]).strVal + "-" + ((v_worstCell)["slotIndex"]).strVal)); return .null })()
+                                                        }).call([ErrorRateHeatmapView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ErrorRateHeatmapView._agRenderVal((v_worstCell)["dayLabel"])
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        ErrorRateHeatmapView._agRenderVal((v_worstCell)["windowLabel"])
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        Text("(")
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        ErrorRateHeatmapView._agRenderVal(((v_worstCell)["successPct"]).agInvoke("toFixed", [AgVal.num(2)]))
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        Text("%)")
+                                                        .font(.system(size: 11.5, weight: .medium))
+                                                        .monospacedDigit()
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                    }
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        return AnyView(_sub)
+                                    })()
+                                    Text(verbatim: (([((v_totalRetries).agInvoke("toLocaleString", [AgVal.str("en-US")])).strVal, " retries "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                    .font(.system(size: 11, weight: .regular))
+                                    .monospacedDigit()
+                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                })
+                            }
+                        })()
                     }
+                    .frame(minHeight: 26)
+                    .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))
+                    return AnyView(_sub)
                 })()
             }
-            .frame(minHeight: 26)
-            .padding(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0)))
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (ErrorRateHeatmapView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 

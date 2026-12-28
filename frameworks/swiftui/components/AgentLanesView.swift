@@ -198,516 +198,600 @@ public struct AgentLanesView: View {
         let v_scrubOffsetMin: AgVal = _env["scrubOffsetMin"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        HStack(alignment: .center, spacing: 6) {
-                            AgLucideIcon(paths: AgentLanesView._agIcons["Activity"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                            AgentLanesView._agRenderVal(v_title)
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fg)
-                        }
-                        Text("·")
-                        .font(.system(size: 13, weight: .regular))
-                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(verbatim: ([((v_summary)["running"]).strVal, (AgVal.str(" running")).strVal] as [String]).joined())
-                            .font(.system(size: 12, weight: .regular))
-                            .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((v_summary)["running"]).doubleVal)
-                        }
-                        ({ () -> AnyView in
-                            if (AgVal.bool(((v_summary)["needsYou"]).agGt(AgVal.num(0)))).isTruthy {
-                                return AnyView(Group {
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    HStack(alignment: .center, spacing: 6) {
+                                        AgLucideIcon(paths: AgentLanesView._agIcons["Activity"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                        AgentLanesView._agRenderVal(v_title)
+                                        .font(.system(size: 13, weight: .medium))
+                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                    }
                                     Text("·")
                                     .font(.system(size: 13, weight: .regular))
                                     .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                        Text(verbatim: ([((v_summary)["needsYou"]).strVal, (AgVal.str(" needs you")).strVal] as [String]).joined())
+                                        Text(verbatim: ([((v_summary)["running"]).strVal, (AgVal.str(" running")).strVal] as [String]).joined())
                                         .font(.system(size: 12, weight: .regular))
-                                        .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000))
+                                        .foregroundStyle(Color(.sRGB, red: 0.0078, green: 0.5176, blue: 0.7804, opacity: 1.0000))
                                         .monospacedDigit()
                                         .contentTransition(.numericText())
-                                        .animation(AgentUI.Motion.snappy, value: ((v_summary)["needsYou"]).doubleVal)
+                                        .animation(AgentUI.Motion.snappy, value: ((v_summary)["running"]).doubleVal)
                                     }
-                                })
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 0) {
-                        ForEach(Array((AgentLanesView.m_WINDOWS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
-                            ({ () -> AnyView in
-                                let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
-                                let v_win: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
-                                let v_active: AgVal = AgVal.bool((v_win).agEq(v_windowMinutes))
-                                return AnyView(AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            if (AgVal.bool((v_controlledWindowMinutes).agEq(AgVal.null))).isTruthy {
-                                                _ = ({ () -> AgVal in s_internalWindowMinutes = _agResolveNext(s_internalWindowMinutes, v_win); return .null })()
-                                            }
-                                            _ = (v_onWindowChange).call([v_win])
-                                            return AgVal.null
-                                        }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 0) {
-                                        ({ () -> AnyView in
-                                            if (v_active).isTruthy {
-                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
-                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                                            }
-                                            return AnyView(EmptyView())
-                                        })()
-                                        ({ () -> AnyView in
-                                            if (AgVal.bool((v_win).agEq(AgVal.num(60)))).isTruthy {
-                                                return AnyView(AgentLanesView._agRenderVal(AgVal.str("1h"))
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                            } else {
-                                                return AnyView(AgentLanesView._agRenderVal(AgVal.str((v_win).strVal + "m"))
-                                                .font(.system(size: 12.5, weight: .medium))
-                                                .monospacedDigit()
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                            }
-                                        })()
-                                    }
-                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
-                                    .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("font-mono-num relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                    ({ () -> AnyView in
+                                        if (AgVal.bool(((v_summary)["needsYou"]).agGt(AgVal.num(0)))).isTruthy {
+                                            return AnyView(Group {
+                                                Text("·")
+                                                .font(.system(size: 13, weight: .regular))
+                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                    Text(verbatim: ([((v_summary)["needsYou"]).strVal, (AgVal.str(" needs you")).strVal] as [String]).joined())
+                                                    .font(.system(size: 12, weight: .regular))
+                                                    .foregroundStyle(Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000))
+                                                    .monospacedDigit()
+                                                    .contentTransition(.numericText())
+                                                    .animation(AgentUI.Motion.snappy, value: ((v_summary)["needsYou"]).doubleVal)
+                                                }
+                                            })
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
                                 }
-                                .buttonStyle(.plain)))
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 0) {
+                                    ForEach(Array((AgentLanesView.m_WINDOWS).agItems.enumerated()), id: \.offset) { _fi5, _fe6 in
+                                        ({ () -> AnyView in
+                                            let _fa7: [AgVal] = [_fe6, .num(Double(_fi5))]
+                                            let v_win: AgVal = (0 < _fa7.count ? _fa7[0] : AgVal.null)
+                                            let v_active: AgVal = AgVal.bool((v_win).agEq(v_windowMinutes))
+                                            return AnyView(({ () -> AnyView in
+                                                let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                            if (AgVal.bool((v_controlledWindowMinutes).agEq(AgVal.null))).isTruthy {
+                                                                _ = ({ () -> AgVal in s_internalWindowMinutes = _agResolveNext(s_internalWindowMinutes, v_win); return .null })()
+                                                            }
+                                                            _ = (v_onWindowChange).call([v_win])
+                                                            return AgVal.null
+                                                        }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                    HStack(alignment: .center, spacing: 0) {
+                                                        ({ () -> AnyView in
+                                                            if (v_active).isTruthy {
+                                                                return AnyView(Rectangle().fill(AgentUI.ColorToken.surface)
+                                                                .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
+                                                            }
+                                                            return AnyView(EmptyView())
+                                                        })()
+                                                        ({ () -> AnyView in
+                                                            if (AgVal.bool((v_win).agEq(AgVal.num(60)))).isTruthy {
+                                                                return AnyView(AgentLanesView._agRenderVal(AgVal.str("1h"))
+                                                                .font(.system(size: 12.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                            } else {
+                                                                return AnyView(AgentLanesView._agRenderVal(AgVal.str((v_win).strVal + "m"))
+                                                                .font(.system(size: 12.5, weight: .medium))
+                                                                .monospacedDigit()
+                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                            }
+                                                        })()
+                                                    }
+                                                    .padding(EdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10))
+                                                    .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("font-mono-num relative z-10 cursor-pointer rounded-[6px] px-2.5 py-0.5 font-medium transition-colors"), ((v_active).isTruthy ? (AgVal.str("text-[var(--fg)]")) : (AgVal.str("text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]")))])).strVal, cornerRadius: 6))
+                                                }
+                                                .buttonStyle(.plain)
+                                                return AnyView(_sub)
+                                            })())
+                                        })()
+                                    }
+                                }
+                                .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
+                                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                return AnyView(_sub)
                             })()
                         }
-                    }
-                    .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2))
-                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .leading, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            Text(verbatim: ((["Last ", (((AgVal.bool((v_windowMinutes).agEq(AgVal.num(60)))).isTruthy ? (AgVal.str("1h")) : (AgVal.str((v_windowMinutes).strVal + "m")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                            .font(.system(size: 11, weight: .regular))
-                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
-                            .frame(width: 144)
-                            .fixedSize(horizontal: true, vertical: false)
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Array((v_ticks).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
                                     ({ () -> AnyView in
-                                        let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
-                                        let v_tick: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
-                                        let v_left: AgVal = (v_toPct).call([(v_tick)["min"]])
-                                        let v_isNow: AgVal = AgVal.bool(((v_tick)["min"]).agEq(AgVal.num(0)))
-                                        return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentLanesView._agRenderVal((v_tick)["label"])
-                                            .font(.system(size: 10.5, weight: .medium))
-                                            .monospacedDigit()
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            Text(verbatim: ((["Last ", (((AgVal.bool((v_windowMinutes).agEq(AgVal.num(60)))).isTruthy ? (AgVal.str("1h")) : (AgVal.str((v_windowMinutes).strVal + "m")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                            .font(.system(size: 11, weight: .regular))
                                             .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("font-mono-num absolute top-0 -translate-x-1/2 text-[10.5px] transition-opacity duration-150"), ((v_isNow).isTruthy ? (AgVal.str("font-medium text-sky-600 dark:text-sky-400")) : (AgVal.str("text-[var(--fg-subtle)]"))), ((AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).agAnd(AgVal.bool((AgVal.mathCall("abs", [(v_smoothScrubPct).agSub(v_left)])).agLt(AgVal.num(11))))).agAnd(AgVal.str("opacity-20"))])).strVal, cornerRadius: 0))
-                                        .opacity(0.2)))
-                                    })()
-                                }
-                                ({ () -> AnyView in
-                                    if ((AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).agAnd(AgVal.bool(!(v_scrubOffsetMin).agEq(AgVal.null)))).isTruthy {
-                                        return AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentLanesView._agRenderVal((AgentLanesView.m_formatOffsetLabel).call([v_scrubOffsetMin]))
-                                            .font(.system(size: 10, weight: .medium))
-                                            .monospacedDigit()
-                                            .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
-                                        }
-                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
-                                        .allowsHitTesting(false))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
-                            }
-                            .frame(height: 20)
-                            .frame(maxWidth: .infinity, alignment: .leading))
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)))
-                        AnyView(ZStack(alignment: .topLeading) {
-                            VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Array((v_lanes).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
-                                    ({ () -> AnyView in
-                                        let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
-                                        let v_lane: AgVal = (0 < _fa13.count ? _fa13[0] : AgVal.null)
-                                        let v_hasRunning: AgVal = ((v_lane)["tasks"]).agInvoke("some", [AgVal.makeFn { _args in
-                                            let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                            return AgVal.bool(((v_t)["status"]).agEq(AgVal.str("running")))
-                                        }])
-                                        let v_hasNeedsYou: AgVal = ((v_lane)["tasks"]).agInvoke("some", [AgVal.makeFn { _args in
-                                            let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                            return AgVal.bool(((v_t)["status"]).agEq(AgVal.str("needs-you")))
-                                        }])
-                                        let v_isIdle: AgVal = ((v_hasRunning).agNot).agAnd((v_hasNeedsYou).agNot)
-                                        return AnyView(AnyView(HStack(alignment: .center, spacing: 0) {
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        AgentLanesView._agRenderVal((v_lane)["name"])
-                                                        .font(.system(size: 12.5, weight: .medium))
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    }
-                                                    Spacer(minLength: 6)
-                                                    ({ () -> AnyView in
-                                                        if (v_hasNeedsYou).isTruthy {
-                                                            return AnyView(Text("Needs you")
-                                                            .font(.system(size: 9.5, weight: .medium))
-                                                            .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
-                                                            .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                            .fixedSize(horizontal: true, vertical: false)
-                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1200))))
-                                                        } else {
-                                                            return AnyView(({ () -> AnyView in
-                                                                if (v_isIdle).isTruthy {
-                                                                    return AnyView(Text("Idle")
-                                                                    .font(.system(size: 10, weight: .regular))
-                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                                    .fixedSize(horizontal: true, vertical: false))
-                                                                } else {
-                                                                    return AnyView(EmptyView())
-                                                                }
-                                                            })())
-                                                        }
-                                                    })()
-                                                })
-                                                VStack(alignment: .leading, spacing: 0) {
-                                                    AgentLanesView._agRenderVal((v_lane)["model"])
-                                                    .font(.system(size: 10.5, weight: .regular))
-                                                    .lineLimit(1)
-                                                    .truncationMode(.tail)
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                            }
-                                            .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                            .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
                                             .frame(width: 144)
                                             .fixedSize(horizontal: true, vertical: false)
-                                            .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1)))
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                ForEach(Array(((v_lane)["tasks"]).agItems.enumerated()), id: \.offset) { _fi14, _fe15 in
-                                                    ({ () -> AnyView in
-                                                        let _fa16: [AgVal] = [_fe15, .num(Double(_fi14))]
-                                                        let v_task: AgVal = (0 < _fa16.count ? _fa16[0] : AgVal.null)
-                                                        if (AgVal.bool(((v_task)["endMin"]).agLt((v_windowMinutes).agNeg))).isTruthy {
-                                                            return AnyView(EmptyView())
-                                                        }
-                                                        let v_startPct: AgVal = (v_toPct).call([(v_task)["startMin"]])
-                                                        let v_endPct: AgVal = ((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy ? (v_nowPct) : ((v_toPct).call([(v_task)["endMin"]])))
-                                                        let v_widthPct: AgVal = AgVal.mathCall("max", [AgVal.num(8), (v_endPct).agSub(v_startPct)])
-                                                        let v_isSelected: AgVal = AgVal.bool((((s_selected)["task"])["id"]).agEq((v_task)["id"]))
-                                                        let v_durMin: AgVal = AgVal.mathCall("max", [AgVal.num(1), AgVal.mathCall("round", [((v_task)["endMin"]).agSub((v_task)["startMin"])])])
-                                                        let v_barCls: AgVal = ((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("border-sky-500/20 bg-sky-500/[0.08] text-sky-900 dark:border-sky-400/25 dark:bg-sky-400/[0.12] dark:text-sky-100")) : (((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("needs-you")))).isTruthy ? (AgVal.str("border-amber-500/30 bg-amber-500/[0.1] text-amber-950 dark:border-amber-400/30 dark:bg-amber-400/[0.12] dark:text-amber-100")) : (((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("failed")))).isTruthy ? (AgVal.str("border-rose-500/25 bg-rose-500/[0.08] text-rose-900 dark:border-rose-400/30 dark:text-rose-100")) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface)] text-[var(--fg)]")))))))
-                                                        return AnyView(Group {
-                                                            AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                        _ = ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.makeFn { _args in
-                                                                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                return ((AgVal.bool((((v_prev)["task"])["id"]).agEq((v_task)["id"]))).isTruthy ? (AgVal.null) : (AgVal.dict(["lane": v_lane, "task": v_task])))
-                                                                            }); return .null })()
-                                                                        _ = (v_onSelectTask).call([v_lane, v_task])
-                                                                        return AgVal.null
-                                                                    }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                                HStack(alignment: .center, spacing: 6) {
-                                                                    ({ () -> AnyView in
-                                                                        if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                                                                            return AnyView(Rectangle().fill(Color.clear)
-                                                                            .allowsHitTesting(false))
-                                                                        }
-                                                                        return AnyView(EmptyView())
-                                                                    })()
-                                                                    ({ () -> AnyView in
-                                                                        if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
-                                                                            return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
-                                                                            .frame(width: 10)
-                                                                            .frame(height: 10)
-                                                                            .fixedSize(horizontal: true, vertical: false))
-                                                                        } else {
-                                                                            return AnyView(({ () -> AnyView in
-                                                                                if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("needs-you")))).isTruthy {
-                                                                                    return AnyView(AgLucideIcon(paths: AgentLanesView._agIcons["Bell"] ?? [], size: 10, color: Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
-                                                                                } else {
-                                                                                    return AnyView(({ () -> AnyView in
-                                                                                        if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("failed")))).isTruthy {
-                                                                                            return AnyView(AgLucideIcon(paths: AgentLanesView._agIcons["AlertTriangle"] ?? [], size: 10, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
-                                                                                        } else {
-                                                                                            return AnyView(_AgToolBadgeClusterView(tools: (((v_task)["tools"]).agInvoke("slice", [AgVal.num(0), AgVal.num(1)])).agItems.map { $0.strVal }, iconMap: AgentLanesView._agIcons))
-                                                                                        }
-                                                                                    })())
-                                                                                }
-                                                                            })())
-                                                                        }
-                                                                    })()
-                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                        AgentLanesView._agRenderVal((v_task)["title"])
-                                                                        .font(.system(size: 11.5, weight: .medium))
-                                                                        .lineLimit(1)
-                                                                        .truncationMode(.tail)
-                                                                    }
-                                                                }
-                                                                .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
-                                                                .frame(height: 30)
-                                                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                                                                .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("group absolute top-1/2 flex h-[30px] -translate-y-1/2 cursor-pointer items-center gap-1.5 overflow-hidden rounded-[6px] border px-2 text-left text-[11.5px] font-medium hover:z-20"), v_barCls, ((v_isSelected).isTruthy ? (AgVal.str("z-20 ring-2 ring-sky-500/35")) : (AgVal.str("z-[5]")))])).strVal, cornerRadius: 6))
-                                                            }
-                                                            .buttonStyle(.plain))
-                                                        }
-                                                        .help((AgVal.makeView { AnyView(AnyView(HStack(alignment: .center, spacing: 6) {
-                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                    AgentLanesView._agRenderVal((v_task)["title"])
-                                                                }
-                                                                Text("·")
-                                                                .opacity(0.55)
-                                                                Text(verbatim: (([(v_durMin).strVal, "m"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                                .monospacedDigit()
-                                                                .opacity(0.8)
-                                                                ({ () -> AnyView in
-                                                                    if (AgVal.bool(!((v_task)["cost"]).agEq(AgVal.null))).isTruthy {
-                                                                        return AnyView(Group {
-                                                                            Text("·")
-                                                                            .opacity(0.55)
-                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                                AgentLanesView._agRenderVal(AgentLanesView._agDefaultFormatCost((v_task)["cost"]))
-                                                                                .monospacedDigit()
-                                                                            }
-                                                                            .opacity(0.8)
-                                                                        })
-                                                                    }
-                                                                    return AnyView(EmptyView())
-                                                                })()
-                                                            })) }).strVal))
-                                                    })()
-                                                }
-                                            }
-                                            .frame(height: 54)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                            .clipped())
-                                        }
-                                        .frame(minHeight: 54)))
-                                    })()
-                                }
-                            }
-                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Array((v_ticks).agItems.enumerated()), id: \.offset) { _fi17, _fe18 in
-                                    ({ () -> AnyView in
-                                        let _fa19: [AgVal] = [_fe18, .num(Double(_fi17))]
-                                        let v_tick: AgVal = (0 < _fa19.count ? _fa19[0] : AgVal.null)
-                                        let v_left: AgVal = (v_toPct).call([(v_tick)["min"]])
-                                        let v_isNow: AgVal = AgVal.bool(((v_tick)["min"]).agEq(AgVal.num(0)))
-                                        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
                                             ({ () -> AnyView in
-                                                if (v_isNow).isTruthy {
-                                                    return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
-                                                    .frame(width: 7)
-                                                    .frame(height: 7)
-                                                    .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))))
-                                                }
-                                                return AnyView(EmptyView())
-                                            })()
-                                        }
-                                        .frame(width: 1.5)
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 0.7500)))
-                                        .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
-                                        .modifier(_AgDynamicTwModifier(cls: (((v_isNow).isTruthy ? (AgVal.str("absolute inset-y-0 z-10 w-[1.5px] bg-sky-400/75")) : (AgVal.str("absolute inset-y-0 border-l border-dashed border-[var(--hairline)]")))).strVal, cornerRadius: 0))))
-                                    })()
-                                }
-                                ({ () -> AnyView in
-                                    if (AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).isTruthy {
-                                        return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 0.2000))
-                                        .frame(width: 1)
-                                        .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 0.2000))))
-                                    }
-                                    return AnyView(EmptyView())
-                                })()
-                            }
-                            .allowsHitTesting(false))
-                            .padding(.leading, 144)
-                        }
-                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)))
-                    }
-                    .frame(minWidth: 540, alignment: .leading)
-                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["gridRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["gridRef"] = _ns } })
-                    .contentShape(Rectangle())
-                    .onContinuousHover { _phase in
-                        switch _phase {
-                        case .active(let _pt):
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (v_handleGridPointerMove).call([AgentLanesView._agMakePointerEvent(_pt, size: refSizes["gridRef"])])
-                            }
-                        case .ended:
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (AgVal.makeFn { _args in
-                                    return ({ () -> AgVal in s_scrubPct = _agResolveNext(s_scrubPct, AgVal.null); return .null })()
-                                }).call([AgentLanesView._agMakePointerEvent(.zero, size: refSizes["gridRef"])])
-                            }
-                        }
-                    }
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (v_handleGridPointerMove).call([AgentLanesView._agMakePointerEvent(_v.location, size: refSizes["gridRef"])])
-                        }
-                    }.onEnded { _v in
-                        withAnimation(AgentUI.Motion.snappy) {
-                            _ = _pointerDownActive.remove("gridRef")
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_scrubPct = _agResolveNext(s_scrubPct, AgVal.null); return .null })()
-                            }).call([AgentLanesView._agMakePointerEvent(_v.location, size: refSizes["gridRef"])])
-                        }
-                    }))
-                })
-                ({ () -> AnyView in
-                    if (AgVal.bool((s_selected).isTruthy)).isTruthy {
-                        return AnyView(VStack(alignment: .leading, spacing: 0) {
-                            ({ () -> AnyView in
-                                if (s_selected).isTruthy {
-                                    return AnyView(AnyView(HStack(alignment: .center, spacing: 12) {
-                                        AnyView(HStack(alignment: .center, spacing: 10) {
-                                            _AgToolBadgeClusterView(tools: (((s_selected)["task"])["tools"]).agItems.map { $0.strVal }, iconMap: AgentLanesView._agIcons)
-                                            AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                HStack(alignment: .center, spacing: 8) {
-                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                        AgentLanesView._agRenderVal(((s_selected)["task"])["title"])
-                                                        .font(.system(size: 12, weight: .medium))
-                                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                                    }
-                                                    Text(verbatim: (([(((s_selected)["lane"])["name"]).strVal, " · ", (((s_selected)["lane"])["model"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                                                    .font(.system(size: 11, weight: .regular))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                AnyView(HStack(alignment: .center, spacing: 8) {
-                                                    HStack(alignment: .center, spacing: 4) {
-                                                        AgLucideIcon(paths: AgentLanesView._agIcons["Clock"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                        AgentLanesView._agRenderVal(AgVal.mathCall("max", [AgVal.num(1), AgVal.mathCall("round", [(((s_selected)["task"])["endMin"]).agSub(((s_selected)["task"])["startMin"])])]))
-                                                        .font(.system(size: 11, weight: .regular))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                        Text("m")
-                                                        .font(.system(size: 11, weight: .regular))
-                                                        .monospacedDigit()
-                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ForEach(Array((v_ticks).agItems.enumerated()), id: \.offset) { _fi8, _fe9 in
+                                                        ({ () -> AnyView in
+                                                            let _fa10: [AgVal] = [_fe9, .num(Double(_fi8))]
+                                                            let v_tick: AgVal = (0 < _fa10.count ? _fa10[0] : AgVal.null)
+                                                            let v_left: AgVal = (v_toPct).call([(v_tick)["min"]])
+                                                            let v_isNow: AgVal = AgVal.bool(((v_tick)["min"]).agEq(AgVal.num(0)))
+                                                            return AnyView(({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentLanesView._agRenderVal((v_tick)["label"])
+                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("font-mono-num absolute top-0 -translate-x-1/2 text-[10.5px] transition-opacity duration-150"), ((v_isNow).isTruthy ? (AgVal.str("font-medium text-sky-600 dark:text-sky-400")) : (AgVal.str("text-[var(--fg-subtle)]"))), ((AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).agAnd(AgVal.bool((AgVal.mathCall("abs", [(v_smoothScrubPct).agSub(v_left)])).agLt(AgVal.num(11))))).agAnd(AgVal.str("opacity-20"))])).strVal, cornerRadius: 0))
+                                                                .opacity(0.2)
+                                                                return AnyView(_sub)
+                                                            })())
+                                                        })()
                                                     }
                                                     ({ () -> AnyView in
-                                                        if (AgVal.bool(!(((s_selected)["task"])["cost"]).agEq(AgVal.null))).isTruthy {
-                                                            return AnyView(Group {
-                                                                Text("·")
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: .num(2)))
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                .monospacedDigit()
-                                                                .contentTransition(.numericText())
-                                                                .animation(AgentUI.Motion.snappy, value: (((s_selected)["task"])["cost"]).doubleVal)
-                                                            })
+                                                        if ((AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).agAnd(AgVal.bool(!(v_scrubOffsetMin).agEq(AgVal.null)))).isTruthy {
+                                                            return AnyView(({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentLanesView._agRenderVal((AgentLanesView.m_formatOffsetLabel).call([v_scrubOffsetMin]))
+                                                                    .font(.system(size: 10, weight: .medium))
+                                                                    .monospacedDigit()
+                                                                    .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1.0000))
+                                                                }
+                                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 1.0000)))
+                                                                .allowsHitTesting(false)
+                                                                return AnyView(_sub)
+                                                            })())
                                                         }
                                                         return AnyView(EmptyView())
                                                     })()
+                                                }
+                                                .frame(height: 20)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                return AnyView(_sub)
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
+                                        return AnyView(_sub)
+                                    })()
+                                    ({ () -> AnyView in
+                                        let _sub = ZStack(alignment: .topLeading) {
+                                            VStack(alignment: .leading, spacing: 0) {
+                                                ForEach(Array((v_lanes).agItems.enumerated()), id: \.offset) { _fi11, _fe12 in
                                                     ({ () -> AnyView in
-                                                        if (((s_selected)["task"])["ask"]).isTruthy {
-                                                            return AnyView(Group {
-                                                                Text("·")
-                                                                .font(.system(size: 11, weight: .regular))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                    AgentLanesView._agRenderVal(((s_selected)["task"])["ask"])
-                                                                    .font(.system(size: 11, weight: .regular))
-                                                                    .monospacedDigit()
-                                                                    .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
-                                                                }
-                                                            })
-                                                        } else {
-                                                            return AnyView(({ () -> AnyView in
-                                                                if (((s_selected)["task"])["summary"]).isTruthy {
-                                                                    return AnyView(Group {
-                                                                        Text("·")
-                                                                        .font(.system(size: 11, weight: .regular))
-                                                                        .monospacedDigit()
-                                                                        .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                            AgentLanesView._agRenderVal(((s_selected)["task"])["summary"])
-                                                                            .font(.system(size: 11, weight: .regular))
-                                                                            .monospacedDigit()
-                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                        let _fa13: [AgVal] = [_fe12, .num(Double(_fi11))]
+                                                        let v_lane: AgVal = (0 < _fa13.count ? _fa13[0] : AgVal.null)
+                                                        let v_hasRunning: AgVal = ((v_lane)["tasks"]).agInvoke("some", [AgVal.makeFn { _args in
+                                                            let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                            return AgVal.bool(((v_t)["status"]).agEq(AgVal.str("running")))
+                                                        }])
+                                                        let v_hasNeedsYou: AgVal = ((v_lane)["tasks"]).agInvoke("some", [AgVal.makeFn { _args in
+                                                            let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                            return AgVal.bool(((v_t)["status"]).agEq(AgVal.str("needs-you")))
+                                                        }])
+                                                        let v_isIdle: AgVal = ((v_hasRunning).agNot).agAnd((v_hasNeedsYou).agNot)
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = HStack(alignment: .center, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                    AgentLanesView._agRenderVal((v_lane)["name"])
+                                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                                    .lineLimit(1)
+                                                                                    .truncationMode(.tail)
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                }
+                                                                                Spacer(minLength: 6)
+                                                                                ({ () -> AnyView in
+                                                                                    if (v_hasNeedsYou).isTruthy {
+                                                                                        return AnyView(Text("Needs you")
+                                                                                        .font(.system(size: 9.5, weight: .medium))
+                                                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                                        .fixedSize(horizontal: true, vertical: false)
+                                                                                        .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.9608, green: 0.6196, blue: 0.0431, opacity: 0.1200))))
+                                                                                    } else {
+                                                                                        return AnyView(({ () -> AnyView in
+                                                                                            if (v_isIdle).isTruthy {
+                                                                                                return AnyView(Text("Idle")
+                                                                                                .font(.system(size: 10, weight: .regular))
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                                .fixedSize(horizontal: true, vertical: false))
+                                                                                            } else {
+                                                                                                return AnyView(EmptyView())
+                                                                                            }
+                                                                                        })())
+                                                                                    }
+                                                                                })()
+                                                                            }
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        VStack(alignment: .leading, spacing: 0) {
+                                                                            AgentLanesView._agRenderVal((v_lane)["model"])
+                                                                            .font(.system(size: 10.5, weight: .regular))
+                                                                            .lineLimit(1)
+                                                                            .truncationMode(.tail)
+                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                                                                         }
-                                                                    })
-                                                                } else {
-                                                                    return AnyView(EmptyView())
-                                                                }
-                                                            })())
-                                                        }
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                                                                    .frame(width: 144)
+                                                                    .fixedSize(horizontal: true, vertical: false)
+                                                                    .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                        ForEach(Array(((v_lane)["tasks"]).agItems.enumerated()), id: \.offset) { _fi14, _fe15 in
+                                                                            ({ () -> AnyView in
+                                                                                let _fa16: [AgVal] = [_fe15, .num(Double(_fi14))]
+                                                                                let v_task: AgVal = (0 < _fa16.count ? _fa16[0] : AgVal.null)
+                                                                                if (AgVal.bool(((v_task)["endMin"]).agLt((v_windowMinutes).agNeg))).isTruthy {
+                                                                                    return AnyView(EmptyView())
+                                                                                }
+                                                                                let v_startPct: AgVal = (v_toPct).call([(v_task)["startMin"]])
+                                                                                let v_endPct: AgVal = ((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy ? (v_nowPct) : ((v_toPct).call([(v_task)["endMin"]])))
+                                                                                let v_widthPct: AgVal = AgVal.mathCall("max", [AgVal.num(8), (v_endPct).agSub(v_startPct)])
+                                                                                let v_isSelected: AgVal = AgVal.bool((((s_selected)["task"])["id"]).agEq((v_task)["id"]))
+                                                                                let v_durMin: AgVal = AgVal.mathCall("max", [AgVal.num(1), AgVal.mathCall("round", [((v_task)["endMin"]).agSub((v_task)["startMin"])])])
+                                                                                let v_barCls: AgVal = ((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy ? (AgVal.str("border-sky-500/20 bg-sky-500/[0.08] text-sky-900 dark:border-sky-400/25 dark:bg-sky-400/[0.12] dark:text-sky-100")) : (((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("needs-you")))).isTruthy ? (AgVal.str("border-amber-500/30 bg-amber-500/[0.1] text-amber-950 dark:border-amber-400/30 dark:bg-amber-400/[0.12] dark:text-amber-100")) : (((AgVal.bool(((v_task)["status"]).agEq(AgVal.str("failed")))).isTruthy ? (AgVal.str("border-rose-500/25 bg-rose-500/[0.08] text-rose-900 dark:border-rose-400/30 dark:text-rose-100")) : (AgVal.str("border-[var(--hairline)] bg-[var(--surface)] text-[var(--fg)]")))))))
+                                                                                return AnyView(Group {
+                                                                                    ({ () -> AnyView in
+                                                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                                    _ = ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.makeFn { _args in
+                                                                                                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                            return ((AgVal.bool((((v_prev)["task"])["id"]).agEq((v_task)["id"]))).isTruthy ? (AgVal.null) : (AgVal.dict(["lane": v_lane, "task": v_task])))
+                                                                                                        }); return .null })()
+                                                                                                    _ = (v_onSelectTask).call([v_lane, v_task])
+                                                                                                    return AgVal.null
+                                                                                                }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                            HStack(alignment: .center, spacing: 6) {
+                                                                                                ({ () -> AnyView in
+                                                                                                    if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
+                                                                                                        return AnyView(Rectangle().fill(Color.clear)
+                                                                                                        .allowsHitTesting(false))
+                                                                                                    }
+                                                                                                    return AnyView(EmptyView())
+                                                                                                })()
+                                                                                                ({ () -> AnyView in
+                                                                                                    if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("running")))).isTruthy {
+                                                                                                        return AnyView(AgentRaySpinner(size: (.num(14)).cgFloat, color: AgentUI.ColorToken.blue)
+                                                                                                        .frame(width: 10)
+                                                                                                        .frame(height: 10)
+                                                                                                        .fixedSize(horizontal: true, vertical: false))
+                                                                                                    } else {
+                                                                                                        return AnyView(({ () -> AnyView in
+                                                                                                            if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("needs-you")))).isTruthy {
+                                                                                                                return AnyView(AgLucideIcon(paths: AgentLanesView._agIcons["Bell"] ?? [], size: 10, color: Color(.sRGB, red: 0.8510, green: 0.4667, blue: 0.0235, opacity: 1.0000)))
+                                                                                                            } else {
+                                                                                                                return AnyView(({ () -> AnyView in
+                                                                                                                    if (AgVal.bool(((v_task)["status"]).agEq(AgVal.str("failed")))).isTruthy {
+                                                                                                                        return AnyView(AgLucideIcon(paths: AgentLanesView._agIcons["AlertTriangle"] ?? [], size: 10, color: Color(.sRGB, red: 0.9569, green: 0.2471, blue: 0.3686, opacity: 1.0000)))
+                                                                                                                    } else {
+                                                                                                                        return AnyView(_AgToolBadgeClusterView(tools: (((v_task)["tools"]).agInvoke("slice", [AgVal.num(0), AgVal.num(1)])).agItems.map { $0.strVal }, iconMap: AgentLanesView._agIcons))
+                                                                                                                    }
+                                                                                                                })())
+                                                                                                            }
+                                                                                                        })())
+                                                                                                    }
+                                                                                                })()
+                                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                    AgentLanesView._agRenderVal((v_task)["title"])
+                                                                                                    .font(.system(size: 11.5, weight: .medium))
+                                                                                                    .lineLimit(1)
+                                                                                                    .truncationMode(.tail)
+                                                                                                }
+                                                                                            }
+                                                                                            .padding(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+                                                                                            .frame(height: 30)
+                                                                                            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                                                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                                                                            .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("group absolute top-1/2 flex h-[30px] -translate-y-1/2 cursor-pointer items-center gap-1.5 overflow-hidden rounded-[6px] border px-2 text-left text-[11.5px] font-medium hover:z-20"), v_barCls, ((v_isSelected).isTruthy ? (AgVal.str("z-20 ring-2 ring-sky-500/35")) : (AgVal.str("z-[5]")))])).strVal, cornerRadius: 6))
+                                                                                        }
+                                                                                        .buttonStyle(.plain)
+                                                                                        return AnyView(_sub)
+                                                                                    })()
+                                                                                }
+                                                                                .help((AgVal.makeView { AnyView(({ () -> AnyView in
+                                                                                        let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                AgentLanesView._agRenderVal((v_task)["title"])
+                                                                                            }
+                                                                                            Text("·")
+                                                                                            .opacity(0.55)
+                                                                                            Text(verbatim: (([(v_durMin).strVal, "m"] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                                            .monospacedDigit()
+                                                                                            .opacity(0.8)
+                                                                                            ({ () -> AnyView in
+                                                                                                if (AgVal.bool(!((v_task)["cost"]).agEq(AgVal.null))).isTruthy {
+                                                                                                    return AnyView(Group {
+                                                                                                        Text("·")
+                                                                                                        .opacity(0.55)
+                                                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                            AgentLanesView._agRenderVal(AgentLanesView._agDefaultFormatCost((v_task)["cost"]))
+                                                                                                            .monospacedDigit()
+                                                                                                        }
+                                                                                                        .opacity(0.8)
+                                                                                                    })
+                                                                                                }
+                                                                                                return AnyView(EmptyView())
+                                                                                            })()
+                                                                                        }
+                                                                                        return AnyView(_sub)
+                                                                                    })()) }).strVal))
+                                                                            })()
+                                                                        }
+                                                                    }
+                                                                    .frame(height: 54)
+                                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                                    .clipped()
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .frame(minHeight: 54)
+                                                            return AnyView(_sub)
+                                                        })())
                                                     })()
                                                 }
-                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0)))
-                                            })
-                                        })
-                                        Spacer(minLength: 12)
-                                        AnyView(ZStack(alignment: .topLeading) {
-                                            HStack(alignment: .center, spacing: 6) {
-                                                ({ () -> AnyView in
-                                                    if ((AgVal.bool((((s_selected)["task"])["status"]).agEq(AgVal.str("needs-you")))).agAnd((AgVal.bool((v_onResolveTask).isTruthy)).agOr(AgVal.bool((v_controlledLanes).agEq(AgVal.null))))).isTruthy {
-                                                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                    if (AgVal.bool((v_controlledLanes).agEq(AgVal.null))).isTruthy {
-                                                                        _ = ({ () -> AgVal in s_internalLanes = _agResolveNext(s_internalLanes, AgVal.makeFn { _args in
-                                                                                let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
-                                                                                    let v_l: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                    return ((AgVal.bool(!((v_l)["id"]).agEq(((s_selected)["lane"])["id"]))).isTruthy ? (v_l) : (AgVal.buildDict([.spread(v_l), .pair(.str("tasks"), ((v_l)["tasks"]).agInvoke("map", [AgVal.makeFn { _args in
-                                                                                        let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                                        return ((AgVal.bool(((v_t)["id"]).agEq(((s_selected)["task"])["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_t), .pair(.str("status"), AgVal.str("done")), .pair(.str("ask"), AgVal.null), .pair(.str("summary"), AgVal.str("Approved and verified with zero downtime."))])) : (v_t))
-                                                                                    }]))])))
-                                                                                }])
-                                                                            }); return .null })()
-                                                                    }
-                                                                    _ = (v_onResolveTask).call([(s_selected)["lane"], (s_selected)["task"], AgVal.str("approve")])
-                                                                    _ = ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.null); return .null })()
-                                                                    return AgVal.null
-                                                                }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                            HStack(spacing: 5) {
-                                                                AgLucideIcon(paths: AgentLanesView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                                Text("Approve & resume")
-                                                                .font(.system(size: 12, weight: .regular))
-                                                            }
-                                                        }
-                                                        .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true)))
+                                            }
+                                            ({ () -> AnyView in
+                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                    ForEach(Array((v_ticks).agItems.enumerated()), id: \.offset) { _fi17, _fe18 in
+                                                        ({ () -> AnyView in
+                                                            let _fa19: [AgVal] = [_fe18, .num(Double(_fi17))]
+                                                            let v_tick: AgVal = (0 < _fa19.count ? _fa19[0] : AgVal.null)
+                                                            let v_left: AgVal = (v_toPct).call([(v_tick)["min"]])
+                                                            let v_isNow: AgVal = AgVal.bool(((v_tick)["min"]).agEq(AgVal.num(0)))
+                                                            return AnyView(({ () -> AnyView in
+                                                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                    ({ () -> AnyView in
+                                                                        if (v_isNow).isTruthy {
+                                                                            return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))
+                                                                            .frame(width: 7)
+                                                                            .frame(height: 7)
+                                                                            .background(RoundedRectangle(cornerRadius: 999, style: .continuous).fill(Color(.sRGB, red: 0.0549, green: 0.6471, blue: 0.9137, opacity: 1.0000))))
+                                                                        }
+                                                                        return AnyView(EmptyView())
+                                                                    })()
+                                                                }
+                                                                .frame(width: 1.5)
+                                                                .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.2196, green: 0.7412, blue: 0.9725, opacity: 0.7500)))
+                                                                .overlay(RoundedRectangle(cornerRadius: 0, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 1))
+                                                                .modifier(_AgDynamicTwModifier(cls: (((v_isNow).isTruthy ? (AgVal.str("absolute inset-y-0 z-10 w-[1.5px] bg-sky-400/75")) : (AgVal.str("absolute inset-y-0 border-l border-dashed border-[var(--hairline)]")))).strVal, cornerRadius: 0))
+                                                                return AnyView(_sub)
+                                                            })())
+                                                        })()
                                                     }
-                                                    return AnyView(EmptyView())
-                                                })()
-                                            }
-                                            Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                        return ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.null); return .null })()
-                                                    }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                HStack(alignment: .center, spacing: 0) {
-                                                    AgLucideIcon(paths: AgentLanesView._agIcons["X"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                    ({ () -> AnyView in
+                                                        if (AgVal.bool(!(s_scrubPct).agEq(AgVal.null))).isTruthy {
+                                                            return AnyView(Rectangle().fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 0.2000))
+                                                            .frame(width: 1)
+                                                            .background(RoundedRectangle(cornerRadius: 0, style: .continuous).fill(Color(.sRGB, red: 0.0941, green: 0.0941, blue: 0.1059, opacity: 0.2000))))
+                                                        }
+                                                        return AnyView(EmptyView())
+                                                    })()
                                                 }
-                                                .padding(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
-                                            }
-                                            .buttonStyle(.plain)
-                                        })
-                                    }
-                                    .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))))
+                                                .allowsHitTesting(false)
+                                                return AnyView(_sub)
+                                            })()
+                                            .padding(.leading, 144)
+                                        }
+                                        .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
+                                        return AnyView(_sub)
+                                    })()
                                 }
-                                return AnyView(EmptyView())
+                                .frame(minWidth: 540, alignment: .leading)
+                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["gridRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["gridRef"] = _ns } })
+                                .contentShape(Rectangle())
+                                .onContinuousHover { _phase in
+                                    switch _phase {
+                                    case .active(let _pt):
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = (v_handleGridPointerMove).call([AgentLanesView._agMakePointerEvent(_pt, size: refSizes["gridRef"])])
+                                        }
+                                    case .ended:
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = (AgVal.makeFn { _args in
+                                                return ({ () -> AgVal in s_scrubPct = _agResolveNext(s_scrubPct, AgVal.null); return .null })()
+                                            }).call([AgentLanesView._agMakePointerEvent(.zero, size: refSizes["gridRef"])])
+                                        }
+                                    }
+                                }
+                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                        _ = (v_handleGridPointerMove).call([AgentLanesView._agMakePointerEvent(_v.location, size: refSizes["gridRef"])])
+                                    }
+                                }.onEnded { _v in
+                                    withAnimation(AgentUI.Motion.snappy) {
+                                        _ = _pointerDownActive.remove("gridRef")
+                                        _ = (AgVal.makeFn { _args in
+                                            return ({ () -> AgVal in s_scrubPct = _agResolveNext(s_scrubPct, AgVal.null); return .null })()
+                                        }).call([AgentLanesView._agMakePointerEvent(_v.location, size: refSizes["gridRef"])])
+                                    }
+                                })
+                                return AnyView(_sub)
                             })()
                         }
-                        .clipped()
-                        .transition(.opacity.combined(with: .move(edge: .top))))
-                    }
-                    return AnyView(EmptyView())
-                })()
-                .modifier(_AgDynamicTwModifier(cls: (((s_selected).isTruthy ? (AgVal.str("mt-3")) : (AgVal.str("mt-0")))).strVal, cornerRadius: 0))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("surface-frame p-5"), v_clsName])).strVal, cornerRadius: 0)))
+                        return AnyView(_sub)
+                    })()
+                    ({ () -> AnyView in
+                        if (AgVal.bool((s_selected).isTruthy)).isTruthy {
+                            return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                ({ () -> AnyView in
+                                    if (s_selected).isTruthy {
+                                        return AnyView(({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 12) {
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 10) {
+                                                        _AgToolBadgeClusterView(tools: (((s_selected)["task"])["tools"]).agItems.map { $0.strVal }, iconMap: AgentLanesView._agIcons)
+                                                        ({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            AgentLanesView._agRenderVal(((s_selected)["task"])["title"])
+                                                                            .font(.system(size: 12, weight: .medium))
+                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                        }
+                                                                        Text(verbatim: (([(((s_selected)["lane"])["name"]).strVal, " · ", (((s_selected)["lane"])["model"]).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                                                        .font(.system(size: 11, weight: .regular))
+                                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                    }
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = HStack(alignment: .center, spacing: 4) {
+                                                                                AgLucideIcon(paths: AgentLanesView._agIcons["Clock"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                                AgentLanesView._agRenderVal(AgVal.mathCall("max", [AgVal.num(1), AgVal.mathCall("round", [(((s_selected)["task"])["endMin"]).agSub(((s_selected)["task"])["startMin"])])]))
+                                                                                .font(.system(size: 11, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                Text("m")
+                                                                                .font(.system(size: 11, weight: .regular))
+                                                                                .monospacedDigit()
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                            }
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        ({ () -> AnyView in
+                                                                            if (AgVal.bool(!(((s_selected)["task"])["cost"]).agEq(AgVal.null))).isTruthy {
+                                                                                return AnyView(Group {
+                                                                                    Text("·")
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .monospacedDigit()
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    Text(AgentLanesView._agFormatCurrency(((s_selected)["task"])["cost"], decimals: .num(2)))
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    .monospacedDigit()
+                                                                                    .contentTransition(.numericText())
+                                                                                    .animation(AgentUI.Motion.snappy, value: (((s_selected)["task"])["cost"]).doubleVal)
+                                                                                })
+                                                                            }
+                                                                            return AnyView(EmptyView())
+                                                                        })()
+                                                                        ({ () -> AnyView in
+                                                                            if (((s_selected)["task"])["ask"]).isTruthy {
+                                                                                return AnyView(Group {
+                                                                                    Text("·")
+                                                                                    .font(.system(size: 11, weight: .regular))
+                                                                                    .monospacedDigit()
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                        AgentLanesView._agRenderVal(((s_selected)["task"])["ask"])
+                                                                                        .font(.system(size: 11, weight: .regular))
+                                                                                        .monospacedDigit()
+                                                                                        .foregroundStyle(Color(.sRGB, red: 0.7059, green: 0.3255, blue: 0.0353, opacity: 1.0000))
+                                                                                    }
+                                                                                })
+                                                                            } else {
+                                                                                return AnyView(({ () -> AnyView in
+                                                                                    if (((s_selected)["task"])["summary"]).isTruthy {
+                                                                                        return AnyView(Group {
+                                                                                            Text("·")
+                                                                                            .font(.system(size: 11, weight: .regular))
+                                                                                            .monospacedDigit()
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                                AgentLanesView._agRenderVal(((s_selected)["task"])["summary"])
+                                                                                                .font(.system(size: 11, weight: .regular))
+                                                                                                .monospacedDigit()
+                                                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                            }
+                                                                                        })
+                                                                                    } else {
+                                                                                        return AnyView(EmptyView())
+                                                                                    }
+                                                                                })())
+                                                                            }
+                                                                        })()
+                                                                    }
+                                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                                Spacer(minLength: 12)
+                                                ({ () -> AnyView in
+                                                    let _sub = ZStack(alignment: .topLeading) {
+                                                        HStack(alignment: .center, spacing: 6) {
+                                                            ({ () -> AnyView in
+                                                                if ((AgVal.bool((((s_selected)["task"])["status"]).agEq(AgVal.str("needs-you")))).agAnd((AgVal.bool((v_onResolveTask).isTruthy)).agOr(AgVal.bool((v_controlledLanes).agEq(AgVal.null))))).isTruthy {
+                                                                    return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                if (AgVal.bool((v_controlledLanes).agEq(AgVal.null))).isTruthy {
+                                                                                    _ = ({ () -> AgVal in s_internalLanes = _agResolveNext(s_internalLanes, AgVal.makeFn { _args in
+                                                                                            let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                            return (v_prev).agInvoke("map", [AgVal.makeFn { _args in
+                                                                                                let v_l: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                return ((AgVal.bool(!((v_l)["id"]).agEq(((s_selected)["lane"])["id"]))).isTruthy ? (v_l) : (AgVal.buildDict([.spread(v_l), .pair(.str("tasks"), ((v_l)["tasks"]).agInvoke("map", [AgVal.makeFn { _args in
+                                                                                                    let v_t: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                                    return ((AgVal.bool(((v_t)["id"]).agEq(((s_selected)["task"])["id"]))).isTruthy ? (AgVal.buildDict([.spread(v_t), .pair(.str("status"), AgVal.str("done")), .pair(.str("ask"), AgVal.null), .pair(.str("summary"), AgVal.str("Approved and verified with zero downtime."))])) : (v_t))
+                                                                                                }]))])))
+                                                                                            }])
+                                                                                        }); return .null })()
+                                                                                }
+                                                                                _ = (v_onResolveTask).call([(s_selected)["lane"], (s_selected)["task"], AgVal.str("approve")])
+                                                                                _ = ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.null); return .null })()
+                                                                                return AgVal.null
+                                                                            }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        HStack(spacing: 5) {
+                                                                            AgLucideIcon(paths: AgentLanesView._agIcons["Check"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                            Text("Approve & resume")
+                                                                            .font(.system(size: 12, weight: .regular))
+                                                                        }
+                                                                    }
+                                                                    .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true)))
+                                                                }
+                                                                return AnyView(EmptyView())
+                                                            })()
+                                                        }
+                                                        ({ () -> AnyView in
+                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                        return ({ () -> AgVal in s_selected = _agResolveNext(s_selected, AgVal.null); return .null })()
+                                                                    }).call([AgentLanesView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                HStack(alignment: .center, spacing: 0) {
+                                                                    AgLucideIcon(paths: AgentLanesView._agIcons["X"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .padding(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
+                                                            }
+                                                            .buttonStyle(.plain)
+                                                            return AnyView(_sub)
+                                                        })()
+                                                    }
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            .surfaceInset(cornerRadius: AgentUI.Radius.inner, padding: EdgeInsets(top: 10, leading: 14, bottom: 10, trailing: 14))
+                                            return AnyView(_sub)
+                                        })())
+                                    }
+                                    return AnyView(EmptyView())
+                                })()
+                            }
+                            .clipped()
+                            .transition(.opacity.combined(with: .move(edge: .top))))
+                        }
+                        return AnyView(EmptyView())
+                    })()
+                    .modifier(_AgDynamicTwModifier(cls: (((s_selected).isTruthy ? (AgVal.str("mt-3")) : (AgVal.str("mt-0")))).strVal, cornerRadius: 0))
+                }
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (AgentLanesView._agCn([AgVal.str("surface-frame p-5"), v_clsName])).strVal, cornerRadius: 0))
+                return AnyView(_sub)
+            })()
         }
         )
     }

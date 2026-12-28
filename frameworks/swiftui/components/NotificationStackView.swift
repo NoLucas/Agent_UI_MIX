@@ -127,287 +127,329 @@ public struct NotificationStackView: View {
         let v_containerHeight: AgVal = _env["containerHeight"] ?? .null
         return AnyView(
         Group {
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AnyView(HStack(alignment: .center, spacing: 8) {
-                        AgLucideIcon(paths: NotificationStackView._agIcons["Bell"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
-                        Text("Notification Stack")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(AgentUI.ColorToken.fg)
-                        AnyView(HStack(alignment: .center, spacing: 0) {
-                            Text(verbatim: ((s_items)["length"]).strVal)
-                            .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                            .animation(AgentUI.Motion.snappy, value: ((s_items)["length"]).doubleVal)
-                        }
-                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-                        .frame(height: 18)
-                        .frame(minWidth: 20, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-                    })
-                    Spacer(minLength: 8)
-                    AnyView(HStack(alignment: .center, spacing: 6) {
-                        ({ () -> AnyView in
-                            if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            return ({ () -> AgVal in s_pinnedOpen = _agResolveNext(s_pinnedOpen, AgVal.makeFn { _args in
-                                                    let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    return (v_p).agNot
-                                                }); return .null })()
-                                        }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: NotificationStackView._agIcons["ChevronDown"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        .rotationEffect(.degrees(180))
-                                        .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("h-3 w-3 transition-transform duration-150"), (v_isExpanded).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0))
-                                        ({ () -> AnyView in
-                                            if (s_pinnedOpen).isTruthy {
-                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Collapse")))
-                                            } else {
-                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Fan out")))
-                                            }
-                                        })()
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                        ({ () -> AnyView in
-                            if ((AgVal.bool(((s_items)["length"]).agLt((NotificationStackView.m_INITIAL_NOTIFICATIONS)["length"]))).agAnd(AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0))))).isTruthy {
-                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetStack).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(spacing: 5) {
-                                        AgLucideIcon(paths: NotificationStackView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                        Text("Restore")
-                                    }
-                                }
-                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                            }
-                            return AnyView(EmptyView())
-                        })()
-                    })
-                }
-                .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)))
-                AnyView(VStack(alignment: .center, spacing: 0) {
-                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                        Group {
+            ({ () -> AnyView in
+                let _sub = VStack(alignment: .leading, spacing: 0) {
+                    ({ () -> AnyView in
+                        let _sub = HStack(alignment: .center, spacing: 8) {
                             ({ () -> AnyView in
-                                if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(0)))).isTruthy {
-                                    return AnyView(AnyView(VStack(alignment: .center, spacing: 0) {
-                                        AgLucideIcon(paths: NotificationStackView._agIcons["Inbox"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
-                                        Text("All caught up")
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(AgentUI.ColorToken.fg)
-                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                    let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                    _ = (v_e).agInvoke("stopPropagation", [])
-                                                    _ = (v_resetStack).call([])
-                                                    return AgVal.null
-                                                }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                            HStack(spacing: 5) {
-                                                AgLucideIcon(paths: NotificationStackView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                Text("Reset stack")
-                                            }
+                                let _sub = HStack(alignment: .center, spacing: 8) {
+                                    AgLucideIcon(paths: NotificationStackView._agIcons["Bell"] ?? [], size: 14, color: AgentUI.ColorToken.fgMuted)
+                                    Text("Notification Stack")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                    ({ () -> AnyView in
+                                        let _sub = HStack(alignment: .center, spacing: 0) {
+                                            Text(verbatim: ((s_items)["length"]).strVal)
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                            .monospacedDigit()
+                                            .contentTransition(.numericText())
+                                            .animation(AgentUI.Motion.snappy, value: ((s_items)["length"]).doubleVal)
                                         }
-                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
-                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
-                                    }
-                                    .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
-                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
-                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                    .scaleEffect(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
-                                    .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
-                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                } else {
-                                    return AnyView(ForEach(Array((s_items).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                                        ({ () -> AnyView in
-                                            let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                                            let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                                            let v_depth: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                                            let v_Icon: AgVal = (v_item)["Icon"]
-                                            let v_collapsedY: AgVal = (v_depth).agMul(NotificationStackView.m_STACK_PEEK)
-                                            let v_expandedY: AgVal = (v_depth).agMul((NotificationStackView.m_CARD_HEIGHT).agAdd(NotificationStackView.m_EXPANDED_GAP))
-                                            let v_collapsedScale: AgVal = (AgVal.num(1)).agSub((v_depth).agMul(AgVal.num(0.042)))
-                                            let v_hideBehindContent: AgVal = ((v_isExpanded).agNot).agAnd(AgVal.bool((v_depth).agGt(AgVal.num(0))))
-                                            return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                AnyView(HStack(alignment: .top, spacing: 10) {
-                                                    HStack(alignment: .center, spacing: 0) {
-                                                        NotificationStackView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: NotificationStackView._agIcons)
-                                                    }
-                                                    .frame(width: 20)
-                                                    .frame(height: 20)
-                                                    .fixedSize(horizontal: true, vertical: false)
-                                                    .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                    AnyView(VStack(alignment: .leading, spacing: 0) {
-                                                        HStack(alignment: .center, spacing: 8) {
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                NotificationStackView._agRenderVal((v_item)["title"])
-                                                                .font(.system(size: 12.5, weight: .medium))
-                                                                .lineLimit(1)
-                                                                .truncationMode(.tail)
-                                                                .foregroundStyle(AgentUI.ColorToken.fg)
-                                                            }
-                                                            Spacer(minLength: 8)
-                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                                NotificationStackView._agRenderVal((v_item)["time"])
-                                                                .font(.system(size: 10.5, weight: .regular))
-                                                                .monospacedDigit()
-                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                            }
-                                                            .fixedSize(horizontal: true, vertical: false)
-                                                        }
-                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                            NotificationStackView._agRenderVal((v_item)["body"])
-                                                            .font(.system(size: 11.5, weight: .regular))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                                        }
-                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                        HStack(alignment: .center, spacing: 6) {
-                                                            Rectangle().fill(Color.clear)
-                                                            .frame(width: 6)
-                                                            .frame(height: 6)
-                                                            .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), (v_item)["dotTone"]])).strVal, cornerRadius: 999))
-                                                            NotificationStackView._agRenderVal((v_item)["source"])
-                                                            .font(.system(size: 10, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                        .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
-                                                    }
-                                                    .frame(maxWidth: .infinity, alignment: .leading))
-                                                    AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                                let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                                                _ = (v_e).agInvoke("stopPropagation", [])
-                                                                _ = (v_dismiss).call([(v_item)["id"]])
-                                                                return AgVal.null
-                                                            }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                        HStack(alignment: .center, spacing: 0) {
-                                                            AgLucideIcon(paths: NotificationStackView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                        }
-                                                        .frame(width: 20)
-                                                        .frame(height: 20)
-                                                        .fixedSize(horizontal: true, vertical: false)
-                                                        .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("mt-0.5 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-[var(--fg-subtle)] transition-[opacity,background-color,color] duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (((v_isExpanded).agOr(AgVal.bool((v_depth).agEq(AgVal.num(0))))).isTruthy ? (AgVal.str("opacity-100")) : (AgVal.str("pointer-events-none opacity-0")))])).strVal, cornerRadius: 5))
-                                                        .opacity(0)
-                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
-                                                    }
-                                                    .buttonStyle(.plain)
-                                                    .allowsHitTesting(false))
-                                                }
-                                                .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("flex h-full items-start gap-2.5 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"), ((v_hideBehindContent).isTruthy ? (AgVal.str("pointer-events-none opacity-0")) : (AgVal.str("opacity-100")))])).strVal, cornerRadius: 0))
-                                                .opacity(1)
-                                                .allowsHitTesting(false))
-                                            }
-                                            .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
-                                            .frame(height: Swift.max(0, (NotificationStackView.m_CARD_HEIGHT).cgFloat))
-                                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
-                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
-                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                            .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("absolute inset-x-0 top-0 overflow-hidden rounded-[8px] bg-[var(--surface-elevated)] px-3.5 py-3 transition-[box-shadow] duration-200"), (((AgVal.bool((v_depth).agEq(AgVal.num(0)))).agAnd((v_isExpanded).agNot)).isTruthy ? (AgVal.str("shadow-[var(--shadow-floating)]")) : (AgVal.str("shadow-[var(--shadow-card)]")))])).strVal, cornerRadius: 8))
-                                            .scaleEffect(NotificationStackView._agKeyframeScalar(((v_isExpanded).isTruthy ? (AgVal.num(1)) : (v_collapsedScale))))
-                                            .offset(x: 0, y: NotificationStackView._agKeyframeOffset(((v_isExpanded).isTruthy ? (v_expandedY) : (v_collapsedY))))
-                                            .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
-                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                                        })()
-                                    })
+                                        .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                                        .frame(height: 18)
+                                        .frame(minWidth: 20, alignment: .leading)
+                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                        return AnyView(_sub)
+                                    })()
                                 }
+                                return AnyView(_sub)
+                            })()
+                            Spacer(minLength: 8)
+                            ({ () -> AnyView in
+                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                    ({ () -> AnyView in
+                                        if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                        return ({ () -> AgVal in s_pinnedOpen = _agResolveNext(s_pinnedOpen, AgVal.makeFn { _args in
+                                                                let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                return (v_p).agNot
+                                                            }); return .null })()
+                                                    }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: NotificationStackView._agIcons["ChevronDown"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    .rotationEffect(.degrees(180))
+                                                    .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("h-3 w-3 transition-transform duration-150"), (v_isExpanded).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0))
+                                                    ({ () -> AnyView in
+                                                        if (s_pinnedOpen).isTruthy {
+                                                            return AnyView(NotificationStackView._agRenderVal(AgVal.str("Collapse")))
+                                                        } else {
+                                                            return AnyView(NotificationStackView._agRenderVal(AgVal.str("Fan out")))
+                                                        }
+                                                    })()
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                    ({ () -> AnyView in
+                                        if ((AgVal.bool(((s_items)["length"]).agLt((NotificationStackView.m_INITIAL_NOTIFICATIONS)["length"]))).agAnd(AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0))))).isTruthy {
+                                            return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetStack).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                HStack(spacing: 5) {
+                                                    AgLucideIcon(paths: NotificationStackView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                    Text("Restore")
+                                                }
+                                            }
+                                            .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                                        }
+                                        return AnyView(EmptyView())
+                                    })()
+                                }
+                                return AnyView(_sub)
                             })()
                         }
-                    }
-                    .frame(height: Swift.max(0, (v_containerHeight).cgFloat))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("relative w-full max-w-[368px]"), (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).agAnd(AgVal.str("cursor-pointer"))])).strVal, cornerRadius: 0))
-                    .animation(AgentUI.Motion.snappy, value: v_containerHeight)
-                    .contentShape(Rectangle())
-                    .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).isTruthy {
-                                    _ = ({ () -> AgVal in s_pinnedOpen = _agResolveNext(s_pinnedOpen, AgVal.makeFn { _args in
-                                            let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
-                                            return (v_p).agNot
-                                        }); return .null })()
-                                }
-                                return AgVal.null
-                            }).call([NotificationStackView._agMakePointerEvent(_tapPt, size: refSizes["__el_4"])]) } }
-                    .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_4"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_4"] = _ns } })
-                    .contentShape(Rectangle())
-                    .onContinuousHover { _phase in
-                        switch _phase {
-                        case .active(let _pt):
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (AgVal.makeFn { _args in
-                                    return (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).agAnd(({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })())
-                                }).call([NotificationStackView._agMakePointerEvent(_pt, size: refSizes["__el_4"])])
-                            }
-                        case .ended:
-                            withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                _ = (AgVal.makeFn { _args in
-                                    return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
-                                }).call([NotificationStackView._agMakePointerEvent(.zero, size: refSizes["__el_4"])])
-                            }
-                        }
-                    }
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            _ = (AgVal.makeFn { _args in
-                                return (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).agAnd(({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })())
-                            }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
-                        }
-                    }.onEnded { _v in
-                        withAnimation(AgentUI.Motion.snappy) {
-                            _ = _pointerDownActive.remove("__el_4")
-                            _ = (AgVal.makeFn { _args in
-                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
-                            }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
-                        }
-                    }))
+                        .padding(EdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0))
+                        return AnyView(_sub)
+                    })()
                     ({ () -> AnyView in
-                        if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).isTruthy {
-                            return AnyView(AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                ({ () -> AnyView in
-                                    if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(1)))).isTruthy {
-                                        return AnyView(NotificationStackView._agRenderVal(AgVal.str("Dismiss the last notification to view empty state"))
-                                        .font(.system(size: 11, weight: .regular))
-                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                    } else {
-                                        return AnyView(({ () -> AnyView in
-                                            if (v_isExpanded).isTruthy {
-                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Click × to dismiss individually · Leave or click to collapse"))
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                        let _sub = VStack(alignment: .center, spacing: 0) {
+                            ({ () -> AnyView in
+                                let _sub = VStack(alignment: .leading, spacing: 0) {
+                                    Group {
+                                        ({ () -> AnyView in
+                                            if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(0)))).isTruthy {
+                                                return AnyView(({ () -> AnyView in
+                                                    let _sub = VStack(alignment: .center, spacing: 0) {
+                                                        AgLucideIcon(paths: NotificationStackView._agIcons["Inbox"] ?? [], size: 16, color: AgentUI.ColorToken.fgSubtle)
+                                                        Text("All caught up")
+                                                        .font(.system(size: 12, weight: .medium))
+                                                        .foregroundStyle(AgentUI.ColorToken.fg)
+                                                        .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                        Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                    let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                    _ = (v_e).agInvoke("stopPropagation", [])
+                                                                    _ = (v_resetStack).call([])
+                                                                    return AgVal.null
+                                                                }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                            HStack(spacing: 5) {
+                                                                AgLucideIcon(paths: NotificationStackView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                Text("Reset stack")
+                                                            }
+                                                        }
+                                                        .buttonStyle(AgentActionButtonStyle(variant: .secondary, compact: true))
+                                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                    }
+                                                    .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
+                                                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surface))
+                                                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                    .scaleEffect(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
+                                                    .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
+                                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                    return AnyView(_sub)
+                                                })())
                                             } else {
-                                                return AnyView(NotificationStackView._agRenderVal(AgVal.str("Hover or click the stack to fan out notifications"))
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                return AnyView(ForEach(Array((s_items).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                                                    ({ () -> AnyView in
+                                                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                                        let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                                        let v_depth: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                                        let v_Icon: AgVal = (v_item)["Icon"]
+                                                        let v_collapsedY: AgVal = (v_depth).agMul(NotificationStackView.m_STACK_PEEK)
+                                                        let v_expandedY: AgVal = (v_depth).agMul((NotificationStackView.m_CARD_HEIGHT).agAdd(NotificationStackView.m_EXPANDED_GAP))
+                                                        let v_collapsedScale: AgVal = (AgVal.num(1)).agSub((v_depth).agMul(AgVal.num(0.042)))
+                                                        let v_hideBehindContent: AgVal = ((v_isExpanded).agNot).agAnd(AgVal.bool((v_depth).agGt(AgVal.num(0))))
+                                                        return AnyView(({ () -> AnyView in
+                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                ({ () -> AnyView in
+                                                                    let _sub = HStack(alignment: .top, spacing: 10) {
+                                                                        HStack(alignment: .center, spacing: 0) {
+                                                                            NotificationStackView._agRenderDynamicTag(v_Icon, props: AgVal.buildDict([.pair(.str("class\u{004E}ame"), AgVal.str("h-3.5 w-3.5"))]), size: 14, color: AgentUI.ColorToken.fgMuted, iconMap: NotificationStackView._agIcons)
+                                                                        }
+                                                                        .frame(width: 20)
+                                                                        .frame(height: 20)
+                                                                        .fixedSize(horizontal: true, vertical: false)
+                                                                        .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                                                ({ () -> AnyView in
+                                                                                    let _sub = HStack(alignment: .center, spacing: 8) {
+                                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                            NotificationStackView._agRenderVal((v_item)["title"])
+                                                                                            .font(.system(size: 12.5, weight: .medium))
+                                                                                            .lineLimit(1)
+                                                                                            .truncationMode(.tail)
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                                        }
+                                                                                        Spacer(minLength: 8)
+                                                                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                            NotificationStackView._agRenderVal((v_item)["time"])
+                                                                                            .font(.system(size: 10.5, weight: .regular))
+                                                                                            .monospacedDigit()
+                                                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                        }
+                                                                                        .fixedSize(horizontal: true, vertical: false)
+                                                                                    }
+                                                                                    return AnyView(_sub)
+                                                                                })()
+                                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                                    NotificationStackView._agRenderVal((v_item)["body"])
+                                                                                    .font(.system(size: 11.5, weight: .regular))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                                HStack(alignment: .center, spacing: 6) {
+                                                                                    Rectangle().fill(Color.clear)
+                                                                                    .frame(width: 6)
+                                                                                    .frame(height: 6)
+                                                                                    .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("h-1.5 w-1.5 rounded-full"), (v_item)["dotTone"]])).strVal, cornerRadius: 999))
+                                                                                    NotificationStackView._agRenderVal((v_item)["source"])
+                                                                                    .font(.system(size: 10, weight: .medium))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                                }
+                                                                                .padding(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                                                                            }
+                                                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                        ({ () -> AnyView in
+                                                                            let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                        let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                                                        _ = (v_e).agInvoke("stopPropagation", [])
+                                                                                        _ = (v_dismiss).call([(v_item)["id"]])
+                                                                                        return AgVal.null
+                                                                                    }).call([NotificationStackView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                                HStack(alignment: .center, spacing: 0) {
+                                                                                    AgLucideIcon(paths: NotificationStackView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                                }
+                                                                                .frame(width: 20)
+                                                                                .frame(height: 20)
+                                                                                .fixedSize(horizontal: true, vertical: false)
+                                                                                .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("mt-0.5 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-[var(--fg-subtle)] transition-[opacity,background-color,color] duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] outline-none focus-visible:ring-2 focus-visible:ring-sky-500/35"), (((v_isExpanded).agOr(AgVal.bool((v_depth).agEq(AgVal.num(0))))).isTruthy ? (AgVal.str("opacity-100")) : (AgVal.str("pointer-events-none opacity-0")))])).strVal, cornerRadius: 5))
+                                                                                .opacity(0)
+                                                                                .padding(EdgeInsets(top: 2, leading: 0, bottom: 0, trailing: 0))
+                                                                            }
+                                                                            .buttonStyle(.plain)
+                                                                            .allowsHitTesting(false)
+                                                                            return AnyView(_sub)
+                                                                        })()
+                                                                    }
+                                                                    .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("flex h-full items-start gap-2.5 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"), ((v_hideBehindContent).isTruthy ? (AgVal.str("pointer-events-none opacity-0")) : (AgVal.str("opacity-100")))])).strVal, cornerRadius: 0))
+                                                                    .opacity(1)
+                                                                    .allowsHitTesting(false)
+                                                                    return AnyView(_sub)
+                                                                })()
+                                                            }
+                                                            .padding(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
+                                                            .frame(height: Swift.max(0, (NotificationStackView.m_CARD_HEIGHT).cgFloat))
+                                                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceElevated))
+                                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                                            .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("absolute inset-x-0 top-0 overflow-hidden rounded-[8px] bg-[var(--surface-elevated)] px-3.5 py-3 transition-[box-shadow] duration-200"), (((AgVal.bool((v_depth).agEq(AgVal.num(0)))).agAnd((v_isExpanded).agNot)).isTruthy ? (AgVal.str("shadow-[var(--shadow-floating)]")) : (AgVal.str("shadow-[var(--shadow-card)]")))])).strVal, cornerRadius: 8))
+                                                            .scaleEffect(NotificationStackView._agKeyframeScalar(((v_isExpanded).isTruthy ? (AgVal.num(1)) : (v_collapsedScale))))
+                                                            .offset(x: 0, y: NotificationStackView._agKeyframeOffset(((v_isExpanded).isTruthy ? (v_expandedY) : (v_collapsedY))))
+                                                            .opacity(NotificationStackView._agKeyframeScalar(AgVal.num(1)))
+                                                            .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                                            return AnyView(_sub)
+                                                        })())
+                                                    })()
+                                                })
                                             }
-                                        })())
+                                        })()
                                     }
-                                })()
-                            }
-                            .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))))
+                                }
+                                .frame(height: Swift.max(0, (v_containerHeight).cgFloat))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("relative w-full max-w-[368px]"), (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).agAnd(AgVal.str("cursor-pointer"))])).strVal, cornerRadius: 0))
+                                .animation(AgentUI.Motion.snappy, value: v_containerHeight)
+                                .contentShape(Rectangle())
+                                .onTapGesture { _tapPt in withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                            if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(1)))).isTruthy {
+                                                _ = ({ () -> AgVal in s_pinnedOpen = _agResolveNext(s_pinnedOpen, AgVal.makeFn { _args in
+                                                        let v_p: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
+                                                        return (v_p).agNot
+                                                    }); return .null })()
+                                            }
+                                            return AgVal.null
+                                        }).call([NotificationStackView._agMakePointerEvent(_tapPt, size: refSizes["__el_4"])]) } }
+                                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["__el_4"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["__el_4"] = _ns } })
+                                .contentShape(Rectangle())
+                                .onContinuousHover { _phase in
+                                    switch _phase {
+                                    case .active(let _pt):
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = (AgVal.makeFn { _args in
+                                                return (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).agAnd(({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })())
+                                            }).call([NotificationStackView._agMakePointerEvent(_pt, size: refSizes["__el_4"])])
+                                        }
+                                    case .ended:
+                                        withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                            _ = (AgVal.makeFn { _args in
+                                                return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
+                                            }).call([NotificationStackView._agMakePointerEvent(.zero, size: refSizes["__el_4"])])
+                                        }
+                                    }
+                                }
+                                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                                        _ = (AgVal.makeFn { _args in
+                                            return (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).agAnd(({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(true)); return .null })())
+                                        }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
+                                    }
+                                }.onEnded { _v in
+                                    withAnimation(AgentUI.Motion.snappy) {
+                                        _ = _pointerDownActive.remove("__el_4")
+                                        _ = (AgVal.makeFn { _args in
+                                            return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
+                                        }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
+                                    }
+                                })
+                                return AnyView(_sub)
+                            })()
+                            ({ () -> AnyView in
+                                if (AgVal.bool(((s_items)["length"]).agGt(AgVal.num(0)))).isTruthy {
+                                    return AnyView(({ () -> AnyView in
+                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                            ({ () -> AnyView in
+                                                if (AgVal.bool(((s_items)["length"]).agEq(AgVal.num(1)))).isTruthy {
+                                                    return AnyView(NotificationStackView._agRenderVal(AgVal.str("Dismiss the last notification to view empty state"))
+                                                    .font(.system(size: 11, weight: .regular))
+                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                } else {
+                                                    return AnyView(({ () -> AnyView in
+                                                        if (v_isExpanded).isTruthy {
+                                                            return AnyView(NotificationStackView._agRenderVal(AgVal.str("Click × to dismiss individually · Leave or click to collapse"))
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                        } else {
+                                                            return AnyView(NotificationStackView._agRenderVal(AgVal.str("Hover or click the stack to fan out notifications"))
+                                                            .font(.system(size: 11, weight: .regular))
+                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                        }
+                                                    })())
+                                                }
+                                            })()
+                                        }
+                                        .padding(EdgeInsets(top: 16, leading: 0, bottom: 0, trailing: 0))
+                                        return AnyView(_sub)
+                                    })())
+                                }
+                                return AnyView(EmptyView())
+                            })()
                         }
-                        return AnyView(EmptyView())
+                        .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
+                        .frame(minHeight: 272)
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5))
+                        return AnyView(_sub)
                     })()
                 }
-                .padding(EdgeInsets(top: 20, leading: 16, bottom: 20, trailing: 16))
-                .frame(minHeight: 272)
-                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(AgentUI.ColorToken.hairline, lineWidth: 0.5)))
-            }
-            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-            .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
-            .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
-            .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
-                withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([NotificationStackView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
-                }
-            }.onEnded { _v in
-                withAnimation(AgentUI.Motion.snappy) {
-                    _ = _pointerDownActive.remove("wrapRef")
-                }
-            }))
+                .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+                .modifier(_AgDynamicTwModifier(cls: (NotificationStackView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+                .background(GeometryReader { _g in Color.clear.onAppear { refSizes["wrapRef"] = _g.size }.onChange(of: _g.size) { _, _ns in refSizes["wrapRef"] = _ns } })
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
+                    withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
+                        if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([NotificationStackView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
+                    }
+                }.onEnded { _v in
+                    withAnimation(AgentUI.Motion.snappy) {
+                        _ = _pointerDownActive.remove("wrapRef")
+                    }
+                })
+                return AnyView(_sub)
+            })()
         }
         )
     }

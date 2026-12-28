@@ -91,190 +91,232 @@ public struct AgentFindingsView: View {
         let v_openCount: AgVal = _env["openCount"] ?? .null
         let v_resolvedCount: AgVal = _env["resolvedCount"] ?? .null
         return AnyView(
-        AnyView(VStack(alignment: .leading, spacing: 0) {
-            AnyView(HStack(alignment: .center, spacing: 8) {
-                AnyView(HStack(alignment: .center, spacing: 8) {
-                    AgLucideIcon(paths: AgentFindingsView._agIcons["SearchCheck"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                    Text("Agent Findings")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(AgentUI.ColorToken.fg)
-                    Text(verbatim: ((["· ", (v_openCount).strVal, " open", (((AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str(" · " + (v_resolvedCount).strVal + " resolved")) : (AgVal.str("")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
-                    .font(.system(size: 11.5, weight: .regular))
-                    .monospacedDigit()
-                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                })
-                Spacer(minLength: 8)
+        ({ () -> AnyView in
+            let _sub = VStack(alignment: .leading, spacing: 0) {
                 ({ () -> AnyView in
-                    if (AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy {
-                        return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                            HStack(spacing: 5) {
-                                AgLucideIcon(paths: AgentFindingsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                Text("Reset")
+                    let _sub = HStack(alignment: .center, spacing: 8) {
+                        ({ () -> AnyView in
+                            let _sub = HStack(alignment: .center, spacing: 8) {
+                                AgLucideIcon(paths: AgentFindingsView._agIcons["SearchCheck"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                Text("Agent Findings")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(AgentUI.ColorToken.fg)
+                                Text(verbatim: ((["· ", (v_openCount).strVal, " open", (((AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy ? (AgVal.str(" · " + (v_resolvedCount).strVal + " resolved")) : (AgVal.str("")))).strVal, " "] as [String]).joined()).trimmingCharacters(in: .whitespaces))
+                                .font(.system(size: 11.5, weight: .regular))
+                                .monospacedDigit()
+                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
                             }
-                        }
-                        .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
-                    }
-                    return AnyView(EmptyView())
-                })()
-            }
-            .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)))
-            AnyView(VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array((AgentFindingsView.m_FINDINGS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
-                    ({ () -> AnyView in
-                        let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
-                        let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
-                        let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
-                        let v_status: AgVal = ((s_statuses)[(v_item)["id"]]).agCoal(AgVal.str("open"))
-                        let v_isOpen: AgVal = (AgVal.bool((s_expandedId).agEq((v_item)["id"]))).agAnd(AgVal.bool((v_status).agEq(AgVal.str("open"))))
-                        let v_isResolved: AgVal = AgVal.bool(!(v_status).agEq(AgVal.str("open")))
-                        let v_timing: AgVal = AgVal.num(0)
-                        return AnyView(AnyView(VStack(alignment: .leading, spacing: 0) {
-                            AnyView(HStack(alignment: .center, spacing: 10) {
-                                AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                            if (v_isResolved).isTruthy {
-                                                _ = (v_resolve).call([(v_item)["id"], AgVal.str("open")])
-                                            } else {
-                                                _ = ({ () -> AgVal in s_expandedId = _agResolveNext(s_expandedId, ((v_isOpen).isTruthy ? (AgVal.null) : ((v_item)["id"]))); return .null })()
-                                            }
-                                            return AgVal.null
-                                        }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                    HStack(alignment: .center, spacing: 10) {
-                                        AgentCheckCircle(checked: (AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([(AgVal.bool((v_status).agEq(AgVal.str("dismissed")))).agAnd(AgVal.str("opacity-45"))])).strVal, cornerRadius: 0))
-                                        .opacity(0.45)
-                                        AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentFindingsView._agRenderVal((v_item)["severity"])
-                                            .font(.system(size: 10, weight: .medium))
-                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                        }
-                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                        .fixedSize(horizontal: true, vertical: false)
-                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("shrink-0 rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium capitalize"), ((v_isResolved).isTruthy ? (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-subtle)]")) : ((AgentFindingsView.m_SEV_CHIP)[(v_item)["severity"]]))])).strVal, cornerRadius: 5)))
-                                        HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                            AgentFindingsView._agRenderVal((v_item)["title"])
-                                            .font(.system(size: 12.5, weight: .medium))
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                            .foregroundStyle(AgentUI.ColorToken.fg)
-                                        }
-                                        .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("ui-strike-line truncate text-[12.5px] font-medium transition-colors duration-200"), ((v_isResolved).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
+                            return AnyView(_sub)
+                        })()
+                        Spacer(minLength: 8)
+                        ({ () -> AnyView in
+                            if (AgVal.bool((v_resolvedCount).agGt(AgVal.num(0)))).isTruthy {
+                                return AnyView(Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (v_resetAll).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                    HStack(spacing: 5) {
+                                        AgLucideIcon(paths: AgentFindingsView._agIcons["RotateCcw"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                        Text("Reset")
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .buttonStyle(.plain))
-                                Spacer(minLength: 10)
-                                AnyView(HStack(alignment: .center, spacing: 6) {
-                                    ({ () -> AnyView in
-                                        if (v_isResolved).isTruthy {
-                                            return AnyView(Group {
-                                                AnyView(HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    ({ () -> AnyView in
-                                                        if (AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy {
-                                                            return AnyView(AgentFindingsView._agRenderVal(AgVal.str("PR drafted"))
-                                                            .font(.system(size: 10.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
-                                                        } else {
-                                                            return AnyView(AgentFindingsView._agRenderVal(AgVal.str("Dismissed"))
-                                                            .font(.system(size: 10.5, weight: .medium))
-                                                            .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true)))
+                            }
+                            return AnyView(EmptyView())
+                        })()
+                    }
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+                    return AnyView(_sub)
+                })()
+                ({ () -> AnyView in
+                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array((AgentFindingsView.m_FINDINGS).agItems.enumerated()), id: \.offset) { _fi1, _fe2 in
+                            ({ () -> AnyView in
+                                let _fa3: [AgVal] = [_fe2, .num(Double(_fi1))]
+                                let v_item: AgVal = (0 < _fa3.count ? _fa3[0] : AgVal.null)
+                                let v_idx: AgVal = (1 < _fa3.count ? _fa3[1] : AgVal.null)
+                                let v_status: AgVal = ((s_statuses)[(v_item)["id"]]).agCoal(AgVal.str("open"))
+                                let v_isOpen: AgVal = (AgVal.bool((s_expandedId).agEq((v_item)["id"]))).agAnd(AgVal.bool((v_status).agEq(AgVal.str("open"))))
+                                let v_isResolved: AgVal = AgVal.bool(!(v_status).agEq(AgVal.str("open")))
+                                let v_timing: AgVal = AgVal.num(0)
+                                return AnyView(({ () -> AnyView in
+                                    let _sub = VStack(alignment: .leading, spacing: 0) {
+                                        ({ () -> AnyView in
+                                            let _sub = HStack(alignment: .center, spacing: 10) {
+                                                ({ () -> AnyView in
+                                                    let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                if (v_isResolved).isTruthy {
+                                                                    _ = (v_resolve).call([(v_item)["id"], AgVal.str("open")])
+                                                                } else {
+                                                                    _ = ({ () -> AgVal in s_expandedId = _agResolveNext(s_expandedId, ((v_isOpen).isTruthy ? (AgVal.null) : ((v_item)["id"]))); return .null })()
+                                                                }
+                                                                return AgVal.null
+                                                            }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                        HStack(alignment: .center, spacing: 10) {
+                                                            AgentCheckCircle(checked: (AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy, size: (AgVal.num(15)).cgFloat, tint: AgentUI.ColorToken.blue)
+                                                            .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([(AgVal.bool((v_status).agEq(AgVal.str("dismissed")))).agAnd(AgVal.str("opacity-45"))])).strVal, cornerRadius: 0))
+                                                            .opacity(0.45)
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentFindingsView._agRenderVal((v_item)["severity"])
+                                                                    .font(.system(size: 10, weight: .medium))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                .fixedSize(horizontal: true, vertical: false)
+                                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("shrink-0 rounded-[5px] px-1.5 py-[1px] text-[10px] font-medium capitalize"), ((v_isResolved).isTruthy ? (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-subtle)]")) : ((AgentFindingsView.m_SEV_CHIP)[(v_item)["severity"]]))])).strVal, cornerRadius: 5))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentFindingsView._agRenderVal((v_item)["title"])
+                                                                    .font(.system(size: 12.5, weight: .medium))
+                                                                    .lineLimit(1)
+                                                                    .truncationMode(.tail)
+                                                                    .foregroundStyle(AgentUI.ColorToken.fg)
+                                                                }
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("ui-strike-line truncate text-[12.5px] font-medium transition-colors duration-200"), ((v_isResolved).isTruthy ? (AgVal.str("text-[var(--fg-subtle)]")) : (AgVal.str("text-[var(--fg)]")))])).strVal, cornerRadius: 0))
+                                                                return AnyView(_sub)
+                                                            })()
                                                         }
+                                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    return AnyView(_sub)
+                                                })()
+                                                Spacer(minLength: 10)
+                                                ({ () -> AnyView in
+                                                    let _sub = HStack(alignment: .center, spacing: 6) {
+                                                        ({ () -> AnyView in
+                                                            if (v_isResolved).isTruthy {
+                                                                return AnyView(Group {
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                            ({ () -> AnyView in
+                                                                                if (AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy {
+                                                                                    return AnyView(AgentFindingsView._agRenderVal(AgVal.str("PR drafted"))
+                                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                } else {
+                                                                                    return AnyView(AgentFindingsView._agRenderVal(AgVal.str("Dismissed"))
+                                                                                    .font(.system(size: 10.5, weight: .medium))
+                                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle))
+                                                                                }
+                                                                            })()
+                                                                        }
+                                                                        .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                                                                        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
+                                                                        .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), ((AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 5))
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                    ({ () -> AnyView in
+                                                                        let _sub = Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                    return (v_resolve).call([(v_item)["id"], AgVal.str("open")])
+                                                                                }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                            HStack(alignment: .center, spacing: 4) {
+                                                                                AgLucideIcon(paths: AgentFindingsView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
+                                                                                Text("Undo")
+                                                                                .font(.system(size: 11, weight: .regular))
+                                                                                .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                            }
+                                                                            .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                                                                            .frame(height: 24)
+                                                                        }
+                                                                        .buttonStyle(.plain)
+                                                                        return AnyView(_sub)
+                                                                    })()
+                                                                })
+                                                            } else {
+                                                                return AnyView(AgLucideIcon(paths: AgentFindingsView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
+                                                                .rotationEffect(.degrees(180))
+                                                                .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)] transition-transform duration-200"), (v_isOpen).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0)))
+                                                            }
+                                                        })()
+                                                    }
+                                                    .fixedSize(horizontal: true, vertical: false)
+                                                    return AnyView(_sub)
+                                                })()
+                                            }
+                                            return AnyView(_sub)
+                                        })()
+                                        ({ () -> AnyView in
+                                            if (v_isOpen).isTruthy {
+                                                return AnyView(VStack(alignment: .leading, spacing: 0) {
+                                                    ({ () -> AnyView in
+                                                        let _sub = VStack(alignment: .leading, spacing: 0) {
+                                                            HStack(alignment: .center, spacing: 8) {
+                                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                    AgentFindingsView._agRenderVal((v_item)["file"])
+                                                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
+                                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
+                                                                }
+                                                                Spacer(minLength: 8)
+                                                                AgentCopyChip(text: ((v_item)["snippet"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                            }
+                                                            VStack(alignment: .leading, spacing: 0) {
+                                                                AgentFindingsView._agRenderVal((v_item)["snippet"])
+                                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            .surfaceInset(cornerRadius: 7, padding: EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
+                                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
+                                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                                                AgentFindingsView._agRenderVal((v_item)["suggestion"])
+                                                                .font(.system(size: 11.5, weight: .regular))
+                                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
+                                                            }
+                                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
+                                                            ({ () -> AnyView in
+                                                                let _sub = HStack(alignment: .center, spacing: 6) {
+                                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                return (v_resolve).call([(v_item)["id"], AgVal.str("dismissed")])
+                                                                            }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        HStack(spacing: 5) {
+                                                                            AgLucideIcon(paths: AgentFindingsView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                            Text("Dismiss")
+                                                                        }
+                                                                    }
+                                                                    .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
+                                                                    Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
+                                                                                return (v_resolve).call([(v_item)["id"], AgVal.str("pr")])
+                                                                            }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
+                                                                        HStack(spacing: 5) {
+                                                                            AgLucideIcon(paths: AgentFindingsView._agIcons["GitPullRequest"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
+                                                                            Text("Create PR")
+                                                                        }
+                                                                    }
+                                                                    .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
+                                                                }
+                                                                .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                                return AnyView(_sub)
+                                                            })()
+                                                        }
+                                                        .padding(EdgeInsets(top: 0, leading: 25, bottom: 4, trailing: 0))
+                                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0))
+                                                        return AnyView(_sub)
                                                     })()
                                                 }
-                                                .padding(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                                                .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(AgentUI.ColorToken.surfaceSubtle))
-                                                .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("rounded-[5px] px-1.5 py-[1px] text-[10.5px] font-medium"), ((AgVal.bool((v_status).agEq(AgVal.str("pr")))).isTruthy ? (AgVal.str("bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")) : (AgVal.str("bg-[var(--surface-subtle)] text-[var(--fg-subtle)]")))])).strVal, cornerRadius: 5)))
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return (v_resolve).call([(v_item)["id"], AgVal.str("open")])
-                                                        }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                    HStack(alignment: .center, spacing: 4) {
-                                                        AgLucideIcon(paths: AgentFindingsView._agIcons["Undo2"] ?? [], size: 12, color: AgentUI.ColorToken.fgSubtle)
-                                                        Text("Undo")
-                                                        .font(.system(size: 11, weight: .regular))
-                                                        .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                    }
-                                                    .padding(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-                                                    .frame(height: 24)
-                                                }
-                                                .buttonStyle(.plain)
-                                            })
-                                        } else {
-                                            return AnyView(AgLucideIcon(paths: AgentFindingsView._agIcons["ChevronDown"] ?? [], size: 14, color: AgentUI.ColorToken.fgSubtle)
-                                            .rotationEffect(.degrees(180))
-                                            .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("h-3.5 w-3.5 text-[var(--fg-subtle)] transition-transform duration-200"), (v_isOpen).agAnd(AgVal.str("rotate-180"))])).strVal, cornerRadius: 0)))
-                                        }
-                                    })()
-                                }
-                                .fixedSize(horizontal: true, vertical: false))
-                            })
-                            ({ () -> AnyView in
-                                if (v_isOpen).isTruthy {
-                                    return AnyView(VStack(alignment: .leading, spacing: 0) {
-                                        AnyView(VStack(alignment: .leading, spacing: 0) {
-                                            HStack(alignment: .center, spacing: 8) {
-                                                HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                    AgentFindingsView._agRenderVal((v_item)["file"])
-                                                    .font(.system(size: 10.5, weight: .regular, design: .monospaced))
-                                                    .foregroundStyle(AgentUI.ColorToken.fgSubtle)
-                                                }
-                                                Spacer(minLength: 8)
-                                                AgentCopyChip(text: ((v_item)["snippet"]).strVal, label: (.str("Copy")).strVal, copiedLabel: (.str("Copied")).strVal)
+                                                .clipped()
+                                                .transition(.opacity.combined(with: .move(edge: .top))))
                                             }
-                                            VStack(alignment: .leading, spacing: 0) {
-                                                AgentFindingsView._agRenderVal((v_item)["snippet"])
-                                                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            .surfaceInset(cornerRadius: 7, padding: EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
-                                            .padding(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
-                                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                                AgentFindingsView._agRenderVal((v_item)["suggestion"])
-                                                .font(.system(size: 11.5, weight: .regular))
-                                                .foregroundStyle(AgentUI.ColorToken.fgMuted)
-                                            }
-                                            .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
-                                            AnyView(HStack(alignment: .center, spacing: 6) {
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return (v_resolve).call([(v_item)["id"], AgVal.str("dismissed")])
-                                                        }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                    HStack(spacing: 5) {
-                                                        AgLucideIcon(paths: AgentFindingsView._agIcons["X"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                        Text("Dismiss")
-                                                    }
-                                                }
-                                                .buttonStyle(AgentActionButtonStyle(variant: .ghost, compact: true))
-                                                Button(action: { withAnimation(AgentUI.Motion.snappy) { _ = (AgVal.makeFn { _args in
-                                                            return (v_resolve).call([(v_item)["id"], AgVal.str("pr")])
-                                                        }).call([AgentFindingsView._agMakePointerEvent(.zero, size: nil)]) } }) {
-                                                    HStack(spacing: 5) {
-                                                        AgLucideIcon(paths: AgentFindingsView._agIcons["GitPullRequest"] ?? [], size: 12, color: AgentUI.ColorToken.fgMuted)
-                                                        Text("Create PR")
-                                                    }
-                                                }
-                                                .buttonStyle(AgentActionButtonStyle(variant: .primary, compact: true))
-                                            }
-                                            .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
-                                        }
-                                        .padding(EdgeInsets(top: 0, leading: 25, bottom: 4, trailing: 0))
-                                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 0, trailing: 0)))
+                                            return AnyView(EmptyView())
+                                        })()
                                     }
-                                    .clipped()
-                                    .transition(.opacity.combined(with: .move(edge: .top))))
-                                }
-                                return AnyView(EmptyView())
+                                    .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
+                                    .offset(x: 0, y: AgentFindingsView._agKeyframeOffset(AgVal.num(0)))
+                                    .opacity(AgentFindingsView._agKeyframeScalar(AgVal.num(1)))
+                                    .animation(AgentUI.Motion.snappy, value: AgVal.num(1))
+                                    return AnyView(_sub)
+                                })())
                             })()
                         }
-                        .padding(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
-                        .offset(x: 0, y: AgentFindingsView._agKeyframeOffset(AgVal.num(0)))
-                        .opacity(AgentFindingsView._agKeyframeScalar(AgVal.num(1)))
-                        .animation(AgentUI.Motion.snappy, value: AgVal.num(1))))
-                    })()
-                }
+                    }
+                    .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) }
+                    return AnyView(_sub)
+                })()
             }
-            .overlay(alignment: .top) { Rectangle().fill(AgentUI.ColorToken.hairline).frame(height: 1) })
-        }
-        .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
-        .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0)))
+            .surfaceFrame(cornerRadius: AgentUI.Radius.frame, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20))
+            .modifier(_AgDynamicTwModifier(cls: (AgentFindingsView._agCn([AgVal.str("surface-frame flex flex-col p-5"), v_clsName])).strVal, cornerRadius: 0))
+            return AnyView(_sub)
+        })()
         )
     }
 
