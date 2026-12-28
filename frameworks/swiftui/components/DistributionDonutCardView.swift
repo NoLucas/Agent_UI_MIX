@@ -302,7 +302,7 @@ public struct DistributionDonutCardView: View {
                                 }
                             }.onEnded { _v in
                                 withAnimation(AgentUI.Motion.snappy) {
-                                    _pointerDownActive.remove("__el_12")
+                                    _ = _pointerDownActive.remove("__el_12")
                                 }
                             })))
                         })()
@@ -333,7 +333,7 @@ public struct DistributionDonutCardView: View {
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("__el_13")
+                    _ = _pointerDownActive.remove("__el_13")
                     _ = (AgVal.makeFn { _args in
                         return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                     }).call([DistributionDonutCardView._agMakePointerEvent(_v.location, size: refSizes["__el_13"])])

@@ -356,7 +356,7 @@ public struct NotificationStackView: View {
                         }
                     }.onEnded { _v in
                         withAnimation(AgentUI.Motion.snappy) {
-                            _pointerDownActive.remove("__el_4")
+                            _ = _pointerDownActive.remove("__el_4")
                             _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
                             }).call([NotificationStackView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
@@ -401,11 +401,11 @@ public struct NotificationStackView: View {
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                 withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([NotificationStackView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
+                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([NotificationStackView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("wrapRef")
+                    _ = _pointerDownActive.remove("wrapRef")
                 }
             }))
         }

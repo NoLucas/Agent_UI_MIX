@@ -350,7 +350,7 @@ public struct LiveLeaderboardCardView: View {
                                 }
                             }.onEnded { _v in
                                 withAnimation(AgentUI.Motion.snappy) {
-                                    _pointerDownActive.remove("__el_7")
+                                    _ = _pointerDownActive.remove("__el_7")
                                 }
                             })))
                         })()
@@ -379,7 +379,7 @@ public struct LiveLeaderboardCardView: View {
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_8")
+                        _ = _pointerDownActive.remove("__el_8")
                         _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                         }).call([LiveLeaderboardCardView._agMakePointerEvent(_v.location, size: refSizes["__el_8"])])

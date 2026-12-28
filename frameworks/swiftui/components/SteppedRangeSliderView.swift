@@ -329,12 +329,12 @@ public struct SteppedRangeSliderView: View {
                     }
                     .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                         withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            if !_pointerDownActive.contains("trackRef") { _pointerDownActive.insert("trackRef"); _ = (v_handleTrackPointerDown).call([SteppedRangeSliderView._agMakePointerEvent(_v.startLocation, size: refSizes["trackRef"])]) }
+                            if !_pointerDownActive.contains("trackRef") { _ = _pointerDownActive.insert("trackRef"); _ = (v_handleTrackPointerDown).call([SteppedRangeSliderView._agMakePointerEvent(_v.startLocation, size: refSizes["trackRef"])]) }
                             _ = (v_handleTrackPointerMove).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
                         }
                     }.onEnded { _v in
                         withAnimation(AgentUI.Motion.snappy) {
-                            _pointerDownActive.remove("trackRef")
+                            _ = _pointerDownActive.remove("trackRef")
                             _ = (v_handleTrackPointerUp).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["trackRef"])])
                         }
                     })
@@ -398,7 +398,7 @@ public struct SteppedRangeSliderView: View {
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_7")
+                        _ = _pointerDownActive.remove("__el_7")
                         _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.bool(false)); return .null })()
                         }).call([SteppedRangeSliderView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])

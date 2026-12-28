@@ -293,7 +293,7 @@ public struct ErrorRateHeatmapView: View {
                                                 }
                                             }.onEnded { _v in
                                                 withAnimation(AgentUI.Motion.snappy) {
-                                                    _pointerDownActive.remove("__el_15")
+                                                    _ = _pointerDownActive.remove("__el_15")
                                                 }
                                             }))
                                         })()
@@ -326,7 +326,7 @@ public struct ErrorRateHeatmapView: View {
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_16")
+                        _ = _pointerDownActive.remove("__el_16")
                         _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_hoveredKey = _agResolveNext(s_hoveredKey, AgVal.null); return .null })()
                         }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])
@@ -385,7 +385,7 @@ public struct ErrorRateHeatmapView: View {
                                     }
                                 }.onEnded { _v in
                                     withAnimation(AgentUI.Motion.snappy) {
-                                        _pointerDownActive.remove("__el_20")
+                                        _ = _pointerDownActive.remove("__el_20")
                                     }
                                 })))
                             })()
@@ -413,7 +413,7 @@ public struct ErrorRateHeatmapView: View {
                         }
                     }.onEnded { _v in
                         withAnimation(AgentUI.Motion.snappy) {
-                            _pointerDownActive.remove("__el_21")
+                            _ = _pointerDownActive.remove("__el_21")
                             _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_hoveredLegendTier = _agResolveNext(s_hoveredLegendTier, AgVal.null); return .null })()
                             }).call([ErrorRateHeatmapView._agMakePointerEvent(_v.location, size: refSizes["__el_21"])])

@@ -430,12 +430,12 @@ public struct CanvasNodeInspectorView: View {
                 }
                 .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                     withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        if !_pointerDownActive.contains("__el_8") { _pointerDownActive.insert("__el_8"); _ = (v_handlePointerDown).call([CanvasNodeInspectorView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_8"])]) }
+                        if !_pointerDownActive.contains("__el_8") { _ = _pointerDownActive.insert("__el_8"); _ = (v_handlePointerDown).call([CanvasNodeInspectorView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_8"])]) }
                         _ = (v_handlePointerMove).call([CanvasNodeInspectorView._agMakePointerEvent(_v.location, size: refSizes["__el_8"])])
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_8")
+                        _ = _pointerDownActive.remove("__el_8")
                         _ = (v_handlePointerUp).call([CanvasNodeInspectorView._agMakePointerEvent(_v.location, size: refSizes["__el_8"])])
                     }
                 })

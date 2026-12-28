@@ -435,7 +435,7 @@ public struct LiveMetricSparkCardsView: View {
                                 }
                                 .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                                     withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        if !_pointerDownActive.contains("__el_11") { _pointerDownActive.insert("__el_11"); _ = (AgVal.makeFn { _args in
+                                        if !_pointerDownActive.contains("__el_11") { _ = _pointerDownActive.insert("__el_11"); _ = (AgVal.makeFn { _args in
                                                 let v_e: AgVal = (0 < _args.count ? _args[0] : AgVal.null)
                                                 return (v_handlePointerMove).call([(v_metric)["id"], v_e])
                                             }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_11"])]) }
@@ -446,7 +446,7 @@ public struct LiveMetricSparkCardsView: View {
                                     }
                                 }.onEnded { _v in
                                     withAnimation(AgentUI.Motion.snappy) {
-                                        _pointerDownActive.remove("__el_11")
+                                        _ = _pointerDownActive.remove("__el_11")
                                         _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_activeCardId = _agResolveNext(s_activeCardId, AgVal.null); return .null })()
                                         }).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])
@@ -521,7 +521,7 @@ public struct LiveMetricSparkCardsView: View {
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_12")
+                        _ = _pointerDownActive.remove("__el_12")
                         _ = (v_clearHover).call([LiveMetricSparkCardsView._agMakePointerEvent(_v.location, size: refSizes["__el_12"])])
                     }
                 }))

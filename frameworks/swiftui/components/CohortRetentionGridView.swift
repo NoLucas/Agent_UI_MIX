@@ -291,7 +291,7 @@ public struct CohortRetentionGridView: View {
                                                 }
                                             }.onEnded { _v in
                                                 withAnimation(AgentUI.Motion.snappy) {
-                                                    _pointerDownActive.remove("__el_10")
+                                                    _ = _pointerDownActive.remove("__el_10")
                                                 }
                                             })
                                             .focusable()
@@ -339,7 +339,7 @@ public struct CohortRetentionGridView: View {
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("__el_11")
+                    _ = _pointerDownActive.remove("__el_11")
                     _ = (AgVal.makeFn { _args in
                         return ({ () -> AgVal in s_hovered = _agResolveNext(s_hovered, AgVal.null); return .null })()
                     }).call([CohortRetentionGridView._agMakePointerEvent(_v.location, size: refSizes["__el_11"])])

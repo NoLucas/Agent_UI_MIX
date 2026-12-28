@@ -337,11 +337,11 @@ public struct KillSwitchBannerView: View {
                                 .contentShape(Rectangle())
                                 .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                                     withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                                        if !_pointerDownActive.contains("__el_1") { _pointerDownActive.insert("__el_1"); _ = (v_handlePointerDown).call([KillSwitchBannerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_1"])]) }
+                                        if !_pointerDownActive.contains("__el_1") { _ = _pointerDownActive.insert("__el_1"); _ = (v_handlePointerDown).call([KillSwitchBannerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_1"])]) }
                                     }
                                 }.onEnded { _v in
                                     withAnimation(AgentUI.Motion.snappy) {
-                                        _pointerDownActive.remove("__el_1")
+                                        _ = _pointerDownActive.remove("__el_1")
                                         _ = (v_handlePointerUp).call([KillSwitchBannerView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
                                     }
                                 })

@@ -301,11 +301,11 @@ public struct AgentHandoffView: View {
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                 withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                    if !_pointerDownActive.contains("wrapRef") { _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentHandoffView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
+                    if !_pointerDownActive.contains("wrapRef") { _ = _pointerDownActive.insert("wrapRef"); _ = (AgVal.makeFn { _ in autoPlayActive = false; return .null }).call([AgentHandoffView._agMakePointerEvent(_v.startLocation, size: refSizes["wrapRef"])]) }
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("wrapRef")
+                    _ = _pointerDownActive.remove("wrapRef")
                 }
             }))
         }

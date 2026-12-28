@@ -333,7 +333,7 @@ public struct AgentActivityLogView: View {
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("rootRef")
+                    _ = _pointerDownActive.remove("rootRef")
                     _ = (AgVal.makeFn { _args in
                         _ = ({ () -> AgVal in s_paused = _agResolveNext(s_paused, AgVal.bool(false)); return .null })()
                         _ = (v_flushBuffer).call([])

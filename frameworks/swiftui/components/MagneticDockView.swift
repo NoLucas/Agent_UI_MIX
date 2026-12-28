@@ -195,7 +195,7 @@ public struct MagneticDockView: View {
                             }
                         }.onEnded { _v in
                             withAnimation(AgentUI.Motion.snappy) {
-                                _pointerDownActive.remove("__el_4")
+                                _ = _pointerDownActive.remove("__el_4")
                                 _ = (AgVal.makeFn { _args in
                                     return ({ () -> AgVal in s_pointerX = _agResolveNext(s_pointerX, AgVal.null); return .null })()
                                 }).call([MagneticDockView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])

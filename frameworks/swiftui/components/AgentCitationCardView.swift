@@ -111,7 +111,7 @@ public struct AgentCitationCardView: View {
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("__el_1")
+                        _ = _pointerDownActive.remove("__el_1")
                         _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                         }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_1"])])
@@ -196,7 +196,7 @@ public struct AgentCitationCardView: View {
                                     }
                                 }.onEnded { _v in
                                     withAnimation(AgentUI.Motion.snappy) {
-                                        _pointerDownActive.remove("__el_5")
+                                        _ = _pointerDownActive.remove("__el_5")
                                         _ = (AgVal.makeFn { _args in
                                             return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.null); return .null })()
                                         }).call([AgentCitationCardView._agMakePointerEvent(_v.location, size: refSizes["__el_5"])])

@@ -352,7 +352,7 @@ public struct LatencyHistogramView: View {
                                 }
                             }.onEnded { _v in
                                 withAnimation(AgentUI.Motion.snappy) {
-                                    _pointerDownActive.remove("__el_7")
+                                    _ = _pointerDownActive.remove("__el_7")
                                     _ = (AgVal.makeFn { _args in
                                         return ({ () -> AgVal in s_focusedPercentile = _agResolveNext(s_focusedPercentile, AgVal.null); return .null })()
                                     }).call([LatencyHistogramView._agMakePointerEvent(_v.location, size: refSizes["__el_7"])])
@@ -529,12 +529,12 @@ public struct LatencyHistogramView: View {
                 }
                 .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                     withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                        if !_pointerDownActive.contains("plotRef") { _pointerDownActive.insert("plotRef"); _ = (v_handlePointerMove).call([LatencyHistogramView._agMakePointerEvent(_v.startLocation, size: refSizes["plotRef"])]) }
+                        if !_pointerDownActive.contains("plotRef") { _ = _pointerDownActive.insert("plotRef"); _ = (v_handlePointerMove).call([LatencyHistogramView._agMakePointerEvent(_v.startLocation, size: refSizes["plotRef"])]) }
                         _ = (v_handlePointerMove).call([LatencyHistogramView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])
                     }
                 }.onEnded { _v in
                     withAnimation(AgentUI.Motion.snappy) {
-                        _pointerDownActive.remove("plotRef")
+                        _ = _pointerDownActive.remove("plotRef")
                         _ = (AgVal.makeFn { _args in
                             return ({ () -> AgVal in s_hoveredIdx = _agResolveNext(s_hoveredIdx, AgVal.null); return .null })()
                         }).call([LatencyHistogramView._agMakePointerEvent(_v.location, size: refSizes["plotRef"])])

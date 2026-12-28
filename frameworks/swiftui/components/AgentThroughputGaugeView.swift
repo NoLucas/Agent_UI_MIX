@@ -396,7 +396,7 @@ public struct AgentThroughputGaugeView: View {
                                 }
                             }.onEnded { _v in
                                 withAnimation(AgentUI.Motion.snappy) {
-                                    _pointerDownActive.remove("__el_15")
+                                    _ = _pointerDownActive.remove("__el_15")
                                 }
                             })))
                         })()
@@ -427,7 +427,7 @@ public struct AgentThroughputGaugeView: View {
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("__el_16")
+                    _ = _pointerDownActive.remove("__el_16")
                     _ = (AgVal.makeFn { _args in
                         return ({ () -> AgVal in s_hoveredZone = _agResolveNext(s_hoveredZone, AgVal.null); return .null })()
                     }).call([AgentThroughputGaugeView._agMakePointerEvent(_v.location, size: refSizes["__el_16"])])

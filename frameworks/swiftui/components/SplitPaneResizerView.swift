@@ -371,12 +371,12 @@ public struct SplitPaneResizerView: View {
                     }
                     .gesture(DragGesture(minimumDistance: 0).onChanged { _v in
                         withAnimation(Animation.interactiveSpring(response: 0.16, dampingFraction: 0.92)) {
-                            if !_pointerDownActive.contains("__el_4") { _pointerDownActive.insert("__el_4"); _ = (v_handlePointerDown).call([SplitPaneResizerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_4"])]) }
+                            if !_pointerDownActive.contains("__el_4") { _ = _pointerDownActive.insert("__el_4"); _ = (v_handlePointerDown).call([SplitPaneResizerView._agMakePointerEvent(_v.startLocation, size: refSizes["__el_4"])]) }
                             _ = (v_handlePointerMove).call([SplitPaneResizerView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                         }
                     }.onEnded { _v in
                         withAnimation(AgentUI.Motion.snappy) {
-                            _pointerDownActive.remove("__el_4")
+                            _ = _pointerDownActive.remove("__el_4")
                             _ = (v_finishDrag).call([SplitPaneResizerView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])
                         }
                     })

@@ -556,7 +556,7 @@ public struct AgentLanesView: View {
                         }
                     }.onEnded { _v in
                         withAnimation(AgentUI.Motion.snappy) {
-                            _pointerDownActive.remove("gridRef")
+                            _ = _pointerDownActive.remove("gridRef")
                             _ = (AgVal.makeFn { _args in
                                 return ({ () -> AgVal in s_scrubPct = _agResolveNext(s_scrubPct, AgVal.null); return .null })()
                             }).call([AgentLanesView._agMakePointerEvent(_v.location, size: refSizes["gridRef"])])

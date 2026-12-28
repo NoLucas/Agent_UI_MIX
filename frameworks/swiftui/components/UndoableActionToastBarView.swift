@@ -520,7 +520,7 @@ public struct UndoableActionToastBarView: View {
             }
         }.onEnded { _v in
             withAnimation(AgentUI.Motion.snappy) {
-                _pointerDownActive.remove("__el_9")
+                _ = _pointerDownActive.remove("__el_9")
                 _ = (AgVal.makeFn { _args in
                     return (v_setPaused).call([AgVal.bool(false)])
                 }).call([UndoableActionToastBarView._agMakePointerEvent(_v.location, size: refSizes["__el_9"])])

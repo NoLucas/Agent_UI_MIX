@@ -242,7 +242,7 @@ public struct RadialContextMenuView: View {
                                                         }
                                                     }.onEnded { _v in
                                                         withAnimation(AgentUI.Motion.snappy) {
-                                                            _pointerDownActive.remove("__el_4")
+                                                            _ = _pointerDownActive.remove("__el_4")
                                                             _ = (AgVal.makeFn { _args in
                                                                 return ({ () -> AgVal in s_hoveredId = _agResolveNext(s_hoveredId, AgVal.makeFn { _args in
                                                                         let v_prev: AgVal = (0 < _args.count ? _args[0] : AgVal.null)

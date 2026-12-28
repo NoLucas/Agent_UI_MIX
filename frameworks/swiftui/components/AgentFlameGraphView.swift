@@ -226,7 +226,7 @@ public struct AgentFlameGraphView: View {
                                         }
                                     }.onEnded { _v in
                                         withAnimation(AgentUI.Motion.snappy) {
-                                            _pointerDownActive.remove("__el_4")
+                                            _ = _pointerDownActive.remove("__el_4")
                                             _ = (AgVal.makeFn { _args in
                                                 return ({ () -> AgVal in s_hoveredSpan = _agResolveNext(s_hoveredSpan, AgVal.null); return .null })()
                                             }).call([AgentFlameGraphView._agMakePointerEvent(_v.location, size: refSizes["__el_4"])])

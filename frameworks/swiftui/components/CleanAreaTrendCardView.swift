@@ -235,7 +235,7 @@ public struct CleanAreaTrendCardView: View {
                 }
             }.onEnded { _v in
                 withAnimation(AgentUI.Motion.snappy) {
-                    _pointerDownActive.remove("wrapRef")
+                    _ = _pointerDownActive.remove("wrapRef")
                     _ = (AgVal.makeFn { _args in
                         return ({ () -> AgVal in s_hoverIdx = _agResolveNext(s_hoverIdx, AgVal.null); return .null })()
                     }).call([CleanAreaTrendCardView._agMakePointerEvent(_v.location, size: refSizes["wrapRef"])])
