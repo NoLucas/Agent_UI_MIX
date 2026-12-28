@@ -324,38 +324,49 @@ export const BlurSwapLabel: React.FC<{
       return;
     }
     if (measureRef.current) {
-      setWidth(Math.ceil(measureRef.current.getBoundingClientRect().width));
+      const measured = Math.max(
+        measureRef.current.scrollWidth,
+        measureRef.current.offsetWidth,
+        Math.ceil(measureRef.current.getBoundingClientRect().width)
+      );
+      setWidth(measured);
     }
   }, [current, swapping]);
 
   return (
     <span
       className={cn(
-        'relative inline-flex max-w-full items-center py-[1px] -my-[1px] align-middle leading-[1.35] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        swapping && 'overflow-hidden',
+        'inline-flex max-w-full items-center align-middle leading-[1.35]',
         className
       )}
-      style={{ width: swapping && width ? `${width + 3}px` : undefined }}
     >
       <span
-        ref={measureRef}
-        key={current}
         className={cn(
-          'inline-block whitespace-nowrap',
-          swapping && 'ui-blur-roll-in',
-          shimmer && 'ui-shimmer-text'
+          'relative inline-flex max-w-full items-center py-[1px] -my-[1px] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          swapping && 'overflow-hidden'
         )}
+        style={{ width: swapping && width ? `${width + 2}px` : undefined }}
       >
-        {current}
-      </span>
-      {prev && (
         <span
-          aria-hidden="true"
-          className="ui-blur-roll-out pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap text-[var(--fg-muted)]"
+          ref={measureRef}
+          key={current}
+          className={cn(
+            'inline-block whitespace-nowrap',
+            swapping && 'ui-blur-roll-in',
+            shimmer && 'ui-shimmer-text'
+          )}
         >
-          {prev}
+          {current}
         </span>
-      )}
+        {prev && (
+          <span
+            aria-hidden="true"
+            className="ui-blur-roll-out pointer-events-none absolute inset-0 inline-flex items-center whitespace-nowrap opacity-75"
+          >
+            {prev}
+          </span>
+        )}
+      </span>
     </span>
   );
 };
