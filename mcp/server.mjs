@@ -6,7 +6,8 @@
  * & 17 foundation files across Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native,
  * Flutter, and SwiftUI) directly from this repository with zero API keys.
  *
- * Need all 2,802 components (2,723 Pro)? Connect to our hosted Remote MCP:
+ * Need all 4,602 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,200 UIs)?
+ * Connect to our hosted Remote MCP:
  *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/pricing)
  */
 
@@ -51,6 +52,11 @@ function normFw(raw) {
 }
 
 const TOOLS = [
+  {
+    name: 'check_access',
+    description: 'Check active MCP edition (Free MIT local stdio: 79 components unlocked across all 10 frameworks) and Remote MCP upgrade endpoint.',
+    inputSchema: { type: 'object', properties: {} },
+  },
   {
     name: 'list_frameworks',
     description: 'List all 10 supported languages & frameworks in Agent UI Mix Free.',
@@ -106,6 +112,22 @@ function toolRes(payload, isError = false) {
 }
 
 function handleTool(name, args = {}) {
+  if (name === 'check_access') {
+    return toolRes({
+      server: { name: 'agent-ui-mix-free', version: '3.0.0' },
+      edition: 'free-mit',
+      tier: 'free',
+      unlockedPro: false,
+      unlockedUltra: false,
+      freeComponents: INDEX.freeComponents,
+      unlockedComponents: INDEX.freeComponents,
+      supportedFrameworks: Object.keys(FRAMEWORKS),
+      nativeDeliveryAll10Frameworks: true,
+      remoteMcpEndpoint: INDEX.remoteMcpEndpoint || 'https://mcp.agentuimix.dev/mcp',
+      upgradeUrl: 'https://agentuimix.dev/pricing',
+    });
+  }
+
   if (name === 'list_frameworks') {
     const frameworks = Object.values(FRAMEWORKS).map((fw) => {
       const isReact = fw.id === 'react-tsx' || fw.id === 'react-jsx';
@@ -192,7 +214,7 @@ function handleTool(name, args = {}) {
         {
           error: 'NOT_IN_FREE_REPO',
           id,
-          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 2,802 components (2,723 Pro), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
+          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 4,602 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,200 UIs), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
         },
         true
       );
