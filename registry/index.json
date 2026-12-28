@@ -3,11 +3,11 @@
   "version": "3.0.0",
   "license": "MIT",
   "website": "https://agentuimix.dev",
-  "proUpgradeUrl": "https://agentuimix.dev/#/pricing",
+  "proUpgradeUrl": "https://agentuimix.dev/pricing",
   "remoteMcpEndpoint": "https://mcp.agentuimix.dev/mcp",
   "freeComponents": 79,
-  "proComponentsAvailableOnWebsite": 2123,
-  "totalComponentsOnWebsite": 2202,
+  "proComponentsAvailableOnWebsite": 2723,
+  "totalComponentsOnWebsite": 2802,
   "frameworks": [
     {
       "id": "react-tsx",

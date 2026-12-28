@@ -7,7 +7,7 @@
  * Flutter, and SwiftUI) directly from this repository with zero API keys.
  *
  * Need all 2,802 components (2,723 Pro)? Connect to our hosted Remote MCP:
- *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/#/pricing)
+ *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/pricing)
  */
 
 import fs from 'node:fs';
@@ -182,6 +182,9 @@ function handleTool(name, args = {}) {
 
   if (name === 'get_component_code') {
     const id = String(args.id || '').trim();
+    if (!id || !/^[a-z0-9-]+$/i.test(id)) {
+      return toolRes({ error: 'INVALID_COMPONENT_ID', id, message: 'Provide a valid component ID.' }, true);
+    }
     const fw = normFw(args.framework);
     const item = ITEMS_BY_ID.get(id);
     if (!item) {
