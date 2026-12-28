@@ -1,7 +1,7 @@
 # Agent UI Mix (Free Open-Source Edition) — 79 MIT Components · 10 Languages & Frameworks
 
 > Website & Live Previews (4,602 Living UIs · Core 2802 +@ + 4 Ultra Theme Packs): https://agentuimix.dev
-> Specialty Theme Packs (Spatial Glass · Neo-Brutalist · Retro CRT 1984 · Cyberpunk): https://agentuimix.dev/themes
+> Specialty Theme Packs (Spatial Glass · Neo-Brutalist · Retro CRT 1984 · Cyberpunk — Ultra $149 & Team $249 exclusive, not in Pro $79): https://agentuimix.dev/themes
 > Hosted Remote MCP (Free, Pro, Ultra & Team): https://mcp.agentuimix.dev/mcp
 > GitHub Free MIT Repo: https://github.com/NoLucas/Agent_UI_MIX
 

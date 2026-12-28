@@ -24,7 +24,7 @@
     ".txt"
   ],
   "rules": [
-    "Connect AI coding agents to the hosted Remote Streamable HTTP MCP server at https://mcp.agentuimix.dev/mcp — zero API key is required for all 79 Free MIT components and native foundations across 10 frameworks; pass Authorization: Bearer <license_key> (agui_pro_..., agui_ultra_..., or agui_team_...) to unlock Core Pro (2802 +@) or all 4,602 UIs including 4 Specialty Theme Packs.",
+    "Connect AI coding agents to the hosted Remote Streamable HTTP MCP server at https://mcp.agentuimix.dev/mcp — zero API key is required for all 79 Free MIT components and native foundations across 10 frameworks; pass Authorization: Bearer agui_pro_... to unlock Core Pro (2802 +@ across 10 standard categories ONLY; Specialty Theme Packs NOT included), or Bearer agui_ultra_... / agui_team_... to unlock ALL 4,602 UIs including all 4 Specialty Theme Packs (1,200 UIs).",
     "Always call get_foundation_files({ framework }) first so Quiet Studio CSS tokens, SPRING_CRISP / EASE_OUT_FAST curves, and Fritsch-Carlson monotone splines are installed before adding components.",
     "Preserve calm motion discipline: critically damped springs, 0.5px concentric hairline framing, tabular numerals, and prefers-reduced-motion compliance.",
     "Supported stacks: react-tsx, react-jsx, vue, svelte, html, angular, solid, react-native, flutter, and swiftui.",

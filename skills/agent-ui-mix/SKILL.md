@@ -27,7 +27,7 @@ Or add to Cursor / Windsurf / Codex / Antigravity MCP config:
 }
 ```
 
-For Pro (`agui_pro_...`, Core 2802 +@ UIs) or Ultra / Team (`agui_ultra_...` / `agui_team_...`, ALL 4,602 UIs + 4 Specialty Theme Packs: Spatial Glass, Neo-Brutalist, Retro CRT 1984 & Cyberpunk) across all 10 stacks, pass `"headers": { "Authorization": "Bearer <YOUR_LICENSE_KEY>" }`.
+For Pro (`agui_pro_...` — Core 2802 +@ UIs across 10 standard categories ONLY; Specialty Theme Packs NOT included) or Ultra / Team (`agui_ultra_...` / `agui_team_...` — ALL 4,602 UIs + all 4 Specialty Theme Packs: Spatial Glass, Neo-Brutalist, Retro CRT 1984 & Cyberpunk) across all 10 stacks, pass `"headers": { "Authorization": "Bearer <YOUR_LICENSE_KEY>" }`.
 
 ## Workflow
 

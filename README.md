@@ -40,7 +40,7 @@ When you ask an LLM to build an interface from zero, you get the same flat boile
 **Agent UI Mix** plugs a single hosted **Remote MCP** (`https://mcp.agentuimix.dev/mcp`) directly into **Claude Code, Cursor, OpenAI Codex, Windsurf, VS Code Copilot, and Antigravity** — giving your coding agent instant access to **120Hz spring-tuned, production-hardened interfaces** across **10 native languages & frameworks**:
 
 - **Start 100% Free (MIT License, zero key required):** This repository includes **79 complete open-source components** in **every single one of our 10 frameworks** (**790 native component files** + **17 design-token & motion foundation files** + an offline `stdio` MCP server).
-- **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **4,602 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories)** and **4 Ultra Specialty Theme Packs (`1,200` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI)** — unlocked with a one-time lifetime license (no subscriptions).
+- **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **4,602 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories — Pro `$79`, Theme Packs excluded)** and **4 Ultra Specialty Theme Packs (`1,200` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI — exclusive to Ultra `$149` & Team `$249`, NOT included in Pro)** — unlocked with a one-time lifetime license (no subscriptions).
 
 ---
 
@@ -112,8 +112,8 @@ url = "https://mcp.agentuimix.dev/mcp"
 }
 ```
 
-**Unlocking Pro (`2802 +@`), Ultra (`All 4,602 + 4 Theme Packs`), or Team (`5 Seats`):**
-Add `"headers": { "Authorization": "Bearer agui_ultra_your_license_key" }` (or `?key=agui_...` for URL-only web connectors like ChatGPT, Claude Web, Lovable, and n8n).
+**Unlocking Pro (`2802 +@` Core Only · No Theme Packs), Ultra (`All 4,602 + 4 Theme Packs`), or Team (`5 Seats + All Themes`):**
+Add `"headers": { "Authorization": "Bearer agui_ultra_your_license_key" }` for Ultra/Team All-Access, or `"Bearer agui_pro_your_license_key"` for Core-only Pro (or `?key=agui_...` for URL-only web connectors like ChatGPT, Claude Web, Lovable, and n8n).
 
 </details>
 
@@ -202,7 +202,7 @@ Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview be
 
 ## 4 Specialty Theme Worlds (`1,200` Viral Motion UIs)
 
-Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra & Team](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,200 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity.
+Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) & Team (`$249`)](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,200 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity *(exclusive to Ultra & Team — not included in Pro `$79`)*.
 
 <p align="center">
   <a href="https://agentuimix.dev/themes">
@@ -467,11 +467,11 @@ Test every single one of our **4,602 components** live in your browser at [agent
 | Feature | **Free Open-Source** | **Pro License** | **Ultra License** *(Popular)* | **Team License** |
 | --- | --- | --- | --- | --- |
 | **Price** | **$0 / forever** (MIT) | **$79** one-time | **$149** one-time | **$249** one-time |
-| **Core Library (10 Categories)** | **79** unlocked | **Core `2802 +@`** unlocked | **All `2802 +@`** unlocked | **All `2802 +@`** unlocked |
-| **4 Specialty Theme Packs (`1,200` UIs)**<br><sub>Spatial Glass · Neo-Brutalist · Retro CRT · Cyberpunk + all future theme drops</sub> | Live interactive previews | Live interactive previews | **ALL Unlocked + Lifetime Future Theme Drops** | **ALL Unlocked + Lifetime Future Theme Drops** |
-| **10 Native Languages & Frameworks** | 79 × 10 stacks (`790` files) | Core packs in all 10 stacks | **ALL 4,602 UIs in all 10 stacks** | **ALL 4,602 UIs in all 10 stacks** |
-| **Remote MCP (`mcp.agentuimix.dev/mcp`)** | 60 fetches/hr · 300/day | 200/hr · 1,000/day *(search unlimited)* | 200/hr · 1,000/day *(search unlimited)* | **200/hr · 1,000/day per seat (×5)** |
-| **Website Code Unlock (`agentuimix.dev`)** | 79 Free components | Key, 6-Digit Email OTP, or 1-Click Portal | Key, 6-Digit Email OTP, or 1-Click Portal | Key, 6-Digit Email OTP, or 1-Click Portal |
+| **Core Library (10 Categories)** | **79** unlocked | **Core `2802 +@`** unlocked *(10 standard categories only)* | **All `2802 +@`** unlocked | **All `2802 +@`** unlocked |
+| **4 Specialty Theme Packs (`1,200` UIs)**<br><sub>Spatial Glass · Neo-Brutalist · Retro CRT · Cyberpunk + all future theme drops</sub> | — *(Not included)* | — *(Not included)* | **ALL Unlocked + Lifetime Future Theme Drops** | **ALL Unlocked + Lifetime Future Theme Drops** |
+| **10 Native Languages & Frameworks** | 79 × 10 stacks (`790` files) | Core 10 categories only | **ALL 4,602 UIs in all 10 stacks** | **ALL 4,602 UIs in all 10 stacks** |
+| **Remote MCP (`mcp.agentuimix.dev/mcp`)** | 60 fetches/hr · 300/day | Core only · 200/hr · 1,000/day | ALL + Themes · 200/hr · 1,000/day | **ALL + Themes · 200/hr · 1,000/day per seat (×5)** |
+| **Website Code Unlock (`agentuimix.dev`)** | 79 Free components | Core only (Key, OTP, or `/account`) | ALL + Themes (Key, OTP, or `/account`) | ALL + Themes (Seat Key, OTP, or `/team`) |
 | **Seats & Commercial Rights** | Unlimited (MIT) | 1 developer · unlimited SaaS & client apps | 1 developer · unlimited SaaS & client apps | **Up to 5 developers** + `/team` Seat Manager |
 
 > **Explore full interactive previews & instant checkout:** [**agentuimix.dev/pricing →**](https://agentuimix.dev/pricing)
