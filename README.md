@@ -2,7 +2,7 @@
   <a href="https://agentuimix.dev">
     <picture>
       <source srcset="./.github/assets/banner.webp" type="image/webp">
-      <img alt="Agent UI Mix — Beautiful AI Component Library, Made for Coding Agents. 4,602 Living UIs across 10 Native Stacks via Remote MCP." src="./.github/assets/banner.png" width="100%">
+      <img alt="Agent UI Mix — Beautiful AI Component Library, Made for Coding Agents. 5,202 Living UIs across 10 Native Stacks via Remote MCP." src="./.github/assets/banner.png" width="100%">
     </picture>
   </a>
 </p>
@@ -10,15 +10,15 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-171717?style=flat-square&labelColor=171717&color=262626"></a>
   <a href="https://agentuimix.dev/library/free"><img alt="79 Free MIT UIs" src="https://img.shields.io/badge/free%20MIT-79%20UIs%20%C3%97%2010%20stacks-10b981?style=flat-square&labelColor=171717"></a>
-  <a href="https://agentuimix.dev"><img alt="4,602 Living UIs" src="https://img.shields.io/badge/catalog-4%2C602%20living%20UIs-FF557D?style=flat-square&labelColor=171717"></a>
-  <a href="https://agentuimix.dev/themes"><img alt="4 Specialty Theme Packs" src="https://img.shields.io/badge/theme%20packs-4%20worlds%20(1%2C200%20UIs)-d946ef?style=flat-square&labelColor=171717"></a>
+  <a href="https://agentuimix.dev"><img alt="5,202 Living UIs" src="https://img.shields.io/badge/catalog-5%2C202%20living%20UIs-FF557D?style=flat-square&labelColor=171717"></a>
+  <a href="https://agentuimix.dev/themes"><img alt="4 Specialty Theme Packs" src="https://img.shields.io/badge/theme%20packs-4%20worlds%20(1%2C800%20UIs)-d946ef?style=flat-square&labelColor=171717"></a>
   <a href="#one-library-10-native-languages--frameworks"><img alt="10 Native Stacks" src="https://img.shields.io/badge/native%20output-10%20frameworks-0ea5e9?style=flat-square&labelColor=171717"></a>
   <a href="#connect-your-coding-agent-in-10-seconds"><img alt="Remote MCP" src="https://img.shields.io/badge/Remote%20MCP-streamable%20HTTP-f59e0b?style=flat-square&labelColor=171717"></a>
   <a href="https://github.com/NoLucas/Agent_UI_MIX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/NoLucas/Agent_UI_MIX?style=flat-square&labelColor=171717&color=353233"></a>
 </p>
 
 <p align="center">
-  <a href="https://agentuimix.dev"><b>Live Gallery (4,602)</b></a>
+  <a href="https://agentuimix.dev"><b>Live Gallery (5,202)</b></a>
   &nbsp;·&nbsp;
   <a href="https://agentuimix.dev/themes"><b>4 Specialty Theme Packs</b></a>
   &nbsp;·&nbsp;
@@ -40,7 +40,7 @@ When you ask an LLM to build an interface from zero, you get the same flat boile
 **Agent UI Mix** plugs a single hosted **Remote MCP** (`https://mcp.agentuimix.dev/mcp`) directly into **Claude Code, Cursor, OpenAI Codex, Windsurf, VS Code Copilot, and Antigravity** — giving your coding agent instant access to **120Hz spring-tuned, production-hardened interfaces** across **10 native languages & frameworks**:
 
 - **Start 100% Free (MIT License, zero key required):** This repository includes **79 complete open-source components** in **every single one of our 10 frameworks** (**790 native component files** + **17 design-token & motion foundation files** + an offline `stdio` MCP server).
-- **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **4,602 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories — Pro `$79`, Theme Packs excluded)** and **4 Ultra Specialty Theme Packs (`1,200` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI — exclusive to Ultra `$149` & Team `$249`, NOT included in Pro)** — unlocked with a one-time lifetime license (no subscriptions).
+- **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **5,202 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories — Pro `$79`, Theme Packs excluded)** and **4 Ultra Specialty Theme Packs (`1,800` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI — exclusive to Ultra `$149` & Team `$249`, NOT included in Pro)** — unlocked with a one-time lifetime license (no subscriptions).
 
 ---
 
@@ -112,7 +112,7 @@ url = "https://mcp.agentuimix.dev/mcp"
 }
 ```
 
-**Unlocking Pro (`2802 +@` Core Only · No Theme Packs), Ultra (`All 4,602 + 4 Theme Packs`), or Team (`5 Seats + All Themes`):**
+**Unlocking Pro (`2802 +@` Core Only · No Theme Packs), Ultra (`All 5,202 + 4 Theme Packs`), or Team (`5 Seats + All Themes`):**
 Add `"headers": { "Authorization": "Bearer agui_ultra_your_license_key" }` for Ultra/Team All-Access, or `"Bearer agui_pro_your_license_key"` for Core-only Pro (or `?key=agui_...` for URL-only web connectors like ChatGPT, Claude Web, Lovable, and n8n).
 
 </details>
@@ -200,25 +200,25 @@ Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview be
 
 ---
 
-## 4 Specialty Theme Worlds (`1,200` Viral Motion UIs)
+## 4 Specialty Theme Worlds (`1,800` Viral Motion UIs)
 
-Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) & Team (`$249`)](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,200 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity *(exclusive to Ultra & Team — not included in Pro `$79`)*.
+Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) & Team (`$249`)](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,800 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity *(exclusive to Ultra & Team — not included in Pro `$79`)*.
 
 <p align="center">
   <a href="https://agentuimix.dev/themes">
-    <img alt="Specialty Theme Packs Hub — 4 Ultra Design Worlds (1,200 Live UIs)" src="./.github/assets/themes/themes-hub.webp" width="100%">
+    <img alt="Specialty Theme Packs Hub — 4 Ultra Design Worlds (1,800 Live UIs)" src="./.github/assets/themes/themes-hub.webp" width="100%">
   </a>
 </p>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/themes/spatial-glass"><img alt="Spatial Glass & Vision OS Theme Pack — 300 Liquid Glass UIs" src="./.github/assets/themes/spatial-glass.webp" width="100%"></a>
+<a href="https://agentuimix.dev/themes/spatial-glass"><img alt="Spatial Glass & Vision OS Theme Pack — 450 Liquid Glass UIs" src="./.github/assets/themes/spatial-glass.webp" width="100%"></a>
 <br><a href="https://agentuimix.dev/themes/spatial-glass"><b>Spatial Glass &amp; Vision OS</b></a> &nbsp;<code>300 LIVE UIs</code><br>
 <sub>WWDC adaptive AAA smoked-glass legibility studios, macOS Tahoe liquid menus, Icon Composer 4-layer stacks, gaze-reactive VisionOS ornaments &amp; volumetric AI stages.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/themes/brutalist-zine"><img alt="Neo-Brutalist & Print Editorial Theme Pack — 300 Indie, Swiss & Risograph UIs" src="./.github/assets/themes/brutalist-zine.webp" width="100%"></a>
+<a href="https://agentuimix.dev/themes/brutalist-zine"><img alt="Neo-Brutalist & Print Editorial Theme Pack — 450 Indie, Swiss & Risograph UIs" src="./.github/assets/themes/brutalist-zine.webp" width="100%"></a>
 <br><a href="https://agentuimix.dev/themes/brutalist-zine"><b>Neo-Brutalist &amp; Print Editorial</b></a> &nbsp;<code>300 LIVE UIs</code><br>
 <sub>Gumroad &amp; Product Hunt #1 indie launch storefronts, Swiss 12-column Kunsthalle posters, twin-drum Risograph CMYK labs, Vignelli subway swarm maps, rubber stamps &amp; peeling vinyl stickers.</sub>
 </td>
@@ -241,7 +241,7 @@ Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) 
 
 ## One Library, 10 Native Languages & Frameworks
 
-Every component — both the **79 Free MIT components in this repo** and all **4,602 components via Remote MCP** — ships as **direct, idiomatic native source code** (`mode: "native"`), never an iframe or generic wrapper.
+Every component — both the **79 Free MIT components in this repo** and all **5,202 components via Remote MCP** — ships as **direct, idiomatic native source code** (`mode: "native"`), never an iframe or generic wrapper.
 
 <p align="center">
   <a href="https://agentuimix.dev/#home-mcp">
@@ -251,16 +251,16 @@ Every component — both the **79 Free MIT components in this repo** and all **4
 
 | Framework / Language | Ext | Native Architecture & Primitives | Free MIT (In This Repo) | Full MCP Catalog |
 | --- | --- | --- | --- | --- |
-| **React 19 (TypeScript)** | `.tsx` | Motion 15 springs, Radix primitives, Tailwind v4 tokens | **79** ([`components/`](./components)) | **4,602** native |
-| **React 19 (JavaScript)** | `.jsx` | Lossless AST-compiled ESM JSX + shared foundations | **79** ([`components/`](./components)) | **4,602** native |
-| **Vue 3** | `.vue` | `<script setup lang="ts">` Composition API + spring composables | **79** ([`frameworks/vue/`](./frameworks/vue)) | **4,602** native |
-| **Svelte 5** | `.svelte` | Svelte 5 Runes (`$state`, `$derived`, `$effect`) + motion stores | **79** ([`frameworks/svelte/`](./frameworks/svelte)) | **4,602** native |
-| **HTML / Vanilla JS** | `.html` | Zero-dependency Custom Elements / Web Components + CSS tokens | **79** ([`frameworks/html/`](./frameworks/html)) | **4,602** native |
-| **Angular 19** | `.component.ts` | Standalone Components + Angular Signals (`signal`, `computed`) | **79** ([`frameworks/angular/`](./frameworks/angular)) | **4,602** native |
-| **SolidJS** | `.tsx` | Fine-grained `createSignal` / `createMemo` reactivity | **79** ([`frameworks/solid/`](./frameworks/solid)) | **4,602** native |
-| **React Native** | `.tsx` | Expo / RN `Pressable`, `Animated` springs & `StyleSheet` tokens | **79** ([`frameworks/react-native/`](./frameworks/react-native)) | **4,602** native |
-| **Flutter (Dart 3)** | `.dart` | Stateful `Ticker` springs, `CustomPainter`, `BackdropFilter` & tokens | **79** ([`frameworks/flutter/`](./frameworks/flutter)) | **4,602** native |
-| **SwiftUI (iOS 17 / macOS)** | `.swift` | Native `@State` / `.spring(response:dampingFraction:)` & `Canvas` | **79** ([`frameworks/swiftui/`](./frameworks/swiftui)) | **4,602** native |
+| **React 19 (TypeScript)** | `.tsx` | Motion 15 springs, Radix primitives, Tailwind v4 tokens | **79** ([`components/`](./components)) | **5,202** native |
+| **React 19 (JavaScript)** | `.jsx` | Lossless AST-compiled ESM JSX + shared foundations | **79** ([`components/`](./components)) | **5,202** native |
+| **Vue 3** | `.vue` | `<script setup lang="ts">` Composition API + spring composables | **79** ([`frameworks/vue/`](./frameworks/vue)) | **5,202** native |
+| **Svelte 5** | `.svelte` | Svelte 5 Runes (`$state`, `$derived`, `$effect`) + motion stores | **79** ([`frameworks/svelte/`](./frameworks/svelte)) | **5,202** native |
+| **HTML / Vanilla JS** | `.html` | Zero-dependency Custom Elements / Web Components + CSS tokens | **79** ([`frameworks/html/`](./frameworks/html)) | **5,202** native |
+| **Angular 19** | `.component.ts` | Standalone Components + Angular Signals (`signal`, `computed`) | **79** ([`frameworks/angular/`](./frameworks/angular)) | **5,202** native |
+| **SolidJS** | `.tsx` | Fine-grained `createSignal` / `createMemo` reactivity | **79** ([`frameworks/solid/`](./frameworks/solid)) | **5,202** native |
+| **React Native** | `.tsx` | Expo / RN `Pressable`, `Animated` springs & `StyleSheet` tokens | **79** ([`frameworks/react-native/`](./frameworks/react-native)) | **5,202** native |
+| **Flutter (Dart 3)** | `.dart` | Stateful `Ticker` springs, `CustomPainter`, `BackdropFilter` & tokens | **79** ([`frameworks/flutter/`](./frameworks/flutter)) | **5,202** native |
+| **SwiftUI (iOS 17 / macOS)** | `.swift` | Native `@State` / `.spring(response:dampingFraction:)` & `Canvas` | **79** ([`frameworks/swiftui/`](./frameworks/swiftui)) | **5,202** native |
 
 ---
 
@@ -462,14 +462,14 @@ Every component below is included in full (`.tsx`, `.jsx`, and all 8 non-React p
 
 ## Compare Editions — One-Time Lifetime Access (Zero Subscriptions)
 
-Test every single one of our **4,602 components** live in your browser at [agentuimix.dev](https://agentuimix.dev) before buying. When you are ready to ship faster, unlock perpetual commercial access once — **no recurring monthly or annual fees**:
+Test every single one of our **5,202 components** live in your browser at [agentuimix.dev](https://agentuimix.dev) before buying. When you are ready to ship faster, unlock perpetual commercial access once — **no recurring monthly or annual fees**:
 
 | Feature | **Free Open-Source** | **Pro License** | **Ultra License** *(Popular)* | **Team License** |
 | --- | --- | --- | --- | --- |
 | **Price** | **$0 / forever** (MIT) | **$79** one-time | **$149** one-time | **$249** one-time |
 | **Core Library (10 Categories)** | **79** unlocked | **Core `2802 +@`** unlocked *(10 standard categories only)* | **All `2802 +@`** unlocked | **All `2802 +@`** unlocked |
-| **4 Specialty Theme Packs (`1,200` UIs)**<br><sub>Spatial Glass · Neo-Brutalist · Retro CRT · Cyberpunk + all future theme drops</sub> | — *(Not included)* | — *(Not included)* | **ALL Unlocked + Lifetime Future Theme Drops** | **ALL Unlocked + Lifetime Future Theme Drops** |
-| **10 Native Languages & Frameworks** | 79 × 10 stacks (`790` files) | Core 10 categories only | **ALL 4,602 UIs in all 10 stacks** | **ALL 4,602 UIs in all 10 stacks** |
+| **4 Specialty Theme Packs (`1,800` UIs)**<br><sub>Spatial Glass · Neo-Brutalist · Retro CRT · Cyberpunk + all future theme drops</sub> | — *(Not included)* | — *(Not included)* | **ALL Unlocked + Lifetime Future Theme Drops** | **ALL Unlocked + Lifetime Future Theme Drops** |
+| **10 Native Languages & Frameworks** | 79 × 10 stacks (`790` files) | Core 10 categories only | **ALL 5,202 UIs in all 10 stacks** | **ALL 5,202 UIs in all 10 stacks** |
 | **Remote MCP (`mcp.agentuimix.dev/mcp`)** | 60 fetches/hr · 300/day | Core only · 200/hr · 1,000/day | ALL + Themes · 200/hr · 1,000/day | **ALL + Themes · 200/hr · 1,000/day per seat (×5)** |
 | **Website Code Unlock (`agentuimix.dev`)** | 79 Free components | Core only (Key, OTP, or `/account`) | ALL + Themes (Key, OTP, or `/account`) | ALL + Themes (Seat Key, OTP, or `/team`) |
 | **Seats & Commercial Rights** | Unlimited (MIT) | 1 developer · unlimited SaaS & client apps | 1 developer · unlimited SaaS & client apps | **Up to 5 developers** + `/team` Seat Manager |
@@ -507,6 +507,6 @@ Everything in this repository (`components/`, `foundations/`, `frameworks/`, `mc
 
 **If Agent UI Mix saves your team hours of UI work, drop a ⭐ on GitHub to help more builders discover it.**
 
-[**Live Gallery (4,602 UIs)**](https://agentuimix.dev) &nbsp;·&nbsp; [**4 Specialty Theme Packs**](https://agentuimix.dev/themes) &nbsp;·&nbsp; [**79 Free MIT UIs**](https://agentuimix.dev/library/free) &nbsp;·&nbsp; [**Lifetime Pricing**](https://agentuimix.dev/pricing)
+[**Live Gallery (5,202 UIs)**](https://agentuimix.dev) &nbsp;·&nbsp; [**4 Specialty Theme Packs**](https://agentuimix.dev/themes) &nbsp;·&nbsp; [**79 Free MIT UIs**](https://agentuimix.dev/library/free) &nbsp;·&nbsp; [**Lifetime Pricing**](https://agentuimix.dev/pricing)
 
 </div>
