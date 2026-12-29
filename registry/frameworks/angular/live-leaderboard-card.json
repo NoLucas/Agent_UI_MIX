@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Live Leaderboard Card",
   "fileName": "live-leaderboard-card.component.ts",
+  "targetPath": "src/app/agent-ui/components/live-leaderboard-card.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

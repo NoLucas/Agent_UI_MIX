@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Fluid Morph Modal",
   "fileName": "fluid-morph-modal.html",
+  "targetPath": "agent-ui/components/fluid-morph-modal.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

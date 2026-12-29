@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Token & Cost Meter",
   "fileName": "token-cost-meter.swift",
+  "targetPath": "Sources/AgentUI/components/token-cost-meter.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

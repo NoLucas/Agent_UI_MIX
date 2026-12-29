@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Structured Output Viewer",
   "fileName": "structured-output-viewer.html",
+  "targetPath": "agent-ui/components/structured-output-viewer.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

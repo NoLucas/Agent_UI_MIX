@@ -5,7 +5,7 @@ description: Install and wire Agent UI Mix components for AI products across 10 
 
 # Agent UI Mix
 
-Physically spring-tuned UI components built for AI agents and modern products — **79 Free MIT components** in this open-source repository and **4,602 living components** (**Core Pro 2802 +@** + **4 Ultra Specialty Theme Packs · 1,200 UIs**) at [agentuimix.dev](https://agentuimix.dev).
+Physically spring-tuned UI components built for AI agents and modern products — **79 Free MIT components** in this open-source repository and **5,202 living components** (**Core Pro 2802 +@** + **4 Ultra Specialty Theme Packs · 1,800 UIs**) at [agentuimix.dev](https://agentuimix.dev).
 
 ## Recommended Setup (Hosted Remote MCP — Zero Local Install)
 
@@ -27,7 +27,7 @@ Or add to Cursor / Windsurf / Codex / Antigravity MCP config:
 }
 ```
 
-For Pro (`agui_pro_...` — Core 2802 +@ UIs across 10 standard categories ONLY; Specialty Theme Packs NOT included) or Ultra / Team (`agui_ultra_...` / `agui_team_...` — ALL 4,602 UIs + all 4 Specialty Theme Packs: Spatial Glass, Neo-Brutalist, Retro CRT 1984 & Cyberpunk) across all 10 stacks, pass `"headers": { "Authorization": "Bearer <YOUR_LICENSE_KEY>" }`.
+For Pro (`agui_pro_...` — Core 2802 +@ UIs across 10 standard categories ONLY; Specialty Theme Packs NOT included) or Ultra / Team (`agui_ultra_...` / `agui_team_...` — ALL 5,202 UIs + all 4 Specialty Theme Packs: Spatial Glass, Neo-Brutalist, Retro CRT 1984 & Cyberpunk · 1,800 UIs) across all 10 stacks, pass `"headers": { "Authorization": "Bearer <YOUR_LICENSE_KEY>" }`.
 
 ## Workflow
 

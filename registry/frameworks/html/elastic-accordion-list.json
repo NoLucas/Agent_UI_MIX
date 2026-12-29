@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Elastic Accordion List",
   "fileName": "elastic-accordion-list.html",
+  "targetPath": "agent-ui/components/elastic-accordion-list.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

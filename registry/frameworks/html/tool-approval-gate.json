@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Tool Approval Gate",
   "fileName": "tool-approval-gate.html",
+  "targetPath": "agent-ui/components/tool-approval-gate.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

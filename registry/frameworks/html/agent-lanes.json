@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Lanes",
   "fileName": "agent-lanes.html",
+  "targetPath": "agent-ui/components/agent-lanes.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

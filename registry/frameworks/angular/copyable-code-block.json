@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Copyable Code Block",
   "fileName": "copyable-code-block.component.ts",
+  "targetPath": "src/app/agent-ui/components/copyable-code-block.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Voice Waveform Bar",
   "fileName": "voice-waveform-bar.html",
+  "targetPath": "agent-ui/components/voice-waveform-bar.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

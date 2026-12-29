@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Tool Approval Gate",
   "fileName": "tool-approval-gate.svelte",
+  "targetPath": "src/lib/agent-ui/components/tool-approval-gate.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

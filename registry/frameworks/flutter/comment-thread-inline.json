@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Comment Thread Inline",
   "fileName": "comment_thread_inline.dart",
+  "targetPath": "lib/agent_ui/components/comment_thread_inline.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

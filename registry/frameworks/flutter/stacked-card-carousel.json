@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Stacked Card Carousel",
   "fileName": "stacked_card_carousel.dart",
+  "targetPath": "lib/agent_ui/components/stacked_card_carousel.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

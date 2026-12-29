@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Live Metric Spark Cards",
   "fileName": "LiveMetricSparkCards.tsx",
+  "targetPath": "src/agent-ui/components/LiveMetricSparkCards.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

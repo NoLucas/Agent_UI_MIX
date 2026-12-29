@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Flame Graph",
   "fileName": "agent-flame-graph.html",
+  "targetPath": "agent-ui/components/agent-flame-graph.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

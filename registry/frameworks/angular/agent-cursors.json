@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Cursors",
   "fileName": "agent-cursors.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-cursors.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Scheduler",
   "fileName": "AgentSchedulerView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentSchedulerView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

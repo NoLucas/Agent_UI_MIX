@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "MCP Server Status",
   "fileName": "mcp-server-status.svelte",
+  "targetPath": "src/lib/agent-ui/components/mcp-server-status.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

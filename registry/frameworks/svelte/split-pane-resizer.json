@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Split Pane Resizer",
   "fileName": "SplitPaneResizer.svelte",
+  "targetPath": "src/lib/agent-ui/components/SplitPaneResizer.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "File Drop Upload Flow",
   "fileName": "file-drop-upload-flow.html",
+  "targetPath": "agent-ui/components/file-drop-upload-flow.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

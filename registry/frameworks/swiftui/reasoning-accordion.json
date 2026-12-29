@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Reasoning Accordion",
   "fileName": "reasoning-accordion.swift",
+  "targetPath": "Sources/AgentUI/components/reasoning-accordion.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Kill Switch Banner",
   "fileName": "kill-switch-banner.html",
+  "targetPath": "agent-ui/components/kill-switch-banner.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

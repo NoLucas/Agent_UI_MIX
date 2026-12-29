@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Agent Findings",
   "fileName": "AgentFindings.tsx",
+  "targetPath": "src/agent-ui/components/AgentFindings.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

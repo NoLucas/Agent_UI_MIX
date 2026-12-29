@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Kill Switch Banner",
   "fileName": "KillSwitchBannerView.swift",
+  "targetPath": "Sources/AgentUI/components/KillSwitchBannerView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

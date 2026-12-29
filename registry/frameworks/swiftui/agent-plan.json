@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Agent Plan",
   "fileName": "agent-plan.swift",
+  "targetPath": "Sources/AgentUI/components/agent-plan.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

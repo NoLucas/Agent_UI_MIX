@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Token & Cost Meter",
   "fileName": "token-cost-meter.html",
+  "targetPath": "agent-ui/components/token-cost-meter.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

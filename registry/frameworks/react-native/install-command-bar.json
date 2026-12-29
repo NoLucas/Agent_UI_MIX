@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Install Command Bar",
   "fileName": "InstallCommandBar.tsx",
+  "targetPath": "src/agent-ui/components/InstallCommandBar.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

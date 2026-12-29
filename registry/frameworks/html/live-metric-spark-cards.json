@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Live Metric Spark Cards",
   "fileName": "live-metric-spark-cards.html",
+  "targetPath": "agent-ui/components/live-metric-spark-cards.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

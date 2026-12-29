@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Delegate Board",
   "fileName": "delegate-board.html",
+  "targetPath": "agent-ui/components/delegate-board.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

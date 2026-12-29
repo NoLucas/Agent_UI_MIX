@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Model Fallback Chain",
   "fileName": "ModelFallbackChainView.swift",
+  "targetPath": "Sources/AgentUI/components/ModelFallbackChainView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

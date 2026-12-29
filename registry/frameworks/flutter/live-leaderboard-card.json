@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Live Leaderboard Card",
   "fileName": "live_leaderboard_card.dart",
+  "targetPath": "lib/agent_ui/components/live_leaderboard_card.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Ambient Command Rail",
   "fileName": "AmbientCommandRail.vue",
+  "targetPath": "src/agent-ui/components/AmbientCommandRail.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

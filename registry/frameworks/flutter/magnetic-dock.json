@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Magnetic Dock",
   "fileName": "magnetic_dock.dart",
+  "targetPath": "lib/agent_ui/components/magnetic_dock.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

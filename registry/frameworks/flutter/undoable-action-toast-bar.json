@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Undoable Action Toast Bar",
   "fileName": "undoable_action_toast_bar.dart",
+  "targetPath": "lib/agent_ui/components/undoable_action_toast_bar.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

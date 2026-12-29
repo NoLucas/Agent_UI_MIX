@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Cohort Retention Grid",
   "fileName": "cohort-retention-grid.html",
+  "targetPath": "agent-ui/components/cohort-retention-grid.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

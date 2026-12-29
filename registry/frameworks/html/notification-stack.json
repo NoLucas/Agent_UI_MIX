@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Notification Stack",
   "fileName": "notification-stack.html",
+  "targetPath": "agent-ui/components/notification-stack.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

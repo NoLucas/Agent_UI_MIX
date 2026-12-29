@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Pipeline Stage",
   "fileName": "agent-pipeline-stage.html",
+  "targetPath": "agent-ui/components/agent-pipeline-stage.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

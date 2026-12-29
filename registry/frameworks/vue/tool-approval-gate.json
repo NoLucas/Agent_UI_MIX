@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Tool Approval Gate",
   "fileName": "tool-approval-gate.vue",
+  "targetPath": "src/agent-ui/components/tool-approval-gate.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

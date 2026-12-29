@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Prompt Template Builder",
   "fileName": "prompt-template-gallery.component.ts",
+  "targetPath": "src/app/agent-ui/components/prompt-template-gallery.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

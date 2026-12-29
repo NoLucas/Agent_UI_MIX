@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Segmented Flow Stepper",
   "fileName": "segmented_flow_stepper.dart",
+  "targetPath": "lib/agent_ui/components/segmented_flow_stepper.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

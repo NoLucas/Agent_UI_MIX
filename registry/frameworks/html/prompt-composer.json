@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Prompt Composer",
   "fileName": "prompt-composer.html",
+  "targetPath": "agent-ui/components/prompt-composer.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

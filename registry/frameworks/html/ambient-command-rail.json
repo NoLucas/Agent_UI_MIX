@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Ambient Command Rail",
   "fileName": "ambient-command-rail.html",
+  "targetPath": "agent-ui/components/ambient-command-rail.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

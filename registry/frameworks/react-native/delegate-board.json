@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Delegate Board",
   "fileName": "DelegateBoard.tsx",
+  "targetPath": "src/agent-ui/components/DelegateBoard.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

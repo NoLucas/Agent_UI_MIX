@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Comment Thread Inline",
   "fileName": "CommentThreadInlineView.swift",
+  "targetPath": "Sources/AgentUI/components/CommentThreadInlineView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Context Cache Inspector",
   "fileName": "context-cache-inspector.html",
+  "targetPath": "agent-ui/components/context-cache-inspector.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

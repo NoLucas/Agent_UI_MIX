@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Funnel Conversion Flow",
   "fileName": "funnel-conversion-flow.html",
+  "targetPath": "agent-ui/components/funnel-conversion-flow.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -11,8 +11,23 @@
       "dependencies": [],
       "files": [
         {
-          "path": "foundations/index.css",
+          "path": "src/index.css",
+          "target": "src/index.css",
           "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "agent-types",
+      "type": "registry:lib",
+      "title": "Agent Domain & Telemetry TypeScript Interfaces",
+      "description": "Shared ToolKind, AgentTraceStep, TreeAgent, AgentLane, PlanStep, DelegateAgent, and SteeringNote TypeScript contracts.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/types/agent.ts",
+          "target": "src/types/agent.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -26,7 +41,8 @@
       ],
       "files": [
         {
-          "path": "foundations/lib/motionEngine.ts",
+          "path": "src/lib/motionEngine.ts",
+          "target": "src/lib/motionEngine.ts",
           "type": "registry:lib"
         }
       ]
@@ -39,7 +55,8 @@
       "dependencies": [],
       "files": [
         {
-          "path": "foundations/lib/useViewportAutoPlay.ts",
+          "path": "src/lib/useViewportAutoPlay.ts",
+          "target": "src/lib/useViewportAutoPlay.ts",
           "type": "registry:lib"
         }
       ]
@@ -56,7 +73,8 @@
       ],
       "files": [
         {
-          "path": "foundations/lib/utils.ts",
+          "path": "src/lib/utils.ts",
+          "target": "src/lib/utils.ts",
           "type": "registry:lib"
         }
       ]
@@ -78,7 +96,8 @@
       ],
       "files": [
         {
-          "path": "foundations/components/ui/primitives.tsx",
+          "path": "src/components/ui/primitives.tsx",
+          "target": "src/components/ui/primitives.tsx",
           "type": "registry:ui"
         }
       ]
@@ -95,7 +114,8 @@
       ],
       "files": [
         {
-          "path": "foundations/components/ToolIcons.tsx",
+          "path": "src/components/ToolIcons.tsx",
+          "target": "src/components/ToolIcons.tsx",
           "type": "registry:ui"
         }
       ]
@@ -106,11 +126,20 @@
       "title": "Agent Handoff",
       "description": "Smooth specialist baton pass with shared-layoutId context packet transfer.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -118,7 +147,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentHandoff.tsx",
+          "path": "src/components/agent-ui/AgentHandoff.tsx",
+          "target": "src/components/agent-ui/AgentHandoff.tsx",
           "type": "registry:component"
         }
       ]
@@ -129,11 +159,20 @@
       "title": "Agent Branches",
       "description": "Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -141,7 +180,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentBranches.tsx",
+          "path": "src/components/agent-ui/AgentBranches.tsx",
+          "target": "src/components/agent-ui/AgentBranches.tsx",
           "type": "registry:component"
         }
       ]
@@ -152,11 +192,20 @@
       "title": "Agent Consensus",
       "description": "Multi-model deliberation with staggered verdict reveals and quorum synthesis.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -165,7 +214,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentConsensus.tsx",
+          "path": "src/components/agent-ui/AgentConsensus.tsx",
+          "target": "src/components/agent-ui/AgentConsensus.tsx",
           "type": "registry:component"
         }
       ]
@@ -176,11 +226,20 @@
       "title": "Agent Lanes",
       "description": "Continuous swimlane timeline with hover crosshair scrubbing and inline approval.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -188,7 +247,8 @@
       ],
       "files": [
         {
-          "path": "components/observability/AgentLanes.tsx",
+          "path": "src/components/agent-ui/AgentLanes.tsx",
+          "target": "src/components/agent-ui/AgentLanes.tsx",
           "type": "registry:component"
         }
       ]
@@ -199,18 +259,28 @@
       "title": "Agent Flame Graph",
       "description": "Interactive nested span waterfall — click any span to zoom smoothly into its latency slice.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/observability/AgentFlameGraph.tsx",
+          "path": "src/components/agent-ui/AgentFlameGraph.tsx",
+          "target": "src/components/agent-ui/AgentFlameGraph.tsx",
           "type": "registry:component"
         }
       ]
@@ -221,11 +291,20 @@
       "title": "Agent Activity Log",
       "description": "Structured event stream that pauses automatically on hover and buffers new events.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -233,7 +312,8 @@
       ],
       "files": [
         {
-          "path": "components/observability/AgentActivityLog.tsx",
+          "path": "src/components/agent-ui/AgentActivityLog.tsx",
+          "target": "src/components/agent-ui/AgentActivityLog.tsx",
           "type": "registry:component"
         }
       ]
@@ -244,18 +324,28 @@
       "title": "Token & Cost Meter",
       "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/observability/TokenCostMeter.tsx",
+          "path": "src/components/agent-ui/TokenCostMeter.tsx",
+          "target": "src/components/agent-ui/TokenCostMeter.tsx",
           "type": "registry:component"
         }
       ]
@@ -266,18 +356,28 @@
       "title": "Live Metric Spark Cards",
       "description": "4 synchronized telemetry sparklines sharing one live crosshair scrubber across all cards.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/observability/LiveMetricSparkCards.tsx",
+          "path": "src/components/agent-ui/LiveMetricSparkCards.tsx",
+          "target": "src/components/agent-ui/LiveMetricSparkCards.tsx",
           "type": "registry:component"
         }
       ]
@@ -288,11 +388,20 @@
       "title": "Agent Plan",
       "description": "Editable step plan with wall-clock execution timers and step-4 timeout recovery.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -301,7 +410,8 @@
       ],
       "files": [
         {
-          "path": "components/control/AgentPlan.tsx",
+          "path": "src/components/agent-ui/AgentPlan.tsx",
+          "target": "src/components/agent-ui/AgentPlan.tsx",
           "type": "registry:component"
         }
       ]
@@ -312,11 +422,20 @@
       "title": "Agent Steering",
       "description": "Queue next-step notes or interrupt live steps with layoutId flight from queue into step.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -324,7 +443,8 @@
       ],
       "files": [
         {
-          "path": "components/control/AgentSteering.tsx",
+          "path": "src/components/agent-ui/AgentSteering.tsx",
+          "target": "src/components/agent-ui/AgentSteering.tsx",
           "type": "registry:component"
         }
       ]
@@ -335,11 +455,20 @@
       "title": "Agent Checkpoints",
       "description": "Time-travel workspace snapshots with file diff previews and reversible one-click restore.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -347,7 +476,8 @@
       ],
       "files": [
         {
-          "path": "components/control/AgentCheckpoints.tsx",
+          "path": "src/components/agent-ui/AgentCheckpoints.tsx",
+          "target": "src/components/agent-ui/AgentCheckpoints.tsx",
           "type": "registry:component"
         }
       ]
@@ -358,18 +488,28 @@
       "title": "Tool Approval Gate",
       "description": "Human-in-the-loop permission card with inline parameter editing and immutable execution receipt.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/control/ToolApprovalGate.tsx",
+          "path": "src/components/agent-ui/ToolApprovalGate.tsx",
+          "target": "src/components/agent-ui/ToolApprovalGate.tsx",
           "type": "registry:component"
         }
       ]
@@ -380,11 +520,20 @@
       "title": "Agent Budget Guard",
       "description": "Real-time spend cap, soft warning threshold, burn projection, and circuit-breaker switch.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -392,7 +541,8 @@
       ],
       "files": [
         {
-          "path": "components/control/AgentBudgetGuard.tsx",
+          "path": "src/components/agent-ui/AgentBudgetGuard.tsx",
+          "target": "src/components/agent-ui/AgentBudgetGuard.tsx",
           "type": "registry:component"
         }
       ]
@@ -403,18 +553,28 @@
       "title": "Agent Memory Bank",
       "description": "Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/runtime/AgentMemoryBank.tsx",
+          "path": "src/components/agent-ui/AgentMemoryBank.tsx",
+          "target": "src/components/agent-ui/AgentMemoryBank.tsx",
           "type": "registry:component"
         }
       ]
@@ -425,11 +585,20 @@
       "title": "Agent Sandbox",
       "description": "Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -438,7 +607,8 @@
       ],
       "files": [
         {
-          "path": "components/runtime/AgentSandbox.tsx",
+          "path": "src/components/agent-ui/AgentSandbox.tsx",
+          "target": "src/components/agent-ui/AgentSandbox.tsx",
           "type": "registry:component"
         }
       ]
@@ -449,11 +619,20 @@
       "title": "Agent Scheduler",
       "description": "Recurring autonomous job triggers with SpringSwitch toggles and live Run Now flow.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -461,7 +640,8 @@
       ],
       "files": [
         {
-          "path": "components/runtime/AgentScheduler.tsx",
+          "path": "src/components/agent-ui/AgentScheduler.tsx",
+          "target": "src/components/agent-ui/AgentScheduler.tsx",
           "type": "registry:component"
         }
       ]
@@ -472,18 +652,28 @@
       "title": "Agent Eval Matrix",
       "description": "Sortable multi-model benchmark matrix with smooth layout reordering and expandable notes.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/runtime/AgentEvalMatrix.tsx",
+          "path": "src/components/agent-ui/AgentEvalMatrix.tsx",
+          "target": "src/components/agent-ui/AgentEvalMatrix.tsx",
           "type": "registry:component"
         }
       ]
@@ -494,11 +684,20 @@
       "title": "Agent Tool Inspector",
       "description": "Interactive MCP/tool call debugger with Args/Response/Schema tabs and live call replay.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -506,7 +705,8 @@
       ],
       "files": [
         {
-          "path": "components/runtime/AgentToolInspector.tsx",
+          "path": "src/components/agent-ui/AgentToolInspector.tsx",
+          "target": "src/components/agent-ui/AgentToolInspector.tsx",
           "type": "registry:component"
         }
       ]
@@ -518,11 +718,20 @@
       "description": "Bidirectional @dnd-kit task routing with inline ghost landing slots and Auto dispatch.",
       "dependencies": [
         "@dnd-kit/core",
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -530,7 +739,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/DelegateBoard.tsx",
+          "path": "src/components/agent-ui/DelegateBoard.tsx",
+          "target": "src/components/agent-ui/DelegateBoard.tsx",
           "type": "registry:component"
         }
       ]
@@ -541,10 +751,20 @@
       "title": "Agent Cursors",
       "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -552,7 +772,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/AgentCursors.tsx",
+          "path": "src/components/agent-ui/AgentCursors.tsx",
+          "target": "src/components/agent-ui/AgentCursors.tsx",
           "type": "registry:component"
         }
       ]
@@ -563,11 +784,20 @@
       "title": "Agent Fleet",
       "description": "Parallel workflow fleet monitor with activity sparklines, status filters, and quick pause.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -575,7 +805,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/AgentFleet.tsx",
+          "path": "src/components/agent-ui/AgentFleet.tsx",
+          "target": "src/components/agent-ui/AgentFleet.tsx",
           "type": "registry:component"
         }
       ]
@@ -586,18 +817,28 @@
       "title": "Agent Findings",
       "description": "Structured code/security triage feed with evidence snippets, PR creation, and inline undo.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/collaboration/AgentFindings.tsx",
+          "path": "src/components/agent-ui/AgentFindings.tsx",
+          "target": "src/components/agent-ui/AgentFindings.tsx",
           "type": "registry:component"
         }
       ]
@@ -608,11 +849,20 @@
       "title": "Agent Escalation",
       "description": "Priority human handoff brief with ticking SLA, quick-reply choices, and smooth handback.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -621,7 +871,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/AgentEscalation.tsx",
+          "path": "src/components/agent-ui/AgentEscalation.tsx",
+          "target": "src/components/agent-ui/AgentEscalation.tsx",
           "type": "registry:component"
         }
       ]
@@ -632,18 +883,28 @@
       "title": "Prompt Composer",
       "description": "Agent-native composer with @mention popover, context file chips, and model cycling.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/PromptComposer.tsx",
+          "path": "src/components/agent-ui/PromptComposer.tsx",
+          "target": "src/components/agent-ui/PromptComposer.tsx",
           "type": "registry:component"
         }
       ]
@@ -654,11 +915,20 @@
       "title": "Reasoning Accordion",
       "description": "Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -666,7 +936,8 @@
       ],
       "files": [
         {
-          "path": "components/prompts/ReasoningAccordion.tsx",
+          "path": "src/components/agent-ui/ReasoningAccordion.tsx",
+          "target": "src/components/agent-ui/ReasoningAccordion.tsx",
           "type": "registry:component"
         }
       ]
@@ -677,18 +948,28 @@
       "title": "Live Diff Review",
       "description": "Hunk-level AI patch reviewer with rationale sidecars and individual accept/reject controls.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/LiveDiffReview.tsx",
+          "path": "src/components/agent-ui/LiveDiffReview.tsx",
+          "target": "src/components/agent-ui/LiveDiffReview.tsx",
           "type": "registry:component"
         }
       ]
@@ -699,18 +980,28 @@
       "title": "Agent Prompt Diff",
       "description": "System prompt v12 vs v13 line diff paired with a live traffic rollout split selector.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/AgentPromptDiff.tsx",
+          "path": "src/components/agent-ui/AgentPromptDiff.tsx",
+          "target": "src/components/agent-ui/AgentPromptDiff.tsx",
           "type": "registry:component"
         }
       ]
@@ -721,18 +1012,28 @@
       "title": "Agent Citation Card",
       "description": "Grounded answer with hoverable/clickable [1][2][3] inline pills revealing source passages.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/AgentCitationCard.tsx",
+          "path": "src/components/agent-ui/AgentCitationCard.tsx",
+          "target": "src/components/agent-ui/AgentCitationCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -743,11 +1044,20 @@
       "title": "Dynamic Status Island",
       "description": "Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -755,7 +1065,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/DynamicStatusIsland.tsx",
+          "path": "src/components/agent-ui/DynamicStatusIsland.tsx",
+          "target": "src/components/agent-ui/DynamicStatusIsland.tsx",
           "type": "registry:component"
         }
       ]
@@ -766,11 +1077,20 @@
       "title": "Fluid Morph Modal",
       "description": "Shared-layoutId card-to-detail spatial morphing with distortion-free text transitions.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -778,7 +1098,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/FluidMorphModal.tsx",
+          "path": "src/components/agent-ui/FluidMorphModal.tsx",
+          "target": "src/components/agent-ui/FluidMorphModal.tsx",
           "type": "registry:component"
         }
       ]
@@ -789,18 +1110,28 @@
       "title": "Magnetic Dock",
       "description": "Pointer-proximity spring magnification dock bar with Radix tooltips and active indicator.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/spatial/MagneticDock.tsx",
+          "path": "src/components/agent-ui/MagneticDock.tsx",
+          "target": "src/components/agent-ui/MagneticDock.tsx",
           "type": "registry:component"
         }
       ]
@@ -811,11 +1142,20 @@
       "title": "Segmented Flow Stepper",
       "description": "4-step deployment flow with directional horizontal slide transitions and live guardrails.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -823,7 +1163,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/SegmentedFlowStepper.tsx",
+          "path": "src/components/agent-ui/SegmentedFlowStepper.tsx",
+          "target": "src/components/agent-ui/SegmentedFlowStepper.tsx",
           "type": "registry:component"
         }
       ]
@@ -834,11 +1175,20 @@
       "title": "Notification Stack",
       "description": "Layered depth notification deck that fans out smoothly on hover/click with spring spacing.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -846,7 +1196,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/NotificationStack.tsx",
+          "path": "src/components/agent-ui/NotificationStack.tsx",
+          "target": "src/components/agent-ui/NotificationStack.tsx",
           "type": "registry:component"
         }
       ]
@@ -857,11 +1208,20 @@
       "title": "Inline Editable Table",
       "description": "Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -869,7 +1229,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/InlineEditableTable.tsx",
+          "path": "src/components/agent-ui/InlineEditableTable.tsx",
+          "target": "src/components/agent-ui/InlineEditableTable.tsx",
           "type": "registry:component"
         }
       ]
@@ -880,11 +1241,20 @@
       "title": "Voice Waveform Bar",
       "description": "60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -892,7 +1262,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/VoiceWaveformBar.tsx",
+          "path": "src/components/agent-ui/VoiceWaveformBar.tsx",
+          "target": "src/components/agent-ui/VoiceWaveformBar.tsx",
           "type": "registry:component"
         }
       ]
@@ -903,11 +1274,20 @@
       "title": "File Drop Upload Flow",
       "description": "Multi-file ingestion dropzone with simulated chunked progress and automatic token estimation.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -916,7 +1296,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/FileDropUploadFlow.tsx",
+          "path": "src/components/agent-ui/FileDropUploadFlow.tsx",
+          "target": "src/components/agent-ui/FileDropUploadFlow.tsx",
           "type": "registry:component"
         }
       ]
@@ -927,10 +1308,20 @@
       "title": "Canvas Node Inspector",
       "description": "Figma-style inspector with horizontal pointer-scrubbable numeric labels and live card preview.",
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -938,7 +1329,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/CanvasNodeInspector.tsx",
+          "path": "src/components/agent-ui/CanvasNodeInspector.tsx",
+          "target": "src/components/agent-ui/CanvasNodeInspector.tsx",
           "type": "registry:component"
         }
       ]
@@ -949,11 +1341,20 @@
       "title": "Ambient Command Rail",
       "description": "Multi-select run list lifting a floating contextual bulk action pill with Kbd shortcuts and undo.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -961,7 +1362,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/AmbientCommandRail.tsx",
+          "path": "src/components/agent-ui/AmbientCommandRail.tsx",
+          "target": "src/components/agent-ui/AmbientCommandRail.tsx",
           "type": "registry:component"
         }
       ]
@@ -972,11 +1374,20 @@
       "title": "Agent Swarm Grid",
       "description": "12 micro-worker swarm tiles with live load waves, pool scaling, and inline telemetry bar.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -985,7 +1396,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentSwarmGrid.tsx",
+          "path": "src/components/agent-ui/AgentSwarmGrid.tsx",
+          "target": "src/components/agent-ui/AgentSwarmGrid.tsx",
           "type": "registry:component"
         }
       ]
@@ -996,11 +1408,20 @@
       "title": "Agent Router Flow",
       "description": "Intent classifier and routing gate with animated confidence bars across 4 specialist routes.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1008,7 +1429,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentRouterFlow.tsx",
+          "path": "src/components/agent-ui/AgentRouterFlow.tsx",
+          "target": "src/components/agent-ui/AgentRouterFlow.tsx",
           "type": "registry:component"
         }
       ]
@@ -1019,11 +1441,20 @@
       "title": "Agent Subtask Queue",
       "description": "Recursive dynamic subtask list with nested spawning, live rollup counts, and toggle replay.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1031,7 +1462,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentSubtaskQueue.tsx",
+          "path": "src/components/agent-ui/AgentSubtaskQueue.tsx",
+          "target": "src/components/agent-ui/AgentSubtaskQueue.tsx",
           "type": "registry:component"
         }
       ]
@@ -1042,18 +1474,28 @@
       "title": "Agent Retry Backoff",
       "description": "Exponential retry and model fallback waterfall with live backoff countdown and 429 replay.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentRetryBackoff.tsx",
+          "path": "src/components/agent-ui/AgentRetryBackoff.tsx",
+          "target": "src/components/agent-ui/AgentRetryBackoff.tsx",
           "type": "registry:component"
         }
       ]
@@ -1064,11 +1506,20 @@
       "title": "Agent Pipeline Stage",
       "description": "5-stage horizontal CI/agent pipeline with sliding active indicator and artifact badges.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1076,7 +1527,8 @@
       ],
       "files": [
         {
-          "path": "components/orchestration/AgentPipelineStage.tsx",
+          "path": "src/components/agent-ui/AgentPipelineStage.tsx",
+          "target": "src/components/agent-ui/AgentPipelineStage.tsx",
           "type": "registry:component"
         }
       ]
@@ -1087,18 +1539,28 @@
       "title": "Latency Histogram",
       "description": "Interactive P50/P95/P99 latency distribution with scoped metric tabs and exact bucket inspection.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/observability/LatencyHistogram.tsx",
+          "path": "src/components/agent-ui/LatencyHistogram.tsx",
+          "target": "src/components/agent-ui/LatencyHistogram.tsx",
           "type": "registry:component"
         }
       ]
@@ -1109,18 +1571,28 @@
       "title": "Error Rate Heatmap",
       "description": "7-day by 12-slot hourly reliability matrix with calm luminance cells, window toggle, and hover readout.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/observability/ErrorRateHeatmap.tsx",
+          "path": "src/components/agent-ui/ErrorRateHeatmap.tsx",
+          "target": "src/components/agent-ui/ErrorRateHeatmap.tsx",
           "type": "registry:component"
         }
       ]
@@ -1131,11 +1603,20 @@
       "title": "Agent Throughput Gauge",
       "description": "Semi-circular SVG arc gauge tracking live tok/s and concurrent streams with Steady/Burst mode.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1143,7 +1624,8 @@
       ],
       "files": [
         {
-          "path": "components/observability/AgentThroughputGauge.tsx",
+          "path": "src/components/agent-ui/AgentThroughputGauge.tsx",
+          "target": "src/components/agent-ui/AgentThroughputGauge.tsx",
           "type": "registry:component"
         }
       ]
@@ -1154,18 +1636,28 @@
       "title": "Guardrail Policy Panel",
       "description": "Interactive safety policy toggles with a live prompt evaluator showing instant Allowed or Blocked diagnostics.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/control/GuardrailPolicyPanel.tsx",
+          "path": "src/components/agent-ui/GuardrailPolicyPanel.tsx",
+          "target": "src/components/agent-ui/GuardrailPolicyPanel.tsx",
           "type": "registry:component"
         }
       ]
@@ -1176,11 +1668,20 @@
       "title": "Kill Switch Banner",
       "description": "Safeguarded press-and-hold emergency fleet halt bar with smooth pointer progress fill and clean resume transition.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1188,7 +1689,8 @@
       ],
       "files": [
         {
-          "path": "components/control/KillSwitchBanner.tsx",
+          "path": "src/components/agent-ui/KillSwitchBanner.tsx",
+          "target": "src/components/agent-ui/KillSwitchBanner.tsx",
           "type": "registry:component"
         }
       ]
@@ -1199,18 +1701,28 @@
       "title": "Scope Permission Matrix",
       "description": "Interactive resource-by-capability permission grid that smoothly recalculates aggregate risk posture in real time.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/control/ScopePermissionMatrix.tsx",
+          "path": "src/components/agent-ui/ScopePermissionMatrix.tsx",
+          "target": "src/components/agent-ui/ScopePermissionMatrix.tsx",
           "type": "registry:component"
         }
       ]
@@ -1221,11 +1733,20 @@
       "title": "MCP Server Status",
       "description": "Connected MCP servers monitor with live latency, exposed tool schemas, SpringSwitch toggles, and reconnect flow.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1233,7 +1754,8 @@
       ],
       "files": [
         {
-          "path": "components/runtime/McpServerStatus.tsx",
+          "path": "src/components/agent-ui/McpServerStatus.tsx",
+          "target": "src/components/agent-ui/McpServerStatus.tsx",
           "type": "registry:component"
         }
       ]
@@ -1244,11 +1766,20 @@
       "title": "Context Cache Inspector",
       "description": "Prompt prefix KV cache visualizer with clickable breakpoints, hit-rate bar, rolling cost savings, and warm/invalidate controls.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1257,7 +1788,8 @@
       ],
       "files": [
         {
-          "path": "components/runtime/ContextCacheInspector.tsx",
+          "path": "src/components/agent-ui/ContextCacheInspector.tsx",
+          "target": "src/components/agent-ui/ContextCacheInspector.tsx",
           "type": "registry:component"
         }
       ]
@@ -1268,18 +1800,28 @@
       "title": "Model Fallback Chain",
       "description": "Priority model failover ladder with distortion-free up/down reordering and live primary outage rerouting.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/runtime/ModelFallbackChain.tsx",
+          "path": "src/components/agent-ui/ModelFallbackChain.tsx",
+          "target": "src/components/agent-ui/ModelFallbackChain.tsx",
           "type": "registry:component"
         }
       ]
@@ -1290,11 +1832,20 @@
       "title": "Agent Presence Avatars",
       "description": "Overlapping human and agent presence stack with Radix inspection popovers and live cursor-follow toggle.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1303,7 +1854,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/AgentPresenceAvatars.tsx",
+          "path": "src/components/agent-ui/AgentPresenceAvatars.tsx",
+          "target": "src/components/agent-ui/AgentPresenceAvatars.tsx",
           "type": "registry:component"
         }
       ]
@@ -1314,11 +1866,20 @@
       "title": "Comment Thread Inline",
       "description": "Inline PR review thread anchored to an agent diff with live agent replies and smooth resolve/reopen collapse.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1326,7 +1887,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/CommentThreadInline.tsx",
+          "path": "src/components/agent-ui/CommentThreadInline.tsx",
+          "target": "src/components/agent-ui/CommentThreadInline.tsx",
           "type": "registry:component"
         }
       ]
@@ -1337,10 +1899,20 @@
       "title": "Handoff Inbox Queue",
       "description": "Human triage inbox of waiting agent handoffs with urgency pills, one-click Approve/Snooze, and inline Undo.",
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1348,7 +1920,8 @@
       ],
       "files": [
         {
-          "path": "components/collaboration/HandoffInboxQueue.tsx",
+          "path": "src/components/agent-ui/HandoffInboxQueue.tsx",
+          "target": "src/components/agent-ui/HandoffInboxQueue.tsx",
           "type": "registry:component"
         }
       ]
@@ -1359,11 +1932,20 @@
       "title": "Structured Output Viewer",
       "description": "Toggle smoothly between formatted schema fields and syntax-tinted JSON with validation status and one-click copy.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1371,7 +1953,8 @@
       ],
       "files": [
         {
-          "path": "components/prompts/StructuredOutputViewer.tsx",
+          "path": "src/components/agent-ui/StructuredOutputViewer.tsx",
+          "target": "src/components/agent-ui/StructuredOutputViewer.tsx",
           "type": "registry:component"
         }
       ]
@@ -1382,18 +1965,28 @@
       "title": "Prompt Template Builder",
       "description": "Interactive variable-chip prompt composer where clicking inline chips cycles realistic values and live-compiles the prompt.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/PromptTemplateGallery.tsx",
+          "path": "src/components/agent-ui/PromptTemplateGallery.tsx",
+          "target": "src/components/agent-ui/PromptTemplateGallery.tsx",
           "type": "registry:component"
         }
       ]
@@ -1404,18 +1997,28 @@
       "title": "Token Probability Bar",
       "description": "Click any confidence-tinted token in a generated sentence to inspect its top-4 candidate probabilities and test overrides.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/prompts/TokenProbabilityBar.tsx",
+          "path": "src/components/agent-ui/TokenProbabilityBar.tsx",
+          "target": "src/components/agent-ui/TokenProbabilityBar.tsx",
           "type": "registry:component"
         }
       ]
@@ -1426,18 +2029,28 @@
       "title": "Radial Context Menu",
       "description": "Tactile radial quick-action wheel blooming 6 circular action pills with critically-damped springs and a live chosen-action receipt.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/spatial/RadialContextMenu.tsx",
+          "path": "src/components/agent-ui/RadialContextMenu.tsx",
+          "target": "src/components/agent-ui/RadialContextMenu.tsx",
           "type": "registry:component"
         }
       ]
@@ -1448,11 +2061,20 @@
       "title": "Stacked Card Carousel",
       "description": "Spring-physics layered agent digest deck where the front card glides cleanly to the back on click or Prev/Next controls.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1460,7 +2082,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/StackedCardCarousel.tsx",
+          "path": "src/components/agent-ui/StackedCardCarousel.tsx",
+          "target": "src/components/agent-ui/StackedCardCarousel.tsx",
           "type": "registry:component"
         }
       ]
@@ -1471,11 +2094,20 @@
       "title": "Elastic Accordion List",
       "description": "Agent runbook disclosure list with Single/Multi mode toggle, smooth zero-shadow-clipping height reveal, and crisp chevron rotation.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1483,7 +2115,8 @@
       ],
       "files": [
         {
-          "path": "components/spatial/ElasticAccordionList.tsx",
+          "path": "src/components/agent-ui/ElasticAccordionList.tsx",
+          "target": "src/components/agent-ui/ElasticAccordionList.tsx",
           "type": "registry:component"
         }
       ]
@@ -1494,11 +2127,20 @@
       "title": "Split Pane Resizer",
       "description": "Interactive horizontal Prompt Spec and Live Output split pane with pointer-capture hairline divider, live ratio pill, and double-click 50/50 snap.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1506,7 +2148,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/SplitPaneResizer.tsx",
+          "path": "src/components/agent-ui/SplitPaneResizer.tsx",
+          "target": "src/components/agent-ui/SplitPaneResizer.tsx",
           "type": "registry:component"
         }
       ]
@@ -1517,11 +2160,20 @@
       "title": "Filter Facet Bar",
       "description": "Linear-style composable filter bar with removable facet pills, a + Filter popover for toggling constraints, and a smoothly reflowing run list.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1529,7 +2181,8 @@
       ],
       "files": [
         {
-          "path": "components/workspace/FilterFacetBar.tsx",
+          "path": "src/components/agent-ui/FilterFacetBar.tsx",
+          "target": "src/components/agent-ui/FilterFacetBar.tsx",
           "type": "registry:component"
         }
       ]
@@ -1540,18 +2193,28 @@
       "title": "Keyboard Shortcut Sheet",
       "description": "Categorized shortcut reference for Navigation, Agent Control, and Review with interactive click and live keydown keycap illumination.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/workspace/KeyboardShortcutSheet.tsx",
+          "path": "src/components/agent-ui/KeyboardShortcutSheet.tsx",
+          "target": "src/components/agent-ui/KeyboardShortcutSheet.tsx",
           "type": "registry:component"
         }
       ]
@@ -1562,18 +2225,28 @@
       "title": "Animated Bar Chart",
       "description": "Spring-animated vertical bar chart comparing autonomous runs vs. human approvals across 7d/14d/30d with hover readouts.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/AnimatedBarChart.tsx",
+          "path": "src/components/agent-ui/AnimatedBarChart.tsx",
+          "target": "src/components/agent-ui/AnimatedBarChart.tsx",
           "type": "registry:component"
         }
       ]
@@ -1584,18 +2257,28 @@
       "title": "Funnel Conversion Flow",
       "description": "Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/FunnelConversionFlow.tsx",
+          "path": "src/components/agent-ui/FunnelConversionFlow.tsx",
+          "target": "src/components/agent-ui/FunnelConversionFlow.tsx",
           "type": "registry:component"
         }
       ]
@@ -1606,18 +2289,28 @@
       "title": "Cohort Retention Grid",
       "description": "Color-stepped eval pass-rate matrix across prompt versions and test suites with crosshair highlighting and cell detail readout.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/CohortRetentionGrid.tsx",
+          "path": "src/components/agent-ui/CohortRetentionGrid.tsx",
+          "target": "src/components/agent-ui/CohortRetentionGrid.tsx",
           "type": "registry:component"
         }
       ]
@@ -1628,18 +2321,28 @@
       "title": "Live Leaderboard Card",
       "description": "Ranked agent efficiency leaderboard with scoped metric tabs that smoothly reorder model rows via layout position transitions.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/LiveLeaderboardCard.tsx",
+          "path": "src/components/agent-ui/LiveLeaderboardCard.tsx",
+          "target": "src/components/agent-ui/LiveLeaderboardCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -1650,11 +2353,20 @@
       "title": "Distribution Donut Card",
       "description": "SVG donut chart of tool invocation share with animated strokeDashoffset segments, slice highlighting, and centered rolling readout.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1662,7 +2374,8 @@
       ],
       "files": [
         {
-          "path": "components/data/DistributionDonutCard.tsx",
+          "path": "src/components/agent-ui/DistributionDonutCard.tsx",
+          "target": "src/components/agent-ui/DistributionDonutCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -1673,18 +2386,28 @@
       "title": "Comparison Delta Cards",
       "description": "2x2 period-over-period KPI grid with scoped 7d/30d switcher, rolling count/cost numbers, and semantic delta pills.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/ComparisonDeltaCards.tsx",
+          "path": "src/components/agent-ui/ComparisonDeltaCards.tsx",
+          "target": "src/components/agent-ui/ComparisonDeltaCards.tsx",
           "type": "registry:component"
         }
       ]
@@ -1695,11 +2418,20 @@
       "title": "Timeline Milestone Rail",
       "description": "Horizontal 4-stage agent sprint rail with animated completion spine, clickable milestone nodes, and deliverable summary panel.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1707,7 +2439,8 @@
       ],
       "files": [
         {
-          "path": "components/data/TimelineMilestoneRail.tsx",
+          "path": "src/components/agent-ui/TimelineMilestoneRail.tsx",
+          "target": "src/components/agent-ui/TimelineMilestoneRail.tsx",
           "type": "registry:component"
         }
       ]
@@ -1718,18 +2451,28 @@
       "title": "Hold To Confirm Button",
       "description": "Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/HoldToConfirmButton.tsx",
+          "path": "src/components/agent-ui/HoldToConfirmButton.tsx",
+          "target": "src/components/agent-ui/HoldToConfirmButton.tsx",
           "type": "registry:component"
         }
       ]
@@ -1740,18 +2483,28 @@
       "title": "Copyable Code Block",
       "description": "Multi-runner CLI snippet (npm, pnpm, bun, curl) with layoutId tab pill, line gutter, and morphing copy check.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/CopyableCodeBlock.tsx",
+          "path": "src/components/agent-ui/CopyableCodeBlock.tsx",
+          "target": "src/components/agent-ui/CopyableCodeBlock.tsx",
           "type": "registry:component"
         }
       ]
@@ -1762,18 +2515,28 @@
       "title": "Smart Tag Input",
       "description": "Capability chip input with autocomplete suggestion pills, backspace highlight-then-delete, and smooth wrapping.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/SmartTagInput.tsx",
+          "path": "src/components/agent-ui/SmartTagInput.tsx",
+          "target": "src/components/agent-ui/SmartTagInput.tsx",
           "type": "registry:component"
         }
       ]
@@ -1784,18 +2547,28 @@
       "title": "Stepped Range Slider",
       "description": "Tactile model temperature slider with snapped detent ticks, floating readout pill, drag support, and presets.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/SteppedRangeSlider.tsx",
+          "path": "src/components/agent-ui/SteppedRangeSlider.tsx",
+          "target": "src/components/agent-ui/SteppedRangeSlider.tsx",
           "type": "registry:component"
         }
       ]
@@ -1806,18 +2579,28 @@
       "title": "OTP Verification Input",
       "description": "6-slot agent device pairing code input with auto-advance, paste, invalid shake, and verified check morph.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/OtpVerificationInput.tsx",
+          "path": "src/components/agent-ui/OtpVerificationInput.tsx",
+          "target": "src/components/agent-ui/OtpVerificationInput.tsx",
           "type": "registry:component"
         }
       ]
@@ -1828,11 +2611,20 @@
       "title": "Undoable Action Toast Bar",
       "description": "Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json",
@@ -1840,7 +2632,8 @@
       ],
       "files": [
         {
-          "path": "components/interaction/UndoableActionToastBar.tsx",
+          "path": "src/components/agent-ui/UndoableActionToastBar.tsx",
+          "target": "src/components/agent-ui/UndoableActionToastBar.tsx",
           "type": "registry:component"
         }
       ]
@@ -1851,17 +2644,28 @@
       "title": "Clean Area Trend Card",
       "description": "Minimalist monotone-spline area trend with 7D/30D switch, pointer crosshair scrub, keyboard stepping, and live tabular readout.",
       "dependencies": [
-        "motion"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/data/CleanAreaTrendCard.tsx",
+          "path": "src/components/agent-ui/CleanAreaTrendCard.tsx",
+          "target": "src/components/agent-ui/CleanAreaTrendCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -1872,18 +2676,28 @@
       "title": "Install Command Bar",
       "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "https://agentuimix.dev/r/tokens.json",
+        "https://agentuimix.dev/r/agent-types.json",
         "https://agentuimix.dev/r/motion-engine.json",
         "https://agentuimix.dev/r/utils.json",
         "https://agentuimix.dev/r/primitives.json"
       ],
       "files": [
         {
-          "path": "components/interaction/InstallCommandBar.tsx",
+          "path": "src/components/agent-ui/InstallCommandBar.tsx",
+          "target": "src/components/agent-ui/InstallCommandBar.tsx",
           "type": "registry:component"
         }
       ]

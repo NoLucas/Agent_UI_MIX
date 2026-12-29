@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Segmented Flow Stepper",
   "fileName": "segmented-flow-stepper.html",
+  "targetPath": "agent-ui/components/segmented-flow-stepper.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

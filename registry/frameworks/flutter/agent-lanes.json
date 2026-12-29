@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Lanes",
   "fileName": "agent_lanes.dart",
+  "targetPath": "lib/agent_ui/components/agent_lanes.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

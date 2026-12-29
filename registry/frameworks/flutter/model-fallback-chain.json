@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Model Fallback Chain",
   "fileName": "model_fallback_chain.dart",
+  "targetPath": "lib/agent_ui/components/model_fallback_chain.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

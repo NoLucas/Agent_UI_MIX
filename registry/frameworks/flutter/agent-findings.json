@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Findings",
   "fileName": "agent_findings.dart",
+  "targetPath": "lib/agent_ui/components/agent_findings.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

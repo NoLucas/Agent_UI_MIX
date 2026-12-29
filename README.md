@@ -202,7 +202,7 @@ Recorded live from [agentuimix.dev](https://agentuimix.dev) — every preview be
 
 ## 4 Specialty Theme Worlds (`1,800` Viral Motion UIs)
 
-Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) & Team (`$249`)](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**300 living components each · 1,800 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity *(exclusive to Ultra & Team — not included in Pro `$79`)*.
+Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) & Team (`$249`)](https://agentuimix.dev/themes) unlock **4 dedicated, non-standard design worlds** (**450 living components each · 1,800 UIs total · compiled natively to all 10 frameworks**) engineered for viral launches, flagship hero stages, creative tools, and unmistakable brand identity *(exclusive to Ultra & Team — not included in Pro `$79`)*.
 
 <p align="center">
   <a href="https://agentuimix.dev/themes">
@@ -214,24 +214,24 @@ Beyond our 10 standard SaaS & AI Agent categories, [Agent UI Mix Ultra (`$149`) 
 <tr>
 <td width="50%" valign="top">
 <a href="https://agentuimix.dev/themes/spatial-glass"><img alt="Spatial Glass & Vision OS Theme Pack — 450 Liquid Glass UIs" src="./.github/assets/themes/spatial-glass.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/themes/spatial-glass"><b>Spatial Glass &amp; Vision OS</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<br><a href="https://agentuimix.dev/themes/spatial-glass"><b>Spatial Glass &amp; Vision OS</b></a> &nbsp;<code>450 LIVE UIs</code><br>
 <sub>WWDC adaptive AAA smoked-glass legibility studios, macOS Tahoe liquid menus, Icon Composer 4-layer stacks, gaze-reactive VisionOS ornaments &amp; volumetric AI stages.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://agentuimix.dev/themes/brutalist-zine"><img alt="Neo-Brutalist & Print Editorial Theme Pack — 450 Indie, Swiss & Risograph UIs" src="./.github/assets/themes/brutalist-zine.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/themes/brutalist-zine"><b>Neo-Brutalist &amp; Print Editorial</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<br><a href="https://agentuimix.dev/themes/brutalist-zine"><b>Neo-Brutalist &amp; Print Editorial</b></a> &nbsp;<code>450 LIVE UIs</code><br>
 <sub>Gumroad &amp; Product Hunt #1 indie launch storefronts, Swiss 12-column Kunsthalle posters, twin-drum Risograph CMYK labs, Vignelli subway swarm maps, rubber stamps &amp; peeling vinyl stickers.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/themes/retro-crt"><img alt="Retro CRT & Terminal 1984 Theme Pack — 300 Hardware, Dither & Phosphor UIs" src="./.github/assets/themes/retro-crt.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/themes/retro-crt"><b>Retro CRT &amp; Terminal 1984</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<a href="https://agentuimix.dev/themes/retro-crt"><img alt="Retro CRT & Terminal 1984 Theme Pack — 450 Hardware, Dither & Phosphor UIs" src="./.github/assets/themes/retro-crt.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/retro-crt"><b>Retro CRT &amp; Terminal 1984</b></a> &nbsp;<code>450 LIVE UIs</code><br>
 <sub>Teenage-Engineering OP-XY anodized hardware sequencers, 1-Bit Bayer &amp; Atkinson dither shaders, Ghostty phosphor-bloom AI terminals, Lumon MDR, WOPR DEFCON &amp; Solari split-flap boards.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://agentuimix.dev/themes/cyberpunk"><img alt="Cyberpunk & FUI Theme Pack — 300 Futuristic Sci-Fi HUDs" src="./.github/assets/themes/cyberpunk.webp" width="100%"></a>
-<br><a href="https://agentuimix.dev/themes/cyberpunk"><b>Cyberpunk &amp; FUI</b></a> &nbsp;<code>300 LIVE UIs</code><br>
+<a href="https://agentuimix.dev/themes/cyberpunk"><img alt="Cyberpunk & FUI Theme Pack — 450 Futuristic Sci-Fi HUDs" src="./.github/assets/themes/cyberpunk.webp" width="100%"></a>
+<br><a href="https://agentuimix.dev/themes/cyberpunk"><b>Cyberpunk &amp; FUI</b></a> &nbsp;<code>450 LIVE UIs</code><br>
 <sub>Kiroshi magnetic reticle OS, live neural AI artifact split-forges, plasma voice orbs, NERV MAGI tri-core consensus, hex breach protocol matrices &amp; tactical polar drone radars.</sub>
 </td>
 </tr>
@@ -292,7 +292,7 @@ npx shadcn@latest add @agentuimix/agent-plan @agentuimix/token-cost-meter @agent
 ### 2. Drop Straight Into Your App
 
 ```tsx
-import { AgentPlan } from "@/components/agent-ui/AgentPlan";
+import { AgentPlan } from "./components/agent-ui/AgentPlan";
 
 export function MissionControlPanel() {
   return (

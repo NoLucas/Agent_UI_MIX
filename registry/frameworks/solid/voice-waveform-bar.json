@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Voice Waveform Bar",
   "fileName": "VoiceWaveformBar.tsx",
+  "targetPath": "src/agent-ui/components/VoiceWaveformBar.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

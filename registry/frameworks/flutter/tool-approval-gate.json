@@ -4,6 +4,7 @@
   "label": "Flutter (Dart)",
   "title": "Tool Approval Gate",
   "fileName": "tool-approval-gate.dart",
+  "targetPath": "lib/agent_ui/components/tool-approval-gate.dart",
   "tier": "free",
   "locked": false,
   "mode": "native",

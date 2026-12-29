@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "OTP Verification Input",
   "fileName": "otp-verification-input.svelte",
+  "targetPath": "src/lib/agent-ui/components/otp-verification-input.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

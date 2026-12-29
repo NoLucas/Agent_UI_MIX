@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Ambient Command Rail",
   "fileName": "AmbientCommandRail.svelte",
+  "targetPath": "src/lib/agent-ui/components/AmbientCommandRail.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

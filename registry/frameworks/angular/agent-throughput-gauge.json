@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Throughput Gauge",
   "fileName": "agent-throughput-gauge.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-throughput-gauge.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

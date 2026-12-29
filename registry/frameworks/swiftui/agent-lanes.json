@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Lanes",
   "fileName": "AgentLanesView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentLanesView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

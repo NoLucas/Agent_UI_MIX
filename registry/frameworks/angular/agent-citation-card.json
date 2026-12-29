@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Citation Card",
   "fileName": "agent-citation-card.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-citation-card.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

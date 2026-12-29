@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Latency Histogram",
   "fileName": "latency-histogram.component.ts",
+  "targetPath": "src/app/agent-ui/components/latency-histogram.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

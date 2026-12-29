@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Budget Guard",
   "fileName": "agent-budget-guard.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-budget-guard.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

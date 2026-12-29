@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Swarm Grid",
   "fileName": "AgentSwarmGrid.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentSwarmGrid.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

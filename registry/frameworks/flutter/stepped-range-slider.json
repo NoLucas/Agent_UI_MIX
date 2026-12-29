@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Stepped Range Slider",
   "fileName": "stepped_range_slider.dart",
+  "targetPath": "lib/agent_ui/components/stepped_range_slider.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -4,6 +4,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Plan",
   "fileName": "agent-plan.dart",
+  "targetPath": "lib/agent_ui/components/agent-plan.dart",
   "tier": "free",
   "locked": false,
   "mode": "native",

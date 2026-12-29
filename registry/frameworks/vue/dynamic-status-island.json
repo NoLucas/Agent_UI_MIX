@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Dynamic Status Island",
   "fileName": "dynamic-status-island.vue",
+  "targetPath": "src/agent-ui/components/dynamic-status-island.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

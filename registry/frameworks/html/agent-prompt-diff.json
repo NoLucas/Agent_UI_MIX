@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Prompt Diff",
   "fileName": "agent-prompt-diff.html",
+  "targetPath": "agent-ui/components/agent-prompt-diff.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

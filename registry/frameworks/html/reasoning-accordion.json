@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Reasoning Accordion",
   "fileName": "reasoning-accordion.html",
+  "targetPath": "agent-ui/components/reasoning-accordion.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Segmented Flow Stepper",
   "fileName": "SegmentedFlowStepper.vue",
+  "targetPath": "src/agent-ui/components/SegmentedFlowStepper.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

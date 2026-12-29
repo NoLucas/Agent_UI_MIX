@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Tool Inspector",
   "fileName": "agent-tool-inspector.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-tool-inspector.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

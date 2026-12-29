@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Agent Handoff",
   "fileName": "agent-handoff.html",
+  "targetPath": "agent-ui/components/agent-handoff.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

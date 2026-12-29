@@ -4,6 +4,7 @@
   "label": "Flutter (Dart)",
   "title": "Dynamic Status Island",
   "fileName": "dynamic-status-island.dart",
+  "targetPath": "lib/agent_ui/components/dynamic-status-island.dart",
   "tier": "free",
   "locked": false,
   "mode": "native",

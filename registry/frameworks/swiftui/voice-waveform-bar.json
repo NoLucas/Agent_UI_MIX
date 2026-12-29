@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Voice Waveform Bar",
   "fileName": "VoiceWaveformBarView.swift",
+  "targetPath": "Sources/AgentUI/components/VoiceWaveformBarView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

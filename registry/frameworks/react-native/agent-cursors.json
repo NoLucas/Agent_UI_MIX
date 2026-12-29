@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Agent Cursors",
   "fileName": "AgentCursors.tsx",
+  "targetPath": "src/agent-ui/components/AgentCursors.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

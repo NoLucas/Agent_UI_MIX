@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Timeline Milestone Rail",
   "fileName": "TimelineMilestoneRailView.swift",
+  "targetPath": "Sources/AgentUI/components/TimelineMilestoneRailView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

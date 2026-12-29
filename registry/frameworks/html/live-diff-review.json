@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Live Diff Review",
   "fileName": "live-diff-review.html",
+  "targetPath": "agent-ui/components/live-diff-review.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Handoff Inbox Queue",
   "fileName": "handoff_inbox_queue.dart",
+  "targetPath": "lib/agent_ui/components/handoff_inbox_queue.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

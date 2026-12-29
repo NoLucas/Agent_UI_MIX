@@ -6,76 +6,143 @@
   "proUpgradeUrl": "https://agentuimix.dev/pricing",
   "remoteMcpEndpoint": "https://mcp.agentuimix.dev/mcp",
   "freeComponents": 79,
-  "proComponentsAvailableOnWebsite": 2723,
-  "totalComponentsOnWebsite": 2802,
+  "coreProComponentsOnWebsite": 3323,
+  "ultraThemeComponentsOnWebsite": 1800,
+  "totalComponentsOnWebsite": 5202,
+  "foundations": [
+    {
+      "name": "tokens",
+      "title": "Design Tokens & Craft Utilities",
+      "tier": "free",
+      "url": "/r/tokens.json"
+    },
+    {
+      "name": "agent-types",
+      "title": "Agent Domain & Telemetry TypeScript Interfaces",
+      "tier": "free",
+      "url": "/r/agent-types.json"
+    },
+    {
+      "name": "motion-engine",
+      "title": "Unified Motion & Perceptual Physics Engine",
+      "tier": "free",
+      "url": "/r/motion-engine.json"
+    },
+    {
+      "name": "use-viewport-autoplay",
+      "title": "Viewport-Aware Auto-Play Hook",
+      "tier": "free",
+      "url": "/r/use-viewport-autoplay.json"
+    },
+    {
+      "name": "utils",
+      "title": "Class Merge, Curves & Monotone Spline Helper",
+      "tier": "free",
+      "url": "/r/utils.json"
+    },
+    {
+      "name": "primitives",
+      "title": "Quiet Studio UI Primitives",
+      "tier": "free",
+      "url": "/r/primitives.json"
+    },
+    {
+      "name": "tool-icons",
+      "title": "Agent Tool Icons & Status Pills",
+      "tier": "free",
+      "url": "/r/tool-icons.json"
+    }
+  ],
   "frameworks": [
     {
       "id": "react-tsx",
       "label": "React (TS)",
       "extension": ".tsx",
-      "nativeCount": 79
+      "deliveryMode": "native",
+      "foundationCount": 7,
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "react-jsx",
       "label": "React (JS)",
       "extension": ".jsx",
-      "nativeCount": 79
+      "deliveryMode": "native",
+      "foundationCount": 7,
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "vue",
       "label": "Vue 3",
       "extension": ".vue",
+      "deliveryMode": "native",
       "foundationCount": 3,
-      "nativeCount": 12
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "svelte",
       "label": "Svelte 5",
       "extension": ".svelte",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 12
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "html",
       "label": "HTML / JS",
       "extension": ".html",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 12
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "angular",
       "label": "Angular 19",
       "extension": ".component.ts",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 8
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "solid",
       "label": "SolidJS",
       "extension": ".tsx",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 8
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "react-native",
       "label": "React Native",
       "extension": ".tsx",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 6
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "flutter",
       "label": "Flutter (Dart)",
       "extension": ".dart",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 6
+      "nativeCount": 79,
+      "readyToUseCount": 79
     },
     {
       "id": "swiftui",
       "label": "SwiftUI",
       "extension": ".swift",
+      "deliveryMode": "native",
       "foundationCount": 2,
-      "nativeCount": 6
+      "nativeCount": 79,
+      "readyToUseCount": 79
     }
   ],
   "items": [
@@ -86,6 +153,7 @@
       "tier": "free",
       "description": "Smooth specialist baton pass with shared-layoutId context packet transfer.",
       "fileName": "AgentHandoff.tsx",
+      "targetPath": "src/components/agent-ui/AgentHandoff.tsx",
       "tsxPath": "components/orchestration/AgentHandoff.tsx",
       "jsxPath": "components/orchestration/AgentHandoff.jsx",
       "nativeFrameworks": [
@@ -93,14 +161,34 @@
         "react-jsx",
         "vue",
         "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
         "html"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-handoff.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-handoff"
+      "previewUrl": "https://agentuimix.dev/components/agent-handoff"
     },
     {
       "id": "agent-branches",
@@ -109,18 +197,39 @@
       "tier": "free",
       "description": "Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner.",
       "fileName": "AgentBranches.tsx",
+      "targetPath": "src/components/agent-ui/AgentBranches.tsx",
       "tsxPath": "components/orchestration/AgentBranches.tsx",
       "jsxPath": "components/orchestration/AgentBranches.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-branches.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-branches"
+      "previewUrl": "https://agentuimix.dev/components/agent-branches"
     },
     {
       "id": "agent-consensus",
@@ -129,18 +238,39 @@
       "tier": "free",
       "description": "Multi-model deliberation with staggered verdict reveals and quorum synthesis.",
       "fileName": "AgentConsensus.tsx",
+      "targetPath": "src/components/agent-ui/AgentConsensus.tsx",
       "tsxPath": "components/orchestration/AgentConsensus.tsx",
       "jsxPath": "components/orchestration/AgentConsensus.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-consensus.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-consensus"
+      "previewUrl": "https://agentuimix.dev/components/agent-consensus"
     },
     {
       "id": "agent-lanes",
@@ -149,18 +279,39 @@
       "tier": "free",
       "description": "Continuous swimlane timeline with hover crosshair scrubbing and inline approval.",
       "fileName": "AgentLanes.tsx",
+      "targetPath": "src/components/agent-ui/AgentLanes.tsx",
       "tsxPath": "components/observability/AgentLanes.tsx",
       "jsxPath": "components/observability/AgentLanes.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-lanes.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-lanes"
+      "previewUrl": "https://agentuimix.dev/components/agent-lanes"
     },
     {
       "id": "agent-flame-graph",
@@ -169,18 +320,39 @@
       "tier": "free",
       "description": "Interactive nested span waterfall — click any span to zoom smoothly into its latency slice.",
       "fileName": "AgentFlameGraph.tsx",
+      "targetPath": "src/components/agent-ui/AgentFlameGraph.tsx",
       "tsxPath": "components/observability/AgentFlameGraph.tsx",
       "jsxPath": "components/observability/AgentFlameGraph.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-flame-graph.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-flame-graph"
+      "previewUrl": "https://agentuimix.dev/components/agent-flame-graph"
     },
     {
       "id": "agent-activity-log",
@@ -189,18 +361,39 @@
       "tier": "free",
       "description": "Structured event stream that pauses automatically on hover and buffers new events.",
       "fileName": "AgentActivityLog.tsx",
+      "targetPath": "src/components/agent-ui/AgentActivityLog.tsx",
       "tsxPath": "components/observability/AgentActivityLog.tsx",
       "jsxPath": "components/observability/AgentActivityLog.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-activity-log.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-activity-log"
+      "previewUrl": "https://agentuimix.dev/components/agent-activity-log"
     },
     {
       "id": "token-cost-meter",
@@ -209,6 +402,7 @@
       "tier": "free",
       "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
       "fileName": "TokenCostMeter.tsx",
+      "targetPath": "src/components/agent-ui/TokenCostMeter.tsx",
       "tsxPath": "components/observability/TokenCostMeter.tsx",
       "jsxPath": "components/observability/TokenCostMeter.jsx",
       "nativeFrameworks": [
@@ -223,12 +417,32 @@
         "flutter",
         "swiftui"
       ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/token-cost-meter.json",
-      "previewUrl": "https://agentuimix.dev/#/item/token-cost-meter"
+      "previewUrl": "https://agentuimix.dev/components/token-cost-meter"
     },
     {
       "id": "live-metric-spark-cards",
@@ -237,18 +451,39 @@
       "tier": "free",
       "description": "4 synchronized telemetry sparklines sharing one live crosshair scrubber across all cards.",
       "fileName": "LiveMetricSparkCards.tsx",
+      "targetPath": "src/components/agent-ui/LiveMetricSparkCards.tsx",
       "tsxPath": "components/observability/LiveMetricSparkCards.tsx",
       "jsxPath": "components/observability/LiveMetricSparkCards.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/live-metric-spark-cards.json",
-      "previewUrl": "https://agentuimix.dev/#/item/live-metric-spark-cards"
+      "previewUrl": "https://agentuimix.dev/components/live-metric-spark-cards"
     },
     {
       "id": "agent-plan",
@@ -257,6 +492,7 @@
       "tier": "free",
       "description": "Editable step plan with wall-clock execution timers and step-4 timeout recovery.",
       "fileName": "AgentPlan.tsx",
+      "targetPath": "src/components/agent-ui/AgentPlan.tsx",
       "tsxPath": "components/control/AgentPlan.tsx",
       "jsxPath": "components/control/AgentPlan.jsx",
       "nativeFrameworks": [
@@ -271,12 +507,32 @@
         "flutter",
         "swiftui"
       ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-plan.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-plan"
+      "previewUrl": "https://agentuimix.dev/components/agent-plan"
     },
     {
       "id": "agent-steering",
@@ -285,18 +541,39 @@
       "tier": "free",
       "description": "Queue next-step notes or interrupt live steps with layoutId flight from queue into step.",
       "fileName": "AgentSteering.tsx",
+      "targetPath": "src/components/agent-ui/AgentSteering.tsx",
       "tsxPath": "components/control/AgentSteering.tsx",
       "jsxPath": "components/control/AgentSteering.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-steering.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-steering"
+      "previewUrl": "https://agentuimix.dev/components/agent-steering"
     },
     {
       "id": "agent-checkpoints",
@@ -305,18 +582,39 @@
       "tier": "free",
       "description": "Time-travel workspace snapshots with file diff previews and reversible one-click restore.",
       "fileName": "AgentCheckpoints.tsx",
+      "targetPath": "src/components/agent-ui/AgentCheckpoints.tsx",
       "tsxPath": "components/control/AgentCheckpoints.tsx",
       "jsxPath": "components/control/AgentCheckpoints.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-checkpoints.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-checkpoints"
+      "previewUrl": "https://agentuimix.dev/components/agent-checkpoints"
     },
     {
       "id": "tool-approval-gate",
@@ -325,6 +623,7 @@
       "tier": "free",
       "description": "Human-in-the-loop permission card with inline parameter editing and immutable execution receipt.",
       "fileName": "ToolApprovalGate.tsx",
+      "targetPath": "src/components/agent-ui/ToolApprovalGate.tsx",
       "tsxPath": "components/control/ToolApprovalGate.tsx",
       "jsxPath": "components/control/ToolApprovalGate.jsx",
       "nativeFrameworks": [
@@ -339,12 +638,32 @@
         "flutter",
         "swiftui"
       ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/tool-approval-gate.json",
-      "previewUrl": "https://agentuimix.dev/#/item/tool-approval-gate"
+      "previewUrl": "https://agentuimix.dev/components/tool-approval-gate"
     },
     {
       "id": "agent-budget-guard",
@@ -353,18 +672,39 @@
       "tier": "free",
       "description": "Real-time spend cap, soft warning threshold, burn projection, and circuit-breaker switch.",
       "fileName": "AgentBudgetGuard.tsx",
+      "targetPath": "src/components/agent-ui/AgentBudgetGuard.tsx",
       "tsxPath": "components/control/AgentBudgetGuard.tsx",
       "jsxPath": "components/control/AgentBudgetGuard.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-budget-guard.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-budget-guard"
+      "previewUrl": "https://agentuimix.dev/components/agent-budget-guard"
     },
     {
       "id": "agent-memory-bank",
@@ -373,18 +713,39 @@
       "tier": "free",
       "description": "Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo.",
       "fileName": "AgentMemoryBank.tsx",
+      "targetPath": "src/components/agent-ui/AgentMemoryBank.tsx",
       "tsxPath": "components/runtime/AgentMemoryBank.tsx",
       "jsxPath": "components/runtime/AgentMemoryBank.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-memory-bank.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-memory-bank"
+      "previewUrl": "https://agentuimix.dev/components/agent-memory-bank"
     },
     {
       "id": "agent-sandbox",
@@ -393,18 +754,39 @@
       "tier": "free",
       "description": "Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout.",
       "fileName": "AgentSandbox.tsx",
+      "targetPath": "src/components/agent-ui/AgentSandbox.tsx",
       "tsxPath": "components/runtime/AgentSandbox.tsx",
       "jsxPath": "components/runtime/AgentSandbox.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-sandbox.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-sandbox"
+      "previewUrl": "https://agentuimix.dev/components/agent-sandbox"
     },
     {
       "id": "agent-scheduler",
@@ -413,18 +795,39 @@
       "tier": "free",
       "description": "Recurring autonomous job triggers with SpringSwitch toggles and live Run Now flow.",
       "fileName": "AgentScheduler.tsx",
+      "targetPath": "src/components/agent-ui/AgentScheduler.tsx",
       "tsxPath": "components/runtime/AgentScheduler.tsx",
       "jsxPath": "components/runtime/AgentScheduler.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-scheduler.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-scheduler"
+      "previewUrl": "https://agentuimix.dev/components/agent-scheduler"
     },
     {
       "id": "agent-eval-matrix",
@@ -433,18 +836,39 @@
       "tier": "free",
       "description": "Sortable multi-model benchmark matrix with smooth layout reordering and expandable notes.",
       "fileName": "AgentEvalMatrix.tsx",
+      "targetPath": "src/components/agent-ui/AgentEvalMatrix.tsx",
       "tsxPath": "components/runtime/AgentEvalMatrix.tsx",
       "jsxPath": "components/runtime/AgentEvalMatrix.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-eval-matrix.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-eval-matrix"
+      "previewUrl": "https://agentuimix.dev/components/agent-eval-matrix"
     },
     {
       "id": "agent-tool-inspector",
@@ -453,18 +877,39 @@
       "tier": "free",
       "description": "Interactive MCP/tool call debugger with Args/Response/Schema tabs and live call replay.",
       "fileName": "AgentToolInspector.tsx",
+      "targetPath": "src/components/agent-ui/AgentToolInspector.tsx",
       "tsxPath": "components/runtime/AgentToolInspector.tsx",
       "jsxPath": "components/runtime/AgentToolInspector.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-tool-inspector.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-tool-inspector"
+      "previewUrl": "https://agentuimix.dev/components/agent-tool-inspector"
     },
     {
       "id": "delegate-board",
@@ -473,19 +918,40 @@
       "tier": "free",
       "description": "Bidirectional @dnd-kit task routing with inline ghost landing slots and Auto dispatch.",
       "fileName": "DelegateBoard.tsx",
+      "targetPath": "src/components/agent-ui/DelegateBoard.tsx",
       "tsxPath": "components/collaboration/DelegateBoard.tsx",
       "jsxPath": "components/collaboration/DelegateBoard.jsx",
       "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
         "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
         "@dnd-kit/core",
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/delegate-board.json",
-      "previewUrl": "https://agentuimix.dev/#/item/delegate-board"
+      "previewUrl": "https://agentuimix.dev/components/delegate-board"
     },
     {
       "id": "agent-cursors",
@@ -494,17 +960,39 @@
       "tier": "free",
       "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
       "fileName": "AgentCursors.tsx",
+      "targetPath": "src/components/agent-ui/AgentCursors.tsx",
       "tsxPath": "components/collaboration/AgentCursors.tsx",
       "jsxPath": "components/collaboration/AgentCursors.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-cursors.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-cursors"
+      "previewUrl": "https://agentuimix.dev/components/agent-cursors"
     },
     {
       "id": "agent-fleet",
@@ -513,18 +1001,39 @@
       "tier": "free",
       "description": "Parallel workflow fleet monitor with activity sparklines, status filters, and quick pause.",
       "fileName": "AgentFleet.tsx",
+      "targetPath": "src/components/agent-ui/AgentFleet.tsx",
       "tsxPath": "components/collaboration/AgentFleet.tsx",
       "jsxPath": "components/collaboration/AgentFleet.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-fleet.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-fleet"
+      "previewUrl": "https://agentuimix.dev/components/agent-fleet"
     },
     {
       "id": "agent-findings",
@@ -533,18 +1042,39 @@
       "tier": "free",
       "description": "Structured code/security triage feed with evidence snippets, PR creation, and inline undo.",
       "fileName": "AgentFindings.tsx",
+      "targetPath": "src/components/agent-ui/AgentFindings.tsx",
       "tsxPath": "components/collaboration/AgentFindings.tsx",
       "jsxPath": "components/collaboration/AgentFindings.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-findings.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-findings"
+      "previewUrl": "https://agentuimix.dev/components/agent-findings"
     },
     {
       "id": "agent-escalation",
@@ -553,18 +1083,39 @@
       "tier": "free",
       "description": "Priority human handoff brief with ticking SLA, quick-reply choices, and smooth handback.",
       "fileName": "AgentEscalation.tsx",
+      "targetPath": "src/components/agent-ui/AgentEscalation.tsx",
       "tsxPath": "components/collaboration/AgentEscalation.tsx",
       "jsxPath": "components/collaboration/AgentEscalation.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-escalation.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-escalation"
+      "previewUrl": "https://agentuimix.dev/components/agent-escalation"
     },
     {
       "id": "prompt-composer",
@@ -573,18 +1124,39 @@
       "tier": "free",
       "description": "Agent-native composer with @mention popover, context file chips, and model cycling.",
       "fileName": "PromptComposer.tsx",
+      "targetPath": "src/components/agent-ui/PromptComposer.tsx",
       "tsxPath": "components/prompts/PromptComposer.tsx",
       "jsxPath": "components/prompts/PromptComposer.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/prompt-composer.json",
-      "previewUrl": "https://agentuimix.dev/#/item/prompt-composer"
+      "previewUrl": "https://agentuimix.dev/components/prompt-composer"
     },
     {
       "id": "reasoning-accordion",
@@ -593,6 +1165,7 @@
       "tier": "free",
       "description": "Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive.",
       "fileName": "ReasoningAccordion.tsx",
+      "targetPath": "src/components/agent-ui/ReasoningAccordion.tsx",
       "tsxPath": "components/prompts/ReasoningAccordion.tsx",
       "jsxPath": "components/prompts/ReasoningAccordion.jsx",
       "nativeFrameworks": [
@@ -607,12 +1180,32 @@
         "flutter",
         "swiftui"
       ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/reasoning-accordion.json",
-      "previewUrl": "https://agentuimix.dev/#/item/reasoning-accordion"
+      "previewUrl": "https://agentuimix.dev/components/reasoning-accordion"
     },
     {
       "id": "live-diff-review",
@@ -621,18 +1214,39 @@
       "tier": "free",
       "description": "Hunk-level AI patch reviewer with rationale sidecars and individual accept/reject controls.",
       "fileName": "LiveDiffReview.tsx",
+      "targetPath": "src/components/agent-ui/LiveDiffReview.tsx",
       "tsxPath": "components/prompts/LiveDiffReview.tsx",
       "jsxPath": "components/prompts/LiveDiffReview.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/live-diff-review.json",
-      "previewUrl": "https://agentuimix.dev/#/item/live-diff-review"
+      "previewUrl": "https://agentuimix.dev/components/live-diff-review"
     },
     {
       "id": "agent-prompt-diff",
@@ -641,18 +1255,39 @@
       "tier": "free",
       "description": "System prompt v12 vs v13 line diff paired with a live traffic rollout split selector.",
       "fileName": "AgentPromptDiff.tsx",
+      "targetPath": "src/components/agent-ui/AgentPromptDiff.tsx",
       "tsxPath": "components/prompts/AgentPromptDiff.tsx",
       "jsxPath": "components/prompts/AgentPromptDiff.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-prompt-diff.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-prompt-diff"
+      "previewUrl": "https://agentuimix.dev/components/agent-prompt-diff"
     },
     {
       "id": "agent-citation-card",
@@ -661,18 +1296,39 @@
       "tier": "free",
       "description": "Grounded answer with hoverable/clickable [1][2][3] inline pills revealing source passages.",
       "fileName": "AgentCitationCard.tsx",
+      "targetPath": "src/components/agent-ui/AgentCitationCard.tsx",
       "tsxPath": "components/prompts/AgentCitationCard.tsx",
       "jsxPath": "components/prompts/AgentCitationCard.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-citation-card.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-citation-card"
+      "previewUrl": "https://agentuimix.dev/components/agent-citation-card"
     },
     {
       "id": "dynamic-status-island",
@@ -681,6 +1337,7 @@
       "tier": "free",
       "description": "Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states.",
       "fileName": "DynamicStatusIsland.tsx",
+      "targetPath": "src/components/agent-ui/DynamicStatusIsland.tsx",
       "tsxPath": "components/spatial/DynamicStatusIsland.tsx",
       "jsxPath": "components/spatial/DynamicStatusIsland.jsx",
       "nativeFrameworks": [
@@ -695,12 +1352,32 @@
         "flutter",
         "swiftui"
       ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/dynamic-status-island.json",
-      "previewUrl": "https://agentuimix.dev/#/item/dynamic-status-island"
+      "previewUrl": "https://agentuimix.dev/components/dynamic-status-island"
     },
     {
       "id": "fluid-morph-modal",
@@ -709,18 +1386,39 @@
       "tier": "free",
       "description": "Shared-layoutId card-to-detail spatial morphing with distortion-free text transitions.",
       "fileName": "FluidMorphModal.tsx",
+      "targetPath": "src/components/agent-ui/FluidMorphModal.tsx",
       "tsxPath": "components/spatial/FluidMorphModal.tsx",
       "jsxPath": "components/spatial/FluidMorphModal.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/fluid-morph-modal.json",
-      "previewUrl": "https://agentuimix.dev/#/item/fluid-morph-modal"
+      "previewUrl": "https://agentuimix.dev/components/fluid-morph-modal"
     },
     {
       "id": "magnetic-dock",
@@ -729,18 +1427,39 @@
       "tier": "free",
       "description": "Pointer-proximity spring magnification dock bar with Radix tooltips and active indicator.",
       "fileName": "MagneticDock.tsx",
+      "targetPath": "src/components/agent-ui/MagneticDock.tsx",
       "tsxPath": "components/spatial/MagneticDock.tsx",
       "jsxPath": "components/spatial/MagneticDock.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/magnetic-dock.json",
-      "previewUrl": "https://agentuimix.dev/#/item/magnetic-dock"
+      "previewUrl": "https://agentuimix.dev/components/magnetic-dock"
     },
     {
       "id": "segmented-flow-stepper",
@@ -749,18 +1468,39 @@
       "tier": "free",
       "description": "4-step deployment flow with directional horizontal slide transitions and live guardrails.",
       "fileName": "SegmentedFlowStepper.tsx",
+      "targetPath": "src/components/agent-ui/SegmentedFlowStepper.tsx",
       "tsxPath": "components/spatial/SegmentedFlowStepper.tsx",
       "jsxPath": "components/spatial/SegmentedFlowStepper.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/segmented-flow-stepper.json",
-      "previewUrl": "https://agentuimix.dev/#/item/segmented-flow-stepper"
+      "previewUrl": "https://agentuimix.dev/components/segmented-flow-stepper"
     },
     {
       "id": "notification-stack",
@@ -769,18 +1509,39 @@
       "tier": "free",
       "description": "Layered depth notification deck that fans out smoothly on hover/click with spring spacing.",
       "fileName": "NotificationStack.tsx",
+      "targetPath": "src/components/agent-ui/NotificationStack.tsx",
       "tsxPath": "components/spatial/NotificationStack.tsx",
       "jsxPath": "components/spatial/NotificationStack.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/notification-stack.json",
-      "previewUrl": "https://agentuimix.dev/#/item/notification-stack"
+      "previewUrl": "https://agentuimix.dev/components/notification-stack"
     },
     {
       "id": "inline-editable-table",
@@ -789,18 +1550,39 @@
       "tier": "free",
       "description": "Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers.",
       "fileName": "InlineEditableTable.tsx",
+      "targetPath": "src/components/agent-ui/InlineEditableTable.tsx",
       "tsxPath": "components/workspace/InlineEditableTable.tsx",
       "jsxPath": "components/workspace/InlineEditableTable.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/inline-editable-table.json",
-      "previewUrl": "https://agentuimix.dev/#/item/inline-editable-table"
+      "previewUrl": "https://agentuimix.dev/components/inline-editable-table"
     },
     {
       "id": "voice-waveform-bar",
@@ -809,18 +1591,39 @@
       "tier": "free",
       "description": "60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.",
       "fileName": "VoiceWaveformBar.tsx",
+      "targetPath": "src/components/agent-ui/VoiceWaveformBar.tsx",
       "tsxPath": "components/workspace/VoiceWaveformBar.tsx",
       "jsxPath": "components/workspace/VoiceWaveformBar.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/voice-waveform-bar.json",
-      "previewUrl": "https://agentuimix.dev/#/item/voice-waveform-bar"
+      "previewUrl": "https://agentuimix.dev/components/voice-waveform-bar"
     },
     {
       "id": "file-drop-upload-flow",
@@ -829,18 +1632,39 @@
       "tier": "free",
       "description": "Multi-file ingestion dropzone with simulated chunked progress and automatic token estimation.",
       "fileName": "FileDropUploadFlow.tsx",
+      "targetPath": "src/components/agent-ui/FileDropUploadFlow.tsx",
       "tsxPath": "components/workspace/FileDropUploadFlow.tsx",
       "jsxPath": "components/workspace/FileDropUploadFlow.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/file-drop-upload-flow.json",
-      "previewUrl": "https://agentuimix.dev/#/item/file-drop-upload-flow"
+      "previewUrl": "https://agentuimix.dev/components/file-drop-upload-flow"
     },
     {
       "id": "canvas-node-inspector",
@@ -849,17 +1673,39 @@
       "tier": "free",
       "description": "Figma-style inspector with horizontal pointer-scrubbable numeric labels and live card preview.",
       "fileName": "CanvasNodeInspector.tsx",
+      "targetPath": "src/components/agent-ui/CanvasNodeInspector.tsx",
       "tsxPath": "components/workspace/CanvasNodeInspector.tsx",
       "jsxPath": "components/workspace/CanvasNodeInspector.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/canvas-node-inspector.json",
-      "previewUrl": "https://agentuimix.dev/#/item/canvas-node-inspector"
+      "previewUrl": "https://agentuimix.dev/components/canvas-node-inspector"
     },
     {
       "id": "ambient-command-rail",
@@ -868,18 +1714,39 @@
       "tier": "free",
       "description": "Multi-select run list lifting a floating contextual bulk action pill with Kbd shortcuts and undo.",
       "fileName": "AmbientCommandRail.tsx",
+      "targetPath": "src/components/agent-ui/AmbientCommandRail.tsx",
       "tsxPath": "components/workspace/AmbientCommandRail.tsx",
       "jsxPath": "components/workspace/AmbientCommandRail.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/ambient-command-rail.json",
-      "previewUrl": "https://agentuimix.dev/#/item/ambient-command-rail"
+      "previewUrl": "https://agentuimix.dev/components/ambient-command-rail"
     },
     {
       "id": "agent-swarm-grid",
@@ -888,18 +1755,39 @@
       "tier": "free",
       "description": "12 micro-worker swarm tiles with live load waves, pool scaling, and inline telemetry bar.",
       "fileName": "AgentSwarmGrid.tsx",
+      "targetPath": "src/components/agent-ui/AgentSwarmGrid.tsx",
       "tsxPath": "components/orchestration/AgentSwarmGrid.tsx",
       "jsxPath": "components/orchestration/AgentSwarmGrid.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-swarm-grid.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-swarm-grid"
+      "previewUrl": "https://agentuimix.dev/components/agent-swarm-grid"
     },
     {
       "id": "agent-router-flow",
@@ -908,18 +1796,39 @@
       "tier": "free",
       "description": "Intent classifier and routing gate with animated confidence bars across 4 specialist routes.",
       "fileName": "AgentRouterFlow.tsx",
+      "targetPath": "src/components/agent-ui/AgentRouterFlow.tsx",
       "tsxPath": "components/orchestration/AgentRouterFlow.tsx",
       "jsxPath": "components/orchestration/AgentRouterFlow.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-router-flow.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-router-flow"
+      "previewUrl": "https://agentuimix.dev/components/agent-router-flow"
     },
     {
       "id": "agent-subtask-queue",
@@ -928,18 +1837,39 @@
       "tier": "free",
       "description": "Recursive dynamic subtask list with nested spawning, live rollup counts, and toggle replay.",
       "fileName": "AgentSubtaskQueue.tsx",
+      "targetPath": "src/components/agent-ui/AgentSubtaskQueue.tsx",
       "tsxPath": "components/orchestration/AgentSubtaskQueue.tsx",
       "jsxPath": "components/orchestration/AgentSubtaskQueue.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-subtask-queue.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-subtask-queue"
+      "previewUrl": "https://agentuimix.dev/components/agent-subtask-queue"
     },
     {
       "id": "agent-retry-backoff",
@@ -948,18 +1878,39 @@
       "tier": "free",
       "description": "Exponential retry and model fallback waterfall with live backoff countdown and 429 replay.",
       "fileName": "AgentRetryBackoff.tsx",
+      "targetPath": "src/components/agent-ui/AgentRetryBackoff.tsx",
       "tsxPath": "components/orchestration/AgentRetryBackoff.tsx",
       "jsxPath": "components/orchestration/AgentRetryBackoff.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-retry-backoff.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-retry-backoff"
+      "previewUrl": "https://agentuimix.dev/components/agent-retry-backoff"
     },
     {
       "id": "agent-pipeline-stage",
@@ -968,18 +1919,39 @@
       "tier": "free",
       "description": "5-stage horizontal CI/agent pipeline with sliding active indicator and artifact badges.",
       "fileName": "AgentPipelineStage.tsx",
+      "targetPath": "src/components/agent-ui/AgentPipelineStage.tsx",
       "tsxPath": "components/orchestration/AgentPipelineStage.tsx",
       "jsxPath": "components/orchestration/AgentPipelineStage.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-pipeline-stage.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-pipeline-stage"
+      "previewUrl": "https://agentuimix.dev/components/agent-pipeline-stage"
     },
     {
       "id": "latency-histogram",
@@ -988,18 +1960,39 @@
       "tier": "free",
       "description": "Interactive P50/P95/P99 latency distribution with scoped metric tabs and exact bucket inspection.",
       "fileName": "LatencyHistogram.tsx",
+      "targetPath": "src/components/agent-ui/LatencyHistogram.tsx",
       "tsxPath": "components/observability/LatencyHistogram.tsx",
       "jsxPath": "components/observability/LatencyHistogram.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/latency-histogram.json",
-      "previewUrl": "https://agentuimix.dev/#/item/latency-histogram"
+      "previewUrl": "https://agentuimix.dev/components/latency-histogram"
     },
     {
       "id": "error-rate-heatmap",
@@ -1008,18 +2001,39 @@
       "tier": "free",
       "description": "7-day by 12-slot hourly reliability matrix with calm luminance cells, window toggle, and hover readout.",
       "fileName": "ErrorRateHeatmap.tsx",
+      "targetPath": "src/components/agent-ui/ErrorRateHeatmap.tsx",
       "tsxPath": "components/observability/ErrorRateHeatmap.tsx",
       "jsxPath": "components/observability/ErrorRateHeatmap.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/error-rate-heatmap.json",
-      "previewUrl": "https://agentuimix.dev/#/item/error-rate-heatmap"
+      "previewUrl": "https://agentuimix.dev/components/error-rate-heatmap"
     },
     {
       "id": "agent-throughput-gauge",
@@ -1028,18 +2042,39 @@
       "tier": "free",
       "description": "Semi-circular SVG arc gauge tracking live tok/s and concurrent streams with Steady/Burst mode.",
       "fileName": "AgentThroughputGauge.tsx",
+      "targetPath": "src/components/agent-ui/AgentThroughputGauge.tsx",
       "tsxPath": "components/observability/AgentThroughputGauge.tsx",
       "jsxPath": "components/observability/AgentThroughputGauge.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-throughput-gauge.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-throughput-gauge"
+      "previewUrl": "https://agentuimix.dev/components/agent-throughput-gauge"
     },
     {
       "id": "guardrail-policy-panel",
@@ -1048,18 +2083,39 @@
       "tier": "free",
       "description": "Interactive safety policy toggles with a live prompt evaluator showing instant Allowed or Blocked diagnostics.",
       "fileName": "GuardrailPolicyPanel.tsx",
+      "targetPath": "src/components/agent-ui/GuardrailPolicyPanel.tsx",
       "tsxPath": "components/control/GuardrailPolicyPanel.tsx",
       "jsxPath": "components/control/GuardrailPolicyPanel.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/guardrail-policy-panel.json",
-      "previewUrl": "https://agentuimix.dev/#/item/guardrail-policy-panel"
+      "previewUrl": "https://agentuimix.dev/components/guardrail-policy-panel"
     },
     {
       "id": "kill-switch-banner",
@@ -1068,18 +2124,39 @@
       "tier": "free",
       "description": "Safeguarded press-and-hold emergency fleet halt bar with smooth pointer progress fill and clean resume transition.",
       "fileName": "KillSwitchBanner.tsx",
+      "targetPath": "src/components/agent-ui/KillSwitchBanner.tsx",
       "tsxPath": "components/control/KillSwitchBanner.tsx",
       "jsxPath": "components/control/KillSwitchBanner.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/kill-switch-banner.json",
-      "previewUrl": "https://agentuimix.dev/#/item/kill-switch-banner"
+      "previewUrl": "https://agentuimix.dev/components/kill-switch-banner"
     },
     {
       "id": "scope-permission-matrix",
@@ -1088,18 +2165,39 @@
       "tier": "free",
       "description": "Interactive resource-by-capability permission grid that smoothly recalculates aggregate risk posture in real time.",
       "fileName": "ScopePermissionMatrix.tsx",
+      "targetPath": "src/components/agent-ui/ScopePermissionMatrix.tsx",
       "tsxPath": "components/control/ScopePermissionMatrix.tsx",
       "jsxPath": "components/control/ScopePermissionMatrix.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/scope-permission-matrix.json",
-      "previewUrl": "https://agentuimix.dev/#/item/scope-permission-matrix"
+      "previewUrl": "https://agentuimix.dev/components/scope-permission-matrix"
     },
     {
       "id": "mcp-server-status",
@@ -1108,6 +2206,7 @@
       "tier": "free",
       "description": "Connected MCP servers monitor with live latency, exposed tool schemas, SpringSwitch toggles, and reconnect flow.",
       "fileName": "McpServerStatus.tsx",
+      "targetPath": "src/components/agent-ui/McpServerStatus.tsx",
       "tsxPath": "components/runtime/McpServerStatus.tsx",
       "jsxPath": "components/runtime/McpServerStatus.jsx",
       "nativeFrameworks": [
@@ -1117,14 +2216,34 @@
         "svelte",
         "html",
         "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
         "solid"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/mcp-server-status.json",
-      "previewUrl": "https://agentuimix.dev/#/item/mcp-server-status"
+      "previewUrl": "https://agentuimix.dev/components/mcp-server-status"
     },
     {
       "id": "context-cache-inspector",
@@ -1133,18 +2252,39 @@
       "tier": "free",
       "description": "Prompt prefix KV cache visualizer with clickable breakpoints, hit-rate bar, rolling cost savings, and warm/invalidate controls.",
       "fileName": "ContextCacheInspector.tsx",
+      "targetPath": "src/components/agent-ui/ContextCacheInspector.tsx",
       "tsxPath": "components/runtime/ContextCacheInspector.tsx",
       "jsxPath": "components/runtime/ContextCacheInspector.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/context-cache-inspector.json",
-      "previewUrl": "https://agentuimix.dev/#/item/context-cache-inspector"
+      "previewUrl": "https://agentuimix.dev/components/context-cache-inspector"
     },
     {
       "id": "model-fallback-chain",
@@ -1153,18 +2293,39 @@
       "tier": "free",
       "description": "Priority model failover ladder with distortion-free up/down reordering and live primary outage rerouting.",
       "fileName": "ModelFallbackChain.tsx",
+      "targetPath": "src/components/agent-ui/ModelFallbackChain.tsx",
       "tsxPath": "components/runtime/ModelFallbackChain.tsx",
       "jsxPath": "components/runtime/ModelFallbackChain.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/model-fallback-chain.json",
-      "previewUrl": "https://agentuimix.dev/#/item/model-fallback-chain"
+      "previewUrl": "https://agentuimix.dev/components/model-fallback-chain"
     },
     {
       "id": "agent-presence-avatars",
@@ -1173,18 +2334,39 @@
       "tier": "free",
       "description": "Overlapping human and agent presence stack with Radix inspection popovers and live cursor-follow toggle.",
       "fileName": "AgentPresenceAvatars.tsx",
+      "targetPath": "src/components/agent-ui/AgentPresenceAvatars.tsx",
       "tsxPath": "components/collaboration/AgentPresenceAvatars.tsx",
       "jsxPath": "components/collaboration/AgentPresenceAvatars.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/agent-presence-avatars.json",
-      "previewUrl": "https://agentuimix.dev/#/item/agent-presence-avatars"
+      "previewUrl": "https://agentuimix.dev/components/agent-presence-avatars"
     },
     {
       "id": "comment-thread-inline",
@@ -1193,18 +2375,39 @@
       "tier": "free",
       "description": "Inline PR review thread anchored to an agent diff with live agent replies and smooth resolve/reopen collapse.",
       "fileName": "CommentThreadInline.tsx",
+      "targetPath": "src/components/agent-ui/CommentThreadInline.tsx",
       "tsxPath": "components/collaboration/CommentThreadInline.tsx",
       "jsxPath": "components/collaboration/CommentThreadInline.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/comment-thread-inline.json",
-      "previewUrl": "https://agentuimix.dev/#/item/comment-thread-inline"
+      "previewUrl": "https://agentuimix.dev/components/comment-thread-inline"
     },
     {
       "id": "handoff-inbox-queue",
@@ -1213,17 +2416,39 @@
       "tier": "free",
       "description": "Human triage inbox of waiting agent handoffs with urgency pills, one-click Approve/Snooze, and inline Undo.",
       "fileName": "HandoffInboxQueue.tsx",
+      "targetPath": "src/components/agent-ui/HandoffInboxQueue.tsx",
       "tsxPath": "components/collaboration/HandoffInboxQueue.tsx",
       "jsxPath": "components/collaboration/HandoffInboxQueue.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
-        "lucide-react"
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/handoff-inbox-queue.json",
-      "previewUrl": "https://agentuimix.dev/#/item/handoff-inbox-queue"
+      "previewUrl": "https://agentuimix.dev/components/handoff-inbox-queue"
     },
     {
       "id": "structured-output-viewer",
@@ -1232,18 +2457,39 @@
       "tier": "free",
       "description": "Toggle smoothly between formatted schema fields and syntax-tinted JSON with validation status and one-click copy.",
       "fileName": "StructuredOutputViewer.tsx",
+      "targetPath": "src/components/agent-ui/StructuredOutputViewer.tsx",
       "tsxPath": "components/prompts/StructuredOutputViewer.tsx",
       "jsxPath": "components/prompts/StructuredOutputViewer.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/structured-output-viewer.json",
-      "previewUrl": "https://agentuimix.dev/#/item/structured-output-viewer"
+      "previewUrl": "https://agentuimix.dev/components/structured-output-viewer"
     },
     {
       "id": "prompt-template-gallery",
@@ -1252,18 +2498,39 @@
       "tier": "free",
       "description": "Interactive variable-chip prompt composer where clicking inline chips cycles realistic values and live-compiles the prompt.",
       "fileName": "PromptTemplateGallery.tsx",
+      "targetPath": "src/components/agent-ui/PromptTemplateGallery.tsx",
       "tsxPath": "components/prompts/PromptTemplateGallery.tsx",
       "jsxPath": "components/prompts/PromptTemplateGallery.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/prompt-template-gallery.json",
-      "previewUrl": "https://agentuimix.dev/#/item/prompt-template-gallery"
+      "previewUrl": "https://agentuimix.dev/components/prompt-template-gallery"
     },
     {
       "id": "token-probability-bar",
@@ -1272,18 +2539,39 @@
       "tier": "free",
       "description": "Click any confidence-tinted token in a generated sentence to inspect its top-4 candidate probabilities and test overrides.",
       "fileName": "TokenProbabilityBar.tsx",
+      "targetPath": "src/components/agent-ui/TokenProbabilityBar.tsx",
       "tsxPath": "components/prompts/TokenProbabilityBar.tsx",
       "jsxPath": "components/prompts/TokenProbabilityBar.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/token-probability-bar.json",
-      "previewUrl": "https://agentuimix.dev/#/item/token-probability-bar"
+      "previewUrl": "https://agentuimix.dev/components/token-probability-bar"
     },
     {
       "id": "radial-context-menu",
@@ -1292,18 +2580,39 @@
       "tier": "free",
       "description": "Tactile radial quick-action wheel blooming 6 circular action pills with critically-damped springs and a live chosen-action receipt.",
       "fileName": "RadialContextMenu.tsx",
+      "targetPath": "src/components/agent-ui/RadialContextMenu.tsx",
       "tsxPath": "components/spatial/RadialContextMenu.tsx",
       "jsxPath": "components/spatial/RadialContextMenu.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/radial-context-menu.json",
-      "previewUrl": "https://agentuimix.dev/#/item/radial-context-menu"
+      "previewUrl": "https://agentuimix.dev/components/radial-context-menu"
     },
     {
       "id": "stacked-card-carousel",
@@ -1312,18 +2621,39 @@
       "tier": "free",
       "description": "Spring-physics layered agent digest deck where the front card glides cleanly to the back on click or Prev/Next controls.",
       "fileName": "StackedCardCarousel.tsx",
+      "targetPath": "src/components/agent-ui/StackedCardCarousel.tsx",
       "tsxPath": "components/spatial/StackedCardCarousel.tsx",
       "jsxPath": "components/spatial/StackedCardCarousel.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/stacked-card-carousel.json",
-      "previewUrl": "https://agentuimix.dev/#/item/stacked-card-carousel"
+      "previewUrl": "https://agentuimix.dev/components/stacked-card-carousel"
     },
     {
       "id": "elastic-accordion-list",
@@ -1332,18 +2662,39 @@
       "tier": "free",
       "description": "Agent runbook disclosure list with Single/Multi mode toggle, smooth zero-shadow-clipping height reveal, and crisp chevron rotation.",
       "fileName": "ElasticAccordionList.tsx",
+      "targetPath": "src/components/agent-ui/ElasticAccordionList.tsx",
       "tsxPath": "components/spatial/ElasticAccordionList.tsx",
       "jsxPath": "components/spatial/ElasticAccordionList.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/elastic-accordion-list.json",
-      "previewUrl": "https://agentuimix.dev/#/item/elastic-accordion-list"
+      "previewUrl": "https://agentuimix.dev/components/elastic-accordion-list"
     },
     {
       "id": "split-pane-resizer",
@@ -1352,18 +2703,39 @@
       "tier": "free",
       "description": "Interactive horizontal Prompt Spec and Live Output split pane with pointer-capture hairline divider, live ratio pill, and double-click 50/50 snap.",
       "fileName": "SplitPaneResizer.tsx",
+      "targetPath": "src/components/agent-ui/SplitPaneResizer.tsx",
       "tsxPath": "components/workspace/SplitPaneResizer.tsx",
       "jsxPath": "components/workspace/SplitPaneResizer.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/split-pane-resizer.json",
-      "previewUrl": "https://agentuimix.dev/#/item/split-pane-resizer"
+      "previewUrl": "https://agentuimix.dev/components/split-pane-resizer"
     },
     {
       "id": "filter-facet-bar",
@@ -1372,18 +2744,39 @@
       "tier": "free",
       "description": "Linear-style composable filter bar with removable facet pills, a + Filter popover for toggling constraints, and a smoothly reflowing run list.",
       "fileName": "FilterFacetBar.tsx",
+      "targetPath": "src/components/agent-ui/FilterFacetBar.tsx",
       "tsxPath": "components/workspace/FilterFacetBar.tsx",
       "jsxPath": "components/workspace/FilterFacetBar.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/filter-facet-bar.json",
-      "previewUrl": "https://agentuimix.dev/#/item/filter-facet-bar"
+      "previewUrl": "https://agentuimix.dev/components/filter-facet-bar"
     },
     {
       "id": "keyboard-shortcut-sheet",
@@ -1392,18 +2785,39 @@
       "tier": "free",
       "description": "Categorized shortcut reference for Navigation, Agent Control, and Review with interactive click and live keydown keycap illumination.",
       "fileName": "KeyboardShortcutSheet.tsx",
+      "targetPath": "src/components/agent-ui/KeyboardShortcutSheet.tsx",
       "tsxPath": "components/workspace/KeyboardShortcutSheet.tsx",
       "jsxPath": "components/workspace/KeyboardShortcutSheet.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/keyboard-shortcut-sheet.json",
-      "previewUrl": "https://agentuimix.dev/#/item/keyboard-shortcut-sheet"
+      "previewUrl": "https://agentuimix.dev/components/keyboard-shortcut-sheet"
     },
     {
       "id": "animated-bar-chart",
@@ -1412,18 +2826,39 @@
       "tier": "free",
       "description": "Spring-animated vertical bar chart comparing autonomous runs vs. human approvals across 7d/14d/30d with hover readouts.",
       "fileName": "AnimatedBarChart.tsx",
+      "targetPath": "src/components/agent-ui/AnimatedBarChart.tsx",
       "tsxPath": "components/data/AnimatedBarChart.tsx",
       "jsxPath": "components/data/AnimatedBarChart.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/animated-bar-chart.json",
-      "previewUrl": "https://agentuimix.dev/#/item/animated-bar-chart"
+      "previewUrl": "https://agentuimix.dev/components/animated-bar-chart"
     },
     {
       "id": "funnel-conversion-flow",
@@ -1432,18 +2867,39 @@
       "tier": "free",
       "description": "Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights.",
       "fileName": "FunnelConversionFlow.tsx",
+      "targetPath": "src/components/agent-ui/FunnelConversionFlow.tsx",
       "tsxPath": "components/data/FunnelConversionFlow.tsx",
       "jsxPath": "components/data/FunnelConversionFlow.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/funnel-conversion-flow.json",
-      "previewUrl": "https://agentuimix.dev/#/item/funnel-conversion-flow"
+      "previewUrl": "https://agentuimix.dev/components/funnel-conversion-flow"
     },
     {
       "id": "cohort-retention-grid",
@@ -1452,18 +2908,39 @@
       "tier": "free",
       "description": "Color-stepped eval pass-rate matrix across prompt versions and test suites with crosshair highlighting and cell detail readout.",
       "fileName": "CohortRetentionGrid.tsx",
+      "targetPath": "src/components/agent-ui/CohortRetentionGrid.tsx",
       "tsxPath": "components/data/CohortRetentionGrid.tsx",
       "jsxPath": "components/data/CohortRetentionGrid.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/cohort-retention-grid.json",
-      "previewUrl": "https://agentuimix.dev/#/item/cohort-retention-grid"
+      "previewUrl": "https://agentuimix.dev/components/cohort-retention-grid"
     },
     {
       "id": "live-leaderboard-card",
@@ -1472,18 +2949,39 @@
       "tier": "free",
       "description": "Ranked agent efficiency leaderboard with scoped metric tabs that smoothly reorder model rows via layout position transitions.",
       "fileName": "LiveLeaderboardCard.tsx",
+      "targetPath": "src/components/agent-ui/LiveLeaderboardCard.tsx",
       "tsxPath": "components/data/LiveLeaderboardCard.tsx",
       "jsxPath": "components/data/LiveLeaderboardCard.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/live-leaderboard-card.json",
-      "previewUrl": "https://agentuimix.dev/#/item/live-leaderboard-card"
+      "previewUrl": "https://agentuimix.dev/components/live-leaderboard-card"
     },
     {
       "id": "distribution-donut-card",
@@ -1492,18 +2990,39 @@
       "tier": "free",
       "description": "SVG donut chart of tool invocation share with animated strokeDashoffset segments, slice highlighting, and centered rolling readout.",
       "fileName": "DistributionDonutCard.tsx",
+      "targetPath": "src/components/agent-ui/DistributionDonutCard.tsx",
       "tsxPath": "components/data/DistributionDonutCard.tsx",
       "jsxPath": "components/data/DistributionDonutCard.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/distribution-donut-card.json",
-      "previewUrl": "https://agentuimix.dev/#/item/distribution-donut-card"
+      "previewUrl": "https://agentuimix.dev/components/distribution-donut-card"
     },
     {
       "id": "comparison-delta-cards",
@@ -1512,18 +3031,39 @@
       "tier": "free",
       "description": "2x2 period-over-period KPI grid with scoped 7d/30d switcher, rolling count/cost numbers, and semantic delta pills.",
       "fileName": "ComparisonDeltaCards.tsx",
+      "targetPath": "src/components/agent-ui/ComparisonDeltaCards.tsx",
       "tsxPath": "components/data/ComparisonDeltaCards.tsx",
       "jsxPath": "components/data/ComparisonDeltaCards.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/comparison-delta-cards.json",
-      "previewUrl": "https://agentuimix.dev/#/item/comparison-delta-cards"
+      "previewUrl": "https://agentuimix.dev/components/comparison-delta-cards"
     },
     {
       "id": "timeline-milestone-rail",
@@ -1532,18 +3072,39 @@
       "tier": "free",
       "description": "Horizontal 4-stage agent sprint rail with animated completion spine, clickable milestone nodes, and deliverable summary panel.",
       "fileName": "TimelineMilestoneRail.tsx",
+      "targetPath": "src/components/agent-ui/TimelineMilestoneRail.tsx",
       "tsxPath": "components/data/TimelineMilestoneRail.tsx",
       "jsxPath": "components/data/TimelineMilestoneRail.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/timeline-milestone-rail.json",
-      "previewUrl": "https://agentuimix.dev/#/item/timeline-milestone-rail"
+      "previewUrl": "https://agentuimix.dev/components/timeline-milestone-rail"
     },
     {
       "id": "hold-to-confirm-button",
@@ -1552,9 +3113,22 @@
       "tier": "free",
       "description": "Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset.",
       "fileName": "HoldToConfirmButton.tsx",
+      "targetPath": "src/components/agent-ui/HoldToConfirmButton.tsx",
       "tsxPath": "components/interaction/HoldToConfirmButton.tsx",
       "jsxPath": "components/interaction/HoldToConfirmButton.jsx",
       "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
         "react-tsx",
         "react-jsx",
         "vue",
@@ -1565,11 +3139,19 @@
         "swiftui"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/hold-to-confirm-button.json",
-      "previewUrl": "https://agentuimix.dev/#/item/hold-to-confirm-button"
+      "previewUrl": "https://agentuimix.dev/components/hold-to-confirm-button"
     },
     {
       "id": "copyable-code-block",
@@ -1578,6 +3160,7 @@
       "tier": "free",
       "description": "Multi-runner CLI snippet (npm, pnpm, bun, curl) with layoutId tab pill, line gutter, and morphing copy check.",
       "fileName": "CopyableCodeBlock.tsx",
+      "targetPath": "src/components/agent-ui/CopyableCodeBlock.tsx",
       "tsxPath": "components/interaction/CopyableCodeBlock.tsx",
       "jsxPath": "components/interaction/CopyableCodeBlock.jsx",
       "nativeFrameworks": [
@@ -1585,14 +3168,34 @@
         "react-jsx",
         "vue",
         "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
         "html"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/copyable-code-block.json",
-      "previewUrl": "https://agentuimix.dev/#/item/copyable-code-block"
+      "previewUrl": "https://agentuimix.dev/components/copyable-code-block"
     },
     {
       "id": "smart-tag-input",
@@ -1601,18 +3204,39 @@
       "tier": "free",
       "description": "Capability chip input with autocomplete suggestion pills, backspace highlight-then-delete, and smooth wrapping.",
       "fileName": "SmartTagInput.tsx",
+      "targetPath": "src/components/agent-ui/SmartTagInput.tsx",
       "tsxPath": "components/interaction/SmartTagInput.tsx",
       "jsxPath": "components/interaction/SmartTagInput.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/smart-tag-input.json",
-      "previewUrl": "https://agentuimix.dev/#/item/smart-tag-input"
+      "previewUrl": "https://agentuimix.dev/components/smart-tag-input"
     },
     {
       "id": "stepped-range-slider",
@@ -1621,18 +3245,39 @@
       "tier": "free",
       "description": "Tactile model temperature slider with snapped detent ticks, floating readout pill, drag support, and presets.",
       "fileName": "SteppedRangeSlider.tsx",
+      "targetPath": "src/components/agent-ui/SteppedRangeSlider.tsx",
       "tsxPath": "components/interaction/SteppedRangeSlider.tsx",
       "jsxPath": "components/interaction/SteppedRangeSlider.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/stepped-range-slider.json",
-      "previewUrl": "https://agentuimix.dev/#/item/stepped-range-slider"
+      "previewUrl": "https://agentuimix.dev/components/stepped-range-slider"
     },
     {
       "id": "otp-verification-input",
@@ -1641,6 +3286,7 @@
       "tier": "free",
       "description": "6-slot agent device pairing code input with auto-advance, paste, invalid shake, and verified check morph.",
       "fileName": "OtpVerificationInput.tsx",
+      "targetPath": "src/components/agent-ui/OtpVerificationInput.tsx",
       "tsxPath": "components/interaction/OtpVerificationInput.tsx",
       "jsxPath": "components/interaction/OtpVerificationInput.jsx",
       "nativeFrameworks": [
@@ -1648,14 +3294,34 @@
         "react-jsx",
         "vue",
         "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
         "html"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/otp-verification-input.json",
-      "previewUrl": "https://agentuimix.dev/#/item/otp-verification-input"
+      "previewUrl": "https://agentuimix.dev/components/otp-verification-input"
     },
     {
       "id": "undoable-action-toast-bar",
@@ -1664,18 +3330,39 @@
       "tier": "free",
       "description": "Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery.",
       "fileName": "UndoableActionToastBar.tsx",
+      "targetPath": "src/components/agent-ui/UndoableActionToastBar.tsx",
       "tsxPath": "components/interaction/UndoableActionToastBar.tsx",
       "jsxPath": "components/interaction/UndoableActionToastBar.jsx",
       "nativeFrameworks": [
         "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
         "react-jsx"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/undoable-action-toast-bar.json",
-      "previewUrl": "https://agentuimix.dev/#/item/undoable-action-toast-bar"
+      "previewUrl": "https://agentuimix.dev/components/undoable-action-toast-bar"
     },
     {
       "id": "clean-area-trend-card",
@@ -1684,6 +3371,7 @@
       "tier": "free",
       "description": "Minimalist monotone-spline area trend with 7D/30D switch, pointer crosshair scrub, keyboard stepping, and live tabular readout.",
       "fileName": "CleanAreaTrendCard.tsx",
+      "targetPath": "src/components/agent-ui/CleanAreaTrendCard.tsx",
       "tsxPath": "components/data/CleanAreaTrendCard.tsx",
       "jsxPath": "components/data/CleanAreaTrendCard.jsx",
       "nativeFrameworks": [
@@ -1693,24 +3381,12 @@
         "svelte",
         "html",
         "angular",
-        "solid"
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
       ],
-      "dependencies": [
-        "motion"
-      ],
-      "registryUrl": "https://agentuimix.dev/r/clean-area-trend-card.json",
-      "previewUrl": "https://agentuimix.dev/#/item/clean-area-trend-card"
-    },
-    {
-      "id": "install-command-bar",
-      "name": "Install Command Bar",
-      "category": "interaction",
-      "tier": "free",
-      "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
-      "fileName": "InstallCommandBar.tsx",
-      "tsxPath": "components/interaction/InstallCommandBar.tsx",
-      "jsxPath": "components/interaction/InstallCommandBar.jsx",
-      "nativeFrameworks": [
+      "handcraftedFrameworks": [
         "react-tsx",
         "react-jsx",
         "vue",
@@ -1720,11 +3396,65 @@
         "solid"
       ],
       "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
         "lucide-react",
-        "motion"
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryUrl": "https://agentuimix.dev/r/clean-area-trend-card.json",
+      "previewUrl": "https://agentuimix.dev/components/clean-area-trend-card"
+    },
+    {
+      "id": "install-command-bar",
+      "name": "Install Command Bar",
+      "category": "interaction",
+      "tier": "free",
+      "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
+      "fileName": "InstallCommandBar.tsx",
+      "targetPath": "src/components/agent-ui/InstallCommandBar.tsx",
+      "tsxPath": "components/interaction/InstallCommandBar.tsx",
+      "jsxPath": "components/interaction/InstallCommandBar.jsx",
+      "nativeFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid",
+        "react-native",
+        "flutter",
+        "swiftui"
+      ],
+      "handcraftedFrameworks": [
+        "react-tsx",
+        "react-jsx",
+        "vue",
+        "svelte",
+        "html",
+        "angular",
+        "solid"
+      ],
+      "dependencies": [
+        "@number-flow/react",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
       ],
       "registryUrl": "https://agentuimix.dev/r/install-command-bar.json",
-      "previewUrl": "https://agentuimix.dev/#/item/install-command-bar"
+      "previewUrl": "https://agentuimix.dev/components/install-command-bar"
     }
   ]
 }

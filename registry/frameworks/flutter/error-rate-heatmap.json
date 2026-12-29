@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Error Rate Heatmap",
   "fileName": "error_rate_heatmap.dart",
+  "targetPath": "lib/agent_ui/components/error_rate_heatmap.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

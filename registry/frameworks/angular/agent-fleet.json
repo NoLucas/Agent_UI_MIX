@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Fleet",
   "fileName": "agent-fleet.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-fleet.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

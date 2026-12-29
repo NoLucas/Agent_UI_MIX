@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Scope Permission Matrix",
   "fileName": "ScopePermissionMatrix.tsx",
+  "targetPath": "src/agent-ui/components/ScopePermissionMatrix.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

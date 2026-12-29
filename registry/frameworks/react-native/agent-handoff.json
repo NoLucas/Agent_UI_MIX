@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Agent Handoff",
   "fileName": "AgentHandoff.tsx",
+  "targetPath": "src/agent-ui/components/AgentHandoff.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

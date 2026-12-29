@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Findings",
   "fileName": "AgentFindingsView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentFindingsView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

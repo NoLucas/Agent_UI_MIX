@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Canvas Node Inspector",
   "fileName": "canvas_node_inspector.dart",
+  "targetPath": "lib/agent_ui/components/canvas_node_inspector.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Guardrail Policy Panel",
   "fileName": "guardrail_policy_panel.dart",
+  "targetPath": "lib/agent_ui/components/guardrail_policy_panel.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

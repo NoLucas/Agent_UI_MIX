@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Router Flow",
   "fileName": "AgentRouterFlowView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentRouterFlowView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Hold-to-Confirm Button",
   "fileName": "hold-to-confirm-button.svelte",
+  "targetPath": "src/lib/agent-ui/components/hold-to-confirm-button.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

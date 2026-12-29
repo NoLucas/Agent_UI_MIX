@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Keyboard Shortcut Sheet",
   "fileName": "KeyboardShortcutSheetView.swift",
+  "targetPath": "Sources/AgentUI/components/KeyboardShortcutSheetView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

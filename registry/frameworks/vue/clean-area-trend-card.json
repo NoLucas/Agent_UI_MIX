@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Clean Area Trend Card",
   "fileName": "clean-area-trend-card.vue",
+  "targetPath": "src/agent-ui/components/clean-area-trend-card.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

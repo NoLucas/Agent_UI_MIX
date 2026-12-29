@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Canvas Node Inspector",
   "fileName": "canvas-node-inspector.html",
+  "targetPath": "agent-ui/components/canvas-node-inspector.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

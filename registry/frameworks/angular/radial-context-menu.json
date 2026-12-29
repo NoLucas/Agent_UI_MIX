@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Radial Context Menu",
   "fileName": "radial-context-menu.component.ts",
+  "targetPath": "src/app/agent-ui/components/radial-context-menu.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Smart Tag Input",
   "fileName": "smart-tag-input.html",
+  "targetPath": "agent-ui/components/smart-tag-input.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

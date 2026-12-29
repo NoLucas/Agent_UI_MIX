@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Smart Tag Input",
   "fileName": "smart_tag_input.dart",
+  "targetPath": "lib/agent_ui/components/smart_tag_input.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

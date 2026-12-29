@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "MCP Server Status",
   "fileName": "mcp-server-status.html",
+  "targetPath": "agent-ui/components/mcp-server-status.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

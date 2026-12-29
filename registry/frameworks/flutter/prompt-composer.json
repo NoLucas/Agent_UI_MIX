@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Prompt Composer",
   "fileName": "prompt_composer.dart",
+  "targetPath": "lib/agent_ui/components/prompt_composer.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

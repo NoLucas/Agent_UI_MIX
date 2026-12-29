@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "OTP Verification Input",
   "fileName": "otp-verification-input.vue",
+  "targetPath": "src/agent-ui/components/otp-verification-input.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

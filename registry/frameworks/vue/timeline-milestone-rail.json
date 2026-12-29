@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Timeline Milestone Rail",
   "fileName": "TimelineMilestoneRail.vue",
+  "targetPath": "src/agent-ui/components/TimelineMilestoneRail.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

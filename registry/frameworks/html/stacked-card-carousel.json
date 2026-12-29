@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Stacked Card Carousel",
   "fileName": "stacked-card-carousel.html",
+  "targetPath": "agent-ui/components/stacked-card-carousel.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

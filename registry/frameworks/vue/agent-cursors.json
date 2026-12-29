@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Agent Cursors",
   "fileName": "AgentCursors.vue",
+  "targetPath": "src/agent-ui/components/AgentCursors.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Live Diff Review",
   "fileName": "live-diff-review.component.ts",
+  "targetPath": "src/app/agent-ui/components/live-diff-review.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Latency Histogram",
   "fileName": "latency-histogram.html",
+  "targetPath": "agent-ui/components/latency-histogram.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

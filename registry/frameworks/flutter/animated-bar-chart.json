@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Animated Bar Chart",
   "fileName": "animated_bar_chart.dart",
+  "targetPath": "lib/agent_ui/components/animated_bar_chart.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "MCP Server Status",
   "fileName": "mcp_server_status.dart",
+  "targetPath": "lib/agent_ui/components/mcp_server_status.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

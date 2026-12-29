@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Animated Bar Chart",
   "fileName": "animated-bar-chart.html",
+  "targetPath": "agent-ui/components/animated-bar-chart.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

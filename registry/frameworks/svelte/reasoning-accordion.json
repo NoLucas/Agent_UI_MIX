@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Reasoning Accordion",
   "fileName": "reasoning-accordion.svelte",
+  "targetPath": "src/lib/agent-ui/components/reasoning-accordion.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

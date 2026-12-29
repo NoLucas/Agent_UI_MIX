@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Fleet",
   "fileName": "agent_fleet.dart",
+  "targetPath": "lib/agent_ui/components/agent_fleet.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

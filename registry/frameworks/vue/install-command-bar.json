@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Install Command Bar",
   "fileName": "install-command-bar.vue",
+  "targetPath": "src/agent-ui/components/install-command-bar.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Scope Permission Matrix",
   "fileName": "scope-permission-matrix.html",
+  "targetPath": "agent-ui/components/scope-permission-matrix.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

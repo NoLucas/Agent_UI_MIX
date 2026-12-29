@@ -4,6 +4,7 @@
   "label": "Angular 19",
   "title": "Clean Area Trend Card",
   "fileName": "clean-area-trend-card.component.ts",
+  "targetPath": "src/app/agent-ui/components/clean-area-trend-card.component.ts",
   "tier": "free",
   "locked": false,
   "mode": "native",

@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Comparison Delta Cards",
   "fileName": "ComparisonDeltaCards.svelte",
+  "targetPath": "src/lib/agent-ui/components/ComparisonDeltaCards.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

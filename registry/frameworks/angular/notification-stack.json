@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Notification Stack",
   "fileName": "notification-stack.component.ts",
+  "targetPath": "src/app/agent-ui/components/notification-stack.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

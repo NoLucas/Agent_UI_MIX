@@ -38,6 +38,17 @@ const REACT_DEPS = [
 ];
 const REACT_INSTALL_CMD = `npm install ${REACT_DEPS.join(' ')}`;
 
+const NON_REACT_TARGET_BASE = {
+  vue: 'src/agent-ui',
+  svelte: 'src/lib/agent-ui',
+  html: 'agent-ui',
+  angular: 'src/app/agent-ui',
+  solid: 'src/agent-ui',
+  'react-native': 'src/agent-ui',
+  flutter: 'lib/agent_ui',
+  swiftui: 'Sources/AgentUI',
+};
+
 const FRAMEWORKS = {
   'react-tsx': { id: 'react-tsx', label: 'React (TypeScript)', extension: '.tsx', installHint: REACT_INSTALL_CMD },
   'react-jsx': { id: 'react-jsx', label: 'React (JavaScript)', extension: '.jsx', installHint: REACT_INSTALL_CMD },
@@ -225,7 +236,21 @@ function handleTool(name, args = {}) {
     if (!fs.existsSync(fdnPath)) {
       return toolRes({ error: 'FOUNDATION_NOT_FOUND', framework: fw }, true);
     }
-    return toolRes(JSON.parse(fs.readFileSync(fdnPath, 'utf8')));
+    const fdnJson = JSON.parse(fs.readFileSync(fdnPath, 'utf8'));
+    const baseDir = NON_REACT_TARGET_BASE[fw];
+    const normalizedFiles = (fdnJson.files || []).map((entry) => {
+      const rawRel = String(entry.targetPath || entry.file || entry.name || '').replace(/^\/+/, '');
+      const tp = rawRel.startsWith(`${baseDir}/`) ? rawRel : `${baseDir}/${rawRel}`;
+      return {
+        ...entry,
+        file: tp,
+        targetPath: tp,
+      };
+    });
+    return toolRes({
+      ...fdnJson,
+      files: normalizedFiles,
+    });
   }
 
   if (name === 'get_component_code') {
@@ -284,8 +309,11 @@ function handleTool(name, args = {}) {
     const nativePath = path.join(REGISTRY_DIR, 'frameworks', fw, `${id}.json`);
     if (fs.existsSync(nativePath)) {
       const parsed = JSON.parse(fs.readFileSync(nativePath, 'utf8'));
+      const baseDir = NON_REACT_TARGET_BASE[fw];
+      const targetPath = parsed.targetPath || `${baseDir}/components/${parsed.fileName}`;
       return toolRes({
         ...parsed,
+        targetPath,
         mode: 'native',
         quality: parsed.quality || 'handcrafted',
       });

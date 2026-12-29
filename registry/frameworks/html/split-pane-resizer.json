@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Split Pane Resizer",
   "fileName": "split-pane-resizer.html",
+  "targetPath": "agent-ui/components/split-pane-resizer.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

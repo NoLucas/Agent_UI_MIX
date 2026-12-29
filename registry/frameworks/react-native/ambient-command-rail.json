@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Ambient Command Rail",
   "fileName": "AmbientCommandRail.tsx",
+  "targetPath": "src/agent-ui/components/AmbientCommandRail.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

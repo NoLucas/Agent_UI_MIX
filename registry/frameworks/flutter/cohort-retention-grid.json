@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Cohort Retention Grid",
   "fileName": "cohort_retention_grid.dart",
+  "targetPath": "lib/agent_ui/components/cohort_retention_grid.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

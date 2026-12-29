@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "MCP Server Status",
   "fileName": "McpServerStatus.tsx",
+  "targetPath": "src/agent-ui/components/McpServerStatus.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

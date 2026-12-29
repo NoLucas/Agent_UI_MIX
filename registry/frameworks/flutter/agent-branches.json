@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Branches",
   "fileName": "agent_branches.dart",
+  "targetPath": "lib/agent_ui/components/agent_branches.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

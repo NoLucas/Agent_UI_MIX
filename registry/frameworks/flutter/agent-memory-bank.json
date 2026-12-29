@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Memory Bank",
   "fileName": "agent_memory_bank.dart",
+  "targetPath": "lib/agent_ui/components/agent_memory_bank.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

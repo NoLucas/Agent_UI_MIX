@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Agent Findings",
   "fileName": "AgentFindings.vue",
+  "targetPath": "src/agent-ui/components/AgentFindings.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

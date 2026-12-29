@@ -4,6 +4,7 @@
   "label": "Flutter (Dart)",
   "title": "Hold To Confirm Button",
   "fileName": "hold-to-confirm-button.dart",
+  "targetPath": "lib/agent_ui/components/hold-to-confirm-button.dart",
   "tier": "free",
   "locked": false,
   "mode": "native",

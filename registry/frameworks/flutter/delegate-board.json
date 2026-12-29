@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Delegate Board",
   "fileName": "delegate_board.dart",
+  "targetPath": "lib/agent_ui/components/delegate_board.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Subtask Queue",
   "fileName": "agent-subtask-queue.html",
+  "targetPath": "agent-ui/components/agent-subtask-queue.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

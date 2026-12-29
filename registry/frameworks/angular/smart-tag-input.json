@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Smart Tag Input",
   "fileName": "smart-tag-input.component.ts",
+  "targetPath": "src/app/agent-ui/components/smart-tag-input.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Escalation",
   "fileName": "agent-escalation.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-escalation.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

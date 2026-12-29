@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Comparison Delta Cards",
   "fileName": "comparison-delta-cards.component.ts",
+  "targetPath": "src/app/agent-ui/components/comparison-delta-cards.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Retry Backoff",
   "fileName": "agent_retry_backoff.dart",
+  "targetPath": "lib/agent_ui/components/agent_retry_backoff.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

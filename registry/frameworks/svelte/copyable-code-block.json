@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Copyable Code Block",
   "fileName": "copyable-code-block.svelte",
+  "targetPath": "src/lib/agent-ui/components/copyable-code-block.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

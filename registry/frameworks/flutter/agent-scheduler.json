@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Scheduler",
   "fileName": "agent_scheduler.dart",
+  "targetPath": "lib/agent_ui/components/agent_scheduler.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Inline Editable Table",
   "fileName": "inline-editable-table.html",
+  "targetPath": "agent-ui/components/inline-editable-table.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

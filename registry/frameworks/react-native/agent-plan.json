@@ -4,6 +4,7 @@
   "label": "React Native",
   "title": "Agent Plan",
   "fileName": "agent-plan.tsx",
+  "targetPath": "src/agent-ui/components/agent-plan.tsx",
   "tier": "free",
   "locked": false,
   "mode": "native",

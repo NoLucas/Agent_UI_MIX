@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Guardrail Policy Panel",
   "fileName": "guardrail-policy-panel.component.ts",
+  "targetPath": "src/app/agent-ui/components/guardrail-policy-panel.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

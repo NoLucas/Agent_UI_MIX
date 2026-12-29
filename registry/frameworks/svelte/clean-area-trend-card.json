@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Clean Area Trend Card",
   "fileName": "clean-area-trend-card.svelte",
+  "targetPath": "src/lib/agent-ui/components/clean-area-trend-card.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

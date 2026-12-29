@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Checkpoints",
   "fileName": "AgentCheckpoints.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentCheckpoints.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

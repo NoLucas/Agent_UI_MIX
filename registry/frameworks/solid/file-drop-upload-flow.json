@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "File Drop Upload Flow",
   "fileName": "FileDropUploadFlow.tsx",
+  "targetPath": "src/agent-ui/components/FileDropUploadFlow.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

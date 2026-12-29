@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Notification Stack",
   "fileName": "NotificationStack.tsx",
+  "targetPath": "src/agent-ui/components/NotificationStack.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

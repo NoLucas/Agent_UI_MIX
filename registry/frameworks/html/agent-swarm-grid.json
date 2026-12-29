@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Swarm Grid",
   "fileName": "agent-swarm-grid.html",
+  "targetPath": "agent-ui/components/agent-swarm-grid.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

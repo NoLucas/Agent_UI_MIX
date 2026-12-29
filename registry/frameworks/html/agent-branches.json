@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Branches",
   "fileName": "agent-branches.html",
+  "targetPath": "agent-ui/components/agent-branches.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

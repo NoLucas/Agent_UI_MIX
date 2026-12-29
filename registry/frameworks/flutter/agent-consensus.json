@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Consensus",
   "fileName": "agent_consensus.dart",
+  "targetPath": "lib/agent_ui/components/agent_consensus.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

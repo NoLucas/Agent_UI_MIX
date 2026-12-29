@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Stepped Range Slider",
   "fileName": "stepped-range-slider.html",
+  "targetPath": "agent-ui/components/stepped-range-slider.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

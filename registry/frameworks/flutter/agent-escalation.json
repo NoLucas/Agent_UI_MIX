@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Escalation",
   "fileName": "agent_escalation.dart",
+  "targetPath": "lib/agent_ui/components/agent_escalation.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

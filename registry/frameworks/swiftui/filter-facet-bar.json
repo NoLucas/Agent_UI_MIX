@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Filter Facet Bar",
   "fileName": "FilterFacetBarView.swift",
+  "targetPath": "Sources/AgentUI/components/FilterFacetBarView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

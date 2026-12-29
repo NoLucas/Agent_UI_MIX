@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Agent Handoff",
   "fileName": "agent-handoff.svelte",
+  "targetPath": "src/lib/agent-ui/components/agent-handoff.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

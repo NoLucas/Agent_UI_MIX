@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Prompt Diff",
   "fileName": "agent_prompt_diff.dart",
+  "targetPath": "lib/agent_ui/components/agent_prompt_diff.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Radial Context Menu",
   "fileName": "radial-context-menu.html",
+  "targetPath": "agent-ui/components/radial-context-menu.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

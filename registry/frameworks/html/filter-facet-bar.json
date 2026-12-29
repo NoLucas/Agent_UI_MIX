@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Filter Facet Bar",
   "fileName": "filter-facet-bar.html",
+  "targetPath": "agent-ui/components/filter-facet-bar.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Comment Thread Inline",
   "fileName": "comment-thread-inline.html",
+  "targetPath": "agent-ui/components/comment-thread-inline.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

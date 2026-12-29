@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Budget Guard",
   "fileName": "AgentBudgetGuard.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentBudgetGuard.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Cursors",
   "fileName": "agent-cursors.html",
+  "targetPath": "agent-ui/components/agent-cursors.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Agent Steering",
   "fileName": "AgentSteering.tsx",
+  "targetPath": "src/agent-ui/components/AgentSteering.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

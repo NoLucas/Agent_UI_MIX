@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Elastic Accordion List",
   "fileName": "ElasticAccordionListView.swift",
+  "targetPath": "Sources/AgentUI/components/ElasticAccordionListView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

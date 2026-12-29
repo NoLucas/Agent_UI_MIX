@@ -4,6 +4,7 @@
   "label": "Flutter (Dart)",
   "title": "Reasoning Accordion",
   "fileName": "reasoning-accordion.dart",
+  "targetPath": "lib/agent_ui/components/reasoning-accordion.dart",
   "tier": "free",
   "locked": false,
   "mode": "native",

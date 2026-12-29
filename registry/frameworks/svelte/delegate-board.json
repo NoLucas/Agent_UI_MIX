@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Delegate Board",
   "fileName": "DelegateBoard.svelte",
+  "targetPath": "src/lib/agent-ui/components/DelegateBoard.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

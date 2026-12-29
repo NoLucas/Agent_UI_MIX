@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Model Fallback Chain",
   "fileName": "model-fallback-chain.html",
+  "targetPath": "agent-ui/components/model-fallback-chain.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

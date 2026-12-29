@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Magnetic Dock",
   "fileName": "MagneticDockView.swift",
+  "targetPath": "Sources/AgentUI/components/MagneticDockView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

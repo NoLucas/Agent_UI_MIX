@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Funnel Conversion Flow",
   "fileName": "funnel_conversion_flow.dart",
+  "targetPath": "lib/agent_ui/components/funnel_conversion_flow.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

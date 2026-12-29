@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Delegate Board",
   "fileName": "DelegateBoardView.swift",
+  "targetPath": "Sources/AgentUI/components/DelegateBoardView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Agent Router Flow",
   "fileName": "AgentRouterFlow.tsx",
+  "targetPath": "src/agent-ui/components/AgentRouterFlow.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

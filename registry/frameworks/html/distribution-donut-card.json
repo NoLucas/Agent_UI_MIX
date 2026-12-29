@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Distribution Donut Card",
   "fileName": "distribution-donut-card.html",
+  "targetPath": "agent-ui/components/distribution-donut-card.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Copyable Code Block",
   "fileName": "CopyableCodeBlockView.swift",
+  "targetPath": "Sources/AgentUI/components/CopyableCodeBlockView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

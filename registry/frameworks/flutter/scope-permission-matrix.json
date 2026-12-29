@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Scope Permission Matrix",
   "fileName": "scope_permission_matrix.dart",
+  "targetPath": "lib/agent_ui/components/scope_permission_matrix.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

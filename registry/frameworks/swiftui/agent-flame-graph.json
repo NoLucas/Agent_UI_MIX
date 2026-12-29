@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Flame Graph",
   "fileName": "AgentFlameGraphView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentFlameGraphView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

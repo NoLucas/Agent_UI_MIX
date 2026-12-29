@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Radial Context Menu",
   "fileName": "RadialContextMenu.vue",
+  "targetPath": "src/agent-ui/components/RadialContextMenu.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Agent Tool Inspector",
   "fileName": "AgentToolInspector.tsx",
+  "targetPath": "src/agent-ui/components/AgentToolInspector.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

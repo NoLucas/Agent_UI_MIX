@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "OTP Verification Input",
   "fileName": "otp-verification-input.html",
+  "targetPath": "agent-ui/components/otp-verification-input.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

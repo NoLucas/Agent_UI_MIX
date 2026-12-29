@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Agent Plan",
   "fileName": "agent-plan.svelte",
+  "targetPath": "src/lib/agent-ui/components/agent-plan.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

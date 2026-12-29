@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Swarm Grid",
   "fileName": "agent_swarm_grid.dart",
+  "targetPath": "lib/agent_ui/components/agent_swarm_grid.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

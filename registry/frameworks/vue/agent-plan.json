@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Agent Plan",
   "fileName": "agent-plan.vue",
+  "targetPath": "src/agent-ui/components/agent-plan.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

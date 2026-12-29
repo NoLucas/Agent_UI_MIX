@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Budget Guard",
   "fileName": "agent-budget-guard.html",
+  "targetPath": "agent-ui/components/agent-budget-guard.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

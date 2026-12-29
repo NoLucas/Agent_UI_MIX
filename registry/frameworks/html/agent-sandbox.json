@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Sandbox",
   "fileName": "agent-sandbox.html",
+  "targetPath": "agent-ui/components/agent-sandbox.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

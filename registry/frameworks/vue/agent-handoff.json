@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Agent Handoff",
   "fileName": "agent-handoff.vue",
+  "targetPath": "src/agent-ui/components/agent-handoff.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

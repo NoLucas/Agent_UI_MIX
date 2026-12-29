@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Tool Approval Gate",
   "fileName": "tool-approval-gate.swift",
+  "targetPath": "Sources/AgentUI/components/tool-approval-gate.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

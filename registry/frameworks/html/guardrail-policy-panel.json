@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Guardrail Policy Panel",
   "fileName": "guardrail-policy-panel.html",
+  "targetPath": "agent-ui/components/guardrail-policy-panel.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

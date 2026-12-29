@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Error Rate Heatmap",
   "fileName": "ErrorRateHeatmap.vue",
+  "targetPath": "src/agent-ui/components/ErrorRateHeatmap.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

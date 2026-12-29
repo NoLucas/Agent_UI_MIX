@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Throughput Gauge",
   "fileName": "AgentThroughputGauge.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentThroughputGauge.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

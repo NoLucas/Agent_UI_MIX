@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Voice Waveform Bar",
   "fileName": "VoiceWaveformBar.svelte",
+  "targetPath": "src/lib/agent-ui/components/VoiceWaveformBar.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Token Probability Bar",
   "fileName": "token-probability-bar.component.ts",
+  "targetPath": "src/app/agent-ui/components/token-probability-bar.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Error Rate Heatmap",
   "fileName": "error-rate-heatmap.component.ts",
+  "targetPath": "src/app/agent-ui/components/error-rate-heatmap.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

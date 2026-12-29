@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Copyable Code Block",
   "fileName": "copyable-code-block.vue",
+  "targetPath": "src/agent-ui/components/copyable-code-block.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

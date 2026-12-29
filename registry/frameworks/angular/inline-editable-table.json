@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Inline Editable Table",
   "fileName": "inline-editable-table.component.ts",
+  "targetPath": "src/app/agent-ui/components/inline-editable-table.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

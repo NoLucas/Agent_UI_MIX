@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Scope Permission Matrix",
   "fileName": "ScopePermissionMatrix.vue",
+  "targetPath": "src/agent-ui/components/ScopePermissionMatrix.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

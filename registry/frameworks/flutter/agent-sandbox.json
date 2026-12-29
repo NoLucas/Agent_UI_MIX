@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Sandbox",
   "fileName": "agent_sandbox.dart",
+  "targetPath": "lib/agent_ui/components/agent_sandbox.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

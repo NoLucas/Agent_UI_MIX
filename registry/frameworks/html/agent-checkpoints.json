@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Checkpoints",
   "fileName": "agent-checkpoints.html",
+  "targetPath": "agent-ui/components/agent-checkpoints.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

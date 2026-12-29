@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Context Cache Inspector",
   "fileName": "context_cache_inspector.dart",
+  "targetPath": "lib/agent_ui/components/context_cache_inspector.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "Reasoning Accordion",
   "fileName": "reasoning-accordion.vue",
+  "targetPath": "src/agent-ui/components/reasoning-accordion.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

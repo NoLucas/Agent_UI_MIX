@@ -4,6 +4,7 @@
   "label": "Vue 3",
   "title": "MCP Server Status",
   "fileName": "mcp-server-status.vue",
+  "targetPath": "src/agent-ui/components/mcp-server-status.vue",
   "tier": "free",
   "locked": false,
   "mode": "native",

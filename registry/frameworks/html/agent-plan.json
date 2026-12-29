@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Agent Plan",
   "fileName": "agent-plan.html",
+  "targetPath": "agent-ui/components/agent-plan.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

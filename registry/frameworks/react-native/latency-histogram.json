@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Latency Histogram",
   "fileName": "LatencyHistogram.tsx",
+  "targetPath": "src/agent-ui/components/LatencyHistogram.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

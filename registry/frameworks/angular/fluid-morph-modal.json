@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Fluid Morph Modal",
   "fileName": "fluid-morph-modal.component.ts",
+  "targetPath": "src/app/agent-ui/components/fluid-morph-modal.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

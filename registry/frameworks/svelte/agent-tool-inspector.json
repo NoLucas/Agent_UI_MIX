@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Tool Inspector",
   "fileName": "AgentToolInspector.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentToolInspector.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Undoable Action Toast Bar",
   "fileName": "UndoableActionToastBarView.swift",
+  "targetPath": "Sources/AgentUI/components/UndoableActionToastBarView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

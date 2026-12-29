@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Retry Backoff",
   "fileName": "agent-retry-backoff.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-retry-backoff.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

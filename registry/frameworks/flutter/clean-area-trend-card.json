@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Clean Area Trend Card",
   "fileName": "clean_area_trend_card.dart",
+  "targetPath": "lib/agent_ui/components/clean_area_trend_card.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Filter Facet Bar",
   "fileName": "FilterFacetBar.tsx",
+  "targetPath": "src/agent-ui/components/FilterFacetBar.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

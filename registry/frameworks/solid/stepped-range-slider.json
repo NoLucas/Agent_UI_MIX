@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Stepped Range Slider",
   "fileName": "SteppedRangeSlider.tsx",
+  "targetPath": "src/agent-ui/components/SteppedRangeSlider.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

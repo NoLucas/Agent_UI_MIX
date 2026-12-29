@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Presence Avatars",
   "fileName": "agent-presence-avatars.html",
+  "targetPath": "agent-ui/components/agent-presence-avatars.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

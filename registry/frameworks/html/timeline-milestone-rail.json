@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Timeline Milestone Rail",
   "fileName": "timeline-milestone-rail.html",
+  "targetPath": "agent-ui/components/timeline-milestone-rail.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Fluid Morph Modal",
   "fileName": "FluidMorphModalView.swift",
+  "targetPath": "Sources/AgentUI/components/FluidMorphModalView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

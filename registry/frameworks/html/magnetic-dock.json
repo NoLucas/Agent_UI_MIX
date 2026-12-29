@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Magnetic Dock",
   "fileName": "magnetic-dock.html",
+  "targetPath": "agent-ui/components/magnetic-dock.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

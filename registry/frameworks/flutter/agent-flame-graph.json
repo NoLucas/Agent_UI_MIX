@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Flame Graph",
   "fileName": "agent_flame_graph.dart",
+  "targetPath": "lib/agent_ui/components/agent_flame_graph.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

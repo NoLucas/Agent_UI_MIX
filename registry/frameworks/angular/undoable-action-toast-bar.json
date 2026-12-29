@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Undoable Action Toast Bar",
   "fileName": "undoable-action-toast-bar.component.ts",
+  "targetPath": "src/app/agent-ui/components/undoable-action-toast-bar.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

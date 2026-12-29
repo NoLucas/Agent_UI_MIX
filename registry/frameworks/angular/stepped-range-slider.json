@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Stepped Range Slider",
   "fileName": "stepped-range-slider.component.ts",
+  "targetPath": "src/app/agent-ui/components/stepped-range-slider.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

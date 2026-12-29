@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "File Drop Upload Flow",
   "fileName": "FileDropUploadFlow.vue",
+  "targetPath": "src/agent-ui/components/FileDropUploadFlow.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

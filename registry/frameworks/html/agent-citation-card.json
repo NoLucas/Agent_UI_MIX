@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Citation Card",
   "fileName": "agent-citation-card.html",
+  "targetPath": "agent-ui/components/agent-citation-card.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

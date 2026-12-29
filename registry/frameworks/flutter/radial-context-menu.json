@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Radial Context Menu",
   "fileName": "radial_context_menu.dart",
+  "targetPath": "lib/agent_ui/components/radial_context_menu.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

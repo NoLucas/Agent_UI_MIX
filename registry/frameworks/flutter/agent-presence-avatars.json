@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Presence Avatars",
   "fileName": "agent_presence_avatars.dart",
+  "targetPath": "lib/agent_ui/components/agent_presence_avatars.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

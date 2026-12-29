@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Agent Eval Matrix",
   "fileName": "agent_eval_matrix.dart",
+  "targetPath": "lib/agent_ui/components/agent_eval_matrix.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

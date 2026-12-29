@@ -4,6 +4,7 @@
   "label": "Angular 19",
   "title": "Agent Plan",
   "fileName": "agent-plan.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-plan.component.ts",
   "tier": "free",
   "locked": false,
   "mode": "native",

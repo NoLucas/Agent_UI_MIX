@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Fluid Morph Modal",
   "fileName": "FluidMorphModal.tsx",
+  "targetPath": "src/agent-ui/components/FluidMorphModal.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

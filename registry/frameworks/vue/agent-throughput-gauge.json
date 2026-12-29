@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Agent Throughput Gauge",
   "fileName": "AgentThroughputGauge.vue",
+  "targetPath": "src/agent-ui/components/AgentThroughputGauge.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

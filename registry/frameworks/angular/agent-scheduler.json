@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Agent Scheduler",
   "fileName": "agent-scheduler.component.ts",
+  "targetPath": "src/app/agent-ui/components/agent-scheduler.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

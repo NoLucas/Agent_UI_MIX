@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Structured Output Viewer",
   "fileName": "structured_output_viewer.dart",
+  "targetPath": "lib/agent_ui/components/structured_output_viewer.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

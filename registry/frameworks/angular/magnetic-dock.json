@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Magnetic Dock",
   "fileName": "magnetic-dock.component.ts",
+  "targetPath": "src/app/agent-ui/components/magnetic-dock.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

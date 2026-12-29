@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Prompt Template Builder",
   "fileName": "prompt_template_gallery.dart",
+  "targetPath": "lib/agent_ui/components/prompt_template_gallery.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

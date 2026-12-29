@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Context Cache Inspector",
   "fileName": "ContextCacheInspectorView.swift",
+  "targetPath": "Sources/AgentUI/components/ContextCacheInspectorView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Dynamic Status Island",
   "fileName": "dynamic-status-island.swift",
+  "targetPath": "Sources/AgentUI/components/dynamic-status-island.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

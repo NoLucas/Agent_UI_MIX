@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Token & Cost Meter",
   "fileName": "token-cost-meter.svelte",
+  "targetPath": "src/lib/agent-ui/components/token-cost-meter.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Install Command Bar",
   "fileName": "install-command-bar.html",
+  "targetPath": "agent-ui/components/install-command-bar.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

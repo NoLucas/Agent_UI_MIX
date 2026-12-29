@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Stacked Card Carousel",
   "fileName": "StackedCardCarousel.tsx",
+  "targetPath": "src/agent-ui/components/StackedCardCarousel.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

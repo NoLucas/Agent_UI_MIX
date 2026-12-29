@@ -4,6 +4,7 @@
   "label": "React Native",
   "title": "Hold To Confirm Button",
   "fileName": "hold-to-confirm-button.tsx",
+  "targetPath": "src/agent-ui/components/hold-to-confirm-button.tsx",
   "tier": "free",
   "locked": false,
   "mode": "native",

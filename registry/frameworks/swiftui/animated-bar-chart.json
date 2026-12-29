@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Animated Bar Chart",
   "fileName": "AnimatedBarChartView.swift",
+  "targetPath": "Sources/AgentUI/components/AnimatedBarChartView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

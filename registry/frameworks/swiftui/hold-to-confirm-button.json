@@ -4,6 +4,7 @@
   "label": "SwiftUI",
   "title": "Hold To Confirm Button",
   "fileName": "hold-to-confirm-button.swift",
+  "targetPath": "Sources/AgentUI/components/hold-to-confirm-button.swift",
   "tier": "free",
   "locked": false,
   "mode": "native",

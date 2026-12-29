@@ -6,6 +6,7 @@
   "label": "Vue 3",
   "title": "Latency Histogram",
   "fileName": "LatencyHistogram.vue",
+  "targetPath": "src/agent-ui/components/LatencyHistogram.vue",
   "extension": ".vue",
   "tier": "free",
   "locked": false,

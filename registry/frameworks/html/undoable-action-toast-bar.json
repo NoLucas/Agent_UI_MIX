@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Undoable Action Toast Bar",
   "fileName": "undoable-action-toast-bar.html",
+  "targetPath": "agent-ui/components/undoable-action-toast-bar.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

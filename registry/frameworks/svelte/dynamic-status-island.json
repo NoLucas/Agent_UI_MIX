@@ -4,6 +4,7 @@
   "label": "Svelte 5",
   "title": "Dynamic Status Island",
   "fileName": "dynamic-status-island.svelte",
+  "targetPath": "src/lib/agent-ui/components/dynamic-status-island.svelte",
   "tier": "free",
   "locked": false,
   "mode": "native",

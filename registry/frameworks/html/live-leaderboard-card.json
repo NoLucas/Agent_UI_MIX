@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Live Leaderboard Card",
   "fileName": "live-leaderboard-card.html",
+  "targetPath": "agent-ui/components/live-leaderboard-card.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

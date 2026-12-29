@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Memory Bank",
   "fileName": "AgentMemoryBank.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentMemoryBank.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

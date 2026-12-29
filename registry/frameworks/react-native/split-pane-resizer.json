@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Split Pane Resizer",
   "fileName": "SplitPaneResizer.tsx",
+  "targetPath": "src/agent-ui/components/SplitPaneResizer.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

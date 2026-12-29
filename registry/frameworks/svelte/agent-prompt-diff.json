@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Prompt Diff",
   "fileName": "AgentPromptDiff.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentPromptDiff.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

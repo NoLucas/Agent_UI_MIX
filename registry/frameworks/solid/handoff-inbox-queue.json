@@ -6,6 +6,7 @@
   "label": "SolidJS",
   "title": "Handoff Inbox Queue",
   "fileName": "HandoffInboxQueue.tsx",
+  "targetPath": "src/agent-ui/components/HandoffInboxQueue.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,

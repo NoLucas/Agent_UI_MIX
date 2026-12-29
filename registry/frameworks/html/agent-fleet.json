@@ -6,6 +6,7 @@
   "label": "HTML / JS",
   "title": "Agent Fleet",
   "fileName": "agent-fleet.html",
+  "targetPath": "agent-ui/components/agent-fleet.html",
   "extension": ".html",
   "tier": "free",
   "locked": false,

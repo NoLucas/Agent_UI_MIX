@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Error Rate Heatmap",
   "fileName": "ErrorRateHeatmap.svelte",
+  "targetPath": "src/lib/agent-ui/components/ErrorRateHeatmap.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

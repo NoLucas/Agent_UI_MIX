@@ -6,6 +6,7 @@
   "label": "SwiftUI",
   "title": "Agent Presence Avatars",
   "fileName": "AgentPresenceAvatarsView.swift",
+  "targetPath": "Sources/AgentUI/components/AgentPresenceAvatarsView.swift",
   "extension": ".swift",
   "tier": "free",
   "locked": false,

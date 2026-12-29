@@ -6,6 +6,7 @@
   "label": "Flutter (Dart)",
   "title": "Kill Switch Banner",
   "fileName": "kill_switch_banner.dart",
+  "targetPath": "lib/agent_ui/components/kill_switch_banner.dart",
   "extension": ".dart",
   "tier": "free",
   "locked": false,

@@ -4,6 +4,7 @@
   "label": "HTML / JS",
   "title": "Clean Area Trend Card",
   "fileName": "clean-area-trend-card.html",
+  "targetPath": "agent-ui/components/clean-area-trend-card.html",
   "tier": "free",
   "locked": false,
   "mode": "native",

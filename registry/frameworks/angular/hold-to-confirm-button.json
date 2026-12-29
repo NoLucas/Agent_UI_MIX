@@ -6,6 +6,7 @@
   "label": "Angular 19",
   "title": "Hold To Confirm Button",
   "fileName": "hold-to-confirm-button.component.ts",
+  "targetPath": "src/app/agent-ui/components/hold-to-confirm-button.component.ts",
   "extension": ".component.ts",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "Svelte 5",
   "title": "Agent Citation Card",
   "fileName": "AgentCitationCard.svelte",
+  "targetPath": "src/lib/agent-ui/components/AgentCitationCard.svelte",
   "extension": ".svelte",
   "tier": "free",
   "locked": false,

@@ -6,6 +6,7 @@
   "label": "React Native",
   "title": "Guardrail Policy Panel",
   "fileName": "GuardrailPolicyPanel.tsx",
+  "targetPath": "src/agent-ui/components/GuardrailPolicyPanel.tsx",
   "extension": ".tsx",
   "tier": "free",
   "locked": false,
