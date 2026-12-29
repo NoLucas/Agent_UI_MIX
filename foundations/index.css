@@ -3,7 +3,7 @@
 @source not "../frameworks";
 @source not "../mcp";
 @source not "../scripts";
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not([data-theme="light"]):not([data-theme="light"] *));
 
 /* ============================================================================
  * Quiet Studio Design System — Fluid Naturalness & Optical Craft Edition
@@ -128,27 +128,33 @@
 
 .dark,
 [data-theme="dark"] {
-  /* Native dark luminance ladder: floor (#0d0e11) -> stage (#121318) -> surface (#17181d) -> elevated (#1f2128) */
-  --canvas: #0d0e11;
-  --stage: #121318;
-  --surface: #17181d;
-  --surface-elevated: #1f2128;
-  --surface-subtle: rgba(255, 255, 255, 0.036);
-  --surface-muted: rgba(255, 255, 255, 0.068);
-  --surface-hover: rgba(255, 255, 255, 0.06);
+  /* Unified SceneAI Charcoal Dark Studio Palette (#171717 canvas -> #1D1D1D stage -> #232222/#262626 surface) */
+  --canvas: #171717;
+  --stage: #1d1d1d;
+  --surface: #232222;
+  --surface-elevated: #282627;
+  --surface-subtle: rgba(255, 255, 255, 0.042);
+  --surface-muted: rgba(255, 255, 255, 0.075);
+  --surface-hover: rgba(255, 255, 255, 0.068);
 
-  --fg: rgba(248, 250, 252, 0.9);
-  --fg-strong: #f8fafc;
-  --fg-muted: rgba(248, 250, 252, 0.6);
-  --fg-subtle: rgba(248, 250, 252, 0.42);
+  --fg: #ededed;
+  --fg-strong: #ffffff;
+  --fg-muted: #ababab;
+  --fg-subtle: #8b8b8b;
 
-  --hairline: rgba(255, 255, 255, 0.075);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --hairline: #353233;
+  --hairline-strong: #4d494a;
 
-  --aui-placeholder: rgba(248, 250, 252, 0.3);
-  --aui-primary: #f4f4f5;
-  --aui-on-primary: #0d0e11;
-  --aui-focus: rgba(77, 141, 255, 0.78);
+  --shadow-hairline: 0 0 0 1px #353233;
+  --shadow-frame: 0 0 0 1px #353233, 0 18px 40px -22px rgba(0, 0, 0, 0.72);
+  --shadow-card: 0 0 0 1px #353233, 0 12px 28px -18px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 0 0 1px #4d494a, 0 22px 48px -20px rgba(0, 0, 0, 0.8);
+  --shadow-floating: 0 0 0 1px #3f3b3d, 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+
+  --aui-placeholder: rgba(248, 250, 252, 0.34);
+  --aui-primary: #ffffff;
+  --aui-on-primary: #171717;
+  --aui-focus: rgba(255, 85, 125, 0.65);
   --aui-blue: #4fb0fe;
   --aui-green: #4ade80;
   --aui-amber: #f5c142;
@@ -174,29 +180,97 @@
   --shimmer-text-base: rgba(248, 250, 252, 0.46);
   --shimmer-text-peak: rgba(248, 250, 252, 0.95);
 
-  --shadow-hairline: 0 0 0 0.5px rgba(255, 255, 255, 0.09);
-  --shadow-frame:
-    0 0 0 0.5px rgba(255, 255, 255, 0.085),
-    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.055),
-    0 2px 6px rgba(0, 0, 0, 0.22);
-  --shadow-card:
-    0 0 0 0.5px rgba(255, 255, 255, 0.09),
-    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.06),
-    0 2px 6px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover:
-    0 0 0 0.5px rgba(255, 255, 255, 0.16),
-    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.085),
-    0 6px 16px rgba(0, 0, 0, 0.36);
-  --shadow-floating:
-    0 0 0 0.5px rgba(255, 255, 255, 0.11),
-    inset 0 0.5px 0 0 rgba(255, 255, 255, 0.08),
-    0 14px 32px -4px rgba(0, 0, 0, 0.58);
   --shadow-tooltip:
-    0 0 0 0.5px rgba(255, 255, 255, 0.11),
+    0 0 0 1px #3f3b3d,
     0 14px 32px -8px rgba(0, 0, 0, 0.62);
   --shadow-drag:
-    0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 0 0 1px #4d494a,
     0 18px 38px -6px rgba(0, 0, 0, 0.68);
+  --aui-shadow-card: var(--shadow-card);
+  --aui-shadow-popover: var(--shadow-floating);
+}
+
+/* Explicit light-studio token scope for live interactive Core UI component previews inside dark cards */
+[data-theme="light"] {
+  --canvas: #f8f9fb;
+  --stage: #f3f4f7;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.028);
+  --surface-muted: rgba(15, 23, 42, 0.052);
+  --surface-hover: rgba(15, 23, 42, 0.044);
+
+  --fg: rgba(15, 23, 42, 0.89);
+  --fg-strong: #0c1220;
+  --fg-muted: rgba(15, 23, 42, 0.62);
+  --fg-subtle: rgba(15, 23, 42, 0.49);
+
+  --hairline: rgba(15, 23, 42, 0.076);
+  --hairline-strong: rgba(15, 23, 42, 0.14);
+
+  --aui-ink: var(--fg);
+  --aui-muted: var(--fg-muted);
+  --aui-placeholder: rgba(15, 23, 42, 0.3);
+  --aui-surface: var(--surface);
+  --aui-subtle: var(--surface-subtle);
+  --aui-overlay: var(--surface-elevated);
+  --aui-border: var(--hairline);
+  --aui-border-strong: var(--hairline-strong);
+  --aui-primary: #111318;
+  --aui-on-primary: #ffffff;
+  --aui-focus: rgba(0, 96, 226, 0.65);
+  --aui-blue: #0190fe;
+  --aui-green: #1e9e68;
+  --aui-amber: #d97706;
+  --aui-red: #e5484d;
+
+  --ui-agtc-link: #82bcff;
+  --ui-agtc-link-failed: rgba(240, 68, 56, 0.42);
+  --chart-grid: rgba(15, 23, 42, 0.065);
+  --chart-axis-zero: rgba(15, 23, 42, 0.14);
+  --chart-baseline: rgba(15, 23, 42, 0.28);
+  --chart-blue: #0190fe;
+  --chart-green: #5fc88a;
+  --chart-amber: #e8b000;
+  --chart-red: #f04438;
+  --chart-violet: #6b5bc6;
+  --chart-slate-line: #5b5585;
+  --chart-magenta: #dd0674;
+  --chart-tile: rgba(15, 23, 42, 0.03);
+
+  --shimmer-base: rgba(15, 23, 42, 0.055);
+  --shimmer-sheen: rgba(255, 255, 255, 0.85);
+  --shimmer-text-base: rgba(15, 23, 42, 0.46);
+  --shimmer-text-peak: rgba(15, 23, 42, 0.92);
+
+  --shadow-hairline: 0 0 0 0.5px rgba(15, 23, 42, 0.088);
+  --shadow-frame:
+    0 0 0 0.5px rgba(15, 23, 42, 0.075),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px -1px rgba(15, 23, 42, 0.08),
+    0 3px 8px -3px rgba(15, 23, 42, 0.045);
+  --shadow-card:
+    0 0 0 0.5px rgba(15, 23, 42, 0.078),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px -1px rgba(15, 23, 42, 0.09),
+    0 3px 6px -2px rgba(15, 23, 42, 0.048);
+  --shadow-card-hover:
+    0 0 0 0.5px rgba(15, 23, 42, 0.13),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95),
+    0 4px 10px -3px rgba(15, 23, 42, 0.075),
+    0 10px 22px -8px rgba(15, 23, 42, 0.065);
+  --shadow-floating:
+    0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 10px 26px -8px rgba(15, 23, 42, 0.14),
+    0 3px 8px -2px rgba(15, 23, 42, 0.06);
+  --shadow-tooltip:
+    0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 12px 28px -10px rgba(15, 23, 42, 0.16),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-drag:
+    0 0 0 0.5px rgba(15, 23, 42, 0.11),
+    0 16px 34px -8px rgba(15, 23, 42, 0.16),
+    0 4px 10px -2px rgba(15, 23, 42, 0.08);
   --aui-shadow-card: var(--shadow-card);
   --aui-shadow-popover: var(--shadow-floating);
 }
@@ -630,6 +704,14 @@ pre,
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.48);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Soft reduced-motion fallback: removes spatial motion, keeps gentle 120ms opacity ease */

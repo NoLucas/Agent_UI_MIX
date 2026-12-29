@@ -973,7 +973,7 @@ export class RadialContextMenuComponent implements OnChanges {
   __ng_15() { return (STAGE_CENTER); }
   __ng_16() { return (STAGE_CENTER); }
   __ng_17() { return (WHEEL_RADIUS); }
-  __ngst_18() { return __agStyle({ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px` }, {
+  __ngst_18() { return __agStyle({ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px`, transformBox: 'view-box' }, {
                   scale: this.open() ? 1 : 0.62,
                   opacity: this.open() ? 0.9 : 0,
                 }); }

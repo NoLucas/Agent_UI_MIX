@@ -97,12 +97,22 @@ export function useAutoPlayState(
     setPlaying(true);
   };
 
+  const toggle = () => {
+    if (playing && !userStopped) {
+      yieldToUser();
+    } else {
+      resumeAutoPlay();
+    }
+  };
+
   return {
     inView,
     hasEntered,
     active,
+    isPlaying: active,
     playing: playing && !userStopped,
     setPlaying,
+    toggle,
     yieldToUser,
     resumeAutoPlay,
   };

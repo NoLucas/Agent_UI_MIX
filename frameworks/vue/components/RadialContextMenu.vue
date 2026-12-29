@@ -951,7 +951,7 @@ function __vf_5() { return (STAGE_CENTER * 2); }
 function __vf_6() { return (STAGE_CENTER * 2); }
 function __vf_7() { return (`0 0 ${STAGE_CENTER * 2} ${STAGE_CENTER * 2}`); }
 function __vf_8() { return (40); }
-function __vf_9() { return (__agStyle({ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px` }, {
+function __vf_9() { return (__agStyle({ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px`, transformBox: 'view-box' }, {
                   scale: open.value ? 1 : 0.62,
                   opacity: open.value ? 0.9 : 0,
                 })); }

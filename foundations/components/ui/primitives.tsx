@@ -210,13 +210,24 @@ export const AnimatedCost: React.FC<{
 
 export const AnimatedCount: React.FC<{
   value: number;
+  decimals?: number;
+  prefix?: string;
   suffix?: string;
   className?: string;
-}> = ({ value, suffix, className }) => (
+}> = ({ value, decimals, prefix, suffix, className }) => (
   <NumberFlow
     value={value}
     locales="en-US"
+    prefix={prefix}
     suffix={suffix}
+    format={
+      decimals !== undefined
+        ? {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          }
+        : undefined
+    }
     transformTiming={{ duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
     spinTiming={{ duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
     className={cn('font-mono-num', className)}

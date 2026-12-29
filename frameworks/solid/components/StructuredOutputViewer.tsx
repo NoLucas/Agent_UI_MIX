@@ -686,7 +686,7 @@ function Button(p: any) {
   const sCls = sz === 'xs' ? 'h-6 px-2 text-[11px] rounded-[6px]' : sz === 'icon' ? 'h-7 w-7 p-0 rounded-[7px]' : 'h-7 px-2.5 text-[11.5px] rounded-[7px]';
   return <button type={p.type ?? 'button'} disabled={p.disabled} aria-label={p['aria-label']} title={p.title} onClick={p.onClick} onPointerDown={p.onPointerDown} class={__cn('inline-flex items-center justify-center gap-1.5 font-medium cursor-pointer select-none transition-colors', vCls, sCls, p.class)}>{p.children}</button>;
 }
-function AnimatedCount(p: { value: number; suffix?: string; prefix?: string; class?: string }) {
+function AnimatedCount(p: { value: number; decimals?: number; suffix?: string; prefix?: string; class?: string }) {
   const init = typeof p.value === 'number' && Number.isFinite(p.value) ? p.value : 0;
   const [disp, setDisp] = createSignal(init);
   let curVal = init, targetVal = init, raf = 0;

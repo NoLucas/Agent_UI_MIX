@@ -182,7 +182,7 @@ export const RadialContextMenu = ({ className }) => {
               <motion.circle cx={STAGE_CENTER} cy={STAGE_CENTER} r={WHEEL_RADIUS} fill="none" stroke="var(--hairline-strong)" strokeDasharray="2 4" strokeWidth="1" initial={false} animate={{
             scale: open ? 1 : 0.62,
             opacity: open ? 0.9 : 0,
-        }} transition={open ? SPRING_CRISP : { duration: 0.14, ease: EASE_OUT_FAST }} style={{ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px` }}/>
+        }} transition={open ? SPRING_CRISP : { duration: 0.14, ease: EASE_OUT_FAST }} style={{ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px`, transformBox: 'view-box' }}/>
 
               <AnimatePresence>
                 {open && hoveredCoords && hoveredAction && (<motion.line key={hoveredAction.id} x1={STAGE_CENTER} y1={STAGE_CENTER} x2={STAGE_CENTER + hoveredCoords.x * 0.72} y2={STAGE_CENTER + hoveredCoords.y * 0.72} stroke={hoveredAction.ringTint} strokeWidth="1.5" strokeLinecap="round" initial={{ opacity: 0, pathLength: 0.25 }} animate={{

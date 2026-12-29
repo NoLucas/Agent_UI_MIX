@@ -1124,14 +1124,16 @@ const LayoutGroup: React.FC<{ children?: React.ReactNode; [k: string]: any }> = 
 
 const AnimatedCount: React.FC<{
   value: number;
+  decimals?: number;
+  prefix?: string;
   suffix?: string;
   className?: string;
   __inheritCls?: string | Array<string | undefined | false | null>;
-}> = ({ value, suffix = '', className, __inheritCls }) => {
+}> = ({ value, decimals, prefix = '', suffix = '', className, __inheritCls }) => {
   const rolling = __useRollingNumber(value, 300);
   const inhTw = __inheritCls ? __tw(__inheritCls) : null;
   const tw = __tw(className);
-  const fracDigits = (() => {
+  const fracDigits = decimals !== undefined ? decimals : (() => {
     if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
     const parts = String(value).split('.');
     return parts[1] ? Math.min(4, parts[1].length) : 0;
@@ -1152,7 +1154,7 @@ const AnimatedCount: React.FC<{
         tw.textStyle,
       ]}
     >
-      {formatted}{suffix}
+      {prefix}{formatted}{suffix}
     </Text>
   );
 };

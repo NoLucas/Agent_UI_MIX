@@ -258,7 +258,7 @@ export const RadialContextMenu: React.FC<{ className?: string }> = ({ className 
                   opacity: open ? 0.9 : 0,
                 }}
                 transition={open ? SPRING_CRISP : { duration: 0.14, ease: EASE_OUT_FAST }}
-                style={{ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px` }}
+                style={{ transformOrigin: `${STAGE_CENTER}px ${STAGE_CENTER}px`, transformBox: 'view-box' }}
               />
 
               <AnimatePresence>
