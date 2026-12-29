@@ -9,10 +9,20 @@
   "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
   "lineCount": 270,
   "dependencies": [
-    "lucide-react"
+    "@number-flow/react",
+    "@radix-ui/react-popover",
+    "@radix-ui/react-slot",
+    "@radix-ui/react-switch",
+    "@radix-ui/react-tooltip",
+    "class-variance-authority",
+    "clsx",
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
   ],
   "registryDependencies": [
     "https://agentuimix.dev/r/tokens.json",
+    "https://agentuimix.dev/r/agent-types.json",
     "https://agentuimix.dev/r/motion-engine.json",
     "https://agentuimix.dev/r/utils.json",
     "https://agentuimix.dev/r/primitives.json",

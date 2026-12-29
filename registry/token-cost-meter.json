@@ -9,11 +9,20 @@
   "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
   "lineCount": 159,
   "dependencies": [
+    "@number-flow/react",
+    "@radix-ui/react-popover",
+    "@radix-ui/react-slot",
+    "@radix-ui/react-switch",
+    "@radix-ui/react-tooltip",
+    "class-variance-authority",
+    "clsx",
     "lucide-react",
-    "motion"
+    "motion",
+    "tailwind-merge"
   ],
   "registryDependencies": [
     "https://agentuimix.dev/r/tokens.json",
+    "https://agentuimix.dev/r/agent-types.json",
     "https://agentuimix.dev/r/motion-engine.json",
     "https://agentuimix.dev/r/utils.json",
     "https://agentuimix.dev/r/primitives.json"

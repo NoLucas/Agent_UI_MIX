@@ -6,7 +6,7 @@
  * & 17 foundation files across Vue 3, Svelte 5, HTML/JS, Angular, SolidJS, React Native,
  * Flutter, and SwiftUI) directly from this repository with zero API keys.
  *
- * Need all 4,602 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,200 UIs)?
+ * Need all 5,202 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,800 UIs)?
  * Connect to our hosted Remote MCP:
  *   https://mcp.agentuimix.dev/mcp  (https://agentuimix.dev/pricing)
  */
@@ -24,9 +24,23 @@ const FRAMEWORKS_DIR = path.join(ROOT, 'frameworks');
 const INDEX = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'index.json'), 'utf8'));
 const ITEMS_BY_ID = new Map(INDEX.items.map((item) => [item.id, item]));
 
+const REACT_DEPS = [
+  'motion',
+  'lucide-react',
+  'clsx',
+  'tailwind-merge',
+  'class-variance-authority',
+  '@number-flow/react',
+  '@radix-ui/react-slot',
+  '@radix-ui/react-popover',
+  '@radix-ui/react-tooltip',
+  '@radix-ui/react-switch',
+];
+const REACT_INSTALL_CMD = `npm install ${REACT_DEPS.join(' ')}`;
+
 const FRAMEWORKS = {
-  'react-tsx': { id: 'react-tsx', label: 'React (TypeScript)', extension: '.tsx', installHint: 'npm install motion lucide-react clsx tailwind-merge' },
-  'react-jsx': { id: 'react-jsx', label: 'React (JavaScript)', extension: '.jsx', installHint: 'npm install motion lucide-react clsx tailwind-merge' },
+  'react-tsx': { id: 'react-tsx', label: 'React (TypeScript)', extension: '.tsx', installHint: REACT_INSTALL_CMD },
+  'react-jsx': { id: 'react-jsx', label: 'React (JavaScript)', extension: '.jsx', installHint: REACT_INSTALL_CMD },
   vue: { id: 'vue', label: 'Vue 3', extension: '.vue', installHint: 'Vue 3.5+ <script setup lang="ts"> + tokens.css' },
   svelte: { id: 'svelte', label: 'Svelte 5', extension: '.svelte', installHint: 'Svelte 5 Runes ($state, $derived) + tokens.css' },
   html: { id: 'html', label: 'HTML / Vanilla JS', extension: '.html', installHint: 'Zero build step — drop-in HTML/CSS/ESM' },
@@ -190,10 +204,22 @@ function handleTool(name, args = {}) {
   if (name === 'get_foundation_files') {
     const fw = normFw(args.framework);
     if (fw === 'react-tsx' || fw === 'react-jsx') {
-      const files = ['tokens.json', 'motion-engine.json', 'use-viewport-autoplay.json', 'utils.json', 'primitives.json', 'tool-icons.json']
+      const files = ['tokens.json', 'agent-types.json', 'motion-engine.json', 'use-viewport-autoplay.json', 'utils.json', 'primitives.json', 'tool-icons.json']
+        .filter((f) => fs.existsSync(path.join(REGISTRY_DIR, f)))
         .map((f) => JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, f), 'utf8')))
-        .flatMap((j) => j.files || []);
-      return toolRes({ framework: fw, meta: FRAMEWORKS[fw], files });
+        .flatMap((j) => (j.files || []).map((entry) => ({
+          name: path.basename(entry.path),
+          file: entry.path,
+          targetPath: entry.path,
+          content: entry.content,
+        })));
+      return toolRes({
+        framework: fw,
+        meta: FRAMEWORKS[fw],
+        dependencies: REACT_DEPS,
+        installCommand: REACT_INSTALL_CMD,
+        files,
+      });
     }
     const fdnPath = path.join(REGISTRY_DIR, 'frameworks', fw, 'foundations.json');
     if (!fs.existsSync(fdnPath)) {
@@ -214,7 +240,7 @@ function handleTool(name, args = {}) {
         {
           error: 'NOT_IN_FREE_REPO',
           id,
-          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 4,602 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,200 UIs), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
+          message: `"${id}" is not among the 79 Free MIT components in this repository. For all 5,202 components (Core Pro 2802 +@ + 4 Ultra Specialty Theme Packs · 1,800 UIs), connect to https://mcp.agentuimix.dev/mcp or visit https://agentuimix.dev/pricing.`,
         },
         true
       );
@@ -222,6 +248,7 @@ function handleTool(name, args = {}) {
 
     const regItem = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, `${id}.json`), 'utf8'));
     if (fw === 'react-tsx') {
+      const targetPath = regItem.files?.[0]?.path || `src/components/agent-ui/${item.fileName}`;
       return toolRes({
         id,
         name: item.name,
@@ -229,12 +256,15 @@ function handleTool(name, args = {}) {
         mode: 'native',
         quality: 'handcrafted',
         fileName: item.fileName,
+        targetPath,
         dependencies: regItem.dependencies,
+        installCommand: REACT_INSTALL_CMD,
         usage: regItem.usage,
         content: regItem.files[0].content,
       });
     }
     if (fw === 'react-jsx') {
+      const targetPath = `src/components/agent-ui/${regItem.jsxFileName}`;
       return toolRes({
         id,
         name: item.name,
@@ -243,7 +273,9 @@ function handleTool(name, args = {}) {
         quality: 'ast-compiled-native',
         compiler: 'ts-ast-v2',
         fileName: regItem.jsxFileName,
+        targetPath,
         dependencies: regItem.dependencies,
+        installCommand: REACT_INSTALL_CMD,
         usage: regItem.usage,
         content: regItem.jsxCode,
       });
