@@ -9,6 +9,7 @@
   "description": "Multi-select run list lifting a floating contextual bulk action pill with Kbd shortcuts and undo.",
   "lineCount": 552,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Figma-style inspector with horizontal pointer-scrubbable numeric labels and live card preview.",
   "lineCount": 401,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

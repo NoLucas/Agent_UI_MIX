@@ -9,6 +9,7 @@
   "description": "Toggle smoothly between formatted schema fields and syntax-tinted JSON with validation status and one-click copy.",
   "lineCount": 323,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

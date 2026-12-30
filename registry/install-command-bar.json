@@ -9,6 +9,7 @@
   "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
   "lineCount": 119,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

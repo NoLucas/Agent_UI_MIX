@@ -7,6 +7,7 @@
     "svelte",
     "lucide-svelte"
   ],
+  "installCommand": "npm install lucide-svelte",
   "files": [
     {
       "file": "src/lib/agent-ui/foundation/tokens.css",

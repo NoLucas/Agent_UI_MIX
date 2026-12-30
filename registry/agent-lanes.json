@@ -9,6 +9,7 @@
   "description": "Continuous swimlane timeline with hover crosshair scrubbing and inline approval.",
   "lineCount": 534,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

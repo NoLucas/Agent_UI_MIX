@@ -9,6 +9,7 @@
   "description": "Sortable multi-model benchmark matrix with smooth layout reordering and expandable notes.",
   "lineCount": 341,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

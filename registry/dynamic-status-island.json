@@ -9,6 +9,7 @@
   "description": "Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states.",
   "lineCount": 377,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -11,6 +11,9 @@
     "motion",
     "tailwind-merge"
   ],
+  "registryDependencies": [
+    "https://agentuimix.dev/r/motion-engine.json"
+  ],
   "files": [
     {
       "path": "src/lib/utils.ts",

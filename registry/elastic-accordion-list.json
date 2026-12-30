@@ -9,6 +9,7 @@
   "description": "Agent runbook disclosure list with Single/Multi mode toggle, smooth zero-shadow-clipping height reveal, and crisp chevron rotation.",
   "lineCount": 264,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Prompt prefix KV cache visualizer with clickable breakpoints, hit-rate bar, rolling cost savings, and warm/invalidate controls.",
   "lineCount": 323,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

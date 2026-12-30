@@ -9,6 +9,7 @@
   "description": "Multi-model deliberation with staggered verdict reveals and quorum synthesis.",
   "lineCount": 240,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

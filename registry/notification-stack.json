@@ -9,6 +9,7 @@
   "description": "Layered depth notification deck that fans out smoothly on hover/click with spring spacing.",
   "lineCount": 335,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

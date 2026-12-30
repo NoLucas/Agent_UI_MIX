@@ -9,6 +9,7 @@
   "description": "Exponential retry and model fallback waterfall with live backoff countdown and 429 replay.",
   "lineCount": 358,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

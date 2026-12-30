@@ -9,6 +9,7 @@
   "description": "6-slot agent device pairing code input with auto-advance, paste, invalid shake, and verified check morph.",
   "lineCount": 379,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

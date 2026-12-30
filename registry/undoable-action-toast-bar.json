@@ -9,6 +9,7 @@
   "description": "Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery.",
   "lineCount": 409,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Human triage inbox of waiting agent handoffs with urgency pills, one-click Approve/Snooze, and inline Undo.",
   "lineCount": 365,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

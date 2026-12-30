@@ -9,6 +9,7 @@
   "description": "Interactive resource-by-capability permission grid that smoothly recalculates aggregate risk posture in real time.",
   "lineCount": 270,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

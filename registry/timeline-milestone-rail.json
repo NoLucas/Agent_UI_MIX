@@ -9,6 +9,7 @@
   "description": "Horizontal 4-stage agent sprint rail with animated completion spine, clickable milestone nodes, and deliverable summary panel.",
   "lineCount": 335,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

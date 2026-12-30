@@ -9,6 +9,7 @@
   "description": "Interactive P50/P95/P99 latency distribution with scoped metric tabs and exact bucket inspection.",
   "lineCount": 717,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

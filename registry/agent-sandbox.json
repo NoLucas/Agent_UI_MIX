@@ -9,6 +9,7 @@
   "description": "Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout.",
   "lineCount": 480,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Parallel workflow fleet monitor with activity sparklines, status filters, and quick pause.",
   "lineCount": 189,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

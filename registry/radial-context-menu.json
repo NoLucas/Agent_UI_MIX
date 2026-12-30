@@ -9,6 +9,7 @@
   "description": "Tactile radial quick-action wheel blooming 6 circular action pills with critically-damped springs and a live chosen-action receipt.",
   "lineCount": 496,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

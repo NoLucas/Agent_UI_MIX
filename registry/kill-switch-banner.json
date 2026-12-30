@@ -9,6 +9,7 @@
   "description": "Safeguarded press-and-hold emergency fleet halt bar with smooth pointer progress fill and clean resume transition.",
   "lineCount": 319,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

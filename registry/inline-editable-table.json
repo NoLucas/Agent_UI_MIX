@@ -9,6 +9,7 @@
   "description": "Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers.",
   "lineCount": 449,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

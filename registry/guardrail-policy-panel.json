@@ -9,6 +9,7 @@
   "description": "Interactive safety policy toggles with a live prompt evaluator showing instant Allowed or Blocked diagnostics.",
   "lineCount": 333,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

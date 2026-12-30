@@ -53,6 +53,9 @@
       "title": "Viewport-Aware Auto-Play Hook",
       "description": "IntersectionObserver + visibilitychange + prefers-reduced-motion + instant user-takeover hook for calm in-view component playback.",
       "dependencies": [],
+      "registryDependencies": [
+        "https://agentuimix.dev/r/motion-engine.json"
+      ],
       "files": [
         {
           "path": "src/lib/useViewportAutoPlay.ts",
@@ -70,6 +73,9 @@
         "clsx",
         "motion",
         "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://agentuimix.dev/r/motion-engine.json"
       ],
       "files": [
         {
@@ -94,6 +100,9 @@
         "lucide-react",
         "motion"
       ],
+      "registryDependencies": [
+        "https://agentuimix.dev/r/utils.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/primitives.tsx",
@@ -112,6 +121,11 @@
         "lucide-react",
         "motion"
       ],
+      "registryDependencies": [
+        "https://agentuimix.dev/r/agent-types.json",
+        "https://agentuimix.dev/r/utils.json",
+        "https://agentuimix.dev/r/primitives.json"
+      ],
       "files": [
         {
           "path": "src/components/ToolIcons.tsx",
@@ -126,6 +140,7 @@
       "title": "Agent Handoff",
       "description": "Smooth specialist baton pass with shared-layoutId context packet transfer.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -159,6 +174,7 @@
       "title": "Agent Branches",
       "description": "Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -192,6 +208,7 @@
       "title": "Agent Consensus",
       "description": "Multi-model deliberation with staggered verdict reveals and quorum synthesis.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -226,6 +243,7 @@
       "title": "Agent Lanes",
       "description": "Continuous swimlane timeline with hover crosshair scrubbing and inline approval.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -259,6 +277,7 @@
       "title": "Agent Flame Graph",
       "description": "Interactive nested span waterfall — click any span to zoom smoothly into its latency slice.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -291,6 +310,7 @@
       "title": "Agent Activity Log",
       "description": "Structured event stream that pauses automatically on hover and buffers new events.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -324,6 +344,7 @@
       "title": "Token & Cost Meter",
       "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -356,6 +377,7 @@
       "title": "Live Metric Spark Cards",
       "description": "4 synchronized telemetry sparklines sharing one live crosshair scrubber across all cards.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -388,6 +410,7 @@
       "title": "Agent Plan",
       "description": "Editable step plan with wall-clock execution timers and step-4 timeout recovery.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -422,6 +445,7 @@
       "title": "Agent Steering",
       "description": "Queue next-step notes or interrupt live steps with layoutId flight from queue into step.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -455,6 +479,7 @@
       "title": "Agent Checkpoints",
       "description": "Time-travel workspace snapshots with file diff previews and reversible one-click restore.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -488,6 +513,7 @@
       "title": "Tool Approval Gate",
       "description": "Human-in-the-loop permission card with inline parameter editing and immutable execution receipt.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -520,6 +546,7 @@
       "title": "Agent Budget Guard",
       "description": "Real-time spend cap, soft warning threshold, burn projection, and circuit-breaker switch.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -553,6 +580,7 @@
       "title": "Agent Memory Bank",
       "description": "Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -585,6 +613,7 @@
       "title": "Agent Sandbox",
       "description": "Isolated container monitor with CPU/RAM meters, egress policy popover, and live stdout.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -619,6 +648,7 @@
       "title": "Agent Scheduler",
       "description": "Recurring autonomous job triggers with SpringSwitch toggles and live Run Now flow.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -652,6 +682,7 @@
       "title": "Agent Eval Matrix",
       "description": "Sortable multi-model benchmark matrix with smooth layout reordering and expandable notes.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -684,6 +715,7 @@
       "title": "Agent Tool Inspector",
       "description": "Interactive MCP/tool call debugger with Args/Response/Schema tabs and live call replay.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -751,6 +783,7 @@
       "title": "Agent Cursors",
       "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -784,6 +817,7 @@
       "title": "Agent Fleet",
       "description": "Parallel workflow fleet monitor with activity sparklines, status filters, and quick pause.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -817,6 +851,7 @@
       "title": "Agent Findings",
       "description": "Structured code/security triage feed with evidence snippets, PR creation, and inline undo.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -849,6 +884,7 @@
       "title": "Agent Escalation",
       "description": "Priority human handoff brief with ticking SLA, quick-reply choices, and smooth handback.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -883,6 +919,7 @@
       "title": "Prompt Composer",
       "description": "Agent-native composer with @mention popover, context file chips, and model cycling.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -915,6 +952,7 @@
       "title": "Reasoning Accordion",
       "description": "Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -948,6 +986,7 @@
       "title": "Live Diff Review",
       "description": "Hunk-level AI patch reviewer with rationale sidecars and individual accept/reject controls.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -980,6 +1019,7 @@
       "title": "Agent Prompt Diff",
       "description": "System prompt v12 vs v13 line diff paired with a live traffic rollout split selector.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1012,6 +1052,7 @@
       "title": "Agent Citation Card",
       "description": "Grounded answer with hoverable/clickable [1][2][3] inline pills revealing source passages.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1044,6 +1085,7 @@
       "title": "Dynamic Status Island",
       "description": "Apple Dynamic Island-inspired morphing pill expanding cleanly across live agent states.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1077,6 +1119,7 @@
       "title": "Fluid Morph Modal",
       "description": "Shared-layoutId card-to-detail spatial morphing with distortion-free text transitions.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1110,6 +1153,7 @@
       "title": "Magnetic Dock",
       "description": "Pointer-proximity spring magnification dock bar with Radix tooltips and active indicator.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1142,6 +1186,7 @@
       "title": "Segmented Flow Stepper",
       "description": "4-step deployment flow with directional horizontal slide transitions and live guardrails.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1175,6 +1220,7 @@
       "title": "Notification Stack",
       "description": "Layered depth notification deck that fans out smoothly on hover/click with spring spacing.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1208,6 +1254,7 @@
       "title": "Inline Editable Table",
       "description": "Linear-style task table with click-to-edit titles, status cycling, and Radix priority popovers.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1241,6 +1288,7 @@
       "title": "Voice Waveform Bar",
       "description": "60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1274,6 +1322,7 @@
       "title": "File Drop Upload Flow",
       "description": "Multi-file ingestion dropzone with simulated chunked progress and automatic token estimation.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1308,6 +1357,7 @@
       "title": "Canvas Node Inspector",
       "description": "Figma-style inspector with horizontal pointer-scrubbable numeric labels and live card preview.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1341,6 +1391,7 @@
       "title": "Ambient Command Rail",
       "description": "Multi-select run list lifting a floating contextual bulk action pill with Kbd shortcuts and undo.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1374,6 +1425,7 @@
       "title": "Agent Swarm Grid",
       "description": "12 micro-worker swarm tiles with live load waves, pool scaling, and inline telemetry bar.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1408,6 +1460,7 @@
       "title": "Agent Router Flow",
       "description": "Intent classifier and routing gate with animated confidence bars across 4 specialist routes.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1441,6 +1494,7 @@
       "title": "Agent Subtask Queue",
       "description": "Recursive dynamic subtask list with nested spawning, live rollup counts, and toggle replay.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1474,6 +1528,7 @@
       "title": "Agent Retry Backoff",
       "description": "Exponential retry and model fallback waterfall with live backoff countdown and 429 replay.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1506,6 +1561,7 @@
       "title": "Agent Pipeline Stage",
       "description": "5-stage horizontal CI/agent pipeline with sliding active indicator and artifact badges.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1539,6 +1595,7 @@
       "title": "Latency Histogram",
       "description": "Interactive P50/P95/P99 latency distribution with scoped metric tabs and exact bucket inspection.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1571,6 +1628,7 @@
       "title": "Error Rate Heatmap",
       "description": "7-day by 12-slot hourly reliability matrix with calm luminance cells, window toggle, and hover readout.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1603,6 +1661,7 @@
       "title": "Agent Throughput Gauge",
       "description": "Semi-circular SVG arc gauge tracking live tok/s and concurrent streams with Steady/Burst mode.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1636,6 +1695,7 @@
       "title": "Guardrail Policy Panel",
       "description": "Interactive safety policy toggles with a live prompt evaluator showing instant Allowed or Blocked diagnostics.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1668,6 +1728,7 @@
       "title": "Kill Switch Banner",
       "description": "Safeguarded press-and-hold emergency fleet halt bar with smooth pointer progress fill and clean resume transition.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1701,6 +1762,7 @@
       "title": "Scope Permission Matrix",
       "description": "Interactive resource-by-capability permission grid that smoothly recalculates aggregate risk posture in real time.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1733,6 +1795,7 @@
       "title": "MCP Server Status",
       "description": "Connected MCP servers monitor with live latency, exposed tool schemas, SpringSwitch toggles, and reconnect flow.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1766,6 +1829,7 @@
       "title": "Context Cache Inspector",
       "description": "Prompt prefix KV cache visualizer with clickable breakpoints, hit-rate bar, rolling cost savings, and warm/invalidate controls.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1800,6 +1864,7 @@
       "title": "Model Fallback Chain",
       "description": "Priority model failover ladder with distortion-free up/down reordering and live primary outage rerouting.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1832,6 +1897,7 @@
       "title": "Agent Presence Avatars",
       "description": "Overlapping human and agent presence stack with Radix inspection popovers and live cursor-follow toggle.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1866,6 +1932,7 @@
       "title": "Comment Thread Inline",
       "description": "Inline PR review thread anchored to an agent diff with live agent replies and smooth resolve/reopen collapse.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1899,6 +1966,7 @@
       "title": "Handoff Inbox Queue",
       "description": "Human triage inbox of waiting agent handoffs with urgency pills, one-click Approve/Snooze, and inline Undo.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1932,6 +2000,7 @@
       "title": "Structured Output Viewer",
       "description": "Toggle smoothly between formatted schema fields and syntax-tinted JSON with validation status and one-click copy.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1965,6 +2034,7 @@
       "title": "Prompt Template Builder",
       "description": "Interactive variable-chip prompt composer where clicking inline chips cycles realistic values and live-compiles the prompt.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1997,6 +2067,7 @@
       "title": "Token Probability Bar",
       "description": "Click any confidence-tinted token in a generated sentence to inspect its top-4 candidate probabilities and test overrides.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2029,6 +2100,7 @@
       "title": "Radial Context Menu",
       "description": "Tactile radial quick-action wheel blooming 6 circular action pills with critically-damped springs and a live chosen-action receipt.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2061,6 +2133,7 @@
       "title": "Stacked Card Carousel",
       "description": "Spring-physics layered agent digest deck where the front card glides cleanly to the back on click or Prev/Next controls.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2094,6 +2167,7 @@
       "title": "Elastic Accordion List",
       "description": "Agent runbook disclosure list with Single/Multi mode toggle, smooth zero-shadow-clipping height reveal, and crisp chevron rotation.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2127,6 +2201,7 @@
       "title": "Split Pane Resizer",
       "description": "Interactive horizontal Prompt Spec and Live Output split pane with pointer-capture hairline divider, live ratio pill, and double-click 50/50 snap.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2160,6 +2235,7 @@
       "title": "Filter Facet Bar",
       "description": "Linear-style composable filter bar with removable facet pills, a + Filter popover for toggling constraints, and a smoothly reflowing run list.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2193,6 +2269,7 @@
       "title": "Keyboard Shortcut Sheet",
       "description": "Categorized shortcut reference for Navigation, Agent Control, and Review with interactive click and live keydown keycap illumination.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2225,6 +2302,7 @@
       "title": "Animated Bar Chart",
       "description": "Spring-animated vertical bar chart comparing autonomous runs vs. human approvals across 7d/14d/30d with hover readouts.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2257,6 +2335,7 @@
       "title": "Funnel Conversion Flow",
       "description": "Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2289,6 +2368,7 @@
       "title": "Cohort Retention Grid",
       "description": "Color-stepped eval pass-rate matrix across prompt versions and test suites with crosshair highlighting and cell detail readout.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2321,6 +2401,7 @@
       "title": "Live Leaderboard Card",
       "description": "Ranked agent efficiency leaderboard with scoped metric tabs that smoothly reorder model rows via layout position transitions.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2353,6 +2434,7 @@
       "title": "Distribution Donut Card",
       "description": "SVG donut chart of tool invocation share with animated strokeDashoffset segments, slice highlighting, and centered rolling readout.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2386,6 +2468,7 @@
       "title": "Comparison Delta Cards",
       "description": "2x2 period-over-period KPI grid with scoped 7d/30d switcher, rolling count/cost numbers, and semantic delta pills.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2418,6 +2501,7 @@
       "title": "Timeline Milestone Rail",
       "description": "Horizontal 4-stage agent sprint rail with animated completion spine, clickable milestone nodes, and deliverable summary panel.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2451,6 +2535,7 @@
       "title": "Hold To Confirm Button",
       "description": "Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2483,6 +2568,7 @@
       "title": "Copyable Code Block",
       "description": "Multi-runner CLI snippet (npm, pnpm, bun, curl) with layoutId tab pill, line gutter, and morphing copy check.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2515,6 +2601,7 @@
       "title": "Smart Tag Input",
       "description": "Capability chip input with autocomplete suggestion pills, backspace highlight-then-delete, and smooth wrapping.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2547,6 +2634,7 @@
       "title": "Stepped Range Slider",
       "description": "Tactile model temperature slider with snapped detent ticks, floating readout pill, drag support, and presets.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2579,6 +2667,7 @@
       "title": "OTP Verification Input",
       "description": "6-slot agent device pairing code input with auto-advance, paste, invalid shake, and verified check morph.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2611,6 +2700,7 @@
       "title": "Undoable Action Toast Bar",
       "description": "Interactive agent run list where archiving any row reveals a contextual bottom undo bar with a smooth 5s shrinking countdown hairline and instant recovery.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2644,6 +2734,7 @@
       "title": "Clean Area Trend Card",
       "description": "Minimalist monotone-spline area trend with 7D/30D switch, pointer crosshair scrub, keyboard stepping, and live tabular readout.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2676,6 +2767,7 @@
       "title": "Install Command Bar",
       "description": "Sleek CLI install bar switching across npx, pnpm, and bun runners with BlurSwapLabel command transitions, --yes flag, and CopyMorphButton.",
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",

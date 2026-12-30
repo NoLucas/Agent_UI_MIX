@@ -1,8 +1,4 @@
 @import "tailwindcss";
-@source not "../public";
-@source not "../frameworks";
-@source not "../mcp";
-@source not "../scripts";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not([data-theme="light"]):not([data-theme="light"] *));
 
 /* ============================================================================

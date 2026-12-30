@@ -9,6 +9,7 @@
   "description": "Fork an agent run into parallel strategies, compare tradeoffs, and merge the winner.",
   "lineCount": 308,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

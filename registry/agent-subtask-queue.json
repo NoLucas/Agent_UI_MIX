@@ -9,6 +9,7 @@
   "description": "Recursive dynamic subtask list with nested spawning, live rollup counts, and toggle replay.",
   "lineCount": 395,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

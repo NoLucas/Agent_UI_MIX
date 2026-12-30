@@ -9,6 +9,7 @@
   "description": "Capability chip input with autocomplete suggestion pills, backspace highlight-then-delete, and smooth wrapping.",
   "lineCount": 330,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

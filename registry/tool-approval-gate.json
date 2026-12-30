@@ -9,6 +9,7 @@
   "description": "Human-in-the-loop permission card with inline parameter editing and immutable execution receipt.",
   "lineCount": 242,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

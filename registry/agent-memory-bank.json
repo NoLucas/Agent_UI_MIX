@@ -9,6 +9,7 @@
   "description": "Filterable episodic/semantic memory inspector with pin toggles, forget slide-out, and undo.",
   "lineCount": 390,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

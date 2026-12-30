@@ -9,6 +9,7 @@
   "description": "GPU-interpolated spring cursors showing 3 autonomous agents editing a live canvas together.",
   "lineCount": 270,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

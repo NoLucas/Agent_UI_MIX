@@ -9,6 +9,7 @@
   "description": "Queue next-step notes or interrupt live steps with layoutId flight from queue into step.",
   "lineCount": 397,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Agent-native composer with @mention popover, context file chips, and model cycling.",
   "lineCount": 228,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

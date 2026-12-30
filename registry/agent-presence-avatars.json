@@ -9,6 +9,7 @@
   "description": "Overlapping human and agent presence stack with Radix inspection popovers and live cursor-follow toggle.",
   "lineCount": 448,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "60fps RAF harmonic voice-agent wave bar with Listening/Thinking/Speaking states & live captions.",
   "lineCount": 476,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

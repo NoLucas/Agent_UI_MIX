@@ -16,6 +16,9 @@
     "lucide-react",
     "motion"
   ],
+  "registryDependencies": [
+    "https://agentuimix.dev/r/utils.json"
+  ],
   "files": [
     {
       "path": "src/components/ui/primitives.tsx",

@@ -9,6 +9,7 @@
   "description": "12 micro-worker swarm tiles with live load waves, pool scaling, and inline telemetry bar.",
   "lineCount": 379,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

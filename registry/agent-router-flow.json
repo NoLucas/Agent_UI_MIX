@@ -9,6 +9,7 @@
   "description": "Intent classifier and routing gate with animated confidence bars across 4 specialist routes.",
   "lineCount": 285,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

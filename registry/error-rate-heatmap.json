@@ -9,6 +9,7 @@
   "description": "7-day by 12-slot hourly reliability matrix with calm luminance cells, window toggle, and hover readout.",
   "lineCount": 369,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

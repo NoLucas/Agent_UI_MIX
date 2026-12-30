@@ -7,6 +7,9 @@
   "locked": false,
   "description": "IntersectionObserver + visibilitychange + prefers-reduced-motion + instant user-takeover hook for calm in-view component playback.",
   "dependencies": [],
+  "registryDependencies": [
+    "https://agentuimix.dev/r/motion-engine.json"
+  ],
   "files": [
     {
       "path": "src/lib/useViewportAutoPlay.ts",

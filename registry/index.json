@@ -176,6 +176,7 @@
         "html"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -217,6 +218,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -258,6 +260,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -299,6 +302,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -340,6 +344,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -381,6 +386,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -430,6 +436,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -471,6 +478,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -520,6 +528,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -561,6 +570,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -602,6 +612,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -651,6 +662,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -692,6 +704,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -733,6 +746,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -774,6 +788,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -815,6 +830,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -856,6 +872,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -897,6 +914,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -980,6 +998,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1021,6 +1040,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1062,6 +1082,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1103,6 +1124,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1144,6 +1166,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1193,6 +1216,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1234,6 +1258,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1275,6 +1300,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1316,6 +1342,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1365,6 +1392,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1406,6 +1434,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1447,6 +1476,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1488,6 +1518,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1529,6 +1560,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1570,6 +1602,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1611,6 +1644,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1652,6 +1686,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1693,6 +1728,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1734,6 +1770,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1775,6 +1812,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1816,6 +1854,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1857,6 +1896,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1898,6 +1938,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1939,6 +1980,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -1980,6 +2022,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2021,6 +2064,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2062,6 +2106,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2103,6 +2148,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2144,6 +2190,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2185,6 +2232,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2231,6 +2279,7 @@
         "solid"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2272,6 +2321,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2313,6 +2363,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2354,6 +2405,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2395,6 +2447,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2436,6 +2489,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2477,6 +2531,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2518,6 +2573,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2559,6 +2615,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2600,6 +2657,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2641,6 +2699,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2682,6 +2741,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2723,6 +2783,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2764,6 +2825,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2805,6 +2867,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2846,6 +2909,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2887,6 +2951,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2928,6 +2993,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2969,6 +3035,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3010,6 +3077,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3051,6 +3119,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3092,6 +3161,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3139,6 +3209,7 @@
         "swiftui"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3183,6 +3254,7 @@
         "html"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3224,6 +3296,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3265,6 +3338,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3309,6 +3383,7 @@
         "html"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3350,6 +3425,7 @@
         "react-jsx"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3396,6 +3472,7 @@
         "solid"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -3442,6 +3519,7 @@
         "solid"
       ],
       "dependencies": [
+        "@dnd-kit/core",
         "@number-flow/react",
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",

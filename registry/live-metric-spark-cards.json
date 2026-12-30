@@ -9,6 +9,7 @@
   "description": "4 synchronized telemetry sparklines sharing one live crosshair scrubber across all cards.",
   "lineCount": 485,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

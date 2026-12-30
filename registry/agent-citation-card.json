@@ -9,6 +9,7 @@
   "description": "Grounded answer with hoverable/clickable [1][2][3] inline pills revealing source passages.",
   "lineCount": 214,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

@@ -9,6 +9,7 @@
   "description": "Time-travel workspace snapshots with file diff previews and reversible one-click restore.",
   "lineCount": 247,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

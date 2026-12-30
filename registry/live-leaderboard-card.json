@@ -9,6 +9,7 @@
   "description": "Ranked agent efficiency leaderboard with scoped metric tabs that smoothly reorder model rows via layout position transitions.",
   "lineCount": 261,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

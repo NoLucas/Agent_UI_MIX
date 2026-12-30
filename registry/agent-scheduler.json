@@ -9,6 +9,7 @@
   "description": "Recurring autonomous job triggers with SpringSwitch toggles and live Run Now flow.",
   "lineCount": 271,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

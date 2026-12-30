@@ -9,6 +9,7 @@
   "description": "Pointer-proximity spring magnification dock bar with Radix tooltips and active indicator.",
   "lineCount": 280,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

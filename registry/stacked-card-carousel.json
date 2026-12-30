@@ -9,6 +9,7 @@
   "description": "Spring-physics layered agent digest deck where the front card glides cleanly to the back on click or Prev/Next controls.",
   "lineCount": 391,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

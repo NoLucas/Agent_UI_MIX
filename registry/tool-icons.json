@@ -11,6 +11,11 @@
     "lucide-react",
     "motion"
   ],
+  "registryDependencies": [
+    "https://agentuimix.dev/r/agent-types.json",
+    "https://agentuimix.dev/r/utils.json",
+    "https://agentuimix.dev/r/primitives.json"
+  ],
   "files": [
     {
       "path": "src/components/ToolIcons.tsx",

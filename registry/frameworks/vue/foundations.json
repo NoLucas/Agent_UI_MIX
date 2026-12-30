@@ -7,6 +7,7 @@
     "vue",
     "lucide-vue-next"
   ],
+  "installCommand": "npm install lucide-vue-next",
   "files": [
     {
       "file": "src/agent-ui/foundation/tokens.css",

@@ -9,7 +9,9 @@
     {
       "src": "https://agentuimix.dev/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "repository": {
@@ -24,7 +26,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Pro, Ultra, or Team license header: Bearer agui_pro_... unlocks Core 2802 +@ across 10 standard categories ONLY (no Specialty Theme Packs); Bearer agui_ultra_... or agui_team_... unlocks ALL 5,202 UIs including all 4 Specialty Theme Packs. Omit for instant Free MIT access to 79 components and 10-framework foundations.",
+          "description": "Optional Pro, Ultra, or Team license header: Bearer agui_pro_... unlocks Core 2802 +@ across 10 standard categories ONLY (no Specialty Theme Packs); Bearer agui_ultra_... or agui_team_... unlocks ALL UIs including all 4 Specialty Theme Packs. Omit for instant Free MIT access to 79 components and 10-framework foundations.",
           "isRequired": false,
           "isSecret": true
         }

@@ -9,6 +9,7 @@
   "description": "Proportional context-window visualizer with rolling NumberFlow metrics and compaction flow.",
   "lineCount": 159,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

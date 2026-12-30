@@ -9,6 +9,7 @@
   "description": "Tactile model temperature slider with snapped detent ticks, floating readout pill, drag support, and presets.",
   "lineCount": 343,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

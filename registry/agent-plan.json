@@ -9,6 +9,7 @@
   "description": "Editable step plan with wall-clock execution timers and step-4 timeout recovery.",
   "lineCount": 520,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

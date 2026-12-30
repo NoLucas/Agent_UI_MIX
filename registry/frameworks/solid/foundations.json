@@ -6,6 +6,7 @@
   "dependencies": [
     "solid-js"
   ],
+  "installCommand": "npm install solid-js",
   "files": [
     {
       "file": "src/agent-ui/foundation/tokens.css",

@@ -9,6 +9,7 @@
   "description": "Priority model failover ladder with distortion-free up/down reordering and live primary outage rerouting.",
   "lineCount": 350,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

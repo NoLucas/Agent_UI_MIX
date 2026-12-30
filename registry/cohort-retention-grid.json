@@ -9,6 +9,7 @@
   "description": "Color-stepped eval pass-rate matrix across prompt versions and test suites with crosshair highlighting and cell detail readout.",
   "lineCount": 374,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

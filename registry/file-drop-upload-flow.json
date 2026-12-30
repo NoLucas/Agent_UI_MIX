@@ -9,6 +9,7 @@
   "description": "Multi-file ingestion dropzone with simulated chunked progress and automatic token estimation.",
   "lineCount": 431,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

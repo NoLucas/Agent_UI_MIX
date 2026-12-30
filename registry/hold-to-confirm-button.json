@@ -9,6 +9,7 @@
   "description": "Pointer press-and-hold cache purge button with RAF fill progress, release-to-cancel snapback, and reset.",
   "lineCount": 338,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

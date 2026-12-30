@@ -9,6 +9,7 @@
   "description": "Structured code/security triage feed with evidence snippets, PR creation, and inline undo.",
   "lineCount": 226,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

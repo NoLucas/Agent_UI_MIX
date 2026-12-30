@@ -9,6 +9,7 @@
   "description": "SVG donut chart of tool invocation share with animated strokeDashoffset segments, slice highlighting, and centered rolling readout.",
   "lineCount": 319,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

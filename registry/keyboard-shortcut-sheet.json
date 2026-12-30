@@ -9,6 +9,7 @@
   "description": "Categorized shortcut reference for Navigation, Agent Control, and Review with interactive click and live keydown keycap illumination.",
   "lineCount": 373,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

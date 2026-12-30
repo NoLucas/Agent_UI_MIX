@@ -5,8 +5,10 @@
   "tier": "free",
   "dependencies": [
     "react",
-    "react-native"
+    "react-native",
+    "react-native-svg"
   ],
+  "installCommand": "npm install react-native-svg",
   "files": [
     {
       "file": "src/agent-ui/foundation/tokens.ts",

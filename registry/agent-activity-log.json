@@ -9,6 +9,7 @@
   "description": "Structured event stream that pauses automatically on hover and buffers new events.",
   "lineCount": 265,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

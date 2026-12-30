@@ -9,6 +9,7 @@
   "description": "Connected MCP servers monitor with live latency, exposed tool schemas, SpringSwitch toggles, and reconnect flow.",
   "lineCount": 418,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

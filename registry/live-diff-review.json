@@ -9,6 +9,7 @@
   "description": "Hunk-level AI patch reviewer with rationale sidecars and individual accept/reject controls.",
   "lineCount": 207,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

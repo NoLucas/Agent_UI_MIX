@@ -9,6 +9,7 @@
   "description": "Multi-stage task completion funnel from Triggered to Verified with proportional bars, step conversion pills, and stage insights.",
   "lineCount": 252,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

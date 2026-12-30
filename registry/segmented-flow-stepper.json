@@ -9,6 +9,7 @@
   "description": "4-step deployment flow with directional horizontal slide transitions and live guardrails.",
   "lineCount": 546,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

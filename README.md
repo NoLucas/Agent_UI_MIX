@@ -39,7 +39,7 @@ When you ask an LLM to build an interface from zero, you get the same flat boile
 
 **Agent UI Mix** plugs a single hosted **Remote MCP** (`https://mcp.agentuimix.dev/mcp`) directly into **Claude Code, Cursor, OpenAI Codex, Windsurf, VS Code Copilot, and Antigravity** — giving your coding agent instant access to **120Hz spring-tuned, production-hardened interfaces** across **10 native languages & frameworks**:
 
-- **Start 100% Free (MIT License, zero key required):** This repository includes **79 complete open-source components** in **every single one of our 10 frameworks** (**790 native component files** + **17 design-token & motion foundation files** + an offline `stdio` MCP server).
+- **Start 100% Free (MIT License, zero key required):** This repository includes **79 complete open-source components** in **every single one of our 10 frameworks** (**790 native component files** + **24 design-token & motion foundation files (7 React + 17 cross-framework)** + an offline `stdio` MCP server).
 - **Scale to the Full Living Vault on [agentuimix.dev](https://agentuimix.dev):** Preview all **5,202 living components** interactively in your browser at 120Hz — spanning **Core Pro (`2802 +@` SaaS & AI Agent UIs across 10 standard categories — Pro `$79`, Theme Packs excluded)** and **4 Ultra Specialty Theme Packs (`1,800` viral motion UIs: Spatial Glass & Vision OS, Neo-Brutalist & Print Editorial, Retro CRT & Terminal 1984, and Cyberpunk & FUI — exclusive to Ultra `$149` & Team `$249`, NOT included in Pro)** — unlocked with a one-time lifetime license (no subscriptions).
 
 ---

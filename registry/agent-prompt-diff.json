@@ -9,6 +9,7 @@
   "description": "System prompt v12 vs v13 line diff paired with a live traffic rollout split selector.",
   "lineCount": 259,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

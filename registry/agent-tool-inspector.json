@@ -9,6 +9,7 @@
   "description": "Interactive MCP/tool call debugger with Args/Response/Schema tabs and live call replay.",
   "lineCount": 336,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

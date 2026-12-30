@@ -9,6 +9,7 @@
   "description": "5-stage horizontal CI/agent pipeline with sliding active indicator and artifact badges.",
   "lineCount": 286,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",

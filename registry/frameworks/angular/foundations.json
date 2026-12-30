@@ -5,8 +5,10 @@
   "tier": "free",
   "dependencies": [
     "@angular/core",
-    "@angular/common"
+    "@angular/common",
+    "@angular/platform-browser"
   ],
+  "installCommand": "npm install @angular/platform-browser",
   "files": [
     {
       "file": "src/app/agent-ui/foundation/tokens.css",

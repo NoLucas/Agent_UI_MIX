@@ -9,6 +9,7 @@
   "description": "Streams thoughts live, then auto-collapses smoothly the instant final answer tokens arrive.",
   "lineCount": 341,
   "dependencies": [
+    "@dnd-kit/core",
     "@number-flow/react",
     "@radix-ui/react-popover",
     "@radix-ui/react-slot",
